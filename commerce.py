@@ -1,6 +1,6 @@
 """Staff-confirmed B2B quotes. No payment processing or unverified dispatch."""
 import re, uuid
-from flask import request, session, abort, redirect, url_for
+from flask import request, session, abort, redirect, url_for, render_template
 from operations import bp, db, guard, field, number, audit, view, staff_required, customer_required
 
 @bp.get('/staff/enquiry/<uuid:eid>/')
@@ -162,3 +162,19 @@ def moderate_review(rid):
         if not c.execute("UPDATE reviews SET published_at=CASE WHEN %s THEN now() ELSE NULL END WHERE id=%s RETURNING id",(publish,rid)).fetchone():abort(404)
         audit(c,'publish' if publish else 'hide','review',rid)
     return redirect(url_for('ops.admin'))
+
+@bp.get('/staff/order/<uuid:oid>/print/')
+@staff_required
+def staff_order_print(oid):
+    with db() as c:
+        o,items,total=order_data(c,oid)
+        details=extra_order_data(c,oid)
+    return render_template('quote_print.html',order=o,items=items,total=total,**details)
+@bp.get('/account/order/<uuid:oid>/print/')
+@customer_required
+def customer_order_print(oid):
+    with db() as c:
+        if not c.execute("SELECT id FROM customers WHERE id=%s AND verified_at IS NOT NULL",(session['customer'],)).fetchone():abort(403)
+        o,items,total=order_data(c,oid,session['customer'])
+        details=extra_order_data(c,oid)
+    return render_template('quote_print.html',order=o,items=items,total=total,**details)

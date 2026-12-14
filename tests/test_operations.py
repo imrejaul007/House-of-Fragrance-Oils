@@ -205,3 +205,12 @@ class OperationsTest(unittest.TestCase):
         # Discovery filters use current approved inventory and evidence, not synthetic suitability.
         self.assertIn(key.encode(),get(guest,"/finder/?q="+key+"&available=1&evidence=1").data)
         self.assertNotIn(("/products/"+key+"/").encode(),get(guest,"/finder/?q="+key+"&application=not-a-tested-application").data)
+
+        self.assertEqual(get(buyer,f"/account/order/{oid}/print/").status_code,200)
+        self.assertIn(b"Not a tax invoice",get(admin,f"/staff/order/{oid}/print/").data)
+        self.assertEqual(get(outsider,f"/account/order/{oid}/print/").status_code,403)
+        self.assertEqual(get(outsider,f"/account/formula/{formula}/export/").status_code,404)
+        export=get(buyer,f"/account/formula/{formula}/export/")
+        self.assertEqual(export.status_code,200)
+        self.assertEqual(len(export.json['versions']),2)
+        self.assertIn('no-store',export.headers['Cache-Control'])

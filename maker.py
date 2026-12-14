@@ -1,7 +1,7 @@
 """Private versioned formula notebook and documentary IFRA comparison."""
-import uuid,re
+import uuid,re,json
 from decimal import Decimal,InvalidOperation
-from flask import abort,request,session,redirect,url_for,render_template
+from flask import abort,request,session,redirect,url_for,render_template,Response
 from psycopg.types.json import Jsonb
 from operations import bp,db,guard,field,number,audit,staff_required,customer_required,csrf
 def view(title,**kw):return render_template('maker.html',title=title,csrf=csrf(),**kw)
@@ -98,3 +98,14 @@ def ifra_check():
                 result={'status':'at_or_below' if pct<=rows[0]['maximum_pct'] else 'above','row':rows[0],'proposed':pct}
             else:result={'status':'unknown','count':len(rows)}
     return view('IFRA documented limit comparison',ifra_check=True,products=products,key=key,category=cat,proposed=proposed,result=result)
+
+@bp.get('/account/formula/<uuid:fid>/export/')
+@customer_required
+def formula_export(fid):
+    with db() as c:
+        f=c.execute("SELECT id,title,application,notes,created_at FROM formulas WHERE id=%s AND customer_id=%s AND archived_at IS NULL",(fid,session['customer'])).fetchone()
+        if not f:abort(404)
+        rows=c.execute("SELECT version,components,batch_mass_g,created_at FROM formula_versions WHERE formula_id=%s ORDER BY version",(fid,)).fetchall()
+    # JSON avoids spreadsheet formula execution and preserves decimal mass strings.
+    data=json.dumps({'formula':f,'versions':rows,'unit':'g','notice':'Arithmetic and personal records only; no compliance approval.'},default=str,ensure_ascii=False,indent=2)
+    return Response(data,mimetype='application/json',headers={'Content-Disposition':'attachment; filename="formula-'+str(fid)+'.json"','Cache-Control':'no-store'})

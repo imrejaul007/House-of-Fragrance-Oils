@@ -17,3 +17,5 @@ Maker update: versioned private formula notebook and document-linked IFRA numeri
 Documented wick/wax finder implemented, matching only exact wax SKU and diameter against a reviewed actual test report and identified variants. No live evidence has been supplied. Supplier and formulation modules have separate regression tests.
 
 Storefront update: responsive independent design refresh, enhanced material finder with notes/SKU search, documented application and stock/evidence filters, sorting, pagination and approved photos. Full browser visual review and design parity still pending.
+
+Usability update: private formula JSON export with all versions and printable quotation records (explicitly not tax invoices); CI desktop/mobile browser smoke suite added. Full legal invoices, tax computation and live production browser verification remain pending.
