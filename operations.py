@@ -91,8 +91,10 @@ def admin():
         markets=c.execute("SELECT country_code,country_name,approved_at FROM market_profiles ORDER BY country_name").fetchall()
         articles=c.execute('SELECT id,slug,language_code,title,approved_at FROM articles ORDER BY updated_at DESC LIMIT 100').fetchall()
         metrics=c.execute("SELECT event,sum(count) AS total FROM metrics_daily WHERE day>=current_date-30 GROUP BY event").fetchall()
+        wholesale_rows=c.execute('SELECT w.*,c.email FROM wholesale_accounts w JOIN customers c ON c.id=w.customer_id ORDER BY w.customer_id DESC LIMIT 100').fetchall()
+        reward_rows=c.execute("SELECT r.*,c.email FROM redemption_requests r JOIN customers c ON c.id=r.customer_id WHERE r.status='requested' ORDER BY r.created_at LIMIT 100").fetchall()
     from localization import LOCALES
-    return view('Staff dashboard',admin=True,locale_options=LOCALES,products=products[:100],q=q,image_rows=image_rows,next_admin=url_for('ops.admin',q=q,offset=offset+100) if len(products)>100 else None,enquiries=enquiries,collections=collections,docs=docs,orders=orders,markets=markets,metrics=metrics,variants=variants,pending_reviews=pending_reviews,articles=articles)
+    return view('Staff dashboard',admin=True,locale_options=LOCALES,wholesale_rows=wholesale_rows,reward_rows=reward_rows,products=products[:100],q=q,image_rows=image_rows,next_admin=url_for('ops.admin',q=q,offset=offset+100) if len(products)>100 else None,enquiries=enquiries,collections=collections,docs=docs,orders=orders,markets=markets,metrics=metrics,variants=variants,pending_reviews=pending_reviews,articles=articles)
 @bp.post('/staff/product/')
 @staff_required
 def product_create():

@@ -10,6 +10,7 @@ import identity
 import catalog_ops
 import payments
 import localization
+import services
 
 app=Flask(__name__)
 app.config.update(SECRET_KEY=os.environ["SECRET_KEY"], MAX_CONTENT_LENGTH=32768,
@@ -44,7 +45,7 @@ def unavailable(e):
 @app.get('/healthz')
 def health():
     with db() as c:
-        ready=c.execute("SELECT EXISTS(SELECT 1 FROM schema_migrations WHERE version=8) AS ready").fetchone()['ready']
+        ready=c.execute("SELECT EXISTS(SELECT 1 FROM schema_migrations WHERE version=9) AS ready").fetchone()['ready']
     return jsonify(ready=ready),200 if ready else 503
 
 @app.get('/robots.txt')

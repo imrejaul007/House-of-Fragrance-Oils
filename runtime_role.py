@@ -5,7 +5,7 @@ import psycopg
 
 ROLE="house_fragrance_runtime"
 READ_ONLY=("schema_migrations","departments","collections","staff","country_registry")
-READ_WRITE=("products","variants","documents","application_tests","batches","enquiries","enquiry_items","customers","orders","order_items","reviews","loyalty_ledger","login_limits","market_profiles","metrics_daily","wholesale_tiers","customer_verification_events","delivery_quotes","articles","account_codes","product_collections","product_images","product_specs","sandbox_checkouts","product_translations","favorites")
+READ_WRITE=("products","variants","documents","application_tests","batches","enquiries","enquiry_items","customers","orders","order_items","reviews","loyalty_ledger","login_limits","market_profiles","metrics_daily","wholesale_tiers","customer_verification_events","delivery_quotes","articles","account_codes","product_collections","product_images","product_specs","sandbox_checkouts","product_translations","favorites","redemption_requests","wholesale_accounts")
 def provision():
     password=os.environ.get("RUNTIME_DB_PASSWORD","")
     if len(password)<32:raise SystemExit("RUNTIME_DB_PASSWORD must have at least 32 characters")

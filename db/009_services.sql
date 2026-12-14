@@ -1,0 +1,5 @@
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS quote_expires_at timestamptz;
+CREATE TABLE IF NOT EXISTS redemption_requests(id uuid PRIMARY KEY,customer_id bigint NOT NULL REFERENCES customers(id),points integer NOT NULL CHECK(points>0),description text NOT NULL,status text NOT NULL DEFAULT 'requested' CHECK(status IN ('requested','fulfilled','rejected','cancelled')),created_at timestamptz NOT NULL DEFAULT now(),resolved_at timestamptz,staff_id bigint REFERENCES staff(id));
+ALTER TABLE loyalty_ledger ADD COLUMN IF NOT EXISTS redemption_id uuid UNIQUE REFERENCES redemption_requests(id);
+CREATE TABLE IF NOT EXISTS wholesale_accounts(customer_id bigint PRIMARY KEY REFERENCES customers(id),company text NOT NULL,registration_reference text,website text,application text NOT NULL,status text NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','approved','rejected')),reviewed_by bigint REFERENCES staff(id),reviewed_at timestamptz);
+INSERT INTO schema_migrations(version) VALUES(9) ON CONFLICT DO NOTHING;

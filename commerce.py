@@ -13,7 +13,8 @@ def enquiry_detail(eid):
         FROM enquiry_items i JOIN variants v ON v.id=i.variant_id JOIN products p ON p.id=v.product_id WHERE i.enquiry_id=%s""",(eid,)).fetchall()
         customer=c.execute("SELECT id,email,verified_at FROM customers WHERE email=%s",(e['email'],)).fetchone()
         order=c.execute("SELECT id FROM orders WHERE enquiry_id=%s",(eid,)).fetchone()
-    return view('Enquiry details',enquiry=e,items=items,verified_customer=customer,linked_order=order)
+        freight_rows=c.execute('SELECT * FROM delivery_quotes WHERE enquiry_id=%s ORDER BY id DESC',(eid,)).fetchall()
+    return view('Enquiry details',enquiry=e,items=items,verified_customer=customer,linked_order=order,freight_rows=freight_rows)
 
 @bp.post('/staff/customer/<int:cid>/verify/')
 @staff_required
@@ -30,10 +31,15 @@ def customer_verify(cid):
 @staff_required
 def make_quote(eid):
     guard();shipping=number('shipping_minor');tax=number('tax_minor');currency=field('currency',3).upper()
+    freight_id=request.form.get('freight_id','').strip()
     if not re.fullmatch('[A-Z]{3}',currency) or request.form.get('confirm')!='yes':abort(400)
     with db() as c:
         e=c.execute("SELECT * FROM enquiries WHERE id=%s FOR UPDATE",(eid,)).fetchone()
         if not e:abort(404)
+        if freight_id:
+            try:fid=int(freight_id)
+            except ValueError:abort(400)
+            if not c.execute('SELECT id FROM delivery_quotes WHERE id=%s AND enquiry_id=%s AND currency=%s AND amount_minor=%s AND valid_until>=current_date',(fid,eid,currency,shipping)).fetchone():abort(409)
         customer=c.execute("SELECT id FROM customers WHERE email=%s AND verified_at IS NOT NULL",(e['email'],)).fetchone()
         if not customer:abort(409)
         rows=c.execute("""SELECT i.quantity,v.id,v.sku,v.price_minor,v.currency,v.active,p.state,
@@ -41,8 +47,8 @@ def make_quote(eid):
         FROM enquiry_items i JOIN variants v ON v.id=i.variant_id JOIN products p ON p.id=v.product_id WHERE i.enquiry_id=%s""",(eid,)).fetchall()
         if not rows or any(not r['active'] or r['state']!='approved' or r['currency']!=currency or r['price_minor'] is None for r in rows):abort(409)
         oid=uuid.uuid4()
-        if not c.execute("""INSERT INTO orders(id,customer_id,currency,enquiry_id,destination,notes,shipping_minor,tax_minor)
-        VALUES(%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT(enquiry_id) DO NOTHING RETURNING id""",(oid,customer['id'],currency,eid,e['country'],field('notes',2000,False),shipping,tax)).fetchone():abort(409)
+        if not c.execute("""INSERT INTO orders(id,customer_id,currency,enquiry_id,destination,notes,shipping_minor,tax_minor,quote_expires_at)
+        VALUES(%s,%s,%s,%s,%s,%s,%s,%s,now()+interval '7 days') ON CONFLICT(enquiry_id) DO NOTHING RETURNING id""",(oid,customer['id'],currency,eid,e['country'],field('notes',2000,False),shipping,tax)).fetchone():abort(409)
         for r in rows:
             price=r['tier_price'] if r['tier_price'] is not None else r['price_minor']
             c.execute("INSERT INTO order_items(order_id,variant_id,sku_snapshot,unit_price_minor,quantity) VALUES(%s,%s,%s,%s,%s)",(oid,r['id'],r['sku'],price,r['quantity']))
@@ -82,7 +88,7 @@ def customer_order(oid):
 def accept(oid):
     guard()
     with db() as c:
-        if not c.execute("""UPDATE orders SET accepted_at=now() WHERE id=%s AND customer_id=%s AND status='draft' AND accepted_at IS NULL
+        if not c.execute("""UPDATE orders SET accepted_at=now() WHERE id=%s AND customer_id=%s AND status='draft' AND accepted_at IS NULL AND (quote_expires_at IS NULL OR quote_expires_at>now())
         AND EXISTS(SELECT 1 FROM customers WHERE id=%s AND verified_at IS NOT NULL) RETURNING id""",(oid,session['customer'],session['customer'])).fetchone():abort(409)
     return redirect(url_for('ops.customer_order',oid=oid))
 @bp.post('/staff/order/<uuid:oid>/state/')
@@ -94,6 +100,7 @@ def order_state(oid):
         if not o:abort(404)
         old=o['status']
         if new=='confirmed' and old=='draft' and o['accepted_at']:
+            if not c.execute('SELECT id FROM orders WHERE id=%s AND (quote_expires_at IS NULL OR quote_expires_at>now())',(oid,)).fetchone():abort(409)
             # Lock variants in consistent order and reserve stock once.
             items=c.execute("SELECT variant_id,sum(quantity)::integer AS quantity FROM order_items WHERE order_id=%s GROUP BY variant_id ORDER BY variant_id",(oid,)).fetchall()
             if not items:abort(409)
