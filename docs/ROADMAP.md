@@ -11,3 +11,5 @@ Content update (2026-12-14): see docs/CONTENT_PHASES.md. All current catalog dep
 Additional content phase 5: buyer guidance in all 13 non-English starter catalog languages. Native editorial review and complete translated guides, products and account workflows remain outstanding.
 
 Procurement update: supplier review, supplier offers, multi-line POs, partial receipt and inventory movement history implemented. Multi-warehouse, supplier portal and accounting integration remain pending.
+
+Maker update: versioned private formula notebook and document-linked IFRA numerical comparison implemented; full regulatory assessment, wax/wick verified combinations and formula export pending.
