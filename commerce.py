@@ -101,6 +101,11 @@ def accept(oid):
 def order_state(oid):
     guard();new=field('state',20)
     with db() as c:
+        parent=c.execute("SELECT enquiry_id FROM orders WHERE id=%s",(oid,)).fetchone()
+        if not parent:abort(404)
+        # Consistent lock order with quotation creation and enquiry edits.
+        if parent['enquiry_id']:
+            c.execute("SELECT id FROM enquiries WHERE id=%s FOR UPDATE",(parent['enquiry_id'],))
         o=c.execute("SELECT * FROM orders WHERE id=%s FOR UPDATE",(oid,)).fetchone()
         if not o:abort(404)
         old=o['status']

@@ -1,4 +1,5 @@
 import os, secrets, uuid, hmac
+from pathlib import Path
 from flask import Flask, render_template, request, abort, jsonify, session, redirect, url_for
 import psycopg
 from psycopg.rows import dict_row
@@ -50,7 +51,9 @@ def unavailable(e):
 @app.get('/healthz')
 def health():
     with db() as c:
-        ready=c.execute("SELECT EXISTS(SELECT 1 FROM schema_migrations WHERE version=13) AS ready").fetchone()['ready']
+        expected=sorted(int(p.name.split('_',1)[0]) for p in (Path(__file__).resolve().parent/'db').glob('*.sql'))
+        actual=[r['version'] for r in c.execute("SELECT version FROM schema_migrations ORDER BY version")]
+        ready=bool(expected) and actual==expected
     return jsonify(ready=ready),200 if ready else 503
 
 @app.get('/robots.txt')

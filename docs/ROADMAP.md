@@ -27,3 +27,5 @@ Global discovery: 249 ISO destination enquiry entries, 14 researched/draft marke
 Customer UI consistency: shared storefront shell on basket, account, quick order, customer maker and public resource views; matching localized shell with RTL preserved. Bulk SKU ordering, quantity editing, stale-basket cleanup and account verification status are implemented. No live charge or shipment is enabled.
 
 Quotation integrity: editable pre-quote enquiries, historical cancelled quotes, controlled replacement quotations and linked freight expiry. Migration 013 required. Commercial pricing, taxes and actual shipping still need staff/provider verification.
+
+Deployment upgrade: migration runner validates contiguous history and applies missing versions only. Staging upgrade script performs project-scoped backup, migration, role and app checks; actual server execution and production verification remain external.

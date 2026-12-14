@@ -5,3 +5,7 @@ backups
 __pycache__
 .venv
 site
+
+.staging-deploy.lock
+.database-provision.lock
+ui-screenshots/

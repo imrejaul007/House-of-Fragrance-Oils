@@ -7,8 +7,19 @@ from taxonomy import GROUPS, slug
 def migrate():
     with psycopg.connect() as c:
         c.execute('SELECT pg_advisory_xact_lock(812764321)')
-        for migration in sorted(Path('db').glob('*.sql')):
-            c.execute(migration.read_text())
+        files=sorted((Path(__file__).resolve().parent/'db').glob('*.sql'))
+        expected=[int(p.name.split('_',1)[0]) for p in files]
+        if expected!=list(range(1,len(expected)+1)):
+            raise RuntimeError('Migration files are not a contiguous sequence')
+        exists=c.execute("SELECT to_regclass('public.schema_migrations') IS NOT NULL").fetchone()[0]
+        applied=[r[0] for r in c.execute('SELECT version FROM schema_migrations ORDER BY version')] if exists else []
+        if applied!=expected[:len(applied)]:
+            raise RuntimeError('Database migration history is inconsistent with this release')
+        for version,migration in zip(expected,files):
+            if version not in applied:
+                c.execute(migration.read_text())
+        if [r[0] for r in c.execute('SELECT version FROM schema_migrations ORDER BY version')]!=expected:
+            raise RuntimeError('Migration history verification failed')
         import pycountry
         for country in pycountry.countries:
             c.execute('INSERT INTO country_registry(code,name) VALUES(%s,%s) ON CONFLICT(code) DO UPDATE SET name=excluded.name',(country.alpha_2,country.name))

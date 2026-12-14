@@ -10,3 +10,5 @@ site/
 .database-provision.lock
 .env.new.*
 backups/
+
+.staging-deploy.lock
