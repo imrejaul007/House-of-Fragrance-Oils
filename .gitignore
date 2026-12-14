@@ -6,3 +6,7 @@ __pycache__/
 .venv/
 backups/
 site/
+
+.database-provision.lock
+.env.new.*
+backups/

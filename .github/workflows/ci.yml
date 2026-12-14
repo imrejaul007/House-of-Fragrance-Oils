@@ -36,6 +36,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: python -m compileall app.py manage.py taxonomy.py operations.py commerce.py publishing.py runtime_role.py identity.py catalog_ops.py payments.py localization.py services.py
+      - run: bash -n scripts/provision-database.sh
       - run: python -m unittest discover -s tests -v
       - run: node --check static/tools.js
       - run: POSTGRES_PASSWORD=disposable_ci_only RUNTIME_DB_PASSWORD=disposable_ci_only_runtime_password docker compose config --quiet
