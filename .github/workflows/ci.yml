@@ -45,6 +45,13 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Desktop and mobile browser smoke checks
         run: python scripts/browser-smoke.py
+      - name: Upload storefront screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: storefront-ui-screenshots
+          path: ui-screenshots/
+          if-no-files-found: ignore
       - run: POSTGRES_PASSWORD=disposable_ci_only RUNTIME_DB_PASSWORD=disposable_ci_only_runtime_password docker compose config --quiet
 
   database_provisioning:

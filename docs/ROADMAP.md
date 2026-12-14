@@ -19,3 +19,5 @@ Documented wick/wax finder implemented, matching only exact wax SKU and diameter
 Storefront update: responsive independent design refresh, enhanced material finder with notes/SKU search, documented application and stock/evidence filters, sorting, pagination and approved photos. Full browser visual review and design parity still pending.
 
 Usability update: private formula JSON export with all versions and printable quotation records (explicitly not tax invoices); CI desktop/mobile browser smoke suite added. Full legal invoices, tax computation and live production browser verification remain pending.
+
+Storefront UI rebuild: see docs/UI_REDESIGN.md. Public catalog/home/product shell redesigned with original illustration assets and verified catalog data. Production screenshots and genuine product photography remain required.

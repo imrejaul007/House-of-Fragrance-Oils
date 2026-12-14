@@ -21,6 +21,7 @@ app.config.update(SECRET_KEY=os.environ["SECRET_KEY"], MAX_CONTENT_LENGTH=32768,
                   SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SECURE=True, SESSION_COOKIE_SAMESITE="Lax")
 
 app.register_blueprint(bp)
+app.jinja_env.globals.update(store_groups=GROUPS,store_slug=slug)
 
 def db():
     return psycopg.connect(row_factory=dict_row, connect_timeout=5)
@@ -65,7 +66,13 @@ def page(title,**kw):
 
 @app.get('/')
 def home():
-    return page('Fragrance begins here',home=True)
+    with db() as c:
+        featured=c.execute("""SELECT p.slug,p.name,p.description,p.fragrance_family,
+        (SELECT id FROM product_images WHERE product_id=p.id AND approved_at IS NOT NULL ORDER BY sort_order,id LIMIT 1) AS image_id,
+        EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active AND v.available_qty>0) AS has_stock,
+        EXISTS(SELECT 1 FROM documents x WHERE x.product_id=p.id AND x.verified_at IS NOT NULL AND (x.expires_on IS NULL OR x.expires_on>=current_date)) AS has_docs
+        FROM products p WHERE p.state='approved' ORDER BY p.created_at DESC,p.id DESC LIMIT 8""").fetchall()
+    return page('Fragrance oils and maker supplies',home=True,featured=featured)
 
 @app.get('/shop/')
 @app.get('/finder/')
@@ -105,16 +112,18 @@ def category(department,collection=None):
     name=next((g for g in GROUPS if slug(g)==department),None)
     if name is None: abort(404)
     if collection is None:
-        return page(name,editorial=collection_copy(name),links=[(n,url_for('category',department=department,collection=slug(n))) for n in GROUPS[name]])
+        return page(name,department_name=name,department_key=department,editorial=collection_copy(name),links=[(n,url_for('category',department=department,collection=slug(n))) for n in GROUPS[name]])
     label=next((n for n in GROUPS[name] if slug(n)==collection),None)
     if label is None: abort(404)
     try: offset=max(0,min(100000,int(request.args.get('offset',0))))
     except ValueError:abort(400)
     with db() as c:
-        products=c.execute("""SELECT p.slug,p.name,p.description,(SELECT id FROM product_images WHERE product_id=p.id AND approved_at IS NOT NULL ORDER BY sort_order,id LIMIT 1) AS image_id
+        products=c.execute("""SELECT p.slug,p.name,p.description,p.fragrance_family,(SELECT id FROM product_images WHERE product_id=p.id AND approved_at IS NOT NULL ORDER BY sort_order,id LIMIT 1) AS image_id,
+        EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active AND v.available_qty>0) AS has_stock,
+        EXISTS(SELECT 1 FROM documents x WHERE x.product_id=p.id AND x.verified_at IS NOT NULL AND (x.expires_on IS NULL OR x.expires_on>=current_date)) AS has_docs
         FROM products p JOIN collections co ON co.id=p.collection_id JOIN departments d ON d.id=co.department_id WHERE p.state='approved' AND
         ((d.slug=%s AND (co.slug=%s OR %s='all-fragrance-oils')) OR EXISTS(SELECT 1 FROM product_collections pc JOIN collections cc ON cc.id=pc.collection_id JOIN departments dd ON dd.id=cc.department_id WHERE pc.product_id=p.id AND dd.slug=%s AND (cc.slug=%s OR %s='all-fragrance-oils'))) ORDER BY p.name,p.id LIMIT 101 OFFSET %s""",(department,collection,collection,department,collection,collection,offset)).fetchall()
-    return page(label,editorial=collection_copy(name,label) if offset==0 else None,products=products[:100],next_link=url_for('category',department=department,collection=collection,offset=offset+100) if len(products)>100 else None)
+    return page(label,department_name=name,department_key=department,collection_name=label,editorial=collection_copy(name,label) if offset==0 else None,products=products[:100],next_link=url_for('category',department=department,collection=collection,offset=offset+100) if len(products)>100 else None)
 
 @app.get('/products/<product>/')
 def detail(product):
