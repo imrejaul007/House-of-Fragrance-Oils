@@ -14,19 +14,35 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
+  maintenance:
+    build: .
+    profiles: ["maintenance"]
+    environment:
+      PGHOST: db
+      PGDATABASE: house_fragrance_oils
+      PGUSER: house_fragrance
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      RUNTIME_DB_PASSWORD: ${RUNTIME_DB_PASSWORD:?Set RUNTIME_DB_PASSWORD in .env}
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env}
+    depends_on:
+      db:
+        condition: service_healthy
   app:
     build: .
     restart: unless-stopped
     environment:
       PGHOST: db
       PGDATABASE: house_fragrance_oils
-      PGUSER: house_fragrance
-      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      PGUSER: house_fragrance_runtime
+      PGPASSWORD: ${RUNTIME_DB_PASSWORD:?Set RUNTIME_DB_PASSWORD in .env}
       PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-}
       AGGREGATE_METRICS: ${AGGREGATE_METRICS:-0}
       SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env}
     ports:
       - "127.0.0.1:${APP_PORT:-8087}:8000"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
     depends_on:
       db:
         condition: service_healthy

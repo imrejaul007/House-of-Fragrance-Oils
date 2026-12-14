@@ -48,7 +48,11 @@ def robots():
     return "User-agent: *\nDisallow: /\n",200,{'Content-Type':'text/plain'}
 
 def page(title,**kw):
-    return render_template('page.html',title=title,groups=GROUPS,slug=slug,ops_csrf=csrf() if kw.get("product") else None,canonical=(publishing.origin()+request.path if publishing.origin() and not request.args else None),**kw)
+    canonical=publishing.origin()+request.path if publishing.origin() and not request.args else None
+    product=kw.get('product')
+    description=(product['description'] if product else kw.get('body') or title+' — House of Fragrance Oils sourcing and learning studio')[:160]
+    structured={"@context":"https://schema.org","@type":"Product","name":product['name'],"description":product['description'],"url":canonical} if product and canonical else None
+    return render_template('page.html',title=title,groups=GROUPS,slug=slug,ops_csrf=csrf() if product else None,canonical=canonical,description=description,structured=structured,**kw)
 
 @app.get('/')
 def home():
@@ -106,7 +110,7 @@ def learn(guide=None):
 @app.get('/tools/')
 @app.get('/tools/<tool>/')
 def tools(tool=None):
-    names={'batch':'Batch calculator','blend':'Blend calculator','spray':'Spray planner','cost':'Cost and margin'}
+    names={'batch':'Batch calculator','blend':'Blend calculator','spray':'Spray planner','cost':'Cost and margin','base-load':'Base-relative fragrance load','yield':'Batch yield','dilution':'Concentration dilution','scale':'Formula scaling'}
     if tool is None: return page('Maker calculators',links=[(v,url_for('tools',tool=k)) for k,v in names.items()])
     if tool not in names: abort(404)
     return page(names[tool],tool=tool)

@@ -57,6 +57,7 @@ if __name__ == "__main__":
     p=argparse.ArgumentParser()
     sub=p.add_subparsers(dest='command',required=True)
     sub.add_parser('migrate')
+    sub.add_parser('grant-runtime')
     sub.add_parser('enquiries')
     s=sub.add_parser('create-staff');s.add_argument('email')
     s=sub.add_parser('import-catalog');s.add_argument('filename')
@@ -64,6 +65,9 @@ if __name__ == "__main__":
     for name in ('product','kind','revision','issuer','filename'): s.add_argument(name)
     a=p.parse_args()
     if a.command=='migrate': migrate()
+    elif a.command=='grant-runtime':
+        from runtime_role import provision
+        provision()
     elif a.command=='enquiries': enquiries()
     elif a.command=='create-staff': staff_create(a.email)
     elif a.command=='import-catalog': import_catalog(a.filename)

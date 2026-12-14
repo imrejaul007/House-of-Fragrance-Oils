@@ -1,0 +1,29 @@
+"""Run by the database owner, not by the web process."""
+import os
+from psycopg import sql
+import psycopg
+
+ROLE="house_fragrance_runtime"
+READ_ONLY=("schema_migrations","departments","collections","staff")
+READ_WRITE=("products","variants","documents","application_tests","batches","enquiries","enquiry_items","customers","orders","order_items","reviews","loyalty_ledger","login_limits","market_profiles","metrics_daily","wholesale_tiers","customer_verification_events","delivery_quotes","articles")
+def provision():
+    password=os.environ.get("RUNTIME_DB_PASSWORD","")
+    if len(password)<32:raise SystemExit("RUNTIME_DB_PASSWORD must have at least 32 characters")
+    role=sql.Identifier(ROLE)
+    with psycopg.connect() as c:
+        if not c.execute("SELECT 1 FROM pg_roles WHERE rolname=%s",(ROLE,)).fetchone():
+            c.execute(sql.SQL("CREATE ROLE {} LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD {}").format(role,sql.Literal(password)))
+        else:
+            c.execute(sql.SQL("ALTER ROLE {} LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD {}").format(role,sql.Literal(password)))
+        # Revoke prior direct permissions before granting the explicit runtime set.
+        c.execute(sql.SQL("REVOKE ALL ON ALL TABLES IN SCHEMA public FROM {}").format(role))
+        c.execute(sql.SQL("REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM {}").format(role))
+        c.execute(sql.SQL("GRANT USAGE ON SCHEMA public TO {}").format(role))
+        c.execute(sql.SQL("REVOKE CREATE ON SCHEMA public FROM PUBLIC"))
+        for name in READ_ONLY:
+            c.execute(sql.SQL("GRANT SELECT ON TABLE {} TO {}").format(sql.Identifier(name),role))
+        for name in READ_WRITE:
+            c.execute(sql.SQL("GRANT SELECT, INSERT, UPDATE ON TABLE {} TO {}").format(sql.Identifier(name),role))
+        c.execute(sql.SQL("GRANT SELECT, INSERT ON TABLE audit_events TO {}").format(role))
+        c.execute(sql.SQL("GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO {}").format(role))
+    print("Runtime database privileges provisioned")
