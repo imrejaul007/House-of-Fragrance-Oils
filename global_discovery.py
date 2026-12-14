@@ -39,7 +39,7 @@ def register(app, page, db):
 
     @app.get('/api/discovery/v1')
     def discovery():
-        return jsonify(version='1', status='staging', shipping_confirmed=False, catalog='/api/discovery/v1/catalog', guides='/api/discovery/v1/guides', countries='/api/discovery/v1/countries', quote='/contact/', departments=[{'name':g,'url':'/collections/'+slug(g)+'/', 'collections':[{'name':x,'url':'/collections/'+slug(g)+'/'+slug(x)+'/'} for x in cs]} for g,cs in GROUPS.items()])
+        return jsonify(version='1', mcp='/api/mcp', status='staging', shipping_confirmed=False, catalog='/api/discovery/v1/catalog', guides='/api/discovery/v1/guides', countries='/api/discovery/v1/countries', quote='/contact/', departments=[{'name':g,'url':'/collections/'+slug(g)+'/', 'collections':[{'name':x,'url':'/collections/'+slug(g)+'/'+slug(x)+'/'} for x in cs]} for g,cs in GROUPS.items()])
 
     @app.get('/api/discovery/v1/countries')
     def discovery_countries():

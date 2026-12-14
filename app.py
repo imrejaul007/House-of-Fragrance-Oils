@@ -76,6 +76,8 @@ def home():
 
 from global_discovery import register as register_discovery
 register_discovery(app, page, db)
+from discovery_mcp import register_mcp
+register_mcp(app, db)
 
 @app.get('/shop/')
 @app.get('/finder/')

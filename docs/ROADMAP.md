@@ -21,3 +21,5 @@ Storefront update: responsive independent design refresh, enhanced material find
 Usability update: private formula JSON export with all versions and printable quotation records (explicitly not tax invoices); CI desktop/mobile browser smoke suite added. Full legal invoices, tax computation and live production browser verification remain pending.
 
 Storefront UI rebuild: see docs/UI_REDESIGN.md. Public catalog/home/product shell redesigned with original illustration assets and verified catalog data. Production screenshots and genuine product photography remain required.
+
+Global discovery: 249 ISO destination enquiry entries, 14 researched/draft market guides, read-only JSON discovery and experimental stateless MCP JSON-RPC tools. No live commercial or crawler access is implied. MCP client interoperability and production access controls require verification.
