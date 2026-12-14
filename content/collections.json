@@ -1,0 +1,413 @@
+{
+  "departments": {
+    "Fragrance oils": {
+      "intro": "Choose by finished application before choosing scent. A concentrate that performs in wax may be unsuitable for a leave-on cosmetic. Compare scent character, documented limits, substrate stability and pack options.",
+      "buy": "Provide the final product, trial size, anticipated monthly volume and document requirements.",
+      "guide": "/learn/fragrance-oil-fundamentals/"
+    },
+    "Wax": {
+      "intro": "A wax is a structural material, not simply a carrier for scent. Container adhesion, hardness, melt behavior and the intended wick system all influence selection.",
+      "buy": "Specify container or freestanding format, dimensions, target appearance and fragrance load basis.",
+      "guide": "/learn/choosing-candle-wax/"
+    },
+    "Containers": {
+      "intro": "Choose packaging as part of the formulation. Heat exposure, closure fit, leakage, compatibility and transport protection should be evaluated on the assembled pack.",
+      "buy": "Provide fill volume, neck or vessel dimensions, material, closure and decoration needs.",
+      "guide": "/learn/packaging-and-labeling-checklist/"
+    },
+    "Wicks and tools": {
+      "intro": "A repeatable making process depends on suitable equipment and documented measurements. Wick selection is an experimental task, not a universal size chart.",
+      "buy": "Describe the materials, production batch size, dimensions and measurement tolerances.",
+      "guide": "/learn/wick-selection-and-burn-testing/"
+    },
+    "Home fragrance": {
+      "intro": "Reed diffusers, sprays and melts create different exposure and performance conditions. Choose a matched base, packaging and fragrance with evidence for the intended use.",
+      "buy": "Specify delivery format, desired scent profile, packaging, usage environment and stability requirements.",
+      "guide": "/learn/reed-diffuser-formulation/"
+    },
+    "Body and bath": {
+      "intro": "Body and bath materials require finished-product safety and stability review. Start with the product type, intended contact and directions rather than a scent trend.",
+      "buy": "Identify rinse-off or leave-on use, manufacturing process and destination market.",
+      "guide": "/learn/soap-fragrance-compatibility/"
+    },
+    "Kits": {
+      "intro": "A useful starter kit makes the relationship between materials, equipment and measurements understandable. Verify the exact contents, instructions and intended use before ordering.",
+      "buy": "Specify experience level, batch objective, number of participants and tools already available.",
+      "guide": "/learn/launching-a-maker-business/"
+    }
+  },
+  "collections": {
+    "All fragrance oils": {
+      "intro": "Explore concentrated aromatic compositions by scent family and intended application. A fragrance oil may contain natural and synthetic ingredients; its name is not a formula or a safety classification.",
+      "buy": "Request the exact grade, pack weight, supplier documents and suitability for the finished product.",
+      "q": "Can one oil serve every application?",
+      "a": "Not automatically. Evaluate the exact concentrate and finished use separately."
+    },
+    "Candle and wax melt oils": {
+      "intro": "Compare oils using your actual wax. Candle evaluation needs a documented wick and vessel combination; melts need their own warmer and scent-release evaluation.",
+      "buy": "Record wax grade, fragrance mass basis, cure conditions and observations for each trial.",
+      "q": "Does a strong bottle scent prove strong hot throw?",
+      "a": "No. The finished wax system determines performance."
+    },
+    "Soap and body oils": {
+      "intro": "A soap fragrance can alter color, trace or texture. Leave-on products introduce different exposure and compliance considerations from rinse-off products.",
+      "buy": "Request application-specific limits and run a small, controlled trial of the actual base.",
+      "q": "Can a cold-process soap test establish lotion suitability?",
+      "a": "No; the product types and exposure conditions differ."
+    },
+    "Reed diffuser oils": {
+      "intro": "Select oils that mix with a documented diffuser base and remain compatible with the bottle and reeds. Initial scent impact alone does not establish useful lifetime.",
+      "buy": "Compare clarity, mass loss, reed saturation and scent observations under fixed conditions.",
+      "q": "Will any perfume concentrate work in a diffuser?",
+      "a": "No. The base, viscosity, reeds and composition need testing."
+    },
+    "Room and linen spray oils": {
+      "intro": "Spray development requires attention to the intended surface, solvent system, spray pattern and exposure. Water-based systems may need validated preservation.",
+      "buy": "Test on representative materials for staining and residue; review packaging and safety before sale.",
+      "q": "Can fragrance oil simply be mixed with water?",
+      "a": "Not reliably; solubility, stability and microbial risks need a suitable system."
+    },
+    "Fine fragrance oils": {
+      "intro": "Concentrates for personal fragrance require evidence for the intended skin exposure and compatibility with the chosen carrier. A scent match is not a guarantee of composition or longevity.",
+      "buy": "Define alcohol-based or oil-based format, destination market, target concentration and stability tests.",
+      "q": "Is undiluted concentrate ready to wear?",
+      "a": "Do not assume it is; use only a finished product assessed for its intended use."
+    },
+    "Laundry and home care oils": {
+      "intro": "Evaluate fragrance inside the actual detergent or household formulation. Alkalinity, surfactants, storage and the wash cycle can alter perceived scent.",
+      "buy": "Specify powder, liquid or fabric spray; compare stability and retention with a control.",
+      "q": "Does a strong neat oil guarantee scent after washing?",
+      "a": "No. Test the complete product and realistic wash conditions."
+    },
+    "Floral": {
+      "intro": "Floral profiles range from transparent petal effects to dense, powdery bouquets. Compare the opening and drydown rather than relying on the flower name.",
+      "buy": "Describe rose, white floral, violet or green floral character and intended base.",
+      "q": "Does a rose note mean rose essential oil is present?",
+      "a": "No. Notes describe perception, not ingredient disclosure."
+    },
+    "Amber and resin": {
+      "intro": "Amber-style profiles may combine warm, balsamic, sweet or dry effects. Resin descriptors do not necessarily identify literal resin ingredients.",
+      "buy": "Evaluate sweetness, dryness and color stability in the finished material.",
+      "q": "Is amber fragrance necessarily natural ambergris?",
+      "a": "No. Amber is a broad olfactory descriptor."
+    },
+    "Woody": {
+      "intro": "Woody scents span dry cedar-like, creamy sandalwood-like, smoky and earthy effects. Compare texture and intensity after application.",
+      "buy": "Specify whether the target is dry timber, soft woods, smoky woods or an oud-style accord.",
+      "q": "Is an oud-style note proof of natural agarwood oil?",
+      "a": "No. Natural origin requires separate traceable evidence."
+    },
+    "Gourmand": {
+      "intro": "Gourmand profiles evoke edible aromas such as vanilla, caramel and baked goods, but are not food ingredients. Sweetness and color behavior vary by formula.",
+      "buy": "Assess the finished base for discoloration, sweetness balance and performance.",
+      "q": "Are food-inspired fragrance oils edible?",
+      "a": "No; fragrance descriptors do not establish food-grade status."
+    },
+    "Citrus": {
+      "intro": "Citrus styles range from bright peel effects to bitter zest and soft juice impressions. They can change noticeably between opening and drydown.",
+      "buy": "Compare fresh impact after storage and review composition-specific restrictions.",
+      "q": "Are all citrus scents phototoxic?",
+      "a": "No general conclusion follows from the note; check actual composition and intended use."
+    },
+    "Fresh and marine": {
+      "intro": "Fresh styles may suggest airy laundry, mineral water, aquatic notes or clean musk. Compare clean character without confusing it with disinfecting activity.",
+      "buy": "Define airy, ozonic, marine or crisp laundry direction and test in the base.",
+      "q": "Does a clean smell mean antimicrobial performance?",
+      "a": "No. Such claims need independent evidence and regulatory review."
+    },
+    "Fruity": {
+      "intro": "Fruity accords can be tart, juicy, tropical, jammy or candy-like. The same fruit label can describe different sensory targets.",
+      "buy": "Specify realistic versus confectionery character, sweetness and persistence.",
+      "q": "Are fruit fragrance oils suitable for flavoring?",
+      "a": "No. They must not be used as food unless independently authorized for that purpose."
+    },
+    "Spicy": {
+      "intro": "Spicy profiles can evoke warm cinnamon-like, peppery, clove-like or dry aromatic effects. Sensory warmth is not evidence of safe skin exposure.",
+      "buy": "Request exact application documents, especially for personal fragrance.",
+      "q": "Can a spice note identify a safe concentration?",
+      "a": "No. Limits depend on the actual composition and use."
+    },
+    "Herbal": {
+      "intro": "Herbal profiles may evoke green leaves, aromatic stems or cooling garden notes. Compare them after aging in the intended base.",
+      "buy": "Describe fresh-cut, medicinal-like, green or aromatic character without therapeutic claims.",
+      "q": "Does herbal fragrance have medicinal properties?",
+      "a": "A scent profile does not establish health benefits."
+    },
+    "Seasonal collections": {
+      "intro": "Plan seasonal ranges around sensory direction, production lead times and tested base combinations. Keep proven core materials available for continuity.",
+      "buy": "Build a trial schedule and forecast pack needs before a seasonal launch.",
+      "q": "Does a seasonal name guarantee a limited-edition stock position?",
+      "a": "No. Availability requires a current quotation."
+    },
+    "Discovery sets": {
+      "intro": "Sampling helps compare profiles before committing to bulk. Assess samples at equal mass and dilution in the same application, rather than comparing unequal bottles.",
+      "buy": "List target families, intended application and evaluation criteria.",
+      "q": "Does a sample guarantee future batch equivalence?",
+      "a": "Ask for specification tolerances and lot traceability before repeat purchase."
+    },
+    "Blending accords": {
+      "intro": "Accords are useful building blocks for designing an aromatic direction. Document ratios by mass and compare the mixture with each component.",
+      "buy": "Track lots and exact percentages; reassess the finished blend's safety and stability.",
+      "q": "Can individual IFRA maxima simply be added?",
+      "a": "No. Shared restricted constituents and the complete blend must be assessed."
+    },
+    "Soy wax": {
+      "intro": "Compare soy-based wax grades by intended candle format and supplier instructions. Additives and blends mean two soy waxes can behave differently.",
+      "buy": "Evaluate adhesion, surface finish and scent performance with the actual fragrance and vessel.",
+      "q": "Is all soy wax interchangeable?",
+      "a": "No. Grade-specific processing and performance matter."
+    },
+    "Coconut wax": {
+      "intro": "Coconut-based waxes may be blended for target firmness and melt characteristics. The marketing name does not reveal the exact blend.",
+      "buy": "Request grade, composition disclosure where available and intended application.",
+      "q": "Does coconut wax automatically have superior scent throw?",
+      "a": "No; compare controlled finished-candle trials."
+    },
+    "Paraffin wax": {
+      "intro": "Paraffin grades are selected for melt behavior, hardness and intended use. A container grade may not suit a freestanding candle.",
+      "buy": "Request melt range, oil content where relevant and grade recommendations.",
+      "q": "Is one paraffin grade suitable for all candle types?",
+      "a": "No. Match grade and form, then test."
+    },
+    "Beeswax": {
+      "intro": "Beeswax can have a characteristic color and inherent odor that interacts with fragrance. Refinement and batch variation influence appearance.",
+      "buy": "Check grade, filtration or refining description and source traceability.",
+      "q": "Does natural wax eliminate burn testing?",
+      "a": "No. Test the complete candle system."
+    },
+    "Container wax": {
+      "intro": "Container wax selection emphasizes adhesion, surface appearance and controlled performance in a vessel rather than self-supporting hardness.",
+      "buy": "Measure internal vessel diameter, fill mass and wick candidates.",
+      "q": "Can pillar wax be substituted without retesting?",
+      "a": "No. Requalify the combination after changing wax."
+    },
+    "Pillar wax": {
+      "intro": "Freestanding wax needs adequate structural integrity and controlled melt behavior. Mold geometry and release can influence the result.",
+      "buy": "Specify mold dimensions, demolding needs and intended burn conditions.",
+      "q": "Is a visually stable pillar necessarily safe to burn?",
+      "a": "No. A full burn assessment is needed."
+    },
+    "Wax melt wax": {
+      "intro": "Melts need compatible molds, fragrance retention and predictable performance in the intended warmer. They are not wicked candles.",
+      "buy": "Compare release, appearance and scent across representative warming cycles.",
+      "q": "Can candle burn results substitute for warmer tests?",
+      "a": "No. Test the intended melt and warmer combination."
+    },
+    "Glass candle jars": {
+      "intro": "Candle vessels need suitability for thermal exposure and the complete candle design. Decorative glass alone is not evidence of candle suitability.",
+      "buy": "Ask for dimensions, material and relevant vessel test evidence; evaluate the finished candle.",
+      "q": "Can a drinking glass be assumed suitable?",
+      "a": "No. Use an appropriate vessel with documented suitability."
+    },
+    "Ceramic jars": {
+      "intro": "Ceramic bodies and glazes vary in porosity, finish and thermal behavior. Inspect the internal coating and repeatability of dimensions.",
+      "buy": "Review glaze integrity, heat suitability and the assembled candle.",
+      "q": "Does a ceramic appearance imply heat safety?",
+      "a": "No. Material and product testing are necessary."
+    },
+    "Candle tins": {
+      "intro": "Metal tins conduct heat and their seams, coatings and lids may behave differently under use. Assess the actual fill and wick design.",
+      "buy": "Request internal diameter, finish, seam construction and lid fit.",
+      "q": "Can tins be handled safely just because they are small?",
+      "a": "No. Surface temperatures need evaluation."
+    },
+    "Lids": {
+      "intro": "A lid is selected by fit, material and storage purpose. It may protect against debris without being suitable for extinguishing a flame.",
+      "buy": "Measure outer diameter, rim profile and tolerance; test fit after filling.",
+      "q": "Can a packaging lid be used as a snuffer?",
+      "a": "Only if specifically designed and assessed for that function."
+    },
+    "Diffuser bottles": {
+      "intro": "Diffuser bottle neck geometry affects reed fit, evaporation and leakage. The closure must suit the liquid and transport conditions.",
+      "buy": "Specify volume, neck finish, reed count and shipping seal.",
+      "q": "Does a decorative cap prevent leakage in transit?",
+      "a": "Not necessarily; test the assembled transport closure."
+    },
+    "Spray bottles": {
+      "intro": "Spray packaging must match solvent compatibility, seal integrity and pump output. A fine mist and a trigger sprayer serve different uses.",
+      "buy": "Check neck thread, material, dose per actuation and leak testing.",
+      "q": "Can one pump handle every fragrance base?",
+      "a": "No. Confirm compatibility and spray performance."
+    },
+    "Perfume bottles": {
+      "intro": "Perfume flacons combine bottle, pump or roller, gasket and closure. Small dimensional differences can cause leakage or inconsistent dosing.",
+      "buy": "Specify fill volume, neck type, decoration and carrier system.",
+      "q": "Does an attractive bottle guarantee compatibility?",
+      "a": "No. Test the full packaging assembly."
+    },
+    "Packaging and labels": {
+      "intro": "Packaging supports identification, handling and presentation. Final label content depends on product type, composition and destination.",
+      "buy": "Supply artwork dimensions, surface material and actual regulatory label requirements.",
+      "q": "Can a supplier's raw-material label be copied to the finished product?",
+      "a": "No. Finished-product labeling requires separate assessment."
+    },
+    "Cotton wicks": {
+      "intro": "Cotton wick families differ in construction, treatment and size. Candidate selection depends on wax, fragrance, vessel and burn behavior.",
+      "buy": "Record wick family and size alongside every burn trial.",
+      "q": "Is vessel diameter alone enough to choose a wick?",
+      "a": "No. It is only one input."
+    },
+    "Wooden wicks": {
+      "intro": "Wooden wick behavior is influenced by wood construction, dimensions, wax and fragrance. Sound and appearance are not safety criteria.",
+      "buy": "Use supplier guidance and test flame stability and vessel conditions.",
+      "q": "Will wooden wicks always crackle?",
+      "a": "No. Sound varies by construction and finished system."
+    },
+    "Wick tabs": {
+      "intro": "Tabs anchor a wick and influence the remaining burn geometry. Choose a compatible size and attachment method.",
+      "buy": "Check tab dimensions, wick fit and bond integrity under the intended conditions.",
+      "q": "Can any tab be used with any wick?",
+      "a": "No. Match mechanical fit and validate the assembly."
+    },
+    "Wick centering tools": {
+      "intro": "Centering supports consistent geometry between trials. Alignment should be checked before and after wax solidifies.",
+      "buy": "Select tools that fit vessel openings and allow repeatable positioning.",
+      "q": "Does centering replace wick qualification?",
+      "a": "No. It reduces a variable, but testing remains necessary."
+    },
+    "Pouring pitchers": {
+      "intro": "Pitcher material, capacity and handling affect repeatable pouring. The tool should suit the process temperature and volume.",
+      "buy": "Check temperature compatibility, handle design and cleanability.",
+      "q": "Should a pitcher be filled to its rim?",
+      "a": "No. Allow safe handling headspace under the process procedure."
+    },
+    "Digital scales": {
+      "intro": "Weighing by mass improves recipe repeatability. Choose capacity and resolution appropriate to the smallest ingredient and total batch.",
+      "buy": "Use suitable check weights and record tare and calibration checks.",
+      "q": "Can milliliters always be treated as grams?",
+      "a": "No. Conversion requires the actual density."
+    },
+    "Thermometers": {
+      "intro": "Temperature measurement needs a suitable range, response and placement. A surface reading may differ from the bulk temperature.",
+      "buy": "Confirm instrument accuracy and measurement method before comparing trials.",
+      "q": "Are infrared and immersed probes interchangeable?",
+      "a": "Not for every measurement; they observe different conditions."
+    },
+    "Candle dyes": {
+      "intro": "Colorants must be suitable for the wax and intended use. Additions can change appearance and combustion behavior.",
+      "buy": "Evaluate color uniformity, aging and complete candle performance.",
+      "q": "Can cosmetic or food dye be used in wax automatically?",
+      "a": "No. Confirm suitability for the intended material."
+    },
+    "Wax additives": {
+      "intro": "Additives may change hardness, adhesion or surface characteristics but can introduce new variables.",
+      "buy": "Request the additive specification and trial one variable at a time.",
+      "q": "Does an additive guarantee better throw?",
+      "a": "No. Compare a control and tested finished product."
+    },
+    "Diffuser bases": {
+      "intro": "A diffuser base carries fragrance through a porous reed system. Solubility, evaporation and packaging compatibility must be evaluated together.",
+      "buy": "Request supplier instructions and relevant hazards; evaluate mass loss and clarity.",
+      "q": "Can all diffuser bases be exchanged one-for-one?",
+      "a": "No. Reformulation and testing may be needed."
+    },
+    "Reed sticks": {
+      "intro": "Reed length, diameter, count and construction affect liquid transport and evaporation. Compare performance using the same base and bottle.",
+      "buy": "Specify neck diameter and desired presentation, then record reed configuration.",
+      "q": "Does more reeds always mean better performance?",
+      "a": "No. It can change consumption and intensity."
+    },
+    "Diffuser collars and stoppers": {
+      "intro": "Collars and stoppers finish a diffuser bottle and help with transport protection. Fit depends on precise neck dimensions.",
+      "buy": "Check thread or plug geometry, material compatibility and leak resistance.",
+      "q": "Is a decorative collar a shipping seal?",
+      "a": "Not necessarily. Confirm actual closure design."
+    },
+    "Room spray bases": {
+      "intro": "A spray base should be selected for the intended exposure and solvent system. Water-containing systems can require preservative efficacy testing.",
+      "buy": "Request compatibility guidance and assess clarity, odor, residue and package stability.",
+      "q": "Is a clear mixture automatically stable and safe?",
+      "a": "No. Appearance alone cannot establish either."
+    },
+    "Wax melt molds": {
+      "intro": "Mold material and cavity geometry affect fill consistency, release and appearance. Confirm compatibility with the process temperature.",
+      "buy": "Specify cavity mass, shape, release method and cleaning.",
+      "q": "Can any silicone mold be used with hot wax?",
+      "a": "Check the supplier's temperature and use limitations."
+    },
+    "Home fragrance accessories": {
+      "intro": "Accessories are part of the finished experience, including caps, holders and decorative components. Assess them under intended exposure.",
+      "buy": "Check fit, stability, material and user instructions.",
+      "q": "Do accessories remove the need for warnings?",
+      "a": "No. Evaluate the full finished product."
+    },
+    "Melt and pour soap bases": {
+      "intro": "Ready-to-process soap bases vary in ingredients, clarity and processing limits. Additives and fragrance may alter appearance or texture.",
+      "buy": "Check supplier instructions and evaluate the finished rinse-off product.",
+      "q": "Does a premade base make every additive safe?",
+      "a": "No. The complete formulation still needs assessment."
+    },
+    "Soap molds": {
+      "intro": "Mold shape influences release, curing and unit mass. Select materials compatible with the particular soap process.",
+      "buy": "Measure cavities, check temperature and chemical compatibility, and trial release.",
+      "q": "Can one mold fit every soap process?",
+      "a": "No. Process conditions differ."
+    },
+    "Soap colorants": {
+      "intro": "Colorants need suitability for the intended cosmetic or soap product and market. pH and formulation may affect final shade.",
+      "buy": "Request identity, intended use and regulatory evidence; check color stability.",
+      "q": "Does food-grade status establish cosmetic compliance?",
+      "a": "No. The intended use and local rules matter."
+    },
+    "Soap additives": {
+      "intro": "Additives can affect texture, processing and stability. Their identity and use conditions are more important than a marketing description.",
+      "buy": "Specify purpose and documented grade, and compare a base control.",
+      "q": "Can botanical additives be assumed safe because natural?",
+      "a": "No. Assess composition, contamination and exposure."
+    },
+    "Cosmetic bases": {
+      "intro": "A cosmetic base is only one component of the finished product. Adding fragrance or other ingredients may change preservation and safety.",
+      "buy": "Confirm intended product type, permitted modification and finished-product assessment.",
+      "q": "Does a supplier's base assessment cover all modifications?",
+      "a": "Not necessarily. Review the altered product."
+    },
+    "Cosmetic packaging": {
+      "intro": "Cosmetic containers and dispensers must protect the formula and deliver the intended amount. Compatibility and contamination control depend on the complete system.",
+      "buy": "Test leakage, pump behavior, aging and material compatibility.",
+      "q": "Can packaging designed for dry goods hold a lotion?",
+      "a": "Only after suitable compatibility evaluation."
+    },
+    "Perfume bases": {
+      "intro": "Perfume carriers vary in evaporation, feel and compatibility with concentrates. Choose based on intended personal fragrance format.",
+      "buy": "Document carrier identity, restrictions and finished fragrance stability.",
+      "q": "Does alcohol-free mean allergen-free?",
+      "a": "No. Carrier choice does not determine allergen status."
+    },
+    "Perfumery ingredients": {
+      "intro": "Individual aroma materials and functional ingredients require identity, purity or specification and application review. A material is not a ready-to-wear perfume.",
+      "buy": "Request exact material identity, grade, lot and safety information.",
+      "q": "Is an aroma chemical the same as a finished fragrance?",
+      "a": "No. It is a component of a formulation."
+    },
+    "Candle starter kits": {
+      "intro": "A starter kit should align wax, vessels, candidate wicks and instructions for a learning trial. Finished candles still need testing.",
+      "buy": "Check the actual kit manifest, tools and supervision requirements.",
+      "q": "Does a kit guarantee commercial-ready candles?",
+      "a": "No. Validate the finished design."
+    },
+    "Reed diffuser kits": {
+      "intro": "A diffuser learning kit brings together a compatible base, fragrance, reeds and bottle for evaluation.",
+      "buy": "Review the manifest, base instructions, closure fit and trial plan.",
+      "q": "Does a kit guarantee a fixed lifetime?",
+      "a": "No. Lifetime depends on the actual system and environment."
+    },
+    "Perfume making kits": {
+      "intro": "A perfume kit can introduce weighing, sensory evaluation and controlled blending. It should distinguish concentrates from assessed finished products.",
+      "buy": "Check carrier, component documentation and exact contents before trial.",
+      "q": "Can every sample be applied directly to skin?",
+      "a": "No. Use only assessed products according to instructions."
+    },
+    "Soap making kits": {
+      "intro": "Soap kits should specify the process, components and instructions. Choose a kit aligned with skill level and suitable handling practices.",
+      "buy": "Confirm base type, mold, tools and finished-use restrictions.",
+      "q": "Does the kit certify any modified soap recipe?",
+      "a": "No. Modifications require review."
+    },
+    "Fragrance discovery kits": {
+      "intro": "A discovery kit supports structured comparison across scent directions. Keep samples identifiable and compare using consistent methods.",
+      "buy": "Select an application and desired families; record each sample and lot.",
+      "q": "Does a discovery kit prove all materials are in stock for bulk purchase?",
+      "a": "No. Request confirmation of the exact grade and quantity."
+    }
+  }
+}

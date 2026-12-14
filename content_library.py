@@ -1,0 +1,10 @@
+"""Original staging content, with no product availability or certification claims."""
+import json
+from pathlib import Path
+ROOT=Path(__file__).resolve().parent/'content'
+def read(name):
+    return json.loads((ROOT/name).read_text(encoding='utf-8'))
+COLLECTIONS=read('collections.json')
+def collection_copy(department,collection=None):
+    d=COLLECTIONS['departments'][department]
+    return dict(d,**COLLECTIONS['collections'][collection]) if collection else d

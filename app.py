@@ -11,6 +11,7 @@ import catalog_ops
 import payments
 import localization
 import services
+from content_library import collection_copy
 
 app=Flask(__name__)
 app.config.update(SECRET_KEY=os.environ["SECRET_KEY"], MAX_CONTENT_LENGTH=32768,
@@ -55,7 +56,7 @@ def robots():
 def page(title,**kw):
     canonical=publishing.origin()+request.path if publishing.origin() and not request.args else None
     product=kw.get('product')
-    description=(product['description'] if product else kw.get('body') or title+' — House of Fragrance Oils sourcing and learning studio')[:160]
+    description=(product['description'] if product else kw.get('body') or (kw.get('editorial') or {}).get('intro') or title+' — House of Fragrance Oils sourcing and learning studio')[:160]
     structured={"@context":"https://schema.org","@type":"Product","name":product['name'],"description":product['description'],"url":canonical} if product and canonical else None
     return render_template('page.html',title=title,groups=GROUPS,slug=slug,ops_csrf=csrf() if product else None,canonical=canonical,description=description,structured=structured,**kw)
 
@@ -85,7 +86,7 @@ def category(department,collection=None):
     name=next((g for g in GROUPS if slug(g)==department),None)
     if name is None: abort(404)
     if collection is None:
-        return page(name,links=[(n,url_for('category',department=department,collection=slug(n))) for n in GROUPS[name]])
+        return page(name,editorial=collection_copy(name),links=[(n,url_for('category',department=department,collection=slug(n))) for n in GROUPS[name]])
     label=next((n for n in GROUPS[name] if slug(n)==collection),None)
     if label is None: abort(404)
     try: offset=max(0,min(100000,int(request.args.get('offset',0))))
@@ -94,7 +95,7 @@ def category(department,collection=None):
         products=c.execute("""SELECT p.slug,p.name,p.description,(SELECT id FROM product_images WHERE product_id=p.id AND approved_at IS NOT NULL ORDER BY sort_order,id LIMIT 1) AS image_id
         FROM products p JOIN collections co ON co.id=p.collection_id JOIN departments d ON d.id=co.department_id WHERE p.state='approved' AND
         ((d.slug=%s AND (co.slug=%s OR %s='all-fragrance-oils')) OR EXISTS(SELECT 1 FROM product_collections pc JOIN collections cc ON cc.id=pc.collection_id JOIN departments dd ON dd.id=cc.department_id WHERE pc.product_id=p.id AND dd.slug=%s AND (cc.slug=%s OR %s='all-fragrance-oils'))) ORDER BY p.name,p.id LIMIT 101 OFFSET %s""",(department,collection,collection,department,collection,collection,offset)).fetchall()
-    return page(label,products=products[:100],next_link=url_for('category',department=department,collection=collection,offset=offset+100) if len(products)>100 else None)
+    return page(label,editorial=collection_copy(name,label) if offset==0 else None,products=products[:100],next_link=url_for('category',department=department,collection=collection,offset=offset+100) if len(products)>100 else None)
 
 @app.get('/products/<product>/')
 def detail(product):
