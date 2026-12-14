@@ -1,0 +1,32 @@
+name: house-fragrance-oils
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: house_fragrance_oils
+      POSTGRES_USER: house_fragrance
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U house_fragrance -d house_fragrance_oils"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      PGHOST: db
+      PGDATABASE: house_fragrance_oils
+      PGUSER: house_fragrance
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env}
+    ports:
+      - "127.0.0.1:${APP_PORT:-8087}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  database:

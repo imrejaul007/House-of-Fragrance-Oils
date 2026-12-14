@@ -1,0 +1,120 @@
+import os, secrets, uuid, hmac
+from flask import Flask, render_template, request, abort, jsonify, session, redirect, url_for
+import psycopg
+from psycopg.rows import dict_row
+from taxonomy import GROUPS, GUIDES, slug
+
+app=Flask(__name__)
+app.config.update(SECRET_KEY=os.environ["SECRET_KEY"], MAX_CONTENT_LENGTH=32768,
+                  SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SECURE=True, SESSION_COOKIE_SAMESITE="Lax")
+
+def db():
+    return psycopg.connect(row_factory=dict_row, connect_timeout=5)
+
+@app.after_request
+def headers(r):
+    r.headers["X-Robots-Tag"]="noindex, nofollow"
+    r.headers["X-Content-Type-Options"]="nosniff"
+    r.headers["Referrer-Policy"]="same-origin"
+    r.headers["Content-Security-Policy"]="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+    if request.path.startswith('/contact') or request.path.startswith('/api'):
+        r.headers['Cache-Control']='no-store'
+    return r
+
+@app.errorhandler(psycopg.Error)
+def unavailable(e):
+    app.logger.error("Database operation failed: %s",type(e).__name__)
+    return "Database unavailable. Please retry later.",503
+
+@app.get('/healthz')
+def health():
+    with db() as c:
+        ready=c.execute("SELECT EXISTS(SELECT 1 FROM schema_migrations WHERE version=1) AS ready").fetchone()['ready']
+    return jsonify(ready=ready),200 if ready else 503
+
+@app.get('/robots.txt')
+def robots():
+    return "User-agent: *\nDisallow: /\n",200,{'Content-Type':'text/plain'}
+
+def page(title,**kw):
+    return render_template('page.html',title=title,groups=GROUPS,slug=slug,**kw)
+
+@app.get('/')
+def home():
+    return page('Fragrance begins here',home=True)
+
+@app.get('/shop/')
+@app.get('/finder/')
+@app.get('/quick-order/')
+def shop():
+    q=request.args.get('q','').strip()[:120]
+    with db() as c:
+        products=c.execute("SELECT p.slug,p.name,p.description FROM products p WHERE p.state='approved' AND (p.name ILIKE %s OR p.description ILIKE %s) ORDER BY p.name LIMIT 100",('%'+q+'%','%'+q+'%')).fetchall()
+    return page('Explore materials',products=products,q=q,search=True)
+
+@app.get('/collections/<department>/')
+@app.get('/collections/<department>/<collection>/')
+def category(department,collection=None):
+    name=next((g for g in GROUPS if slug(g)==department),None)
+    if name is None: abort(404)
+    if collection is None:
+        return page(name,links=[(n,url_for('category',department=department,collection=slug(n))) for n in GROUPS[name]])
+    label=next((n for n in GROUPS[name] if slug(n)==collection),None)
+    if label is None: abort(404)
+    with db() as c:
+        products=c.execute("SELECT p.slug,p.name,p.description FROM products p JOIN collections co ON co.id=p.collection_id JOIN departments d ON d.id=co.department_id WHERE p.state='approved' AND d.slug=%s AND (co.slug=%s OR %s='all-fragrance-oils') ORDER BY p.name LIMIT 100",(department,collection,collection)).fetchall()
+    return page(label,products=products)
+
+@app.get('/products/<product>/')
+def detail(product):
+    with db() as c:
+        p=c.execute("SELECT id,name,description,origin_country,fragrance_family FROM products WHERE slug=%s AND state='approved'",(product,)).fetchone()
+        if not p: abort(404)
+        variants=c.execute("SELECT sku,pack_label,price_minor,currency,available_qty FROM variants WHERE product_id=%s AND active ORDER BY weight_g NULLS LAST",(p['id'],)).fetchall()
+        docs=c.execute("SELECT kind,issuer,revision,issued_on FROM documents WHERE product_id=%s AND verified_at IS NOT NULL AND (expires_on IS NULL OR expires_on>=current_date)",(p['id'],)).fetchall()
+    return page(p['name'],product=p,variants=variants,docs=docs)
+
+@app.get('/learn/')
+@app.get('/learn/<guide>/')
+def learn(guide=None):
+    if guide is None: return page('Learning studio',links=[(g,url_for('learn',guide=slug(g))) for g in GUIDES])
+    g=next((g for g in GUIDES if slug(g)==guide),None)
+    if not g: abort(404)
+    return page(g,body=GUIDES[g]+' Obtain product-specific documentation and qualified review before commercial use.')
+
+@app.get('/tools/')
+@app.get('/tools/<tool>/')
+def tools(tool=None):
+    names={'batch':'Batch calculator','blend':'Blend calculator','spray':'Spray planner','cost':'Cost and margin'}
+    if tool is None: return page('Maker calculators',links=[(v,url_for('tools',tool=k)) for k,v in names.items()])
+    if tool not in names: abort(404)
+    return page(names[tool],tool=tool)
+
+@app.get('/<info>/')
+def info(info):
+    pages={'wholesale':('Wholesale sourcing','Request a quotation with application, quantities and destination.'),'quality':('Technical documentation','Only supplier-issued, reviewed evidence may be published.'),'shipping':('Shipping and export','Delivery and dangerous-goods acceptance require a verified quote.'),'policies':('Draft policies','Commercial terms are pending review. No payments are accepted.'),'rewards':('Maker rewards','Rewards are planned, not active.'),'cart':('Quote basket','Use the sourcing enquiry form to request a quote. No order is placed.')}
+    if info not in pages: abort(404)
+    t,b=pages[info]
+    return page(t,body=b)
+
+@app.route('/contact/',methods=['GET','POST'])
+def contact():
+    if request.method=='GET':
+        session['csrf']=secrets.token_urlsafe(32)
+        return page('Sourcing enquiry',contact=True,csrf=session['csrf'])
+    token=session.get('csrf','')
+    if not token or not hmac.compare_digest(token,request.form.get('csrf','')): abort(400)
+    fields={k:request.form.get(k,'').strip() for k in ('name','email','country','request')}
+    if any(not fields[k] or len(fields[k])>n for k,n in [('name',120),('email',254),('country',100),('request',4000)]) or '@' not in fields['email']: abort(400)
+    # Do not put the contact details in URLs or logs.
+    eid=uuid.uuid4()
+    with db() as c:
+        c.execute("INSERT INTO enquiries(id,name,email,country,request) VALUES(%s,%s,%s,%s,%s)",(eid,fields['name'],fields['email'],fields['country'],fields['request']))
+    session.pop('csrf',None)
+    return page('Enquiry recorded',body='Reference '+str(eid)+'. Your request was saved for review. No order was placed and no email was sent.')
+
+@app.get('/api/catalog')
+def catalog():
+    with db() as c:
+        rows=c.execute("SELECT slug,name,description,fragrance_family,origin_country FROM products WHERE state='approved' ORDER BY id LIMIT 100").fetchall()
+    return jsonify(products=rows)
