@@ -76,8 +76,12 @@ def logout():
 @bp.get('/staff/')
 @staff_required
 def admin():
+    q=request.args.get('q','').strip()[:120]
+    try: offset=max(0,min(100000,int(request.args.get('offset',0))))
+    except ValueError:abort(400)
     with db() as c:
-        products=c.execute("SELECT id,slug,name,state FROM products ORDER BY id DESC LIMIT 100").fetchall()
+        products=c.execute("SELECT id,slug,name,state,description,fragrance_family,origin_country,notes_top,notes_middle,notes_base FROM products WHERE name ILIKE %s OR slug ILIKE %s ORDER BY id DESC LIMIT 101 OFFSET %s",('%'+q+'%','%'+q+'%',offset)).fetchall()
+        image_rows=c.execute("SELECT i.id,i.alt_text,i.approved_at,p.name FROM product_images i JOIN products p ON p.id=i.product_id ORDER BY i.id DESC LIMIT 100").fetchall()
         enquiries=c.execute("SELECT id,name,email,country,request,status FROM enquiries ORDER BY created_at DESC LIMIT 100").fetchall()
         collections=c.execute("SELECT co.id,d.name||' / '||co.name AS label FROM collections co JOIN departments d ON d.id=co.department_id ORDER BY label").fetchall()
         docs=c.execute("SELECT d.id,d.kind,d.revision,d.issuer,d.verified_at,p.name FROM documents d JOIN products p ON p.id=d.product_id ORDER BY d.id DESC LIMIT 100").fetchall()
@@ -87,7 +91,7 @@ def admin():
         markets=c.execute("SELECT country_code,country_name,approved_at FROM market_profiles ORDER BY country_name").fetchall()
         articles=c.execute('SELECT id,slug,language_code,title,approved_at FROM articles ORDER BY updated_at DESC LIMIT 100').fetchall()
         metrics=c.execute("SELECT event,sum(count) AS total FROM metrics_daily WHERE day>=current_date-30 GROUP BY event").fetchall()
-    return view('Staff dashboard',admin=True,products=products,enquiries=enquiries,collections=collections,docs=docs,orders=orders,markets=markets,metrics=metrics,variants=variants,pending_reviews=pending_reviews,articles=articles)
+    return view('Staff dashboard',admin=True,products=products[:100],q=q,image_rows=image_rows,next_admin=url_for('ops.admin',q=q,offset=offset+100) if len(products)>100 else None,enquiries=enquiries,collections=collections,docs=docs,orders=orders,markets=markets,metrics=metrics,variants=variants,pending_reviews=pending_reviews,articles=articles)
 @bp.post('/staff/product/')
 @staff_required
 def product_create():

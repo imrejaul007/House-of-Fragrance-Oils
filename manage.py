@@ -61,12 +61,43 @@ def staff_mfa(email):
         c.execute("INSERT INTO staff_mfa(staff_id,secret) VALUES(%s,%s) ON CONFLICT(staff_id) DO UPDATE SET secret=excluded.secret,last_counter=-1",(row[0],secret))
     print("Enter this secret manually in an authenticator (time-based, SHA-1, 6 digits, 30 seconds). Keep private:",secret)
 
+def attach_image(product,alt,filename):
+    from PIL import Image, ImageOps
+    import io
+    if not alt.strip() or len(alt)>200:raise SystemExit("Descriptive alt text required")
+    p=Path(filename)
+    if p.stat().st_size>15*1024*1024:raise SystemExit("Image too large")
+    Image.MAX_IMAGE_PIXELS=25_000_000
+    with Image.open(p) as original:
+        if original.width*original.height>25_000_000:raise SystemExit("Too many pixels")
+        picture=ImageOps.exif_transpose(original).convert('RGB')
+        picture.thumbnail((1800,1800))
+        out=io.BytesIO();picture.save(out,format='JPEG',quality=85,optimize=True)
+    data=out.getvalue();digest=hashlib.sha256(data).hexdigest()
+    with psycopg.connect() as c:
+        row=c.execute("SELECT id FROM products WHERE slug=%s",(product,)).fetchone()
+        if not row:raise SystemExit("Unknown product")
+        c.execute("INSERT INTO product_images(product_id,alt_text,content,sha256) VALUES(%s,%s,%s,%s) ON CONFLICT DO NOTHING",(row[0],alt,data,digest))
+    print("Image stored as pending approval")
+
+def import_variants(filename):
+    with open(filename,newline='',encoding='utf-8-sig') as f, psycopg.connect() as c:
+        for r in csv.DictReader(f):
+            p=c.execute("SELECT id,state FROM products WHERE slug=%s",(r['product_slug'],)).fetchone()
+            if not p or p[1]!='draft':raise ValueError("Import only to draft products")
+            qty=int(r['available_qty']);price=int(r['price_minor']);cur=r['currency'].strip().upper()
+            if not (0<=qty<=100000000 and 0<=price<=100000000 and re.fullmatch('[A-Z]{3}',cur) and 0<len(r['sku'])<=100 and 0<len(r['pack_label'])<=100):raise ValueError("Invalid variant")
+            c.execute("INSERT INTO variants(product_id,sku,pack_label,price_minor,currency,available_qty,active) VALUES(%s,%s,%s,%s,%s,%s,false) ON CONFLICT(sku) DO NOTHING",(p[0],r['sku'],r['pack_label'],price,cur,qty))
+    print("Draft variants imported; review and activate individually")
+
 if __name__ == "__main__":
     p=argparse.ArgumentParser()
     sub=p.add_subparsers(dest='command',required=True)
     sub.add_parser('migrate')
     sub.add_parser('grant-runtime')
     sub.add_parser('enquiries')
+    v=sub.add_parser('import-variants');v.add_argument('filename')
+    i=sub.add_parser('attach-image');i.add_argument('product');i.add_argument('alt');i.add_argument('filename')
     m=sub.add_parser('staff-mfa');m.add_argument('email')
     s=sub.add_parser('create-staff');s.add_argument('email')
     s=sub.add_parser('import-catalog');s.add_argument('filename')
@@ -81,4 +112,6 @@ if __name__ == "__main__":
     elif a.command=='create-staff': staff_create(a.email)
     elif a.command=='staff-mfa': staff_mfa(a.email)
     elif a.command=='import-catalog': import_catalog(a.filename)
+    elif a.command=='import-variants': import_variants(a.filename)
+    elif a.command=='attach-image': attach_image(a.product,a.alt,a.filename)
     else: attach_document(a.product,a.kind,a.revision,a.issuer,a.filename)

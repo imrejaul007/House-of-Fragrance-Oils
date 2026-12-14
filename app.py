@@ -7,6 +7,7 @@ from operations import bp, csrf
 import commerce
 import publishing
 import identity
+import catalog_ops
 
 app=Flask(__name__)
 app.config.update(SECRET_KEY=os.environ["SECRET_KEY"], MAX_CONTENT_LENGTH=32768,
@@ -41,7 +42,7 @@ def unavailable(e):
 @app.get('/healthz')
 def health():
     with db() as c:
-        ready=c.execute("SELECT EXISTS(SELECT 1 FROM schema_migrations WHERE version=5) AS ready").fetchone()['ready']
+        ready=c.execute("SELECT EXISTS(SELECT 1 FROM schema_migrations WHERE version=6) AS ready").fetchone()['ready']
     return jsonify(ready=ready),200 if ready else 503
 
 @app.get('/robots.txt')
@@ -70,7 +71,7 @@ def shop():
     with db() as c:
         products=c.execute("""SELECT p.slug,p.name,p.description FROM products p JOIN collections co ON co.id=p.collection_id JOIN departments d ON d.id=co.department_id
         WHERE p.state='approved' AND (p.name ILIKE %s OR p.description ILIKE %s OR EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active AND v.sku ILIKE %s))
-        AND (%s='' OR p.fragrance_family=%s) AND (%s='' OR d.slug=%s) ORDER BY p.name,p.id LIMIT 101 OFFSET %s""",('%'+q+'%','%'+q+'%','%'+q+'%',family,family,department,department,offset)).fetchall()
+        AND (%s='' OR p.fragrance_family=%s) AND (%s='' OR d.slug=%s OR EXISTS(SELECT 1 FROM product_collections pc JOIN collections cc ON cc.id=pc.collection_id JOIN departments dd ON dd.id=cc.department_id WHERE pc.product_id=p.id AND dd.slug=%s)) ORDER BY p.name,p.id LIMIT 101 OFFSET %s""",('%'+q+'%','%'+q+'%','%'+q+'%',family,family,department,department,department,offset)).fetchall()
         families=c.execute("SELECT DISTINCT fragrance_family FROM products WHERE state='approved' AND fragrance_family IS NOT NULL ORDER BY fragrance_family").fetchall()
     next_link=url_for('shop',q=q,family=family,department=department,offset=offset+100) if len(products)>100 else None
     return page('Explore materials',products=products[:100],q=q,search=True,families=families,family=family,department=department,next_link=next_link)
@@ -84,9 +85,13 @@ def category(department,collection=None):
         return page(name,links=[(n,url_for('category',department=department,collection=slug(n))) for n in GROUPS[name]])
     label=next((n for n in GROUPS[name] if slug(n)==collection),None)
     if label is None: abort(404)
+    try: offset=max(0,min(100000,int(request.args.get('offset',0))))
+    except ValueError:abort(400)
     with db() as c:
-        products=c.execute("SELECT p.slug,p.name,p.description FROM products p JOIN collections co ON co.id=p.collection_id JOIN departments d ON d.id=co.department_id WHERE p.state='approved' AND d.slug=%s AND (co.slug=%s OR %s='all-fragrance-oils') ORDER BY p.name LIMIT 100",(department,collection,collection)).fetchall()
-    return page(label,products=products)
+        products=c.execute("""SELECT p.slug,p.name,p.description,(SELECT id FROM product_images WHERE product_id=p.id AND approved_at IS NOT NULL ORDER BY sort_order,id LIMIT 1) AS image_id
+        FROM products p JOIN collections co ON co.id=p.collection_id JOIN departments d ON d.id=co.department_id WHERE p.state='approved' AND
+        ((d.slug=%s AND (co.slug=%s OR %s='all-fragrance-oils')) OR EXISTS(SELECT 1 FROM product_collections pc JOIN collections cc ON cc.id=pc.collection_id JOIN departments dd ON dd.id=cc.department_id WHERE pc.product_id=p.id AND dd.slug=%s AND (cc.slug=%s OR %s='all-fragrance-oils'))) ORDER BY p.name,p.id LIMIT 101 OFFSET %s""",(department,collection,collection,department,collection,collection,offset)).fetchall()
+    return page(label,products=products[:100],next_link=url_for('category',department=department,collection=collection,offset=offset+100) if len(products)>100 else None)
 
 @app.get('/products/<product>/')
 def detail(product):
@@ -98,7 +103,9 @@ def detail(product):
         tests=c.execute("SELECT t.application,t.method,t.result,t.evidence_document_id FROM application_tests t JOIN documents d ON d.id=t.evidence_document_id WHERE t.product_id=%s AND t.approved_at IS NOT NULL AND d.verified_at IS NOT NULL AND (d.expires_on IS NULL OR d.expires_on>=current_date)",(p['id'],)).fetchall()
         reviews=c.execute("SELECT r.rating,r.body FROM reviews r JOIN order_items i ON i.id=r.order_item_id JOIN variants v ON v.id=i.variant_id WHERE v.product_id=%s AND r.published_at IS NOT NULL ORDER BY r.published_at DESC LIMIT 50",(p['id'],)).fetchall()
         batches=c.execute("SELECT b.batch_code,b.coa_document_id FROM batches b JOIN documents d ON d.id=b.coa_document_id WHERE b.product_id=%s AND d.verified_at IS NOT NULL AND (d.expires_on IS NULL OR d.expires_on>=current_date)",(p['id'],)).fetchall()
-    return page(p['name'],product=p,variants=variants,docs=docs,tests=tests,reviews=reviews,batches=batches)
+        images=c.execute("SELECT id,alt_text FROM product_images WHERE product_id=%s AND approved_at IS NOT NULL ORDER BY sort_order,id",(p['id'],)).fetchall()
+        specs=c.execute("SELECT s.label,s.value,s.document_id FROM product_specs s JOIN documents d ON d.id=s.document_id WHERE s.product_id=%s AND d.verified_at IS NOT NULL AND (d.expires_on IS NULL OR d.expires_on>=current_date) ORDER BY s.label",(p['id'],)).fetchall()
+    return page(p['name'],product=p,variants=variants,docs=docs,tests=tests,reviews=reviews,batches=batches,images=images,specs=specs)
 
 @app.get('/learn/')
 @app.get('/learn/<guide>/')

@@ -1,0 +1,5 @@
+# Verified catalog operations
+Mount the input directory read-only in the maintenance container, for example docker compose run --rm -v /secure/import:/import:ro maintenance python manage.py import-catalog /import/products.csv.
+Variants: import-variants with CSV columns product_slug,sku,pack_label,price_minor,currency,available_qty. Draft products only, imported variants inactive; existing SKU values not overwritten. Review stock and pricing before activation.
+Images: attach-image PRODUCT_SLUG "Descriptive alt text" /import/photo.jpg. Checks pixel and file size, re-encodes a raster JPEG and strips original metadata. Staff must approve provenance, accuracy and rights. No competitor photography or fabricated product imagery.
+Staff can attach secondary collections; collection listings paginate. Evidence-linked specifications require unexpired verified same-product documents. All images, specifications and product inventory need real input. Full image bulk import and secondary assignment removal remain pending.
