@@ -1,0 +1,221 @@
+import hashlib, hmac, os, re, secrets, uuid
+from functools import wraps
+from flask import Blueprint, abort, request, session, redirect, url_for, render_template, jsonify, Response
+from werkzeug.security import check_password_hash, generate_password_hash
+import psycopg
+from psycopg.rows import dict_row
+
+bp=Blueprint('ops',__name__)
+def db(): return psycopg.connect(row_factory=dict_row,connect_timeout=5)
+def csrf():
+    if 'ops_csrf' not in session: session['ops_csrf']=secrets.token_urlsafe(32)
+    return session['ops_csrf']
+def guard():
+    token=session.get('ops_csrf','')
+    if not token or not hmac.compare_digest(token,request.form.get('csrf','')): abort(400)
+def view(title,**kw): return render_template('operations.html',title=title,csrf=csrf(),**kw)
+def field(name,n=200,required=True):
+    v=request.form.get(name,'').strip()
+    if len(v)>n or (required and not v): abort(400)
+    return v
+def number(name,low=0,high=100000000):
+    try: v=int(request.form.get(name,''))
+    except ValueError: abort(400)
+    if not low<=v<=high: abort(400)
+    return v
+def audit(c,action,kind,key):
+    c.execute('INSERT INTO audit_events(staff_id,action,object_type,object_id) VALUES(%s,%s,%s,%s)',(session['staff'],action,kind,str(key)))
+def staff_required(fn):
+    @wraps(fn)
+    def wrapped(*a,**kw):
+        with db() as c:
+            s=c.execute('SELECT id FROM staff WHERE id=%s AND active',(session.get('staff'),)).fetchone()
+        if not s: return redirect(url_for('ops.staff_login'))
+        return fn(*a,**kw)
+    return wrapped
+def customer_required(fn):
+    @wraps(fn)
+    def wrapped(*a,**kw):
+        if not session.get('customer'): return redirect(url_for('ops.account'))
+        return fn(*a,**kw)
+    return wrapped
+def attempt(c,scope):
+    # Trust no forwarded IP headers. A reverse proxy must also rate-limit auth.
+    key=hashlib.sha256((scope+'|'+(request.remote_addr or '')).encode()).hexdigest()
+    row=c.execute("""INSERT INTO login_limits(key_hash,attempts,expires_at) VALUES(%s,1,now()+interval '15 minutes')
+    ON CONFLICT(key_hash) DO UPDATE SET attempts=CASE WHEN login_limits.expires_at<now() THEN 1 ELSE login_limits.attempts+1 END,
+    expires_at=CASE WHEN login_limits.expires_at<now() THEN now()+interval '15 minutes' ELSE login_limits.expires_at END RETURNING attempts""",(key,)).fetchone()
+    return row['attempts']<=12
+def auth_email():
+    v=field('email',254).lower()
+    if not re.fullmatch(r'[^@\s]+@[^@\s]+\.[^@\s]+',v): abort(400)
+    return v
+@bp.route('/staff/login/',methods=['GET','POST'])
+def staff_login():
+    if request.method=='POST':
+        guard(); email=auth_email(); password=field('password',128)
+        with db() as c:
+            allowed=attempt(c,'staff')
+            s=c.execute('SELECT id,password_hash FROM staff WHERE email=%s AND active',(email,)).fetchone()
+        if not allowed: abort(429)
+        if not s or not check_password_hash(s['password_hash'],password): return view('Staff sign in',login=True,error='Invalid credentials'),401
+        session.clear();session['staff']=s['id']
+        return redirect(url_for('ops.admin'))
+    return view('Staff sign in',login=True)
+@bp.post('/logout/')
+def logout():
+    guard();session.clear();return redirect('/')
+@bp.get('/staff/')
+@staff_required
+def admin():
+    with db() as c:
+        products=c.execute("SELECT id,slug,name,state FROM products ORDER BY id DESC LIMIT 100").fetchall()
+        enquiries=c.execute("SELECT id,name,email,country,request,status FROM enquiries ORDER BY created_at DESC LIMIT 100").fetchall()
+        collections=c.execute("SELECT co.id,d.name||' / '||co.name AS label FROM collections co JOIN departments d ON d.id=co.department_id ORDER BY label").fetchall()
+        docs=c.execute("SELECT d.id,d.kind,d.revision,d.issuer,d.verified_at,p.name FROM documents d JOIN products p ON p.id=d.product_id ORDER BY d.id DESC LIMIT 100").fetchall()
+        orders=c.execute("SELECT id,status,currency,destination FROM orders ORDER BY created_at DESC LIMIT 100").fetchall()
+        markets=c.execute("SELECT country_code,country_name,approved_at FROM market_profiles ORDER BY country_name").fetchall()
+        metrics=c.execute("SELECT event,sum(count) AS total FROM metrics_daily WHERE day>=current_date-30 GROUP BY event").fetchall()
+    return view('Staff dashboard',admin=True,products=products,enquiries=enquiries,collections=collections,docs=docs,orders=orders,markets=markets,metrics=metrics)
+@bp.post('/staff/product/')
+@staff_required
+def product_create():
+    guard(); key=field('slug',120)
+    if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',key): abort(400)
+    with db() as c:
+        p=c.execute("INSERT INTO products(slug,name,collection_id,description,fragrance_family) VALUES(%s,%s,%s,%s,%s) RETURNING id",(key,field('name'),number('collection_id',1),field('description',4000,False),field('family',100,False) or None)).fetchone()
+        audit(c,'create_draft','product',p['id'])
+    return redirect(url_for('ops.admin'))
+@bp.post('/staff/product/<int:pid>/state/')
+@staff_required
+def product_state(pid):
+    guard();state=field('state',20)
+    if state not in ('draft','approved','archived') or (state=='approved' and request.form.get('confirm')!='yes'): abort(400)
+    with db() as c:
+        if not c.execute("UPDATE products SET state=%s WHERE id=%s RETURNING id",(state,pid)).fetchone(): abort(404)
+        audit(c,state,'product',pid)
+    return redirect(url_for('ops.admin'))
+@bp.post('/staff/product/<int:pid>/variant/')
+@staff_required
+def variant(pid):
+    guard();currency=field('currency',3).upper()
+    if not re.fullmatch('[A-Z]{3}',currency): abort(400)
+    with db() as c:
+        v=c.execute("""INSERT INTO variants(product_id,sku,pack_label,price_minor,currency,available_qty,active)
+        VALUES(%s,%s,%s,%s,%s,%s,%s) ON CONFLICT(sku) DO UPDATE SET pack_label=excluded.pack_label,price_minor=excluded.price_minor,currency=excluded.currency,available_qty=excluded.available_qty,active=excluded.active
+        WHERE variants.product_id=excluded.product_id RETURNING id""",(pid,field('sku',100),field('pack_label',100),number('price_minor'),currency,number('stock'),request.form.get('active')=='yes')).fetchone()
+        if not v: abort(409)
+        audit(c,'upsert','variant',v['id'])
+    return redirect(url_for('ops.admin'))
+@bp.post('/staff/document/<int:did>/verify/')
+@staff_required
+def doc_verify(did):
+    guard()
+    if request.form.get('confirm')!='yes': abort(400)
+    with db() as c:
+        if not c.execute("UPDATE documents SET verified_at=now() WHERE id=%s AND content IS NOT NULL RETURNING id",(did,)).fetchone(): abort(404)
+        audit(c,'verify','document',did)
+    return redirect(url_for('ops.admin'))
+@bp.get('/staff/document/<int:did>/')
+@staff_required
+def doc_preview(did):
+    with db() as c: d=c.execute("SELECT content FROM documents WHERE id=%s",(did,)).fetchone()
+    if not d or not d['content']: abort(404)
+    return Response(bytes(d['content']),mimetype='application/pdf',headers={'Content-Disposition':'attachment; filename="review-document.pdf"','Cache-Control':'no-store'})
+@bp.get('/documents/<int:did>/')
+def document(did):
+    with db() as c:
+        d=c.execute("""SELECT d.content FROM documents d JOIN products p ON p.id=d.product_id
+        WHERE d.id=%s AND p.state='approved' AND d.verified_at IS NOT NULL AND (d.expires_on IS NULL OR d.expires_on>=current_date)""",(did,)).fetchone()
+    if not d or not d['content']: abort(404)
+    return Response(bytes(d['content']),mimetype='application/pdf',headers={'Content-Disposition':'attachment; filename="technical-document.pdf"'})
+@bp.post('/staff/enquiry/<uuid:eid>/')
+@staff_required
+def enquiry_status(eid):
+    guard(); status=field('status',20)
+    if status not in ('new','reviewed','quoted','closed'): abort(400)
+    with db() as c:
+        if not c.execute('UPDATE enquiries SET status=%s WHERE id=%s RETURNING id',(status,eid)).fetchone(): abort(404)
+        audit(c,status,'enquiry',eid)
+    return redirect(url_for('ops.admin'))
+@bp.route('/account/',methods=['GET','POST'])
+def account():
+    if request.method=='POST':
+        guard();email=auth_email();password=field('password',128);mode=field('mode',20)
+        with db() as c:
+            allowed=attempt(c,'customer')
+            if allowed and mode=='register':
+                if len(password)<12: abort(400)
+                customer=c.execute('INSERT INTO customers(email,name,password_hash) VALUES(%s,%s,%s) ON CONFLICT(email) DO NOTHING RETURNING id',(email,field('name',120),generate_password_hash(password))).fetchone()
+            elif allowed and mode=='login':
+                customer=c.execute('SELECT id,password_hash FROM customers WHERE email=%s',(email,)).fetchone()
+                if not customer or not customer['password_hash'] or not check_password_hash(customer['password_hash'],password): customer=None
+            else: customer=None
+        if not allowed: abort(429)
+        if not customer: return view('Customer account',account_form=True,error='Unable to sign in or register'),400
+        basket=session.get('basket',{});session.clear();session['customer']=customer['id'];session['basket']=basket
+        return redirect(url_for('ops.account'))
+    if not session.get('customer'): return view('Customer account',account_form=True)
+    with db() as c:
+        orders=c.execute("SELECT id,status,currency,created_at FROM orders WHERE customer_id=%s ORDER BY created_at DESC LIMIT 100",(session['customer'],)).fetchall()
+        points=c.execute('SELECT coalesce(sum(points),0) AS total FROM loyalty_ledger WHERE customer_id=%s',(session['customer'],)).fetchone()
+    return view('My account',account=True,orders=orders,points=points['total'])
+@bp.post('/basket/add/')
+def add():
+    guard();vid=number('variant_id',1);qty=number('quantity',1,10000)
+    with db() as c:
+        if not c.execute("SELECT v.id FROM variants v JOIN products p ON p.id=v.product_id WHERE v.id=%s AND v.active AND p.state='approved'",(vid,)).fetchone(): abort(404)
+    basket=session.get('basket',{})
+    if len(basket)>=30 and str(vid) not in basket: abort(400)
+    basket[str(vid)]=min(10000,basket.get(str(vid),0)+qty);session['basket']=basket
+    return redirect(url_for('ops.basket'))
+@bp.post('/basket/remove/')
+def remove():
+    guard();b=session.get('basket',{});b.pop(str(number('variant_id',1)),None);session['basket']=b
+    return redirect(url_for('ops.basket'))
+def basket_rows(c):
+    b=session.get('basket',{})
+    if not b:return []
+    rows=c.execute("""SELECT v.id,v.sku,v.pack_label,v.price_minor,v.currency,v.available_qty,p.name FROM variants v JOIN products p ON p.id=v.product_id
+    WHERE v.id=ANY(%s) AND v.active AND p.state='approved' ORDER BY v.id""",([int(k) for k in b],)).fetchall()
+    for row in rows:row['quantity']=b[str(row['id'])]
+    return rows
+@bp.get('/basket/')
+def basket():
+    with db() as c:rows=basket_rows(c)
+    return view('Quote basket',basket=True,rows=rows)
+@bp.post('/basket/request/')
+@customer_required
+def basket_request():
+    guard();destination=field('destination',200);notes=field('notes',2000,False)
+    with db() as c:
+        rows=basket_rows(c)
+        if not rows or len(rows)!=len(session.get('basket',{})): abort(409)
+        customer=c.execute('SELECT name,email FROM customers WHERE id=%s',(session['customer'],)).fetchone()
+        if not customer: abort(403)
+        eid=uuid.uuid4()
+        c.execute("INSERT INTO enquiries(id,name,email,country,request) VALUES(%s,%s,%s,%s,%s)",(eid,customer['name'],customer['email'],destination,notes or 'Basket quote'))
+        for r in rows:c.execute('INSERT INTO enquiry_items(enquiry_id,variant_id,quantity) VALUES(%s,%s,%s)',(eid,r['id'],r['quantity']))
+    session.pop('basket',None)
+    return view('Quote requested',message='Reference '+str(eid)+'. No payment, reservation or order has been made.')
+@bp.route('/staff/market/',methods=['POST'])
+@staff_required
+def market_save():
+    guard();code=field('code',2).upper();currency=field('currency',3,False).upper()
+    if not re.fullmatch('[A-Z]{2}',code) or (currency and not re.fullmatch('[A-Z]{3}',currency)):abort(400)
+    approved=request.form.get('confirm')=='yes'
+    with db() as c:
+        c.execute("""INSERT INTO market_profiles(country_code,country_name,currency,sourcing_summary,shipping_summary,customs_summary,approved_at)
+        VALUES(%s,%s,%s,%s,%s,%s,CASE WHEN %s THEN now() ELSE NULL END) ON CONFLICT(country_code) DO UPDATE SET country_name=excluded.country_name,currency=excluded.currency,sourcing_summary=excluded.sourcing_summary,shipping_summary=excluded.shipping_summary,customs_summary=excluded.customs_summary,approved_at=excluded.approved_at""",(code,field('name',100),currency or None,field('sourcing',4000),field('shipping',2000,False),field('customs',2000,False),approved))
+        audit(c,'save','market',code)
+    return redirect(url_for('ops.admin'))
+@bp.get('/markets/')
+@bp.get('/markets/<code>/')
+def markets(code=None):
+    with db() as c:
+        if code:
+            market=c.execute('SELECT * FROM market_profiles WHERE country_code=%s AND approved_at IS NOT NULL',(code.upper(),)).fetchone()
+            if not market:abort(404)
+            return view(market['country_name']+' sourcing',market=market)
+        rows=c.execute('SELECT country_code,country_name FROM market_profiles WHERE approved_at IS NOT NULL ORDER BY country_name').fetchall()
+    return view('International markets',markets=rows)

@@ -1,0 +1,12 @@
+ALTER TABLE customers ADD COLUMN IF NOT EXISTS password_hash text;
+ALTER TABLE customers ADD COLUMN IF NOT EXISTS verified_at timestamptz;
+CREATE TABLE IF NOT EXISTS staff(id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, email text UNIQUE NOT NULL, password_hash text NOT NULL, active boolean NOT NULL DEFAULT true);
+CREATE TABLE IF NOT EXISTS audit_events(id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, staff_id bigint REFERENCES staff(id), action text NOT NULL, object_type text NOT NULL, object_id text NOT NULL, created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS login_limits(key_hash char(64) PRIMARY KEY, attempts integer NOT NULL DEFAULT 0, expires_at timestamptz NOT NULL);
+ALTER TABLE documents ADD COLUMN IF NOT EXISTS content bytea;
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS destination text;
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS notes text;
+CREATE TABLE IF NOT EXISTS market_profiles(country_code char(2) PRIMARY KEY, country_name text NOT NULL, language_code text NOT NULL DEFAULT 'en', currency char(3), shipping_summary text, customs_summary text, sourcing_summary text NOT NULL, approved_at timestamptz, CHECK(country_code ~ '^[A-Z]{2}$'));
+CREATE TABLE IF NOT EXISTS metrics_daily(day date NOT NULL DEFAULT current_date, event text NOT NULL, count bigint NOT NULL DEFAULT 0, PRIMARY KEY(day,event));
+CREATE INDEX IF NOT EXISTS audit_events_created_idx ON audit_events(created_at);
+INSERT INTO schema_migrations(version) VALUES(2) ON CONFLICT DO NOTHING;

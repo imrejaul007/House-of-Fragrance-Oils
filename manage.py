@@ -1,11 +1,14 @@
-import argparse
+import argparse, csv, getpass, hashlib, re
+from werkzeug.security import generate_password_hash
 from pathlib import Path
 import psycopg
 from taxonomy import GROUPS, slug
 
 def migrate():
     with psycopg.connect() as c:
-        c.execute(Path('db/001_initial.sql').read_text())
+        c.execute('SELECT pg_advisory_xact_lock(812764321)')
+        for migration in sorted(Path('db').glob('*.sql')):
+            c.execute(migration.read_text())
         for group, items in GROUPS.items():
             row=c.execute("INSERT INTO departments(slug,name) VALUES(%s,%s) ON CONFLICT(slug) DO UPDATE SET name=excluded.name RETURNING id",(slug(group),group)).fetchone()
             for item in items:
@@ -17,8 +20,51 @@ def enquiries():
         for row in c.execute("SELECT id,created_at,status,country FROM enquiries ORDER BY created_at DESC LIMIT 100"):
             print(*row,sep=" | ")
 
+def staff_create(email):
+    email=email.strip().lower()
+    password=getpass.getpass('New staff password: ')
+    if len(password)<14 or len(password)>128 or '@' not in email or len(email)>254:
+        raise SystemExit('Invalid email or password (14-128 chars)')
+    with psycopg.connect() as c:
+        c.execute("INSERT INTO staff(email,password_hash) VALUES(%s,%s)",(email,generate_password_hash(password)))
+    print('Staff created')
+
+def import_catalog(filename):
+    # All imports are drafts; do not overwrite approved products.
+    with open(filename,newline='',encoding='utf-8-sig') as f, psycopg.connect() as c:
+        for row in csv.DictReader(f):
+            key=row['slug'].strip()
+            name=row['name'].strip()
+            if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',key) or not name or len(key)>120 or len(name)>200:
+                raise ValueError('Invalid slug or name')
+            co=c.execute("SELECT co.id FROM collections co JOIN departments d ON d.id=co.department_id WHERE d.slug=%s AND co.slug=%s",(row['department'],row['collection'])).fetchone()
+            if not co: raise ValueError('Unknown collection for '+key)
+            c.execute("INSERT INTO products(slug,name,collection_id,description,fragrance_family) VALUES(%s,%s,%s,%s,%s) ON CONFLICT(slug) DO NOTHING",(key,name,co[0],row.get('description',''),row.get('fragrance_family') or None))
+    print('Draft import complete')
+
+def attach_document(product,kind,revision,issuer,filename):
+    data=Path(filename).read_bytes()
+    if not data.startswith(b'%PDF-') or len(data)>8*1024*1024:
+        raise SystemExit('Only PDF files up to 8 MiB accepted')
+    with psycopg.connect() as c:
+        p=c.execute('SELECT id FROM products WHERE slug=%s',(product,)).fetchone()
+        if not p: raise SystemExit('Unknown product')
+        digest=hashlib.sha256(data).hexdigest()
+        c.execute("INSERT INTO documents(product_id,kind,revision,issuer,storage_key,sha256,content) VALUES(%s,%s,%s,%s,%s,%s,%s)",(p[0],kind,revision,issuer,digest+'.pdf',digest,data))
+    print('Document stored as unverified; review in admin')
+
 if __name__ == "__main__":
     p=argparse.ArgumentParser()
-    p.add_argument('command',choices=['migrate','enquiries'])
-    args=p.parse_args()
-    {'migrate':migrate,'enquiries':enquiries}[args.command]()
+    sub=p.add_subparsers(dest='command',required=True)
+    sub.add_parser('migrate')
+    sub.add_parser('enquiries')
+    s=sub.add_parser('create-staff');s.add_argument('email')
+    s=sub.add_parser('import-catalog');s.add_argument('filename')
+    s=sub.add_parser('attach-document')
+    for name in ('product','kind','revision','issuer','filename'): s.add_argument(name)
+    a=p.parse_args()
+    if a.command=='migrate': migrate()
+    elif a.command=='enquiries': enquiries()
+    elif a.command=='create-staff': staff_create(a.email)
+    elif a.command=='import-catalog': import_catalog(a.filename)
+    else: attach_document(a.product,a.kind,a.revision,a.issuer,a.filename)

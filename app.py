@@ -3,10 +3,13 @@ from flask import Flask, render_template, request, abort, jsonify, session, redi
 import psycopg
 from psycopg.rows import dict_row
 from taxonomy import GROUPS, GUIDES, slug
+from operations import bp, csrf
 
 app=Flask(__name__)
 app.config.update(SECRET_KEY=os.environ["SECRET_KEY"], MAX_CONTENT_LENGTH=32768,
                   SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SECURE=True, SESSION_COOKIE_SAMESITE="Lax")
+
+app.register_blueprint(bp)
 
 def db():
     return psycopg.connect(row_factory=dict_row, connect_timeout=5)
@@ -17,7 +20,7 @@ def headers(r):
     r.headers["X-Content-Type-Options"]="nosniff"
     r.headers["Referrer-Policy"]="same-origin"
     r.headers["Content-Security-Policy"]="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
-    if request.path.startswith('/contact') or request.path.startswith('/api'):
+    if request.path.startswith(('/contact','/api','/staff','/account','/basket','/logout')):
         r.headers['Cache-Control']='no-store'
     return r
 
@@ -29,7 +32,7 @@ def unavailable(e):
 @app.get('/healthz')
 def health():
     with db() as c:
-        ready=c.execute("SELECT EXISTS(SELECT 1 FROM schema_migrations WHERE version=1) AS ready").fetchone()['ready']
+        ready=c.execute("SELECT EXISTS(SELECT 1 FROM schema_migrations WHERE version=2) AS ready").fetchone()['ready']
     return jsonify(ready=ready),200 if ready else 503
 
 @app.get('/robots.txt')
@@ -37,7 +40,7 @@ def robots():
     return "User-agent: *\nDisallow: /\n",200,{'Content-Type':'text/plain'}
 
 def page(title,**kw):
-    return render_template('page.html',title=title,groups=GROUPS,slug=slug,**kw)
+    return render_template('page.html',title=title,groups=GROUPS,slug=slug,ops_csrf=csrf() if kw.get("product") else None,**kw)
 
 @app.get('/')
 def home():
@@ -70,8 +73,8 @@ def detail(product):
     with db() as c:
         p=c.execute("SELECT id,name,description,origin_country,fragrance_family FROM products WHERE slug=%s AND state='approved'",(product,)).fetchone()
         if not p: abort(404)
-        variants=c.execute("SELECT sku,pack_label,price_minor,currency,available_qty FROM variants WHERE product_id=%s AND active ORDER BY weight_g NULLS LAST",(p['id'],)).fetchall()
-        docs=c.execute("SELECT kind,issuer,revision,issued_on FROM documents WHERE product_id=%s AND verified_at IS NOT NULL AND (expires_on IS NULL OR expires_on>=current_date)",(p['id'],)).fetchall()
+        variants=c.execute("SELECT id,sku,pack_label,price_minor,currency,available_qty FROM variants WHERE product_id=%s AND active ORDER BY weight_g NULLS LAST",(p['id'],)).fetchall()
+        docs=c.execute("SELECT id,kind,issuer,revision,issued_on FROM documents WHERE product_id=%s AND verified_at IS NOT NULL AND (expires_on IS NULL OR expires_on>=current_date)",(p['id'],)).fetchall()
     return page(p['name'],product=p,variants=variants,docs=docs)
 
 @app.get('/learn/')
@@ -93,6 +96,7 @@ def tools(tool=None):
 @app.get('/<info>/')
 def info(info):
     pages={'wholesale':('Wholesale sourcing','Request a quotation with application, quantities and destination.'),'quality':('Technical documentation','Only supplier-issued, reviewed evidence may be published.'),'shipping':('Shipping and export','Delivery and dangerous-goods acceptance require a verified quote.'),'policies':('Draft policies','Commercial terms are pending review. No payments are accepted.'),'rewards':('Maker rewards','Rewards are planned, not active.'),'cart':('Quote basket','Use the sourcing enquiry form to request a quote. No order is placed.')}
+    if info=='cart': return redirect('/basket/')
     if info not in pages: abort(404)
     t,b=pages[info]
     return page(t,body=b)
