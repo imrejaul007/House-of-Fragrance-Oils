@@ -14,7 +14,7 @@ def sitemap():
     root=origin()
     if not root:abort(404)
     # Preview sitemap stays noindex. Only approved editorial/product/market URLs.
-    paths=['/','/shop/','/learn/','/tools/','/markets/','/knowledge/']
+    paths=['/','/shop/','/learn/','/tools/','/markets/','/knowledge/','/tools/ifra-check/','/tools/wick-selector/']
     from content_library import GUIDE_CONTENT, BUSINESS_CONTENT, MARKET_GUIDES, TOOL_CONTENT, LOCALIZED_BUYING
     paths+=['/learn/'+key+'/' for key in GUIDE_CONTENT]
     paths+=['/l/'+key+'/buying-guide/' for key in LOCALIZED_BUYING]

@@ -13,3 +13,5 @@ Additional content phase 5: buyer guidance in all 13 non-English starter catalog
 Procurement update: supplier review, supplier offers, multi-line POs, partial receipt and inventory movement history implemented. Multi-warehouse, supplier portal and accounting integration remain pending.
 
 Maker update: versioned private formula notebook and document-linked IFRA numerical comparison implemented; full regulatory assessment, wax/wick verified combinations and formula export pending.
+
+Documented wick/wax finder implemented, matching only exact wax SKU and diameter against a reviewed actual test report and identified variants. No live evidence has been supplied. Supplier and formulation modules have separate regression tests.

@@ -13,6 +13,7 @@ import localization
 import services
 import procurement
 import maker
+import compatibility
 from content_library import collection_copy, GUIDE_CONTENT, BUSINESS_CONTENT, MARKET_GUIDES, TOOL_CONTENT, GLOSSARY
 
 app=Flask(__name__)
@@ -48,7 +49,7 @@ def unavailable(e):
 @app.get('/healthz')
 def health():
     with db() as c:
-        ready=c.execute("SELECT EXISTS(SELECT 1 FROM schema_migrations WHERE version=11) AS ready").fetchone()['ready']
+        ready=c.execute("SELECT EXISTS(SELECT 1 FROM schema_migrations WHERE version=12) AS ready").fetchone()['ready']
     return jsonify(ready=ready),200 if ready else 503
 
 @app.get('/robots.txt')
@@ -130,7 +131,7 @@ def learn(guide=None):
 @app.get('/tools/<tool>/')
 def tools(tool=None):
     names={'batch':'Batch calculator','blend':'Blend calculator','spray':'Spray planner','cost':'Cost and margin','base-load':'Base-relative fragrance load','yield':'Batch yield','dilution':'Concentration dilution','scale':'Formula scaling'}
-    if tool is None: return page('Maker calculators',links=[(v,url_for('tools',tool=k)) for k,v in names.items()]+[('IFRA documented limit comparison','/tools/ifra-check/'),('My private formulation notebook','/account/formulas/')])
+    if tool is None: return page('Maker calculators',links=[(v,url_for('tools',tool=k)) for k,v in names.items()]+[('IFRA documented limit comparison','/tools/ifra-check/'),('Documented wick and wax finder','/tools/wick-selector/'),('My private formulation notebook','/account/formulas/')])
     if tool not in names: abort(404)
     return page(names[tool],tool=tool,tool_copy=TOOL_CONTENT[tool],body=TOOL_CONTENT[tool]['intro'])
 

@@ -143,3 +143,61 @@ class OperationsTest(unittest.TestCase):
             self.assertEqual(r.headers["X-Robots-Tag"],"noindex, nofollow")
         self.assertEqual(get(guest,"/knowledge/").status_code,200)
         self.assertEqual(get(guest,"/markets/").status_code,200)
+
+        # Procurement: real-world actions are fixture records in the disposable DB.
+        self.assertEqual(get(guest,"/staff/procurement/").status_code,302)
+        self.assertEqual(get(admin,"/staff/procurement/").status_code,200)
+        self.assertEqual(post(admin,"/staff/supplier/",{"name":"CI supplier","reference":key,"country":"US","role":"manufacturer"}).status_code,302)
+        with psycopg.connect() as c:supplier_id=c.execute("SELECT id FROM suppliers WHERE reference=%s",(key,)).fetchone()[0]
+        self.assertEqual(post(admin,f"/staff/supplier/{supplier_id}/review/",{"state":"approved","notes":"CI identity fixture","confirm":"yes"}).status_code,302)
+        self.assertEqual(post(admin,"/staff/supplier/offer/",{"supplier_id":supplier_id,"variant_id":variant,"supplier_sku":key,"currency":"USD","cost":300,"minimum":3,"lead_days":5,"valid_until":(date.today()+timedelta(days=2)).isoformat()}).status_code,302)
+        with psycopg.connect() as c:offer_id=c.execute("SELECT id FROM supplier_offers WHERE supplier_id=%s",(supplier_id,)).fetchone()[0]
+        self.assertEqual(post(admin,"/staff/purchase/",{"supplier_id":supplier_id,"currency":"USD"}).status_code,302)
+        with psycopg.connect() as c:po=c.execute("SELECT id FROM purchase_orders WHERE supplier_id=%s",(supplier_id,)).fetchone()[0]
+        self.assertEqual(get(admin,f"/staff/purchase/{po}/").status_code,200)
+        self.assertEqual(post(admin,f"/staff/purchase/{po}/line/",{"offer_id":offer_id,"quantity":2}).status_code,409)
+        self.assertEqual(post(admin,f"/staff/purchase/{po}/line/",{"offer_id":offer_id,"quantity":5}).status_code,302)
+        self.assertEqual(post(admin,f"/staff/purchase/{po}/state/",{"state":"issued","reference":"CI external PO","confirm":"yes"}).status_code,302)
+        with psycopg.connect() as c:
+            pi=c.execute("SELECT id FROM purchase_items WHERE po_id=%s",(po,)).fetchone()[0]
+            before=c.execute("SELECT available_qty FROM variants WHERE id=%s",(variant,)).fetchone()[0]
+        receipt={"item_id":pi,"quantity":2,"lot":"CI lot","receipt_reference":key+"-receipt","confirm":"yes"}
+        self.assertEqual(post(admin,f"/staff/purchase/{po}/receive/",receipt).status_code,302)
+        self.assertEqual(post(admin,f"/staff/purchase/{po}/receive/",receipt).status_code,409)
+        self.assertEqual(post(admin,f"/staff/purchase/{po}/receive/",dict(receipt,quantity=4,receipt_reference=key+"-over")).status_code,409)
+        self.assertEqual(post(admin,f"/staff/purchase/{po}/receive/",dict(receipt,quantity=3,receipt_reference=key+"-final")).status_code,302)
+        with psycopg.connect() as c:
+            self.assertEqual(c.execute("SELECT available_qty FROM variants WHERE id=%s",(variant,)).fetchone()[0],before+5)
+            self.assertEqual(c.execute("SELECT status FROM purchase_orders WHERE id=%s",(po,)).fetchone()[0],"received")
+            self.assertEqual(c.execute("SELECT count(*) FROM inventory_movements WHERE variant_id=%s AND reason='purchase_receipt'",(variant,)).fetchone()[0],2)
+        # Private formula access, revisions and deterministic scaling.
+        self.assertEqual(get(buyer,"/account/formulas/").status_code,200)
+        self.assertEqual(post(buyer,"/account/formulas/",{"title":"CI formula","application":"Fixture","components":"Alpha | 25\nBeta | 75"}).status_code,302)
+        with psycopg.connect() as c:formula=c.execute("SELECT id FROM formulas WHERE customer_id=%s",(cid,)).fetchone()[0]
+        self.assertIn(b"50.000000",get(buyer,f"/account/formula/{formula}/?target=200").data)
+        self.assertEqual(get(guest,f"/account/formula/{formula}/").status_code,302)
+        outsider=app.test_client();get(outsider,"/account/")
+        self.assertEqual(post(outsider,"/account/",{"mode":"register","name":"CI outsider","email":"other-"+email,"password":password}).status_code,302)
+        self.assertEqual(get(outsider,f"/account/formula/{formula}/").status_code,404)
+        self.assertEqual(post(buyer,f"/account/formula/{formula}/",{"components":"Alpha | 30\nBeta | 70"}).status_code,302)
+        self.assertIn(b"Version 2",get(buyer,f"/account/formula/{formula}/").data)
+        # IFRA document comparison: fixture limits only, never production values.
+        with psycopg.connect() as c:
+            ifra_doc=c.execute("INSERT INTO documents(product_id,kind,revision,issuer,storage_key,sha256,content,verified_at) VALUES(%s,'IFRA','CI','CI fixture','ci.pdf',%s,%s,now()) RETURNING id",(product,'b'*64,b'%PDF-1.4 CI only')).fetchone()[0]
+        self.assertEqual(get(admin,"/staff/ifra/").status_code,200)
+        self.assertEqual(post(admin,"/staff/ifra/",{"document_id":ifra_doc,"category":"5A","amendment":"CI fixture","maximum":"2.5","confirm":"yes"}).status_code,302)
+        self.assertIn(b"Above the recorded",get(guest,"/tools/ifra-check/?product="+key+"&category=5A&proposed=3").data)
+        self.assertIn(b"not a safety or compliance approval",get(guest,"/tools/ifra-check/?product="+key+"&category=5A&proposed=1").data)
+        self.assertIn(b"No unambiguous",get(guest,"/tools/ifra-check/?product="+key+"&category=4&proposed=1").data)
+        # Exact tested combination retrieval; no approximation for a different diameter.
+        with psycopg.connect() as c:
+            vs=[]
+            for dept,suffix in [('wax','wax'),('wicks-and-tools','wick'),('containers','vessel')]:
+                collection=c.execute("SELECT co.id FROM collections co JOIN departments d ON d.id=co.department_id WHERE d.slug=%s ORDER BY co.id LIMIT 1",(dept,)).fetchone()[0]
+                p=c.execute("INSERT INTO products(slug,name,collection_id,state) VALUES(%s,%s,%s,'approved') RETURNING id",(key+'-'+suffix,'CI '+suffix,collection)).fetchone()[0]
+                vs.append(c.execute("INSERT INTO variants(product_id,sku,pack_label,active) VALUES(%s,%s,'CI pack',true) RETURNING id",(p,key+'-'+suffix)).fetchone()[0])
+            evidence=c.execute("INSERT INTO documents(product_id,kind,revision,issuer,storage_key,sha256,content,verified_at) SELECT product_id,'TEST','CI','CI fixture','ci.pdf',%s,%s,now() FROM variants WHERE id=%s RETURNING id",('c'*64,b'%PDF-1.4 CI only',vs[0])).fetchone()[0]
+        self.assertEqual(get(admin,"/staff/candle-combinations/").status_code,200)
+        self.assertEqual(post(admin,"/staff/candle-combinations/",{"wax_id":vs[0],"wick_id":vs[1],"vessel_id":vs[2],"fragrance_id":0,"diameter":"70","percentage":"0","document_id":evidence,"method":"CI method","observations":"CI combination fixture","confirm":"yes"}).status_code,302)
+        self.assertIn(b"CI combination fixture",get(guest,"/tools/wick-selector/?wax="+key+"-wax&diameter=70").data)
+        self.assertNotIn(b"CI combination fixture",get(guest,"/tools/wick-selector/?wax="+key+"-wax&diameter=71").data)
