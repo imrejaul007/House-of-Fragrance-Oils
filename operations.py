@@ -77,8 +77,9 @@ def admin():
         variants=c.execute('SELECT id,sku FROM variants ORDER BY id DESC LIMIT 300').fetchall()
         pending_reviews=c.execute('SELECT id,rating,body,published_at FROM reviews ORDER BY created_at DESC LIMIT 100').fetchall()
         markets=c.execute("SELECT country_code,country_name,approved_at FROM market_profiles ORDER BY country_name").fetchall()
+        articles=c.execute('SELECT id,slug,language_code,title,approved_at FROM articles ORDER BY updated_at DESC LIMIT 100').fetchall()
         metrics=c.execute("SELECT event,sum(count) AS total FROM metrics_daily WHERE day>=current_date-30 GROUP BY event").fetchall()
-    return view('Staff dashboard',admin=True,products=products,enquiries=enquiries,collections=collections,docs=docs,orders=orders,markets=markets,metrics=metrics,variants=variants,pending_reviews=pending_reviews)
+    return view('Staff dashboard',admin=True,products=products,enquiries=enquiries,collections=collections,docs=docs,orders=orders,markets=markets,metrics=metrics,variants=variants,pending_reviews=pending_reviews,articles=articles)
 @bp.post('/staff/product/')
 @staff_required
 def product_create():
@@ -115,7 +116,7 @@ def doc_verify(did):
     guard()
     if request.form.get('confirm')!='yes': abort(400)
     with db() as c:
-        if not c.execute("UPDATE documents SET verified_at=now() WHERE id=%s AND content IS NOT NULL RETURNING id",(did,)).fetchone(): abort(404)
+        if not c.execute("UPDATE documents SET verified_at=now(),reviewed_by=%s WHERE id=%s AND content IS NOT NULL RETURNING id",(session['staff'],did)).fetchone(): abort(404)
         audit(c,'verify','document',did)
     return redirect(url_for('ops.admin'))
 @bp.get('/staff/document/<int:did>/')

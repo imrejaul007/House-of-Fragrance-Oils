@@ -22,6 +22,7 @@ services:
       PGDATABASE: house_fragrance_oils
       PGUSER: house_fragrance
       PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-}
       AGGREGATE_METRICS: ${AGGREGATE_METRICS:-0}
       SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env}
     ports:

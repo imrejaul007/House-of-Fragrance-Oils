@@ -5,6 +5,7 @@ from psycopg.rows import dict_row
 from taxonomy import GROUPS, GUIDES, slug
 from operations import bp, csrf
 import commerce
+import publishing
 
 app=Flask(__name__)
 app.config.update(SECRET_KEY=os.environ["SECRET_KEY"], MAX_CONTENT_LENGTH=32768,
@@ -39,7 +40,7 @@ def unavailable(e):
 @app.get('/healthz')
 def health():
     with db() as c:
-        ready=c.execute("SELECT EXISTS(SELECT 1 FROM schema_migrations WHERE version=3) AS ready").fetchone()['ready']
+        ready=c.execute("SELECT EXISTS(SELECT 1 FROM schema_migrations WHERE version=4) AS ready").fetchone()['ready']
     return jsonify(ready=ready),200 if ready else 503
 
 @app.get('/robots.txt')
@@ -47,7 +48,7 @@ def robots():
     return "User-agent: *\nDisallow: /\n",200,{'Content-Type':'text/plain'}
 
 def page(title,**kw):
-    return render_template('page.html',title=title,groups=GROUPS,slug=slug,ops_csrf=csrf() if kw.get("product") else None,**kw)
+    return render_template('page.html',title=title,groups=GROUPS,slug=slug,ops_csrf=csrf() if kw.get("product") else None,canonical=(publishing.origin()+request.path if publishing.origin() and not request.args else None),**kw)
 
 @app.get('/')
 def home():
@@ -55,7 +56,6 @@ def home():
 
 @app.get('/shop/')
 @app.get('/finder/')
-@app.get('/quick-order/')
 def shop():
     q=request.args.get('q','').strip()[:120]
     family=request.args.get('family','').strip()[:100]
@@ -92,7 +92,8 @@ def detail(product):
         docs=c.execute("SELECT id,kind,issuer,revision,issued_on FROM documents WHERE product_id=%s AND verified_at IS NOT NULL AND (expires_on IS NULL OR expires_on>=current_date)",(p['id'],)).fetchall()
         tests=c.execute("SELECT t.application,t.method,t.result,t.evidence_document_id FROM application_tests t JOIN documents d ON d.id=t.evidence_document_id WHERE t.product_id=%s AND t.approved_at IS NOT NULL AND d.verified_at IS NOT NULL AND (d.expires_on IS NULL OR d.expires_on>=current_date)",(p['id'],)).fetchall()
         reviews=c.execute("SELECT r.rating,r.body FROM reviews r JOIN order_items i ON i.id=r.order_item_id JOIN variants v ON v.id=i.variant_id WHERE v.product_id=%s AND r.published_at IS NOT NULL ORDER BY r.published_at DESC LIMIT 50",(p['id'],)).fetchall()
-    return page(p['name'],product=p,variants=variants,docs=docs,tests=tests,reviews=reviews)
+        batches=c.execute("SELECT b.batch_code,b.coa_document_id FROM batches b JOIN documents d ON d.id=b.coa_document_id WHERE b.product_id=%s AND d.verified_at IS NOT NULL AND (d.expires_on IS NULL OR d.expires_on>=current_date)",(p['id'],)).fetchall()
+    return page(p['name'],product=p,variants=variants,docs=docs,tests=tests,reviews=reviews,batches=batches)
 
 @app.get('/learn/')
 @app.get('/learn/<guide>/')
@@ -139,3 +140,11 @@ def catalog():
     with db() as c:
         rows=c.execute("SELECT slug,name,description,fragrance_family,origin_country FROM products WHERE state='approved' ORDER BY id LIMIT 100").fetchall()
     return jsonify(products=rows)
+
+@app.get('/quick-order/')
+def quick_order():
+    q=request.args.get('q','').strip()[:120]
+    with db() as c:
+        rows=c.execute("""SELECT v.id,v.sku,v.pack_label,p.name FROM variants v JOIN products p ON p.id=v.product_id WHERE v.active AND p.state='approved'
+        AND (v.sku ILIKE %s OR p.name ILIKE %s) ORDER BY v.sku LIMIT 100""",('%'+q+'%','%'+q+'%')).fetchall()
+    return render_template('operations.html',title='Quick order',csrf=csrf(),quick_order=True,rows=rows,q=q)
