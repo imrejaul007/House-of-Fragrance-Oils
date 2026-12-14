@@ -1,4 +1,3 @@
-BEGIN;
 CREATE TABLE IF NOT EXISTS schema_migrations(version integer PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now());
 CREATE TABLE IF NOT EXISTS departments(id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, slug text UNIQUE NOT NULL, name text NOT NULL);
 CREATE TABLE IF NOT EXISTS collections(id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id bigint NOT NULL REFERENCES departments(id), slug text NOT NULL, name text NOT NULL, UNIQUE(department_id,slug));
@@ -17,4 +16,3 @@ CREATE TABLE IF NOT EXISTS loyalty_ledger(id bigint GENERATED ALWAYS AS IDENTITY
 CREATE INDEX IF NOT EXISTS products_collection_state_idx ON products(collection_id,state);
 CREATE INDEX IF NOT EXISTS enquiries_status_idx ON enquiries(status,created_at);
 INSERT INTO schema_migrations(version) VALUES(1) ON CONFLICT DO NOTHING;
-COMMIT;

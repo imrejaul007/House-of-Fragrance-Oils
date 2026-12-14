@@ -34,7 +34,8 @@ class StoreTest(unittest.TestCase):
         try:
             self.assertEqual(self.client.get("/products/ci-draft/").status_code,404)
             self.assertNotIn("ci-draft",[p["slug"] for p in self.client.get("/api/catalog").json["products"]])
-            self.assertNotIn(b"CI draft",self.client.get("/shop/?q=CI+draft").data)
+            self.assertNotIn(b"/products/ci-draft/",self.client.get("/shop/?q=CI+draft").data)
+            self.assertIn(b"No approved products",self.client.get("/shop/?q=CI+draft").data)
         finally:
             with psycopg.connect() as c:
                 c.execute("delete from products where slug='ci-draft'")
