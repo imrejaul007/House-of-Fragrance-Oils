@@ -73,7 +73,8 @@ class LocalizedContent(unittest.TestCase):
             with self.subTest(locale=locale):
                 r=client.get('/l/'+locale+'/buying-guide/')
                 self.assertEqual(r.status_code,200)
-                self.assertIn(g['title'].encode(),r.data)
+                from html import unescape
+                self.assertIn(g['title'],unescape(r.get_data(as_text=True)))
                 self.assertIn(('lang="'+locale+'"').encode(),r.data)
                 self.assertEqual(r.headers['X-Robots-Tag'],'noindex, nofollow')
         self.assertIn(b'dir="rtl"',client.get('/l/ar/buying-guide/').data)
