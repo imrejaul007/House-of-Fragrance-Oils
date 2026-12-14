@@ -1,0 +1,873 @@
+{
+  "fragrance-oil-fundamentals": {
+    "title": "Fragrance oil fundamentals",
+    "cluster": "Foundations",
+    "intro": "A fragrance oil is an aromatic mixture designed to contribute scent to another material. The name does not establish composition, purity, performance or a permitted use rate.",
+    "sections": [
+      [
+        "Start with the finished product",
+        "Specify the intended product and how people use it. A room diffuser and a roll-on perfume have different exposure conditions. Obtain the exact product code, grade and documentation rather than treating a scent name as a technical specification."
+      ],
+      [
+        "Compare candidates systematically",
+        "Use coded blotters for an initial odor comparison, then assess each candidate in the actual substrate at a documented test concentration. Record opening, drydown, color, clarity and storage changes as appropriate. A neat sample is a screening tool, not a finished performance test."
+      ],
+      [
+        "Purchasing decision",
+        "Ask whether the supplier can maintain the same grade and provide lot traceability. A smaller trial followed by a controlled repeat order is more informative than selecting by marketing terms alone."
+      ]
+    ],
+    "sources": [
+      [
+        "IFRA — Standards and conformity",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards"
+      ],
+      [
+        "OSHA — SDS requirements, Appendix D",
+        "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1200AppD"
+      ]
+    ],
+    "related": "/collections/fragrance-oils/all-fragrance-oils/"
+  },
+  "choosing-fragrance-for-candles": {
+    "title": "Choosing fragrance for candles",
+    "cluster": "Candles",
+    "intro": "Choose a fragrance for the actual wax, vessel and wick system rather than judging cold bottle strength.",
+    "sections": [
+      [
+        "Screen the material",
+        "Obtain the fragrance identity and applicable documentation. Record wax grade, vessel dimensions, wick family, fragrance concentration basis and processing conditions. Keep a fragrance-free control for comparison where useful."
+      ],
+      [
+        "Evaluate the finished system",
+        "Compare otherwise identical test candles. Record scent before use, scent during appropriate controlled burn evaluation and observable changes. A qualified testing procedure should assess flame behavior, vessel condition and end-of-life performance as well as fragrance."
+      ],
+      [
+        "Change control",
+        "If the supplier changes fragrance composition, wax grade, vessel or wick, repeat relevant qualification. Never treat a supplier's application note as proof that your own complete candle is compliant."
+      ]
+    ],
+    "sources": [
+      [
+        "National Candle Association — Safety standards overview",
+        "https://candles.org/understanding-safety-standards/"
+      ],
+      [
+        "IFRA — Standards and conformity",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards"
+      ]
+    ],
+    "related": "/tools/base-load/"
+  },
+  "fragrance-families-and-notes": {
+    "title": "Fragrance families and notes",
+    "cluster": "Foundations",
+    "intro": "Families and notes help people communicate odor character, but they are not chemical ingredient lists.",
+    "sections": [
+      [
+        "Build a sensory vocabulary",
+        "Compare floral, woody, amber, citrus, aromatic and gourmand directions. Describe texture, sweetness, freshness and intensity separately. Two fragrances described as woody may differ considerably in their perceived warmth and dryness."
+      ],
+      [
+        "Compare over time",
+        "Use consistent blotters, sample amount and observation intervals. Note the immediate impression and later odor independently. Keep samples coded where possible to reduce expectation bias. The same material can appear different after incorporation into wax or another substrate."
+      ],
+      [
+        "Translate preferences into a brief",
+        "State the three dominant impressions you want, the notes to avoid, target application and an acceptable reference profile. Do not infer natural ingredient presence from a descriptor."
+      ]
+    ],
+    "sources": [],
+    "related": "/collections/fragrance-oils/"
+  },
+  "blending-fragrance-oils": {
+    "title": "Blending fragrance oils",
+    "cluster": "Foundations",
+    "intro": "Blending concentrates can create a new sensory profile, but it also creates a new composition that needs its own assessment.",
+    "sections": [
+      [
+        "Record the formula by mass",
+        "Assign each component a product code and lot. Convert the intended ratios into masses and verify they total the planned batch. Keep a small reference sample and compare the blend against its components."
+      ],
+      [
+        "Do not add usage limits",
+        "Component certificates cannot be treated as independent allowances that can simply be added. Shared restricted constituents may contribute from more than one source. Obtain appropriate composition information and qualified assessment of the complete mixture and its final use."
+      ],
+      [
+        "Repeatability",
+        "Keep a versioned formula and record any changed supplier grade. Compare stability and sensory character in the actual base before scaling. Use the blending calculator for arithmetic only."
+      ]
+    ],
+    "sources": [
+      [
+        "IFRA — Using the standards",
+        "https://ifrafragrance.org/using-the-standards"
+      ]
+    ],
+    "related": "/tools/blend/"
+  },
+  "choosing-candle-wax": {
+    "title": "Choosing candle wax",
+    "cluster": "Candles",
+    "intro": "Choose wax based on the intended candle format, supplier specifications and repeatable test results.",
+    "sections": [
+      [
+        "Select the format",
+        "A freestanding pillar requires a different structural result from a candle supported by a vessel. For wax melts, evaluate release from the mold and behavior in the intended warmer rather than wick compatibility."
+      ],
+      [
+        "Compare grades, not only names",
+        "A plant-based wax may be a blend with additives; a paraffin grade can have distinct melt and hardness properties. Request the manufacturer's processing guidance, storage conditions and expected appearance. Keep the actual grade and lot in the batch record."
+      ],
+      [
+        "Assess the system",
+        "Compare waxes with controlled fragrance and color conditions. When changing wax, requalify the wick and vessel rather than assuming a previously successful configuration still works."
+      ]
+    ],
+    "sources": [
+      [
+        "National Candle Association — Safety standards overview",
+        "https://candles.org/understanding-safety-standards/"
+      ]
+    ],
+    "related": "/collections/wax/"
+  },
+  "wick-selection-and-burn-testing": {
+    "title": "Wick selection and burn testing",
+    "cluster": "Candles",
+    "intro": "Wick choice is a whole-system qualification problem. Diameter alone is insufficient.",
+    "sections": [
+      [
+        "Create a candidate matrix",
+        "Document the vessel's internal dimensions, fill, wax grade, fragrance and dye. Use the wick manufacturer's recommendations to identify candidates. Record wick family and size so a visually similar replacement cannot silently enter production."
+      ],
+      [
+        "Use qualified procedures",
+        "Perform supervised evaluation in a suitable test environment, following the applicable standards and laboratory procedure. Document observations and stop conditions. The National Candle Association describes relevant ASTM fire safety and vessel standards; obtain the actual standards when designing a formal qualification."
+      ],
+      [
+        "Release criteria",
+        "Keep test records for each approved configuration and version. Do not use scent strength as the sole pass criterion; a stronger fragrance release does not justify an unsafe burn."
+      ]
+    ],
+    "sources": [
+      [
+        "National Candle Association — Safety standards overview",
+        "https://candles.org/understanding-safety-standards/"
+      ]
+    ],
+    "related": "/collections/wicks-and-tools/"
+  },
+  "reed-diffuser-formulation": {
+    "title": "Reed diffuser formulation",
+    "cluster": "Home fragrance",
+    "intro": "A reed diffuser is a coupled liquid, porous reed and container system. Assess compatibility before judging scent lifetime.",
+    "sections": [
+      [
+        "Plan a comparison",
+        "Choose a base documented for diffuser use, select candidate fragrance and reed combinations, and record bottle neck dimensions. Follow supplier instructions rather than assuming a universal concentrate percentage."
+      ],
+      [
+        "Measure the whole system",
+        "Compare appearance, phase stability, reed wetting, mass change and odor observations over consistent intervals and environmental conditions. Include a base control if relevant. Record reed configuration and whether any changes were made during the trial."
+      ],
+      [
+        "Packaging and sale",
+        "Test the closure in the intended storage and transport configuration. Review hazard classification, exposure and labeling for the finished product. Do not advertise a fixed number of weeks without relevant evidence."
+      ]
+    ],
+    "sources": [
+      [
+        "IFRA — Standards and conformity",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards"
+      ],
+      [
+        "OSHA — Hazard communication",
+        "https://www.osha.gov/hazcom/"
+      ]
+    ],
+    "related": "/collections/home-fragrance/diffuser-bases/"
+  },
+  "room-and-linen-spray-formulation": {
+    "title": "Room and linen spray formulation",
+    "cluster": "Home fragrance",
+    "intro": "Room and linen sprays need a base appropriate to the intended exposure, a compatible fragrance and a suitable dispensing package.",
+    "sections": [
+      [
+        "Define the exposure",
+        "Distinguish air freshener from a spray designed for fabric. Identify the intended surfaces, user instructions and whether residues are expected. Avoid extending a test from one material to all textiles."
+      ],
+      [
+        "Design stability evaluation",
+        "Evaluate clarity, separation, odor change, packaging compatibility, spray behavior and staining on representative materials. Water-containing products may require a validated preservation system and microbiological evaluation; a clear mixture is not evidence of microbial safety."
+      ],
+      [
+        "Release the final formula",
+        "Use the actual supplier documents, an appropriate finished-product assessment and current destination labeling requirements. Any numerical load should be grounded in the specific formulation, not a generic online recipe."
+      ]
+    ],
+    "sources": [
+      [
+        "IFRA — Standards and conformity",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards"
+      ],
+      [
+        "OSHA — SDS requirements, Appendix D",
+        "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1200AppD"
+      ]
+    ],
+    "related": "/collections/fragrance-oils/room-and-linen-spray-oils/"
+  },
+  "soap-fragrance-compatibility": {
+    "title": "Soap fragrance compatibility",
+    "cluster": "Body and bath",
+    "intro": "Soap fragrance performance depends on the actual base, process and intended rinse-off use.",
+    "sections": [
+      [
+        "Use a controlled trial",
+        "Select a documented fragrance for the intended product and compare it with an unscented base control. Record base grade, fragrance lot, processing conditions, appearance and time-dependent changes. For cold-process soap, assess acceleration and separation as applicable."
+      ],
+      [
+        "Separate processing from sensory performance",
+        "A pleasant initial scent may change during aging. Discoloration can be acceptable in one design and unacceptable in another. Record predefined acceptance criteria rather than deciding after seeing the results."
+      ],
+      [
+        "Evaluate finished product",
+        "Review the actual product classification and application-specific safety information. Claims made for a cosmetic, ordinary soap or therapeutic product may trigger different obligations. Do not rely on the term soap alone."
+      ]
+    ],
+    "sources": [
+      [
+        "IFRA — Standards and conformity",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards"
+      ],
+      [
+        "FDA — Cosmetics labeling guide",
+        "https://www.fda.gov/cosmetics/cosmetics-labeling-regulations/cosmetics-labeling-guide"
+      ]
+    ],
+    "related": "/collections/fragrance-oils/soap-and-body-oils/"
+  },
+  "fine-fragrance-formulation": {
+    "title": "Fine fragrance formulation",
+    "cluster": "Perfumery",
+    "intro": "Personal fragrance development requires a suitable concentrate, documented carrier, mass-based formula and finished-product assessment.",
+    "sections": [
+      [
+        "Choose a delivery format",
+        "Define spray perfume, roll-on or another assessed format. Alcohol and oil carriers behave differently in scent evaporation, clarity and packaging. Do not assume a concentrated fragrance oil is ready for direct skin use."
+      ],
+      [
+        "Qualify the actual formula",
+        "Record each ingredient and lot, use mass-based calculations, and establish stability and packaging compatibility. Review the relevant IFRA intended use and other applicable requirements. The upper limit in a conformity document is not a recommended target formula."
+      ],
+      [
+        "Prepare the commercial file",
+        "Keep formula revisions, labeling review, safety assessment and batch records. Evaluate any longevity claim through a defined method on the finished product rather than promising a universal wear time."
+      ]
+    ],
+    "sources": [
+      [
+        "IFRA — Standards and conformity",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards"
+      ],
+      [
+        "FDA — Cosmetics labeling guide",
+        "https://www.fda.gov/cosmetics/cosmetics-labeling-regulations/cosmetics-labeling-guide"
+      ]
+    ],
+    "related": "/collections/fragrance-oils/fine-fragrance-oils/"
+  },
+  "sds-ifra-and-allergen-documents": {
+    "title": "SDS, IFRA and allergen documents",
+    "cluster": "Safety and evidence",
+    "intro": "These documents answer different questions. They should be linked to the exact product and revision, not treated as interchangeable certificates.",
+    "sections": [
+      [
+        "Read the SDS",
+        "Start by matching the identifier and supplier. Review hazard, handling, exposure, physical property and transport information relevant to the intended work. For US workplace requirements, consult OSHA's current hazard communication rules."
+      ],
+      [
+        "Review conformity and allergens separately",
+        "A fragrance conformity certificate addresses specified intended uses under IFRA Standards. It is not a safety assessment or a certificate issued by IFRA itself. Allergen data supports the finished formulation and applicable labeling assessment."
+      ],
+      [
+        "Control document versions",
+        "Keep originals, dates, issuer, revision, exact product code and verification status. If a formulation changes, check which records need replacement before using the new lot."
+      ]
+    ],
+    "sources": [
+      [
+        "OSHA — SDS requirements, Appendix D",
+        "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1200AppD"
+      ],
+      [
+        "IFRA — Standards and conformity",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards"
+      ]
+    ],
+    "related": "/quality/"
+  },
+  "wholesale-fragrance-sourcing": {
+    "title": "Wholesale fragrance sourcing",
+    "cluster": "Business",
+    "intro": "A wholesale request should identify the exact material, application, quantity, destination and evidence requirements before price is compared.",
+    "sections": [
+      [
+        "Create the specification",
+        "Define the sensory target, finished application, trial quantity, expected recurring demand and required technical documents. State whether prices should be quoted by net mass or volume. Ask for a suitable product code rather than only a fragrance name."
+      ],
+      [
+        "Compare total cost",
+        "Request the same pack size, currency and quote validity for each supplier. Compare freight, duties, handling, quality rejection and lead-time risk. Lower unit price does not necessarily mean lower delivered cost."
+      ],
+      [
+        "Approve before bulk purchase",
+        "Trial the intended formulation and check consistency on a representative lot. Agree change notification, lot identification and written commercial terms. Request a fresh quotation when the material or destination changes."
+      ]
+    ],
+    "sources": [],
+    "related": "/wholesale/"
+  },
+  "product-costing-and-margins": {
+    "title": "Product costing and margins",
+    "cluster": "Business",
+    "intro": "A manufacturing margin should include all relevant product costs and use the correct denominator.",
+    "sections": [
+      [
+        "Calculate usable unit cost",
+        "Add materials, packaging, labels, labor, freight allocation, testing and expected process losses. Divide the total by the number of saleable units rather than the number originally planned. Document currency and the treatment of tax."
+      ],
+      [
+        "Distinguish markup from margin",
+        "If a unit costs 10 and sells for 15, the markup is 50% of cost while the gross margin is 33.3% of selling price. For a 40% target margin on cost 10, the arithmetic selling price is 10 divided by 0.60, or 16.67 before additional costs and taxes."
+      ],
+      [
+        "Stress test the quote",
+        "Recalculate at lower production yield, different freight costs and realistic order volumes. A positive gross margin does not prove profitability after overhead, returns or sales expenses."
+      ]
+    ],
+    "sources": [],
+    "related": "/tools/cost/"
+  },
+  "launching-a-maker-business": {
+    "title": "Launching a maker business",
+    "cluster": "Business",
+    "intro": "Build a repeatable product and record system before expanding the number of fragrance variants.",
+    "sections": [
+      [
+        "Start with a narrow product family",
+        "Choose one defined application, a manageable set of scents and a clear customer need. Establish product acceptance criteria, supplier records and a documented production process before increasing volume."
+      ],
+      [
+        "Prepare operations",
+        "Track lot identity, inventory, batch records, packaging, yield and complaints. Establish a process for dealing with formulation changes and product issues. Use a cost model and written purchase terms."
+      ],
+      [
+        "Make responsible claims",
+        "Publish only verified origin, performance, safety and availability statements. Establish genuine customer feedback channels and assess product-specific obligations in the market where it will be sold."
+      ]
+    ],
+    "sources": [],
+    "related": "/learn/product-costing-and-margins/"
+  },
+  "packaging-and-labeling-checklist": {
+    "title": "Packaging and labeling checklist",
+    "cluster": "Safety and evidence",
+    "intro": "Packaging needs to protect the material and communicate accurate information about the finished product.",
+    "sections": [
+      [
+        "Validate the package",
+        "Check physical fit, material compatibility, closure function, leakage, handling and storage conditions. Compare the actual production packaging, not a similar sample. Establish tolerances for dimensions and fill mass."
+      ],
+      [
+        "Identify labeling obligations",
+        "Requirements differ for workplace chemicals, cosmetics, candles and other consumer goods. Confirm the product's classification and destination before drafting the label. US cosmetics guidance and candle safety standards are useful starting points, not interchangeable rules."
+      ],
+      [
+        "Approve the artwork",
+        "Check the product identity, actual net contents, required warnings, responsible business information and lot identification as applicable. Keep the approved artwork version linked to the batch and verify readability after filling."
+      ]
+    ],
+    "sources": [
+      [
+        "FDA — Cosmetics labeling guide",
+        "https://www.fda.gov/cosmetics/cosmetics-labeling-regulations/cosmetics-labeling-guide"
+      ],
+      [
+        "National Candle Association — Safety standards overview",
+        "https://candles.org/understanding-safety-standards/"
+      ],
+      [
+        "OSHA — Hazard communication",
+        "https://www.osha.gov/hazcom/"
+      ]
+    ],
+    "related": "/collections/containers/packaging-and-labels/"
+  },
+  "international-fragrance-shipping": {
+    "title": "International fragrance shipping",
+    "cluster": "Business",
+    "intro": "International fragrance freight depends on the exact material, shipment configuration, carrier acceptance and destination.",
+    "sections": [
+      [
+        "Collect shipment data",
+        "Ask for the current SDS, actual net quantity, package dimensions, gross weight, composition-related classification and destination postal code. Confirm who will act as importer and who is responsible for duties and taxes."
+      ],
+      [
+        "Obtain an actual quote",
+        "Transport classification must be evaluated by competent personnel and accepted by the chosen carrier. Do not substitute an oil's scent name or flashpoint alone for a complete dangerous-goods assessment. Carrier services and eligibility vary."
+      ],
+      [
+        "Confirm the paperwork",
+        "Check the commercial invoice description, packing details, origin evidence and any required permits with the broker and carrier. Do not dispatch against a generic promised delivery time or rate."
+      ]
+    ],
+    "sources": [
+      [
+        "OSHA — SDS requirements, Appendix D",
+        "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1200AppD"
+      ]
+    ],
+    "related": "/shipping/"
+  },
+  "fragrance-oil-versus-essential-oil": {
+    "title": "Fragrance oil versus essential oil",
+    "cluster": "Foundations",
+    "intro": "Essential oils are aromatic materials obtained from botanical sources by defined processes; fragrance oils are compositions that can combine varied aromatic materials.",
+    "sections": [
+      [
+        "Compare the purchasing purpose",
+        "A single natural material may contribute one character to a formulation; a composed fragrance can target a more complex sensory profile. Neither name establishes an application, safe concentration or performance grade."
+      ],
+      [
+        "Assess authenticity",
+        "Request the exact botanical or commercial identity, origin evidence, lot information and relevant specification. Natural identity should not be inferred from label artwork or an odor resemblance."
+      ],
+      [
+        "Choose on evidence",
+        "Compare stability, restrictions, repeatability and suitability in the actual finished product. Natural does not automatically mean safer or more stable."
+      ]
+    ],
+    "sources": [
+      [
+        "IFRA — Using the standards",
+        "https://ifrafragrance.org/using-the-standards"
+      ]
+    ],
+    "related": "/collections/fragrance-oils/all-fragrance-oils/"
+  },
+  "cold-throw-and-hot-throw": {
+    "title": "Cold throw and hot throw",
+    "cluster": "Candles",
+    "intro": "Cold throw describes scent perceived from an unlit candle; hot throw describes scent perceived during use. They are different observations.",
+    "sections": [
+      [
+        "Design a fair comparison",
+        "Use the same wax, fragrance mass basis, vessel, wick family and conditioning process when screening fragrances. Compare samples in a consistent environment and record the evaluator's observations."
+      ],
+      [
+        "Avoid a misleading score",
+        "Room size, ventilation, competing odors and adaptation can change perceived scent. A rating without a test setup is difficult to reproduce. Record the method and repeat observations when feasible."
+      ],
+      [
+        "Safety remains separate",
+        "Use qualified burn evaluation for the complete candle. Do not increase fragrance or wick size simply to chase a higher sensory score."
+      ]
+    ],
+    "sources": [
+      [
+        "National Candle Association — Safety standards overview",
+        "https://candles.org/understanding-safety-standards/"
+      ]
+    ],
+    "related": "/learn/choosing-fragrance-for-candles/"
+  },
+  "fragrance-load-by-wax-mass-versus-finished-mass": {
+    "title": "Fragrance load by wax mass versus finished mass",
+    "cluster": "Candles",
+    "intro": "A percentage of base mass and a percentage of finished mass are not mathematically identical.",
+    "sections": [
+      [
+        "Work an example",
+        "Adding 80 g fragrance to 1,000 g wax gives 8% relative to wax. The finished mass is 1,080 g, so the fragrance is about 7.41% of the finished mixture."
+      ],
+      [
+        "Reverse the calculation",
+        "For an arithmetic target of 8% of a 1,000 g finished batch, use 80 g fragrance and 920 g other material. These numbers illustrate the denominator difference only; they are not an application recommendation."
+      ],
+      [
+        "Record the convention",
+        "Record which mass basis your supplier's instructions use, and check the actual application constraints before setting any recipe. Use the correct calculator so the basis is unambiguous."
+      ]
+    ],
+    "sources": [
+      [
+        "IFRA — Using the standards",
+        "https://ifrafragrance.org/using-the-standards"
+      ]
+    ],
+    "related": "/tools/base-load/"
+  },
+  "candle-defects-troubleshooting": {
+    "title": "Candle defects troubleshooting",
+    "cluster": "Candles",
+    "intro": "Visual defects are symptoms, not diagnoses. Compare wax grade, processing history, vessel and storage before changing a formula.",
+    "sections": [
+      [
+        "Separate defects",
+        "Record uneven surfaces, adhesion patterns, discoloration, cracks or visible separation as distinct observations. Use photos under consistent lighting and compare against a reference batch."
+      ],
+      [
+        "Change one variable",
+        "If supplier guidance allows a processing adjustment, compare otherwise identical trials. Document the change and keep the original reference. Avoid simultaneously changing wax, fragrance and equipment."
+      ],
+      [
+        "Requalify safety",
+        "A cosmetic improvement does not establish acceptable fire performance. Repeat relevant tests for changed materials and configurations before selling."
+      ]
+    ],
+    "sources": [
+      [
+        "National Candle Association — Safety standards overview",
+        "https://candles.org/understanding-safety-standards/"
+      ]
+    ],
+    "related": "/learn/choosing-candle-wax/"
+  },
+  "diffuser-lifetime-measurement": {
+    "title": "Diffuser lifetime measurement",
+    "cluster": "Home fragrance",
+    "intro": "A useful diffuser lifetime claim requires a stated observation method and representative conditions.",
+    "sections": [
+      [
+        "Record the baseline",
+        "Weigh the assembled system and record bottle, liquid mass, reeds, environmental conditions and date. Keep the reed arrangement consistent unless the test explicitly examines a change."
+      ],
+      [
+        "Measure change",
+        "At planned intervals record mass, appearance and sensory observations. Mass loss indicates total loss of material, not a direct measurement of fragrance strength. Establish the endpoint before evaluation."
+      ],
+      [
+        "Report limitations",
+        "A controlled trial may not predict performance in every home. State the conditions, sample count and uncertainty rather than generalizing from a single result."
+      ]
+    ],
+    "sources": [],
+    "related": "/learn/reed-diffuser-formulation/"
+  },
+  "fabric-spray-stain-and-residue-evaluation": {
+    "title": "Fabric spray stain and residue evaluation",
+    "cluster": "Home fragrance",
+    "intro": "A linen-spray compatibility claim should identify the textiles and conditions tested.",
+    "sections": [
+      [
+        "Choose representative fabrics",
+        "Select light and dark fabrics and relevant fiber blends, with a clean untreated control. Record fabric identity and any finish that could affect results."
+      ],
+      [
+        "Evaluate the complete product",
+        "Apply under a documented procedure consistent with the intended directions. Observe appearance after drying and appropriate aging or cleaning, comparing untreated and treated specimens."
+      ],
+      [
+        "Limit the claim",
+        "A successful test on cotton does not establish compatibility with silk or every synthetic fiber. Review exposure and product safety independently; avoid universal no-stain claims."
+      ]
+    ],
+    "sources": [],
+    "related": "/learn/room-and-linen-spray-formulation/"
+  },
+  "laundry-fragrance-retention": {
+    "title": "Laundry fragrance retention",
+    "cluster": "Home care",
+    "intro": "Laundry scent retention should be evaluated in the actual detergent and wash routine rather than with neat oil.",
+    "sections": [
+      [
+        "Prepare controls",
+        "Use a representative detergent base, fragrance identity, packaging and storage history. Include an unscented control and record the chosen textile and wash conditions."
+      ],
+      [
+        "Track observations",
+        "Record odor after washing, after drying and after a defined storage interval. Compare detergent stability, appearance and scent change. Use repeated coded evaluations where possible."
+      ],
+      [
+        "Do not overstate retention",
+        "Wash conditions, dose, textiles, drying and storage all affect the result. Do not claim encapsulation, long-lasting scent or universal performance without supporting data."
+      ]
+    ],
+    "sources": [],
+    "related": "/collections/fragrance-oils/laundry-and-home-care-oils/"
+  },
+  "perfume-concentration-and-dilution-mathematics": {
+    "title": "Perfume concentration and dilution mathematics",
+    "cluster": "Perfumery",
+    "intro": "Dilution mathematics describes mass balance, not safe exposure or compatibility.",
+    "sections": [
+      [
+        "Calculate from the initial amount",
+        "For 100 g of a hypothetical mixture at 20% aromatic material, the mixture contains 20 g of that material. A target of 10% would give a final mass of 200 g, so 100 g of fragrance-free diluent would be added in this simplified calculation."
+      ],
+      [
+        "Check assumptions",
+        "The arithmetic assumes mass conservation and a diluent containing none of the component being measured. It does not establish miscibility, preservation, flammability or an appropriate use rate."
+      ],
+      [
+        "Qualify the formula",
+        "Confirm the carrier, actual composition and final intended use. Record every ingredient and assess the finished product before application to skin or commercial release."
+      ]
+    ],
+    "sources": [
+      [
+        "IFRA — Using the standards",
+        "https://ifrafragrance.org/using-the-standards"
+      ]
+    ],
+    "related": "/tools/dilution/"
+  },
+  "reading-a-fragrance-certificate-of-analysis": {
+    "title": "Reading a fragrance certificate of analysis",
+    "cluster": "Safety and evidence",
+    "intro": "A COA should identify a specific material and lot with relevant results or conformity statements.",
+    "sections": [
+      [
+        "Match the lot",
+        "Compare product identifier, batch number, issuer and date with the actual container and receiving record. A certificate for a different grade or lot does not establish the identity of the delivered material."
+      ],
+      [
+        "Read the fields",
+        "Check whether values include units, test methods and specification ranges where relevant. Distinguish a measured result from a nominal target or a broad pass statement. Ask the supplier to explain missing or conflicting values."
+      ],
+      [
+        "Archive the original",
+        "Link the original document and receiving inspection to the batch. If a product is resampled or reformulated, preserve the old record and add a new version rather than overwriting it."
+      ]
+    ],
+    "sources": [],
+    "related": "/quality/"
+  },
+  "flashpoint-density-and-viscosity": {
+    "title": "Flashpoint, density and viscosity",
+    "cluster": "Safety and evidence",
+    "intro": "These are different physical properties and must be interpreted with their methods, units and conditions.",
+    "sections": [
+      [
+        "Understand the measures",
+        "Flashpoint relates to the test conditions at which vapors can ignite. Density relates mass to volume; viscosity describes resistance to flow. They are not interchangeable indicators of scent performance or safe use."
+      ],
+      [
+        "Read the source",
+        "Find relevant entries in the actual SDS or technical specification and note temperature, method and units. A missing value is unknown; do not estimate it from a fragrance name or another supplier's grade."
+      ],
+      [
+        "Use the properties appropriately",
+        "Density can support volume-to-mass conversion, viscosity can inform dispensing and flashpoint may be relevant to hazard assessment. Transport classification and final product safety require additional information."
+      ]
+    ],
+    "sources": [
+      [
+        "OSHA — SDS requirements, Appendix D",
+        "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1200AppD"
+      ]
+    ],
+    "related": "/quality/"
+  },
+  "fragrance-allergens-and-labeling": {
+    "title": "Fragrance allergens and labeling",
+    "cluster": "Safety and evidence",
+    "intro": "Allergen evaluation starts with actual composition information and the complete finished formulation.",
+    "sections": [
+      [
+        "Collect inputs",
+        "Obtain the supplier's current allergen declaration and identify every ingredient that contributes relevant constituents. Record formula mass fractions and whether data represent exact values or ranges."
+      ],
+      [
+        "Evaluate applicable rules",
+        "The requirements depend on market and product type. A generic fragrance name cannot establish the final declaration. Consult the applicable local requirements and qualified regulatory advice rather than transferring a threshold from one jurisdiction to another."
+      ],
+      [
+        "Maintain change control",
+        "When the supplier revises composition or a rule changes, reassess the finished product and artwork. Do not claim allergen-free without evidence defining the scope and method."
+      ]
+    ],
+    "sources": [
+      [
+        "FDA — Cosmetics labeling guide",
+        "https://www.fda.gov/cosmetics/cosmetics-labeling-regulations/cosmetics-labeling-guide"
+      ],
+      [
+        "UK OPSS — Making cosmetics available in Great Britain",
+        "https://www.gov.uk/guidance/making-cosmetic-products-available-to-consumers-in-great-britain"
+      ],
+      [
+        "Health Canada — Cosmetic notification",
+        "https://www.canada.ca/en/health-canada/services/consumer-product-safety/cosmetics/notification-cosmetics.html"
+      ]
+    ],
+    "related": "/learn/sds-ifra-and-allergen-documents/"
+  },
+  "how-to-verify-an-ifra-certificate": {
+    "title": "How to verify an IFRA certificate",
+    "cluster": "Safety and evidence",
+    "intro": "A conformity certificate is only useful when it matches the purchased mixture and intended application.",
+    "sections": [
+      [
+        "Check identifiers",
+        "Confirm product name or code, issuing company, revision and stated standard amendment. The document should be for the exact mixture, not a visually similar or similarly named item."
+      ],
+      [
+        "Identify the intended use",
+        "Determine the finished-product category using current IFRA guidance. Review the stated limit for that intended use, including any multiple-use considerations. Do not interpret the limit as a mandatory recipe concentration."
+      ],
+      [
+        "Escalate uncertainty",
+        "If categories or composition are unclear, contact the supplier or a qualified assessor. The certificate is not an IFRA-issued approval or a substitute for the complete product assessment."
+      ]
+    ],
+    "sources": [
+      [
+        "IFRA — Standards and conformity",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards"
+      ],
+      [
+        "IFRA — Using the standards",
+        "https://ifrafragrance.org/using-the-standards"
+      ]
+    ],
+    "related": "/quality/"
+  },
+  "fragrance-storage-and-sample-traceability": {
+    "title": "Fragrance storage and sample traceability",
+    "cluster": "Safety and evidence",
+    "intro": "A good sample library preserves material identity and records storage conditions throughout evaluation.",
+    "sections": [
+      [
+        "Label every sample",
+        "Record product code, lot, date received, quantity and supplier. Maintain the original hazard information and avoid transferring into incompatible or unlabeled containers."
+      ],
+      [
+        "Follow actual storage guidance",
+        "Use the material's supplier and SDS instructions, including incompatibilities and storage conditions. Do not assign a universal shelf life or temperature across all fragrance compositions."
+      ],
+      [
+        "Monitor change",
+        "Record visual or odor changes, compare against a retained reference where appropriate and quarantine uncertain material. Keep an inventory rotation system and document the disposition of rejected samples."
+      ]
+    ],
+    "sources": [
+      [
+        "OSHA — Hazard communication",
+        "https://www.osha.gov/hazcom/"
+      ],
+      [
+        "OSHA — SDS requirements, Appendix D",
+        "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1200AppD"
+      ]
+    ],
+    "related": "/learn/flashpoint-density-and-viscosity/"
+  },
+  "fragrance-sample-evaluation-scorecard": {
+    "title": "Fragrance sample evaluation scorecard",
+    "cluster": "Foundations",
+    "intro": "A structured scorecard makes fragrance selection less dependent on the first impression.",
+    "sections": [
+      [
+        "Define criteria first",
+        "Set the desired profile, application, intensity range and acceptance criteria. Decide which observations are subjective and which can be measured. Use consistent test conditions and coded samples."
+      ],
+      [
+        "Record a useful score",
+        "For each sample note identity, version, substrate, test date, sensory profile, appearance and any unresolved issue. A numeric sensory rating is an evaluator's observation, not a laboratory certificate."
+      ],
+      [
+        "Make a selection",
+        "Compare candidates against the brief, not only against one another. Require technical review and a commercial quote before changing from sample to production order."
+      ]
+    ],
+    "sources": [],
+    "related": "/collections/fragrance-oils/discovery-sets/"
+  },
+  "cost-of-importing-fragrance-materials": {
+    "title": "Cost of importing fragrance materials",
+    "cluster": "Business",
+    "intro": "The delivered cost of an imported fragrance is broader than the supplier's product price.",
+    "sections": [
+      [
+        "Build a landed-cost worksheet",
+        "Use the actual quantity, currency, freight quote, applicable duties and taxes, broker fees and local delivery charges. Identify whether a charge is recoverable for the business before deciding how to treat it."
+      ],
+      [
+        "Normalize comparison",
+        "Compare equivalent units, grade and accepted quality. Record quote dates and conversion rates. A low cost per kilogram may be offset by large minimums, handling costs or rejected material."
+      ],
+      [
+        "Confirm responsibility",
+        "Ask the broker and seller to identify the importer, customs classification and the agreed delivery terms. Do not assume a universal duty rate or that a carrier quote includes customs charges."
+      ]
+    ],
+    "sources": [],
+    "related": "/learn/international-fragrance-shipping/"
+  },
+  "batch-records-for-fragrance-makers": {
+    "title": "Batch records for fragrance makers",
+    "cluster": "Business",
+    "intro": "A batch record connects a finished product with the actual inputs, process and release decision.",
+    "sections": [
+      [
+        "Create a record before making",
+        "Assign a unique batch ID and record the formula version, material lots, quantities, equipment and responsible operator. Identify the expected yield and the relevant quality checks."
+      ],
+      [
+        "Capture exceptions",
+        "Record actual measurements, deviations, rework and rejected units. Do not silently correct a record to match the intended formula. Link evidence and approval decisions to the exact batch."
+      ],
+      [
+        "Retain the history",
+        "Keep batch records and approved label versions so an issue can be traced to relevant lots. Define an appropriate retention policy and controlled access to confidential formulas."
+      ]
+    ],
+    "sources": [],
+    "related": "/tools/yield/"
+  },
+  "private-label-fragrance-project-brief": {
+    "title": "Private label fragrance project brief",
+    "cluster": "Business",
+    "intro": "A private-label project needs a written product definition and responsibility allocation before commercial commitment.",
+    "sections": [
+      [
+        "Describe the product",
+        "Specify finished use, scent direction, target pack, destination, expected quantity and brand presentation. Distinguish material supply from finished manufacturing and packaging services."
+      ],
+      [
+        "Allocate responsibilities",
+        "Confirm who formulates, manufactures, assesses, labels, holds the required files and handles complaints. Request evidence for actual capabilities rather than treating a proposed service as confirmed."
+      ],
+      [
+        "Agree deliverables",
+        "Define samples, acceptance criteria, revisions, lead time, costs, minimums and intellectual property terms in writing before placing an order."
+      ]
+    ],
+    "sources": [],
+    "related": "/contact/"
+  },
+  "supplier-qualification-for-fragrance-oils": {
+    "title": "Supplier qualification for fragrance oils",
+    "cluster": "Business",
+    "intro": "Supplier qualification should measure documentary quality, material consistency and commercial reliability separately.",
+    "sections": [
+      [
+        "Establish identity and scope",
+        "Confirm the legal entity, whether it formulates or distributes, the product code and the source documentation. A brand name alone does not prove manufacturing origin."
+      ],
+      [
+        "Assess the sample and documents",
+        "Review exact-product documents, perform a relevant trial and verify traceability. Check how the supplier handles revisions, nonconforming material and discontinued grades."
+      ],
+      [
+        "Monitor over time",
+        "Compare actual received lots to the approved specification and record delivery and complaint outcomes. Do not substitute reviews or popularity for evidence of safety or application performance."
+      ]
+    ],
+    "sources": [],
+    "related": "/learn/wholesale-fragrance-sourcing/"
+  }
+}

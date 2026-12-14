@@ -8,3 +8,5 @@ COLLECTIONS=read('collections.json')
 def collection_copy(department,collection=None):
     d=COLLECTIONS['departments'][department]
     return dict(d,**COLLECTIONS['collections'][collection]) if collection else d
+
+GUIDE_CONTENT=read('guides.json')

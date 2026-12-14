@@ -11,7 +11,7 @@ import catalog_ops
 import payments
 import localization
 import services
-from content_library import collection_copy
+from content_library import collection_copy, GUIDE_CONTENT
 
 app=Flask(__name__)
 app.config.update(SECRET_KEY=os.environ["SECRET_KEY"], MAX_CONTENT_LENGTH=32768,
@@ -116,10 +116,13 @@ def detail(product):
 @app.get('/learn/')
 @app.get('/learn/<guide>/')
 def learn(guide=None):
-    if guide is None: return page('Learning studio',links=[(g,url_for('learn',guide=slug(g))) for g in GUIDES])
-    g=next((g for g in GUIDES if slug(g)==guide),None)
-    if not g: abort(404)
-    return page(g,body=GUIDES[g]+' Obtain product-specific documentation and qualified review before commercial use.')
+    if guide is None:
+        clusters={}
+        for key,g in GUIDE_CONTENT.items():clusters.setdefault(g['cluster'],[]).append((g['title'],url_for('learn',guide=key)))
+        return page('Learning studio',guide_clusters=clusters,body='Explore original material selection, testing, sourcing and business guides. Technical and regulatory content requires qualified review before public release.')
+    g=GUIDE_CONTENT.get(guide)
+    if not g:abort(404)
+    return page(g['title'],guide_content=g,body=g['intro'])
 
 @app.get('/tools/')
 @app.get('/tools/<tool>/')

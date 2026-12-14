@@ -13,3 +13,16 @@ class CollectionContent(unittest.TestCase):
     def test_distinct_copy(self):
         rows=COLLECTIONS['collections'].values()
         self.assertEqual(len({r['intro'] for r in rows}),62)
+
+from taxonomy import GUIDES
+from content_library import GUIDE_CONTENT
+class GuideContent(unittest.TestCase):
+    def test_legacy_and_depth(self):
+        self.assertTrue({slug(g) for g in GUIDES}.issubset(GUIDE_CONTENT))
+        self.assertEqual(len(GUIDE_CONTENT),34)
+        for key,g in GUIDE_CONTENT.items():
+            self.assertEqual(slug(g['title']),key)
+            self.assertGreaterEqual(len(g['sections']),3)
+            self.assertGreater(len(' '.join(p for _,p in g['sections']).split()),80)
+            self.assertTrue(g['related'].startswith('/'))
+            for _,url in g['sources']:self.assertTrue(url.startswith('https://'))
