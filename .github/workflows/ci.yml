@@ -1,0 +1,41 @@
+name: Staging verification
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: test_user
+          POSTGRES_PASSWORD: disposable_ci_only
+          POSTGRES_DB: house_fragrance_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U test_user -d house_fragrance_test"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: test_user
+      PGPASSWORD: disposable_ci_only
+      PGDATABASE: house_fragrance_test
+      SECRET_KEY: disposable-ci-test-only-not-a-production-secret
+      RUN_DB_TESTS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m compileall app.py manage.py taxonomy.py
+      - run: python -m unittest discover -s tests -v
+      - run: node --check static/tools.js
+      - run: POSTGRES_PASSWORD=disposable_ci_only docker compose config --quiet
