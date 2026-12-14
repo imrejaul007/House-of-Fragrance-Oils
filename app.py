@@ -11,7 +11,7 @@ import catalog_ops
 import payments
 import localization
 import services
-from content_library import collection_copy, GUIDE_CONTENT, BUSINESS_CONTENT, MARKET_GUIDES
+from content_library import collection_copy, GUIDE_CONTENT, BUSINESS_CONTENT, MARKET_GUIDES, TOOL_CONTENT, GLOSSARY
 
 app=Flask(__name__)
 app.config.update(SECRET_KEY=os.environ["SECRET_KEY"], MAX_CONTENT_LENGTH=32768,
@@ -130,7 +130,11 @@ def tools(tool=None):
     names={'batch':'Batch calculator','blend':'Blend calculator','spray':'Spray planner','cost':'Cost and margin','base-load':'Base-relative fragrance load','yield':'Batch yield','dilution':'Concentration dilution','scale':'Formula scaling'}
     if tool is None: return page('Maker calculators',links=[(v,url_for('tools',tool=k)) for k,v in names.items()])
     if tool not in names: abort(404)
-    return page(names[tool],tool=tool)
+    return page(names[tool],tool=tool,tool_copy=TOOL_CONTENT[tool],body=TOOL_CONTENT[tool]['intro'])
+
+@app.get('/glossary/')
+def glossary():
+    return page('Fragrance and maker terminology',glossary=GLOSSARY,body='A practical reference for sourcing, formulation, documentation and commercial terminology. Definitions are general; use the actual supplier data and applicable standards.')
 
 @app.get('/<info>/')
 def info(info):

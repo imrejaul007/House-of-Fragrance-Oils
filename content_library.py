@@ -13,3 +13,6 @@ GUIDE_CONTENT=read('guides.json')
 
 BUSINESS_CONTENT=read('business.json')
 MARKET_GUIDES=read('market_guides.json')
+
+TOOL_CONTENT=read('tools.json')
+GLOSSARY=read('glossary.json')

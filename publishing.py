@@ -15,9 +15,9 @@ def sitemap():
     if not root:abort(404)
     # Preview sitemap stays noindex. Only approved editorial/product/market URLs.
     paths=['/','/shop/','/learn/','/tools/','/markets/','/knowledge/']
-    from content_library import GUIDE_CONTENT, BUSINESS_CONTENT, MARKET_GUIDES
+    from content_library import GUIDE_CONTENT, BUSINESS_CONTENT, MARKET_GUIDES, TOOL_CONTENT
     paths+=['/learn/'+key+'/' for key in GUIDE_CONTENT]
-    paths+=['/services/','/market-guides/']+['/'+key+'/' for key in BUSINESS_CONTENT if key!='policies']+['/market-guides/'+key+'/' for key in MARKET_GUIDES]
+    paths+=['/services/','/market-guides/','/glossary/']+['/tools/'+key+'/' for key in TOOL_CONTENT]+['/'+key+'/' for key in BUSINESS_CONTENT if key!='policies']+['/market-guides/'+key+'/' for key in MARKET_GUIDES]
     with db() as c:
         paths+=['/products/'+p['slug']+'/' for p in c.execute("SELECT slug FROM products WHERE state='approved' ORDER BY slug")]
         paths+=['/collections/'+p['department']+'/'+p['collection']+'/' for p in c.execute("SELECT DISTINCT d.slug AS department,co.slug AS collection FROM products p JOIN collections co ON co.id=p.collection_id JOIN departments d ON d.id=co.department_id WHERE p.state='approved' ORDER BY 1,2")]

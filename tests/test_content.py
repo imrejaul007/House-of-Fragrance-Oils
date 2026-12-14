@@ -36,3 +36,28 @@ class CommercialContent(unittest.TestCase):
             self.assertEqual(len(code),2)
             self.assertGreaterEqual(len(g['sources']),2)
             self.assertIn('Reference currency',g['sections'][2][1])
+
+from content_library import TOOL_CONTENT, GLOSSARY
+class ReferenceContent(unittest.TestCase):
+    def test_tool_and_glossary(self):
+        self.assertEqual(len(TOOL_CONTENT),8)
+        self.assertEqual(len(GLOSSARY),40)
+        self.assertEqual(len({term for term,_ in GLOSSARY}),40)
+
+    def test_static_content_routes(self):
+        import os
+        if not (os.environ.get('RUN_DB_TESTS')=='1' and os.environ.get('PGDATABASE','').endswith('_test')): self.skipTest('disposable database required')
+        from app import app
+        from manage import migrate
+        migrate()
+        client=app.test_client()
+        paths=['/learn/','/services/','/market-guides/','/glossary/']+['/learn/'+key+'/' for key in GUIDE_CONTENT]+['/'+key+'/' for key in BUSINESS_CONTENT]+['/market-guides/'+key+'/' for key in MARKET_GUIDES]+['/tools/'+key+'/' for key in TOOL_CONTENT]
+        paths += ['/collections/'+slug(g)+'/' for g in GROUPS]+['/collections/'+slug(g)+'/'+slug(child)+'/' for g,children in GROUPS.items() for child in children]
+        paths += [g['related'] for g in list(GUIDE_CONTENT.values())+list(BUSINESS_CONTENT.values())+list(MARKET_GUIDES.values())+list(TOOL_CONTENT.values())]
+        for path in set(paths):
+            with self.subTest(path=path):
+                r=client.get(path,follow_redirects=True)
+                self.assertEqual(r.status_code,200)
+                self.assertEqual(r.headers['X-Robots-Tag'],'noindex, nofollow')
+        self.assertEqual(client.get('/learn/not-a-real-guide/').status_code,404)
+        self.assertEqual(client.get('/market-guides/zz/').status_code,404)

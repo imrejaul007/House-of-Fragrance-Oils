@@ -1,0 +1,50 @@
+{
+  "batch": {
+    "title": "Calculate a finished batch by mass",
+    "intro": "Use this calculator when the intended percentage is expressed as a share of the complete batch. It returns the fragrance mass and the remainder, which can represent one or more other materials.",
+    "example": "Example: 1,000 g finished mass at a hypothetical 5% equals 50 g fragrance and 950 g other material. This is arithmetic, not a recommended rate.",
+    "related": "/learn/fragrance-load-by-wax-mass-versus-finished-mass/"
+  },
+  "blend": {
+    "title": "Calculate fragrance blend ratios",
+    "intro": "Use mass percentages for the component mixture, not the final product. Ratios must sum to 100%; a blend's individual composition and finished-use limits still require review.",
+    "example": "Example: a 200 g blend divided 40:30:20:10 contains 80, 60, 40 and 20 g respectively.",
+    "related": "/learn/blending-fragrance-oils/"
+  },
+  "spray": {
+    "title": "Plan room or linen spray batch quantities",
+    "intro": "The planner calculates fragrance and total remaining material from a target finished mass. It does not choose the solvent, preservative or solubilizer and cannot establish compatibility.",
+    "example": "Example: 500 g at a hypothetical 2% gives 10 g fragrance and 490 g remaining material. Validate the complete system independently.",
+    "related": "/learn/room-and-linen-spray-formulation/"
+  },
+  "cost": {
+    "title": "Calculate unit cost and target gross margin",
+    "intro": "Include material, packaging, freight allocation, labor and relevant production losses in total cost. Use saleable units. Gross margin is measured against selling price, not against cost.",
+    "example": "Example: 100 units costing 1,000 total give 10 per unit. A 40% target gross margin gives 16.67 before any omitted expenses or taxes.",
+    "related": "/learn/product-costing-and-margins/"
+  },
+  "base-load": {
+    "title": "Convert base-relative fragrance load",
+    "intro": "Use this when a supplier or formulation states the load relative to base mass rather than finished mass. The calculator also reports the finished concentration.",
+    "example": "Example: 1,000 g base plus 80 g fragrance gives 8% relative to base, 1,080 g total and about 7.41% finished concentration. Not a safe-use recommendation.",
+    "related": "/learn/fragrance-load-by-wax-mass-versus-finished-mass/"
+  },
+  "yield": {
+    "title": "Estimate batch starting mass",
+    "intro": "Use target saleable unit count, fill mass and expected loss fraction to estimate required initial mass. Derive loss assumptions from production records rather than guessing a universal allowance.",
+    "example": "Example: 100 units of 100 g require 10,000 g net. With 5% expected loss of initial mass, plan 10,526.32 g before process loss.",
+    "related": "/learn/batch-records-for-fragrance-makers/"
+  },
+  "dilution": {
+    "title": "Calculate lower concentration by mass balance",
+    "intro": "This assumes a fragrance-free compatible diluent and conservation of the material whose concentration is being calculated. It does not validate the chemistry or safety of the mixture.",
+    "example": "Example: 100 g of a hypothetical 20% mixture contains 20 g material; to reach 10% by mass, final mass is 200 g and the added diluent is 100 g.",
+    "related": "/learn/perfume-concentration-and-dilution-mathematics/"
+  },
+  "scale": {
+    "title": "Scale a formula component",
+    "intro": "Use the same units for original batch, target batch and component mass. Repeat for all ingredients and reconcile totals. Changes in production scale may require process validation.",
+    "example": "Example: an original 250 g batch contains 15 g component. For a 1,000 g batch, the scaled component is 60 g.",
+    "related": "/learn/batch-records-for-fragrance-makers/"
+  }
+}

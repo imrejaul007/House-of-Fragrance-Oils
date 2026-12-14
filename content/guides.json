@@ -447,6 +447,10 @@
       [
         "Choose on evidence",
         "Compare stability, restrictions, repeatability and suitability in the actual finished product. Natural does not automatically mean safer or more stable."
+      ],
+      [
+        "Example comparison",
+        "For a citrus-themed candle, compare a documented composed citrus fragrance with any proposed botanical material separately. Ask about stability, permitted use and lot consistency rather than assuming they behave identically."
       ]
     ],
     "sources": [
@@ -473,6 +477,10 @@
       [
         "Safety remains separate",
         "Use qualified burn evaluation for the complete candle. Do not increase fragrance or wick size simply to chase a higher sensory score."
+      ],
+      [
+        "A repeatable sensory sheet",
+        "Record the sample code, conditioning interval, test location, evaluator, observed intensity and competing odors. Use the same observation form for subsequent batches; the resulting ratings should identify the conditions tested."
       ]
     ],
     "sources": [
@@ -525,6 +533,10 @@
       [
         "Requalify safety",
         "A cosmetic improvement does not establish acceptable fire performance. Repeat relevant tests for changed materials and configurations before selling."
+      ],
+      [
+        "Example investigation",
+        "If adhesion changes between batches, first check whether vessel lots, surface preparation or storage conditions changed. Compare against the original batch record before selecting a corrective experiment. Document both successful and unsuccessful trials."
       ]
     ],
     "sources": [
@@ -551,6 +563,10 @@
       [
         "Report limitations",
         "A controlled trial may not predict performance in every home. State the conditions, sample count and uncertainty rather than generalizing from a single result."
+      ],
+      [
+        "Data table example",
+        "Keep columns for date, elapsed days, total system mass, visible changes, scent observation and environmental notes. Record any spill or reed replacement because either can invalidate a simple comparison."
       ]
     ],
     "sources": [],
@@ -572,6 +588,10 @@
       [
         "Limit the claim",
         "A successful test on cotton does not establish compatibility with silk or every synthetic fiber. Review exposure and product safety independently; avoid universal no-stain claims."
+      ],
+      [
+        "Example observation record",
+        "Record the fabric swatch code, initial appearance, sample identity, observation date and visible change after drying. Photograph the control and test sample side by side under consistent lighting."
       ]
     ],
     "sources": [],
@@ -593,6 +613,10 @@
       [
         "Do not overstate retention",
         "Wash conditions, dose, textiles, drying and storage all affect the result. Do not claim encapsulation, long-lasting scent or universal performance without supporting data."
+      ],
+      [
+        "Example comparison sheet",
+        "For each trial record the detergent version, textile type, machine programme, drying method and observation interval. A difference between two formulations is only interpretable when the relevant conditions are comparable."
       ]
     ],
     "sources": [],
@@ -751,6 +775,10 @@
       [
         "Monitor change",
         "Record visual or odor changes, compare against a retained reference where appropriate and quarantine uncertain material. Keep an inventory rotation system and document the disposition of rejected samples."
+      ],
+      [
+        "Example receiving record",
+        "Assign a sample identifier such as an internal sequence number and map it to the actual supplier lot. Keep the identification independent of scent impressions, so a change in odor cannot obscure the original identity."
       ]
     ],
     "sources": [
@@ -781,6 +809,10 @@
       [
         "Make a selection",
         "Compare candidates against the brief, not only against one another. Require technical review and a commercial quote before changing from sample to production order."
+      ],
+      [
+        "Example acceptance decision",
+        "A sample with an attractive scent but unresolved compatibility or documentation remains conditional. Record the missing evidence and next test instead of averaging an important safety gap into an overall positive score."
       ]
     ],
     "sources": [],
@@ -844,6 +876,10 @@
       [
         "Agree deliverables",
         "Define samples, acceptance criteria, revisions, lead time, costs, minimums and intellectual property terms in writing before placing an order."
+      ],
+      [
+        "Sample handover checklist",
+        "Request an agreed product specification, actual sample identity, packaging drawing, approved artwork, documentation responsibility matrix and written change-control process. Do not assume a sales quotation includes each deliverable."
       ]
     ],
     "sources": [],
@@ -865,6 +901,10 @@
       [
         "Monitor over time",
         "Compare actual received lots to the approved specification and record delivery and complaint outcomes. Do not substitute reviews or popularity for evidence of safety or application performance."
+      ],
+      [
+        "Example evaluation matrix",
+        "Rate document completeness, sample conformity, communication and delivery performance independently. Keep mandatory evidence as a pass/fail requirement instead of allowing a low price to compensate for missing material identity."
       ]
     ],
     "sources": [],
