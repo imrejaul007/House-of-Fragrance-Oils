@@ -9,6 +9,7 @@ import publishing
 import identity
 import catalog_ops
 import payments
+import localization
 
 app=Flask(__name__)
 app.config.update(SECRET_KEY=os.environ["SECRET_KEY"], MAX_CONTENT_LENGTH=32768,
@@ -43,7 +44,7 @@ def unavailable(e):
 @app.get('/healthz')
 def health():
     with db() as c:
-        ready=c.execute("SELECT EXISTS(SELECT 1 FROM schema_migrations WHERE version=7) AS ready").fetchone()['ready']
+        ready=c.execute("SELECT EXISTS(SELECT 1 FROM schema_migrations WHERE version=8) AS ready").fetchone()['ready']
     return jsonify(ready=ready),200 if ready else 503
 
 @app.get('/robots.txt')
@@ -97,7 +98,7 @@ def category(department,collection=None):
 @app.get('/products/<product>/')
 def detail(product):
     with db() as c:
-        p=c.execute("SELECT id,name,description,origin_country,fragrance_family,notes_top,notes_middle,notes_base FROM products WHERE slug=%s AND state='approved'",(product,)).fetchone()
+        p=c.execute("SELECT id,slug,name,description,origin_country,fragrance_family,notes_top,notes_middle,notes_base FROM products WHERE slug=%s AND state='approved'",(product,)).fetchone()
         if not p: abort(404)
         variants=c.execute("SELECT id,sku,pack_label,price_minor,currency,available_qty FROM variants WHERE product_id=%s AND active ORDER BY weight_g NULLS LAST",(p['id'],)).fetchall()
         docs=c.execute("SELECT id,kind,issuer,revision,issued_on FROM documents WHERE product_id=%s AND verified_at IS NOT NULL AND (expires_on IS NULL OR expires_on>=current_date)",(p['id'],)).fetchall()
@@ -106,7 +107,9 @@ def detail(product):
         batches=c.execute("SELECT b.batch_code,b.coa_document_id FROM batches b JOIN documents d ON d.id=b.coa_document_id WHERE b.product_id=%s AND d.verified_at IS NOT NULL AND (d.expires_on IS NULL OR d.expires_on>=current_date)",(p['id'],)).fetchall()
         images=c.execute("SELECT id,alt_text FROM product_images WHERE product_id=%s AND approved_at IS NOT NULL ORDER BY sort_order,id",(p['id'],)).fetchall()
         specs=c.execute("SELECT s.label,s.value,s.document_id FROM product_specs s JOIN documents d ON d.id=s.document_id WHERE s.product_id=%s AND d.verified_at IS NOT NULL AND (d.expires_on IS NULL OR d.expires_on>=current_date) ORDER BY s.label",(p['id'],)).fetchall()
-    return page(p['name'],product=p,variants=variants,docs=docs,tests=tests,reviews=reviews,batches=batches,images=images,specs=specs)
+        alternates=localization.alternate_products(c,p['id'],product)
+        related=c.execute("SELECT slug,name FROM products WHERE state='approved' AND id<>%s AND fragrance_family=%s ORDER BY name LIMIT 6",(p['id'],p['fragrance_family'])).fetchall()
+    return page(p['name'],product=p,variants=variants,docs=docs,tests=tests,reviews=reviews,batches=batches,images=images,specs=specs,alternates=alternates,related=related)
 
 @app.get('/learn/')
 @app.get('/learn/<guide>/')

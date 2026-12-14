@@ -91,7 +91,8 @@ def admin():
         markets=c.execute("SELECT country_code,country_name,approved_at FROM market_profiles ORDER BY country_name").fetchall()
         articles=c.execute('SELECT id,slug,language_code,title,approved_at FROM articles ORDER BY updated_at DESC LIMIT 100').fetchall()
         metrics=c.execute("SELECT event,sum(count) AS total FROM metrics_daily WHERE day>=current_date-30 GROUP BY event").fetchall()
-    return view('Staff dashboard',admin=True,products=products[:100],q=q,image_rows=image_rows,next_admin=url_for('ops.admin',q=q,offset=offset+100) if len(products)>100 else None,enquiries=enquiries,collections=collections,docs=docs,orders=orders,markets=markets,metrics=metrics,variants=variants,pending_reviews=pending_reviews,articles=articles)
+    from localization import LOCALES
+    return view('Staff dashboard',admin=True,locale_options=LOCALES,products=products[:100],q=q,image_rows=image_rows,next_admin=url_for('ops.admin',q=q,offset=offset+100) if len(products)>100 else None,enquiries=enquiries,collections=collections,docs=docs,orders=orders,markets=markets,metrics=metrics,variants=variants,pending_reviews=pending_reviews,articles=articles)
 @bp.post('/staff/product/')
 @staff_required
 def product_create():

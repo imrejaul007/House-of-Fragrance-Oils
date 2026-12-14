@@ -9,6 +9,9 @@ def migrate():
         c.execute('SELECT pg_advisory_xact_lock(812764321)')
         for migration in sorted(Path('db').glob('*.sql')):
             c.execute(migration.read_text())
+        import pycountry
+        for country in pycountry.countries:
+            c.execute('INSERT INTO country_registry(code,name) VALUES(%s,%s) ON CONFLICT(code) DO UPDATE SET name=excluded.name',(country.alpha_2,country.name))
         for group, items in GROUPS.items():
             row=c.execute("INSERT INTO departments(slug,name) VALUES(%s,%s) ON CONFLICT(slug) DO UPDATE SET name=excluded.name RETURNING id",(slug(group),group)).fetchone()
             for item in items:

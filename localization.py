@@ -1,0 +1,82 @@
+"""Approved product translations, localized catalog views and geographic registry."""
+from flask import abort,request,session,redirect,url_for,render_template
+from operations import bp,db,guard,field,number,audit,staff_required,customer_required,csrf,view
+from publishing import origin
+# UI translations are starter strings for these localized catalog routes, not the entire site.
+# name, shop, search, no items, request quotation, English details, staging, related languages
+LOCALES={
+'fr':('Français','Catalogue de matières','Rechercher','Aucun produit validé.','Demander un devis','Fiche technique en anglais','Préproduction · aucun paiement en ligne','Langues disponibles'),
+'de':('Deutsch','Materialkatalog','Suchen','Keine freigegebenen Produkte.','Angebot anfragen','Technische Angaben auf Englisch','Testumgebung · keine Online-Zahlung','Verfügbare Sprachen'),
+'es':('Español','Catálogo de materiales','Buscar','No hay productos aprobados.','Solicitar presupuesto','Ficha técnica en inglés','Entorno de pruebas · sin pagos en línea','Idiomas disponibles'),
+'it':('Italiano','Catalogo dei materiali','Cerca','Nessun prodotto approvato.','Richiedi un preventivo','Scheda tecnica in inglese','Ambiente di prova · nessun pagamento online','Lingue disponibili'),
+'pt':('Português','Catálogo de materiais','Pesquisar','Nenhum produto aprovado.','Pedir orçamento','Ficha técnica em inglês','Ambiente de teste · sem pagamentos online','Idiomas disponíveis'),
+'pl':('Polski','Katalog materiałów','Szukaj','Brak zatwierdzonych produktów.','Poproś o wycenę','Dane techniczne po angielsku','Środowisko testowe · bez płatności online','Dostępne języki'),
+'ar':('العربية','كتالوج المواد','بحث','لا توجد منتجات معتمدة.','اطلب عرض سعر','المعلومات الفنية بالإنجليزية','بيئة اختبار · لا توجد مدفوعات إلكترونية','اللغات المتاحة'),
+'ru':('Русский','Каталог материалов','Поиск','Нет утверждённых товаров.','Запросить предложение','Технические данные на английском','Тестовая среда · без онлайн-оплаты','Доступные языки'),
+'ja':('日本語','原材料カタログ','検索','承認済みの商品はありません。','見積もりを依頼','英語の技術情報','テスト環境・オンライン決済なし','利用可能な言語'),
+'zh':('中文','原料目录','搜索','暂无已审核产品。','申请报价','英文技术资料','测试环境 · 无在线支付','可用语言'),
+'ha':('Hausa','Kundin kayan haɗi','Bincika','Babu kayan da aka amince da su.','Nemi farashi','Bayanan fasaha a Turanci','Wurin gwaji · babu biyan kuɗi ta intanet','Harsunan da ake da su'),
+'sw':('Kiswahili','Katalogi ya malighafi','Tafuta','Hakuna bidhaa zilizoidhinishwa.','Omba nukuu ya bei','Taarifa za kiufundi kwa Kiingereza','Mazingira ya majaribio · hakuna malipo mtandaoni','Lugha zinazopatikana'),
+'hi':('हिन्दी','सामग्री सूची','खोजें','कोई स्वीकृत उत्पाद नहीं है।','कोटेशन का अनुरोध करें','अंग्रेज़ी में तकनीकी जानकारी','परीक्षण परिवेश · ऑनलाइन भुगतान नहीं','उपलब्ध भाषाएँ')
+}
+def alternate_products(c,pid,slug):
+    if not origin():return []
+    locales=c.execute("SELECT locale FROM product_translations WHERE product_id=%s AND approved_at IS NOT NULL ORDER BY locale",(pid,)).fetchall()
+    return [('en',origin()+'/products/'+slug+'/')]+[(r['locale'],origin()+'/l/'+r['locale']+'/products/'+slug+'/') for r in locales if r['locale'] in LOCALES]
+@bp.get('/languages/')
+def languages():
+    return view('Choose catalog language',language_options=LOCALES)
+@bp.get('/l/<locale>/shop/')
+def localized_shop(locale):
+    if locale not in LOCALES:abort(404)
+    q=request.args.get('q','').strip()[:120]
+    try:offset=max(0,min(100000,int(request.args.get('offset',0))))
+    except ValueError:abort(400)
+    with db() as c:
+        rows=c.execute("""SELECT p.slug,t.name,t.description FROM product_translations t JOIN products p ON p.id=t.product_id
+        WHERE t.locale=%s AND t.approved_at IS NOT NULL AND p.state='approved' AND (t.name ILIKE %s OR t.description ILIKE %s) ORDER BY t.name,p.id LIMIT 101 OFFSET %s""",(locale,'%'+q+'%','%'+q+'%',offset)).fetchall()
+    return render_template('localized.html',locale=locale,ui=LOCALES[locale],title=LOCALES[locale][1],rows=rows[:100],q=q,next_url=url_for('ops.localized_shop',locale=locale,q=q,offset=offset+100) if len(rows)>100 else None)
+@bp.get('/l/<locale>/products/<slug>/')
+def localized_product(locale,slug):
+    if locale not in LOCALES:abort(404)
+    with db() as c:
+        p=c.execute("""SELECT p.id,p.slug,t.name,t.description FROM product_translations t JOIN products p ON p.id=t.product_id
+        WHERE t.locale=%s AND p.slug=%s AND t.approved_at IS NOT NULL AND p.state='approved'""",(locale,slug)).fetchone()
+        if not p:abort(404)
+        alternates=alternate_products(c,p['id'],slug)
+        images=c.execute("SELECT id FROM product_images WHERE product_id=%s AND approved_at IS NOT NULL ORDER BY sort_order,id LIMIT 4",(p['id'],)).fetchall()
+    canonical=origin()+request.path if origin() else None
+    return render_template('localized.html',locale=locale,ui=LOCALES[locale],title=p['name'],product=p,canonical=canonical,alternates=alternates,images=images)
+@bp.post('/staff/product/<int:pid>/translation/')
+@staff_required
+def translation_save(pid):
+    guard();locale=field('locale',10);reviewer=field('reviewer',100,False);approved=request.form.get('confirm')=='yes'
+    if locale not in LOCALES or (approved and not reviewer):abort(400)
+    with db() as c:
+        c.execute("""INSERT INTO product_translations(product_id,locale,name,description,reviewer,approved_at) VALUES(%s,%s,%s,%s,%s,CASE WHEN %s THEN now() ELSE NULL END)
+          ON CONFLICT(product_id,locale) DO UPDATE SET name=excluded.name,description=excluded.description,reviewer=excluded.reviewer,approved_at=excluded.approved_at""",(pid,locale,field('name',200),field('description',4000),reviewer or None,approved))
+        audit(c,'publish' if approved else 'draft','product_translation',str(pid)+':'+locale)
+    return redirect(url_for('ops.admin'))
+@bp.get('/staff/markets/registry/')
+@staff_required
+def country_registry():
+    with db() as c:rows=c.execute("SELECT r.code,r.name,m.approved_at FROM country_registry r LEFT JOIN market_profiles m ON m.country_code=r.code ORDER BY r.name").fetchall()
+    return view('Geographic registry',registry_rows=rows)
+@bp.post('/account/favorite/')
+@customer_required
+def favorite():
+    guard();pid=number('product_id',1);active=request.form.get('active')!='no'
+    with db() as c:
+        if not c.execute("SELECT id FROM products WHERE id=%s AND state='approved'",(pid,)).fetchone():abort(404)
+        c.execute("INSERT INTO favorites(customer_id,product_id,active) VALUES(%s,%s,%s) ON CONFLICT(customer_id,product_id) DO UPDATE SET active=excluded.active",(session['customer'],pid,active))
+    return redirect(url_for('ops.favorites'))
+@bp.get('/account/favorites/')
+@customer_required
+def favorites():
+    with db() as c:rows=c.execute("SELECT p.id,p.slug,p.name,p.description FROM favorites f JOIN products p ON p.id=f.product_id WHERE f.customer_id=%s AND f.active AND p.state='approved' ORDER BY p.name",(session['customer'],)).fetchall()
+    return view('Saved products',favorite_rows=rows)
+@bp.get('/compare/')
+def compare():
+    keys=[k[:120] for k in request.args.getlist('p')[:4]]
+    with db() as c:rows=c.execute("SELECT slug,name,fragrance_family,notes_top,notes_middle,notes_base,origin_country FROM products WHERE state='approved' AND slug=ANY(%s) ORDER BY name",(keys,)).fetchall()
+    return view('Compare fragrances',compare_rows=rows)

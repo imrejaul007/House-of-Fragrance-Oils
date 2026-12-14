@@ -18,6 +18,7 @@ def sitemap():
     with db() as c:
         paths+=['/products/'+p['slug']+'/' for p in c.execute("SELECT slug FROM products WHERE state='approved' ORDER BY slug")]
         paths+=['/collections/'+p['department']+'/'+p['collection']+'/' for p in c.execute("SELECT DISTINCT d.slug AS department,co.slug AS collection FROM products p JOIN collections co ON co.id=p.collection_id JOIN departments d ON d.id=co.department_id WHERE p.state='approved' ORDER BY 1,2")]
+        paths+=['/l/'+p['locale']+'/products/'+p['slug']+'/' for p in c.execute("SELECT t.locale,p.slug FROM product_translations t JOIN products p ON p.id=t.product_id WHERE t.approved_at IS NOT NULL AND p.state='approved' ORDER BY t.locale,p.slug")]
         paths+=['/markets/'+p['country_code'].lower()+'/' for p in c.execute("SELECT country_code FROM market_profiles WHERE approved_at IS NOT NULL ORDER BY country_code")]
         paths+=['/knowledge/'+p['language_code']+'/'+p['slug']+'/' for p in c.execute("SELECT language_code,slug FROM articles WHERE approved_at IS NOT NULL ORDER BY language_code,slug")]
     if len(paths)>50000:abort(503)
