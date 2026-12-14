@@ -26,3 +26,13 @@ class GuideContent(unittest.TestCase):
             self.assertGreater(len(' '.join(p for _,p in g['sections']).split()),80)
             self.assertTrue(g['related'].startswith('/'))
             for _,url in g['sources']:self.assertTrue(url.startswith('https://'))
+
+from content_library import BUSINESS_CONTENT, MARKET_GUIDES
+class CommercialContent(unittest.TestCase):
+    def test_counts_and_references(self):
+        self.assertEqual(len(BUSINESS_CONTENT),12)
+        self.assertEqual(len(MARKET_GUIDES),12)
+        for code,g in MARKET_GUIDES.items():
+            self.assertEqual(len(code),2)
+            self.assertGreaterEqual(len(g['sources']),2)
+            self.assertIn('Reference currency',g['sections'][2][1])

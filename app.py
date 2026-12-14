@@ -11,7 +11,7 @@ import catalog_ops
 import payments
 import localization
 import services
-from content_library import collection_copy, GUIDE_CONTENT
+from content_library import collection_copy, GUIDE_CONTENT, BUSINESS_CONTENT, MARKET_GUIDES
 
 app=Flask(__name__)
 app.config.update(SECRET_KEY=os.environ["SECRET_KEY"], MAX_CONTENT_LENGTH=32768,
@@ -134,11 +134,23 @@ def tools(tool=None):
 
 @app.get('/<info>/')
 def info(info):
-    pages={'wholesale':('Wholesale sourcing','Request a quotation with application, quantities and destination.'),'quality':('Technical documentation','Only supplier-issued, reviewed evidence may be published.'),'shipping':('Shipping and export','Delivery and dangerous-goods acceptance require a verified quote.'),'policies':('Draft policies','Commercial terms are pending review. No payments are accepted.'),'rewards':('Maker rewards','Rewards are planned, not active.'),'cart':('Quote basket','Use the sourcing enquiry form to request a quote. No order is placed.')}
     if info=='cart': return redirect('/basket/')
-    if info not in pages: abort(404)
-    t,b=pages[info]
-    return page(t,body=b)
+    g=BUSINESS_CONTENT.get(info)
+    if not g:abort(404)
+    return page(g['title'],guide_content=g,body=g['intro'])
+
+@app.get('/services/')
+def service_hub():
+    return page('Services and sourcing enquiries',body='Explore proposed sourcing and project workflows. Every commercial capability, price and lead time is subject to verification.',links=[(g['title'],'/'+key+'/') for key,g in BUSINESS_CONTENT.items()])
+
+@app.get('/market-guides/')
+@app.get('/market-guides/<code>/')
+def market_guides(code=None):
+    if code is None:
+        return page('International sourcing research',body='Country-specific purchasing and import research; not a list of confirmed delivery destinations.',links=[(g['name'],'/market-guides/'+key+'/') for key,g in MARKET_GUIDES.items()])
+    g=MARKET_GUIDES.get(code.lower())
+    if not g:abort(404)
+    return page(g['title'],guide_content=g,body=g['intro'])
 
 @app.route('/contact/',methods=['GET','POST'])
 def contact():

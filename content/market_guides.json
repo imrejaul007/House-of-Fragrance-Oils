@@ -1,0 +1,390 @@
+{
+  "ae": {
+    "title": "Fragrance material sourcing guide: United Arab Emirates",
+    "intro": "For buyers in Dubai, Abu Dhabi or another emirate, identify whether materials will be used in local production, traded within the country or re-exported. Specify whether the project is fine fragrance, candles, bakhoor-style scent development or home care.",
+    "sections": [
+      [
+        "Import and regulatory research",
+        "Dubai Customs provides declaration services for several movement types. Ask the broker which regime applies to the actual emirate, destination and goods; a Dubai clearance process should not be assumed to cover every UAE scenario."
+      ],
+      [
+        "Prepare a sourcing enquiry",
+        "Request the importer details, exact grade, documents, destination and separate freight quote. Manufacturing origin must be distinguished from dispatch origin."
+      ],
+      [
+        "Availability and pricing",
+        "Reference currency: AED. A currency reference is not a live price or a promise of service. Actual stock, quotation currency, eligibility and terms require confirmation."
+      ]
+    ],
+    "sources": [
+      [
+        "Dubai Customs declaration service",
+        "https://www.dubaicustoms.gov.ae/en/mobile/Pages/ServiceDescription.aspx?serviceid=18"
+      ],
+      [
+        "DHL Express restricted items and dangerous goods",
+        "https://express-resources.dhl.com/QA24-WEB-SME360OnboardingHub-ENG_10-ProhibitedandRestrictedItemsPage.html"
+      ]
+    ],
+    "related": "/collections/fragrance-oils/fine-fragrance-oils/",
+    "name": "United Arab Emirates",
+    "currency": "AED"
+  },
+  "sa": {
+    "title": "Fragrance material sourcing guide: Saudi Arabia",
+    "intro": "For a Saudi perfume, incense or home-fragrance project, separate raw fragrance procurement from finished retail products. State the intended use and the pack and language requirements of the final market.",
+    "sections": [
+      [
+        "Import and regulatory research",
+        "ZATCA's import guidance explains documentation and product-specific conditions. Work with the importer or broker to confirm classification, required registration or permits and applicable declaration processes."
+      ],
+      [
+        "Prepare a sourcing enquiry",
+        "Specify city, postal code, commercial quantity and exact shipment type. Confirm carrier acceptance and local obligations before accepting a quotation."
+      ],
+      [
+        "Availability and pricing",
+        "Reference currency: SAR. A currency reference is not a live price or a promise of service. Actual stock, quotation currency, eligibility and terms require confirmation."
+      ]
+    ],
+    "sources": [
+      [
+        "Saudi ZATCA import instructions",
+        "https://zatca.gov.sa/en/RulesRegulations/Taxes/Pages/customs-bussiness/import-pages/Import-Instructions.aspx"
+      ],
+      [
+        "DHL Express restricted items and dangerous goods",
+        "https://express-resources.dhl.com/QA24-WEB-SME360OnboardingHub-ENG_10-ProhibitedandRestrictedItemsPage.html"
+      ]
+    ],
+    "related": "/collections/fragrance-oils/woody/",
+    "name": "Saudi Arabia",
+    "currency": "SAR"
+  },
+  "us": {
+    "title": "Fragrance material sourcing guide: United States",
+    "intro": "A US candle maker, cosmetic formulator or distributor should request samples against the intended application. Candle burn qualification and finished cosmetic documentation are separate workstreams.",
+    "sections": [
+      [
+        "Import and regulatory research",
+        "FDA's cosmetics registration and listing guidance describes duties and exemptions for relevant businesses; these are not blanket product approvals. Workplace chemical information and candle safety standards should be checked for their applicable scope."
+      ],
+      [
+        "Prepare a sourcing enquiry",
+        "Confirm importer, broker, customs classification, destination state and actual landed costs. No claim is made that every material is available for US shipping."
+      ],
+      [
+        "Availability and pricing",
+        "Reference currency: USD. A currency reference is not a live price or a promise of service. Actual stock, quotation currency, eligibility and terms require confirmation."
+      ]
+    ],
+    "sources": [
+      [
+        "FDA cosmetics registration and listing",
+        "https://www.fda.gov/cosmetics/registration-listing-cosmetic-product-facilities-and-products"
+      ],
+      [
+        "OSHA Hazard Communication",
+        "https://www.osha.gov/hazcom/"
+      ],
+      [
+        "National Candle Association safety standards",
+        "https://candles.org/understanding-safety-standards/"
+      ],
+      [
+        "DHL Express restricted items and dangerous goods",
+        "https://express-resources.dhl.com/QA24-WEB-SME360OnboardingHub-ENG_10-ProhibitedandRestrictedItemsPage.html"
+      ]
+    ],
+    "related": "/collections/fragrance-oils/candle-and-wax-melt-oils/",
+    "name": "United States",
+    "currency": "USD"
+  },
+  "gb": {
+    "title": "Fragrance material sourcing guide: United Kingdom",
+    "intro": "For British fragrance buyers, identify whether the intended use is consumer cosmetics, candle making, a household formulation or raw-material distribution. Distinguish Great Britain and Northern Ireland in the project brief.",
+    "sections": [
+      [
+        "Import and regulatory research",
+        "The UK import guide sets out business readiness, classification, valuation and clearance steps. Great Britain cosmetic guidance describes the responsible-person and notification framework for applicable finished cosmetics."
+      ],
+      [
+        "Prepare a sourcing enquiry",
+        "Provide delivery postcode and destination jurisdiction, product code and actual quantity. Ask the broker and regulatory specialist to confirm the correct route rather than assuming one process fits all UK markets."
+      ],
+      [
+        "Availability and pricing",
+        "Reference currency: GBP. A currency reference is not a live price or a promise of service. Actual stock, quotation currency, eligibility and terms require confirmation."
+      ]
+    ],
+    "sources": [
+      [
+        "UK import guide",
+        "https://www.gov.uk/import-goods-into-uk"
+      ],
+      [
+        "Great Britain cosmetics guidance",
+        "https://www.gov.uk/guidance/making-cosmetic-products-available-to-consumers-in-great-britain"
+      ]
+    ],
+    "related": "/learn/packaging-and-labeling-checklist/",
+    "name": "United Kingdom",
+    "currency": "GBP"
+  },
+  "ca": {
+    "title": "Fragrance material sourcing guide: Canada",
+    "intro": "A Canadian maker should separate the material purchasing specification from finished product labeling and notification. For skin fragrance, identify the intended leave-on use; for soap, distinguish the actual product type.",
+    "sections": [
+      [
+        "Import and regulatory research",
+        "CBSA provides commercial import guidance including account setup, goods information and tariff classification. Health Canada provides separate instructions for cosmetic notifications; check the current requirements for the specific finished product."
+      ],
+      [
+        "Prepare a sourcing enquiry",
+        "Request grade, lot evidence, Canadian delivery postal code and an actual carrier quote. Confirm import responsibility and product-specific requirements before ordering."
+      ],
+      [
+        "Availability and pricing",
+        "Reference currency: CAD. A currency reference is not a live price or a promise of service. Actual stock, quotation currency, eligibility and terms require confirmation."
+      ]
+    ],
+    "sources": [
+      [
+        "CBSA commercial import guide",
+        "https://www.cbsa-asfc.gc.ca/import/guide-eng.html"
+      ],
+      [
+        "Health Canada cosmetic notification",
+        "https://www.canada.ca/en/health-canada/services/consumer-product-safety/cosmetics/notification-cosmetics.html"
+      ]
+    ],
+    "related": "/collections/fragrance-oils/soap-and-body-oils/",
+    "name": "Canada",
+    "currency": "CAD"
+  },
+  "in": {
+    "title": "Fragrance material sourcing guide: India",
+    "intro": "For Indian perfumery, incense, candle or household-care sourcing, state whether you need concentrated aromatic material, perfumery ingredients, a finished base or packaging. Define the intended use rather than relying only on a scent name.",
+    "sections": [
+      [
+        "Import and regulatory research",
+        "India's trade portal describes the importer-exporter code framework and exemptions. Confirm the actual importer, classification and current import conditions with competent local advisers."
+      ],
+      [
+        "Prepare a sourcing enquiry",
+        "For a wholesale enquiry, provide delivery PIN code, net mass, expected repeat quantity and document requirements. Request a current quote instead of relying on assumed duties or a fixed cost per litre."
+      ],
+      [
+        "Availability and pricing",
+        "Reference currency: INR. A currency reference is not a live price or a promise of service. Actual stock, quotation currency, eligibility and terms require confirmation."
+      ]
+    ],
+    "sources": [
+      [
+        "Indian Trade Portal IEC guidance",
+        "https://indiantradeportal.in/vs.jsp?id=0%2C55%2C276&lang=0"
+      ],
+      [
+        "DHL Express restricted items and dangerous goods",
+        "https://express-resources.dhl.com/QA24-WEB-SME360OnboardingHub-ENG_10-ProhibitedandRestrictedItemsPage.html"
+      ]
+    ],
+    "related": "/collections/body-and-bath/perfumery-ingredients/",
+    "name": "India",
+    "currency": "INR"
+  },
+  "fr": {
+    "title": "Fragrance material sourcing guide: France",
+    "intro": "For a French fine-fragrance or home-fragrance development brief, separate the aromatic material from the finished consumer product. Record the exact composition documentation needed by the formulator and the desired sensory direction in French or English.",
+    "sections": [
+      [
+        "Import and regulatory research",
+        "Access2Markets helps identify EU tariff treatment from the actual goods classification. The EU cosmetic notification portal concerns applicable finished cosmetics; it does not certify a bulk oil or establish a particular manufacturing origin."
+      ],
+      [
+        "Prepare a sourcing enquiry",
+        "Provide delivery postcode, intended application, quantity and required document language. Agree who performs finished-product compliance and who imports the material."
+      ],
+      [
+        "Availability and pricing",
+        "Reference currency: EUR. A currency reference is not a live price or a promise of service. Actual stock, quotation currency, eligibility and terms require confirmation."
+      ]
+    ],
+    "sources": [
+      [
+        "European Commission Access2Markets tariffs",
+        "https://trade.ec.europa.eu/access-to-markets/en/content/tariffs-2"
+      ],
+      [
+        "European Commission cosmetic notification portal",
+        "https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-product-notification-portal_en"
+      ]
+    ],
+    "related": "/collections/fragrance-oils/fine-fragrance-oils/",
+    "name": "France",
+    "currency": "EUR"
+  },
+  "de": {
+    "title": "Fragrance material sourcing guide: Germany",
+    "intro": "For a German candle, soap or home fragrance workshop, prioritize reproducible specifications and a controlled comparison in the actual base. A fragrance's scent family cannot establish application suitability.",
+    "sections": [
+      [
+        "Import and regulatory research",
+        "For imports from outside the EU, use Access2Markets and a competent broker to establish classification and applicable tariff treatment. Finished cosmetics have a separate EU notification framework where applicable."
+      ],
+      [
+        "Prepare a sourcing enquiry",
+        "Request written product-code and revision details, lot records, packaging and a destination-specific freight quotation. Review applicable German language instructions and labeling for the final product."
+      ],
+      [
+        "Availability and pricing",
+        "Reference currency: EUR. A currency reference is not a live price or a promise of service. Actual stock, quotation currency, eligibility and terms require confirmation."
+      ]
+    ],
+    "sources": [
+      [
+        "European Commission Access2Markets tariffs",
+        "https://trade.ec.europa.eu/access-to-markets/en/content/tariffs-2"
+      ],
+      [
+        "European Commission cosmetic notification portal",
+        "https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-product-notification-portal_en"
+      ]
+    ],
+    "related": "/learn/wick-selection-and-burn-testing/",
+    "name": "Germany",
+    "currency": "EUR"
+  },
+  "pl": {
+    "title": "Fragrance material sourcing guide: Poland",
+    "intro": "For a Polish independent perfume or candle business, define the desired grade, sample programme and repeat purchase quantity. Compare costs on the same currency and net mass basis.",
+    "sections": [
+      [
+        "Import and regulatory research",
+        "EU tariff information depends on the classification and origin of the actual imported product. CPNP is a separate finished cosmetic notification process, where relevant."
+      ],
+      [
+        "Prepare a sourcing enquiry",
+        "Provide city, postal code and intended application. Request a quote in the agreed currency and an independent review of import, labeling and finished-product responsibilities."
+      ],
+      [
+        "Availability and pricing",
+        "Reference currency: PLN. A currency reference is not a live price or a promise of service. Actual stock, quotation currency, eligibility and terms require confirmation."
+      ]
+    ],
+    "sources": [
+      [
+        "European Commission Access2Markets tariffs",
+        "https://trade.ec.europa.eu/access-to-markets/en/content/tariffs-2"
+      ],
+      [
+        "European Commission cosmetic notification portal",
+        "https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-product-notification-portal_en"
+      ]
+    ],
+    "related": "/learn/product-costing-and-margins/",
+    "name": "Poland",
+    "currency": "PLN"
+  },
+  "es": {
+    "title": "Fragrance material sourcing guide: Spain",
+    "intro": "For a Spanish home-fragrance project, distinguish reeds, sprays and wax melts. Evaluate fragrance with the intended base and packaging under representative use and storage conditions.",
+    "sections": [
+      [
+        "Import and regulatory research",
+        "For imports from outside the EU, establish the exact product code and origin before checking Access2Markets. Check the cosmetic notification framework separately for applicable personal-care products."
+      ],
+      [
+        "Prepare a sourcing enquiry",
+        "Provide the actual mainland or island destination, delivery postcode and package quantities because carrier services and acceptance can differ. No fixed coverage is promised."
+      ],
+      [
+        "Availability and pricing",
+        "Reference currency: EUR. A currency reference is not a live price or a promise of service. Actual stock, quotation currency, eligibility and terms require confirmation."
+      ]
+    ],
+    "sources": [
+      [
+        "European Commission Access2Markets tariffs",
+        "https://trade.ec.europa.eu/access-to-markets/en/content/tariffs-2"
+      ],
+      [
+        "European Commission cosmetic notification portal",
+        "https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-product-notification-portal_en"
+      ],
+      [
+        "DHL Express restricted items and dangerous goods",
+        "https://express-resources.dhl.com/QA24-WEB-SME360OnboardingHub-ENG_10-ProhibitedandRestrictedItemsPage.html"
+      ]
+    ],
+    "related": "/collections/home-fragrance/",
+    "name": "Spain",
+    "currency": "EUR"
+  },
+  "it": {
+    "title": "Fragrance material sourcing guide: Italy",
+    "intro": "For an Italian boutique fragrance or cosmetics project, clarify whether sourcing involves a concentrate, carrier, perfume bottle or finished product. Write the sensory brief and packaging compatibility criteria before comparing candidates.",
+    "sections": [
+      [
+        "Import and regulatory research",
+        "Use EU tariff resources to determine the relevant goods code and applicable measures. For finished cosmetics, confirm the responsible party and applicable notification process."
+      ],
+      [
+        "Prepare a sourcing enquiry",
+        "Ask for exact supplier documents, actual manufacturing origin and pack quantities. State the delivery address and the party responsible for customs and commercial acceptance."
+      ],
+      [
+        "Availability and pricing",
+        "Reference currency: EUR. A currency reference is not a live price or a promise of service. Actual stock, quotation currency, eligibility and terms require confirmation."
+      ]
+    ],
+    "sources": [
+      [
+        "European Commission Access2Markets tariffs",
+        "https://trade.ec.europa.eu/access-to-markets/en/content/tariffs-2"
+      ],
+      [
+        "European Commission cosmetic notification portal",
+        "https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-product-notification-portal_en"
+      ]
+    ],
+    "related": "/collections/containers/perfume-bottles/",
+    "name": "Italy",
+    "currency": "EUR"
+  },
+  "pt": {
+    "title": "Fragrance material sourcing guide: Portugal",
+    "intro": "For a Portuguese candle or diffuser business, start with the intended application and batch scale. Compare wax or diffuser base candidates independently from the scent selection.",
+    "sections": [
+      [
+        "Import and regulatory research",
+        "For non-EU sourcing, verify classification and origin through appropriate EU customs resources. If a project becomes a finished cosmetic, review the separate EU cosmetic requirements."
+      ],
+      [
+        "Prepare a sourcing enquiry",
+        "Specify mainland or island destination and actual pack dimensions; confirm service, eligibility and total delivered cost from a written carrier quote."
+      ],
+      [
+        "Availability and pricing",
+        "Reference currency: EUR. A currency reference is not a live price or a promise of service. Actual stock, quotation currency, eligibility and terms require confirmation."
+      ]
+    ],
+    "sources": [
+      [
+        "European Commission Access2Markets tariffs",
+        "https://trade.ec.europa.eu/access-to-markets/en/content/tariffs-2"
+      ],
+      [
+        "European Commission cosmetic notification portal",
+        "https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-product-notification-portal_en"
+      ],
+      [
+        "DHL Express restricted items and dangerous goods",
+        "https://express-resources.dhl.com/QA24-WEB-SME360OnboardingHub-ENG_10-ProhibitedandRestrictedItemsPage.html"
+      ]
+    ],
+    "related": "/learn/reed-diffuser-formulation/",
+    "name": "Portugal",
+    "currency": "EUR"
+  }
+}

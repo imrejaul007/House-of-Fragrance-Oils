@@ -1,0 +1,265 @@
+{
+  "about": {
+    "title": "About House of Fragrance Oils",
+    "intro": "A material sourcing and maker education platform for fragrance, candles, home care, perfumery and related supplies.",
+    "sections": [
+      [
+        "Our approach",
+        "We organize materials by intended use and sensory profile, with a clear separation between general education and exact-product evidence. We want buyers to compare relevant data before choosing a fragrance or production material."
+      ],
+      [
+        "How the platform works",
+        "Browse the material collections, read the learning library and submit a sourcing enquiry. A confirmed quote will depend on actual inventory, supplier information, destination and commercial terms."
+      ],
+      [
+        "What we will not claim",
+        "We do not describe an unverified grade as in stock, present a draft document as a certificate or promise manufacturing origin and performance without evidence. Business identity, facility details and production capabilities will be published after verification."
+      ]
+    ],
+    "sources": [],
+    "related": "/learn/"
+  },
+  "wholesale": {
+    "title": "Wholesale fragrance oils and maker supplies",
+    "intro": "Request a commercial quote for fragrance oils, waxes, packaging or related materials based on the exact grade and required quantity.",
+    "sections": [
+      [
+        "Prepare your request",
+        "Include the finished product, fragrance direction or material code, trial size, recurring quantity, delivery postal code, requested currency and technical requirements."
+      ],
+      [
+        "What a quotation should include",
+        "Ask for pack weight, quantity tiers, currency, validity, stock confirmation, delivery responsibility and the actual freight/tax treatment. Any minimums must be confirmed for that specific request."
+      ],
+      [
+        "Qualification before scale",
+        "Evaluate a representative sample, approve the specification, and agree a repeat-order process. A quote is not a stock reservation or a payment until the applicable order steps are completed."
+      ]
+    ],
+    "sources": [],
+    "related": "/account/wholesale/"
+  },
+  "quality": {
+    "title": "Technical documentation and quality center",
+    "intro": "Find out how product identity, specifications, safety records, lot evidence and application testing should be reviewed.",
+    "sections": [
+      [
+        "Document types",
+        "SDS, supplier conformity information, allergen declarations, specifications, COAs and application test reports serve distinct purposes. Product-level documents are shown only when an actual record has been reviewed."
+      ],
+      [
+        "Verification workflow",
+        "Match the product code, supplier, revision and relevant batch or use. Check authenticity and whether the information supports the claim. Flag missing or expired evidence rather than filling blanks with assumptions."
+      ],
+      [
+        "Evidence boundaries",
+        "No document is generated as a substitute for a supplier or laboratory result. IFRA conformity does not replace a finished-product assessment; an SDS is not an application test."
+      ]
+    ],
+    "sources": [
+      [
+        "IFRA Standards",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards"
+      ],
+      [
+        "OSHA Hazard Communication",
+        "https://www.osha.gov/hazcom/"
+      ]
+    ],
+    "related": "/learn/sds-ifra-and-allergen-documents/"
+  },
+  "shipping": {
+    "title": "International shipping and delivery enquiries",
+    "intro": "Shipping is quoted for the actual shipment. Eligibility, freight charges and delivery timing depend on the material and destination.",
+    "sections": [
+      [
+        "Before requesting a rate",
+        "Provide the exact product, net quantity, packaging dimensions, destination and importer details as appropriate. Review the current SDS and transport classification with competent personnel."
+      ],
+      [
+        "Carrier eligibility",
+        "Fragrance and perfume shipments can be restricted. Some dangerous goods require prior carrier approval and special handling; do not assume acceptance just because a courier serves a country."
+      ],
+      [
+        "Commercial confirmation",
+        "A written quotation must specify the actual service, validity, duties/tax responsibility and delivery conditions. No carrier partnership, worldwide delivery promise or fixed transit time is asserted by this preview."
+      ]
+    ],
+    "sources": [
+      [
+        "DHL Express restricted items and dangerous goods",
+        "https://express-resources.dhl.com/QA24-WEB-SME360OnboardingHub-ENG_10-ProhibitedandRestrictedItemsPage.html"
+      ]
+    ],
+    "related": "/learn/international-fragrance-shipping/"
+  },
+  "samples": {
+    "title": "Fragrance samples and discovery enquiries",
+    "intro": "Use samples to reduce uncertainty before bulk procurement. Select the sample based on the finished application and comparison criteria.",
+    "sections": [
+      [
+        "Choose a meaningful set",
+        "Request different sensory directions or comparable candidates for a defined formula. Keep the amount and evaluation conditions consistent to make comparisons meaningful."
+      ],
+      [
+        "Record the trial",
+        "Track lot, material code, test concentration basis, substrate, evaluator, observations and unresolved questions. Keep the approved sample as a reference where appropriate."
+      ],
+      [
+        "Next step",
+        "Request pack sizes, current sample charges, commercial quantities and documentation. A discovery selection does not guarantee current bulk availability."
+      ]
+    ],
+    "sources": [],
+    "related": "/learn/fragrance-sample-evaluation-scorecard/"
+  },
+  "custom-fragrance": {
+    "title": "Custom fragrance development enquiries",
+    "intro": "A fragrance project starts with a written sensory and technical brief. Development feasibility, minimums, cost and timing are subject to separate confirmation.",
+    "sections": [
+      [
+        "Define the fragrance brief",
+        "Describe application, reference direction, desired notes, intensity, target market, restrictions and expected quantity. Distinguish a general inspiration from a claim of identical composition."
+      ],
+      [
+        "Evaluate samples",
+        "Use agreed testing conditions and record feedback on each version. Revisions may affect composition, stability and documentation; retain a clear approval history."
+      ],
+      [
+        "Confirm the scope",
+        "Agree confidentiality, ownership, deliverables, testing responsibilities and commercial terms before development is authorized. This page describes an enquiry workflow, not confirmed in-house manufacturing."
+      ]
+    ],
+    "sources": [],
+    "related": "/learn/private-label-fragrance-project-brief/"
+  },
+  "private-label": {
+    "title": "Private label and contract manufacturing enquiries",
+    "intro": "Submit a proposed fragrance or home-fragrance project with the intended product, brand presentation and market.",
+    "sections": [
+      [
+        "Project definition",
+        "Provide formula or sensory direction, pack design, intended use, quantities, destination, target launch and required documents. Identify whether you need raw materials, filled products or packaging only."
+      ],
+      [
+        "Responsibility and testing",
+        "Clarify the party responsible for formulation, manufacturing, safety assessment, labeling and complaints. Validate the exact finished product and packaging before a commercial release."
+      ],
+      [
+        "Quote and approval",
+        "Confirm supplier capabilities, sample costs, minimums, timeline and ownership terms in writing. No facility, certification, production capacity or confirmed service is asserted until verified."
+      ]
+    ],
+    "sources": [],
+    "related": "/learn/private-label-fragrance-project-brief/"
+  },
+  "distributors": {
+    "title": "Distributor and reseller enquiries",
+    "intro": "A distributor relationship requires reliable product identity, regional terms and an agreed process for stock and technical records.",
+    "sections": [
+      [
+        "Describe your market",
+        "Identify your territory, business entity, customer segments, expected order frequency, warehousing and document needs. Outline any requested exclusivity separately."
+      ],
+      [
+        "Evaluate commercial fit",
+        "Compare actual availability, price tiers, lead time, returns terms and local regulatory obligations. Confirm who manages importation and distribution of safety information."
+      ],
+      [
+        "Agree responsibilities",
+        "Define territory, permissions, payment and service expectations in a written agreement. An enquiry or wholesale account is not an authorization to represent the brand."
+      ]
+    ],
+    "sources": [],
+    "related": "/account/wholesale/"
+  },
+  "business-support": {
+    "title": "Maker business and formulation support",
+    "intro": "Use the learning guides, arithmetic calculators and sourcing workflow to structure product development and cost planning.",
+    "sections": [
+      [
+        "Product planning",
+        "Select a finished application and review material, formulation and packaging evidence. Build an evaluation matrix and decide acceptance criteria before selecting a supplier."
+      ],
+      [
+        "Cost and operations",
+        "Use the calculators to check mass balance, yield and margin. Document production losses, stock, batch history and repeat-order requirements."
+      ],
+      [
+        "Scope of support",
+        "Educational resources are not a professional safety assessment, laboratory service or legal approval. Any technical consulting or commercial engagement requires a confirmed scope."
+      ]
+    ],
+    "sources": [],
+    "related": "/tools/"
+  },
+  "policies": {
+    "title": "Commercial policies — review draft",
+    "intro": "These are the operational topics that must be agreed before public commercial transactions. They are not binding terms or an offer of sale.",
+    "sections": [
+      [
+        "Orders and prices",
+        "A quotation should specify identity, pack, currency, tax treatment, validity and acceptance. Stock and delivery conditions must be confirmed in the actual order."
+      ],
+      [
+        "Returns and complaints",
+        "Return eligibility, defective-material procedures, shipping costs and refund method require approved terms. Keep the product code, batch, order reference and evidence when reporting a problem."
+      ],
+      [
+        "Privacy and legal review",
+        "The staging platform stores accounts and enquiries. Publish verified business contact, data-controller identity, privacy notice, retention policy and consumer terms before opening it to the public."
+      ]
+    ],
+    "sources": [],
+    "related": "/contact/"
+  },
+  "rewards": {
+    "title": "Maker rewards and redemption enquiries",
+    "intro": "The platform supports staff-approved point records for genuine fulfilled orders and redemption requests.",
+    "sections": [
+      [
+        "Recorded points",
+        "Verified customers may view recorded points, request an eligible reward and cancel a pending request. Staff approval and actual reward fulfillment are recorded separately."
+      ],
+      [
+        "Program rules",
+        "Earning rates, eligible purchases, expiry, exclusions and reward choices require a published commercial policy before launch. Points do not automatically have a cash value."
+      ],
+      [
+        "Genuine feedback",
+        "Reviews should reflect real experiences. Reward terms must not require a positive review or misrepresent customer feedback."
+      ]
+    ],
+    "sources": [],
+    "related": "/account/rewards/"
+  },
+  "faq": {
+    "title": "Frequently asked sourcing questions",
+    "intro": "Start here if you are comparing fragrance oils, preparing a trial or requesting a commercial quotation.",
+    "sections": [
+      [
+        "Can one fragrance be used in every product?",
+        "No. Match the precise concentrate and application, then verify the documentation, compatibility and finished product. A note name or high concentration alone is not sufficient."
+      ],
+      [
+        "Can I buy samples or request bulk pricing?",
+        "Submit your desired material, application, sample amount, anticipated order quantity and destination. Actual sample availability, prices and minimums must be confirmed."
+      ],
+      [
+        "Can I get documents and a freight quotation?",
+        "Request exact-product documents and an actual shipment quote. Current technical records and carrier acceptance depend on the specific material. The platform does not publish fabricated documents or generic delivery guarantees."
+      ]
+    ],
+    "sources": [
+      [
+        "IFRA Standards",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards"
+      ],
+      [
+        "DHL Express restricted items and dangerous goods",
+        "https://express-resources.dhl.com/QA24-WEB-SME360OnboardingHub-ENG_10-ProhibitedandRestrictedItemsPage.html"
+      ]
+    ],
+    "related": "/contact/"
+  }
+}

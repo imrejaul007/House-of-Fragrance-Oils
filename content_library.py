@@ -10,3 +10,6 @@ def collection_copy(department,collection=None):
     return dict(d,**COLLECTIONS['collections'][collection]) if collection else d
 
 GUIDE_CONTENT=read('guides.json')
+
+BUSINESS_CONTENT=read('business.json')
+MARKET_GUIDES=read('market_guides.json')
