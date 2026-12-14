@@ -74,6 +74,9 @@ def home():
         FROM products p WHERE p.state='approved' ORDER BY p.created_at DESC,p.id DESC LIMIT 8""").fetchall()
     return page('Fragrance oils and maker supplies',home=True,featured=featured)
 
+from global_discovery import register as register_discovery
+register_discovery(app, page, db)
+
 @app.get('/shop/')
 @app.get('/finder/')
 def shop():

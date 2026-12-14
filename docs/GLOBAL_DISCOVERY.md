@@ -1,0 +1,5 @@
+# Global discovery expansion
+
+Adds a destination enquiry directory for the 249 ISO country/territory entries (not 249 sovereign states or confirmed shipping lanes), seven department-specific enquiry checklists per destination, and bounded read-only JSON discovery for approved products, editorial guides and taxonomy. Directory entries are functional enquiry navigation, not individually researched SEO landing pages; only the directory hub is added to the preview sitemap. Existing 14 editorial market guides remain distinct. All routes retain staging noindex and crawler restrictions. llms.txt is an optional discovery aid, not a ranking guarantee or MCP implementation.
+
+Remaining release gates: country-specific primary research and native review, verified stock and shipment eligibility, full application translations, technical specialist review, production domain and access configuration, deployment, Search Console verification, and conversion monitoring. Do not publish thousands of thin country/product pages. API uses existing approved catalog records and does not expose customer, staff or order data. No database migration is required.
