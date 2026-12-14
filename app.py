@@ -6,6 +6,7 @@ from taxonomy import GROUPS, GUIDES, slug
 from operations import bp, csrf
 import commerce
 import publishing
+import identity
 
 app=Flask(__name__)
 app.config.update(SECRET_KEY=os.environ["SECRET_KEY"], MAX_CONTENT_LENGTH=32768,
@@ -20,7 +21,7 @@ def db():
 def headers(r):
     r.headers["X-Robots-Tag"]="noindex, nofollow"
     r.headers["X-Content-Type-Options"]="nosniff"
-    r.headers["Referrer-Policy"]="same-origin"
+    r.headers["Referrer-Policy"]="no-referrer"
     r.headers["Content-Security-Policy"]="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
     if request.path.startswith(('/contact','/api','/staff','/account','/basket','/logout','/quick-order','/products/')):
         r.headers['Cache-Control']='no-store'
@@ -40,7 +41,7 @@ def unavailable(e):
 @app.get('/healthz')
 def health():
     with db() as c:
-        ready=c.execute("SELECT EXISTS(SELECT 1 FROM schema_migrations WHERE version=4) AS ready").fetchone()['ready']
+        ready=c.execute("SELECT EXISTS(SELECT 1 FROM schema_migrations WHERE version=5) AS ready").fetchone()['ready']
     return jsonify(ready=ready),200 if ready else 503
 
 @app.get('/robots.txt')

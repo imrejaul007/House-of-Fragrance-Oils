@@ -36,9 +36,15 @@ def staff_required(fn):
 def customer_required(fn):
     @wraps(fn)
     def wrapped(*a,**kw):
-        if not session.get('customer'): return redirect(url_for('ops.account'))
+        if not valid_customer(): return redirect(url_for('ops.account'))
         return fn(*a,**kw)
     return wrapped
+def valid_customer():
+    if not session.get('customer'):return False
+    with db() as c:r=c.execute("SELECT auth_version FROM customers WHERE id=%s",(session['customer'],)).fetchone()
+    if not r or r['auth_version']!=session.get('auth_version'):
+        session.pop('customer',None);session.pop('auth_version',None);return False
+    return True
 def attempt(c,scope):
     # Trust no forwarded IP headers. A reverse proxy must also rate-limit auth.
     key=hashlib.sha256((scope+'|'+(request.remote_addr or '')).encode()).hexdigest()
@@ -57,8 +63,10 @@ def staff_login():
         with db() as c:
             allowed=attempt(c,'staff')
             s=c.execute('SELECT id,password_hash FROM staff WHERE email=%s AND active',(email,)).fetchone()
+            from identity import mfa_check
+            valid=bool(allowed and s and check_password_hash(s['password_hash'],password) and mfa_check(c,s['id'],request.form.get('otp','')))
         if not allowed: abort(429)
-        if not s or not check_password_hash(s['password_hash'],password): return view('Staff sign in',login=True,error='Invalid credentials'),401
+        if not valid: return view('Staff sign in',login=True,error='Invalid credentials'),401
         session.clear();session['staff']=s['id']
         return redirect(url_for('ops.admin'))
     return view('Staff sign in',login=True)
@@ -151,14 +159,14 @@ def account():
                 if len(password)<12: abort(400)
                 customer=c.execute('INSERT INTO customers(email,name,password_hash) VALUES(%s,%s,%s) ON CONFLICT(email) DO NOTHING RETURNING id',(email,field('name',120),generate_password_hash(password))).fetchone()
             elif allowed and mode=='login':
-                customer=c.execute('SELECT id,password_hash FROM customers WHERE email=%s',(email,)).fetchone()
+                customer=c.execute('SELECT id,password_hash,auth_version FROM customers WHERE email=%s',(email,)).fetchone()
                 if not customer or not customer['password_hash'] or not check_password_hash(customer['password_hash'],password): customer=None
             else: customer=None
         if not allowed: abort(429)
         if not customer: return view('Customer account',account_form=True,error='Unable to sign in or register'),400
-        basket=session.get('basket',{});session.clear();session['customer']=customer['id'];session['basket']=basket
+        basket=session.get('basket',{});session.clear();session['customer']=customer['id'];session['auth_version']=customer['auth_version'];session['basket']=basket
         return redirect(url_for('ops.account'))
-    if not session.get('customer'): return view('Customer account',account_form=True)
+    if not valid_customer(): return view('Customer account',account_form=True)
     with db() as c:
         orders=c.execute("SELECT o.id,o.status,o.currency,o.created_at FROM orders o JOIN customers c ON c.id=o.customer_id WHERE o.customer_id=%s AND c.verified_at IS NOT NULL ORDER BY o.created_at DESC LIMIT 100",(session['customer'],)).fetchall()
         points=c.execute('SELECT coalesce(sum(points),0) AS total FROM loyalty_ledger WHERE customer_id=%s',(session['customer'],)).fetchone()
