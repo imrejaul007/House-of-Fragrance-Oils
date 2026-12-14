@@ -10,6 +10,14 @@
       [
         "Demander un devis professionnel",
         "Indiquez la quantité nette, le conditionnement souhaité, la destination, la devise et les documents nécessaires. Le prix, les disponibilités et le transport doivent être confirmés pour chaque commande. Aucun résultat de laboratoire ni délai de livraison n'est garanti par ce guide."
+      ],
+      [
+        "Où trouver du parfum pour bougies et fondants parfumés ?",
+        "Demandez des échantillons pour la cire réellement utilisée. Comparez la diffusion du parfum, l'aspect et le comportement à la combustion avant de commander au kilo."
+      ],
+      [
+        "Quelles informations demander au fournisseur de fragrances ?",
+        "Demandez la FDS, les informations IFRA pertinentes et la documentation de la composition exacte. Vérifiez l'étiquetage du mélange final."
       ]
     ]
   },
@@ -24,6 +32,14 @@
       [
         "Ein Großhandelsangebot anfragen",
         "Nennen Sie Nettomenge, Verpackung, Lieferort, erwarteten Wiederholungsbedarf und benötigte Unterlagen. Prüfen Sie die tatsächlichen Frachtkosten und Konditionen vor der Bestellung. Dieses Dokument bestätigt keine Lagerbestände, Prüfergebnisse oder Lieferzusagen."
+      ],
+      [
+        "Wo kann ich Duftöl für Kerzen und Wax Melts anfragen?",
+        "Fordern Sie kleine Muster für das verwendete Wachs an. Prüfen Sie Duftabgabe, Aussehen und Brennverhalten vor dem Einkauf größerer Gebinde."
+      ],
+      [
+        "Welche Unterlagen brauche ich beim Duftöl-Großhandel?",
+        "Fordern Sie das aktuelle Sicherheitsdatenblatt, die relevanten IFRA-Angaben und gegebenenfalls Allergeninformationen an."
       ]
     ]
   },
@@ -38,6 +54,14 @@
       [
         "Solicitud de presupuesto mayorista",
         "Indique cantidad neta, envase, destino, divisa y frecuencia de compra prevista. Confirme la disponibilidad real, los gastos de transporte y las condiciones por escrito. Esta guía no acredita resultados de laboratorio ni garantiza entregas."
+      ],
+      [
+        "¿Dónde solicitar esencias aromáticas para velas y mikados?",
+        "Indique la cera o base del difusor y solicite muestras identificadas. Evalúe cada composición en el producto final."
+      ],
+      [
+        "¿Cómo comparar fragancias al por mayor?",
+        "Compare el precio por kilogramo neto, la documentación, el embalaje y el coste total de entrega."
       ]
     ]
   },
@@ -52,6 +76,14 @@
       [
         "Richiesta di preventivo",
         "Indicate quantità netta, confezione, destinazione, valuta e fabbisogno ricorrente. Verificate disponibilità, condizioni e trasporto sulla base di un preventivo specifico. La guida non certifica formule, prestazioni o tempi di consegna."
+      ],
+      [
+        "Dove richiedere fragranze per candele e profumatori ambiente?",
+        "Indicate la cera o la base prevista e richiedete campioni identificati. Verificate la resa nel prodotto finale."
+      ],
+      [
+        "Come confrontare fragranze all'ingrosso?",
+        "Confrontate peso netto, documentazione, imballaggio e costo complessivo della consegna."
       ]
     ]
   },
@@ -66,6 +98,14 @@
       [
         "Pedir uma proposta comercial",
         "Indique quantidade líquida, embalagem, destino, moeda e volume de compras previsto. Confirme disponibilidade e transporte para a encomenda concreta. Este guia não constitui garantia de desempenho, stock ou prazo de entrega."
+      ],
+      [
+        "Onde pedir essências aromáticas para velas e difusores de varetas?",
+        "Indique a cera ou a base prevista e solicite amostras identificadas. Avalie a compatibilidade no produto final."
+      ],
+      [
+        "Como comparar fragrâncias por grosso?",
+        "Compare o preço por quilograma líquido, documentação, embalagem e custo total de entrega."
       ]
     ]
   },
@@ -80,6 +120,14 @@
       [
         "Zapytanie hurtowe",
         "Podaj masę netto, opakowanie, kod pocztowy dostawy, walutę i przewidywaną wielkość kolejnych zamówień. Potwierdź rzeczywistą dostępność i koszt transportu. Poradnik nie jest certyfikatem ani obietnicą dostawy."
+      ],
+      [
+        "Gdzie zapytać o olejki zapachowe do świec i mydeł?",
+        "Podaj rodzaj wosku lub bazy mydlanej i zamów oznaczone próbki do testów. Sprawdź działanie w gotowym wyrobie."
+      ],
+      [
+        "Jak porównać kompozycje zapachowe w hurcie?",
+        "Porównaj cenę za kilogram netto, dokumentację, opakowanie i całkowity koszt dostawy."
       ]
     ]
   },
@@ -94,6 +142,14 @@
       [
         "طلب عرض سعر",
         "أرسل الكمية الصافية والتعبئة المطلوبة والمدينة والرمز البريدي والعملة وحجم الطلبات المتوقعة. يجب تأكيد توفر المواد وتكلفة الشحن وشروطه لكل طلب. هذا الدليل لا يمثل شهادة مختبرية أو ضماناً للتسليم."
+      ],
+      [
+        "أين أطلب زيوت عطرية مركزة بالجملة لصناعة العطور والشموع؟",
+        "حدّد نوع المنتج النهائي والقاعدة المستخدمة واطلب عينات معرّفة قبل شراء كميات الإنتاج. تختلف تركيبات العطور والشموع ومعطرات الجو."
+      ],
+      [
+        "كيف أطلب عرض سعر للزيوت العطرية في الإمارات أو السعودية؟",
+        "أرسل الكمية الصافية والمدينة ونوع الاستخدام والوثائق المطلوبة. يجب تأكيد السعر والتوفر والشحن لكل طلب."
       ]
     ]
   },
@@ -178,6 +234,14 @@
       [
         "थोक मूल्य प्रस्ताव माँगें",
         "शुद्ध वजन, पैकेजिंग, डिलीवरी का पिन कोड, मुद्रा और भविष्य की अनुमानित खरीद मात्रा बताएं। उपलब्धता, शिपिंग लागत और शर्तें हर ऑर्डर के लिए पुष्टि की जानी चाहिए। यह मार्गदर्शिका प्रयोगशाला प्रमाणपत्र या डिलीवरी की गारंटी नहीं है।"
+      ],
+      [
+        "मोमबत्ती, साबुन और परफ्यूम के लिए फ्रेगरेंस ऑयल कहाँ से मंगवाएँ?",
+        "अपना वास्तविक वैक्स, साबुन बेस या परफ्यूम बेस बताकर नमूने माँगें। बड़ी मात्रा खरीदने से पहले तैयार उत्पाद में परीक्षण करें।"
+      ],
+      [
+        "थोक फ्रेगरेंस ऑयल का प्रति किलो भाव कैसे पता करें?",
+        "शुद्ध वजन, उपयोग, पैकिंग, पिन कोड और आवश्यक दस्तावेज देकर लिखित कोटेशन माँगें। लीटर और किलो को घनत्व के बिना समान न मानें।"
       ]
     ]
   }

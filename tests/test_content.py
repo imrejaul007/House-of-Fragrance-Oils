@@ -31,11 +31,15 @@ from content_library import BUSINESS_CONTENT, MARKET_GUIDES
 class CommercialContent(unittest.TestCase):
     def test_counts_and_references(self):
         self.assertEqual(len(BUSINESS_CONTENT),12)
-        self.assertEqual(len(MARKET_GUIDES),12)
+        self.assertEqual(len(MARKET_GUIDES),14)
+        self.assertTrue({'au','za'}.issubset(MARKET_GUIDES))
         for code,g in MARKET_GUIDES.items():
             self.assertEqual(len(code),2)
             self.assertGreaterEqual(len(g['sources']),2)
             self.assertIn('Reference currency',g['sections'][2][1])
+            self.assertGreaterEqual(len(g['sections']),7)
+            self.assertEqual(len(g['buying_links']),5)
+            for _,href in g['buying_links']:self.assertTrue(href.startswith('/'))
 
 from content_library import TOOL_CONTENT, GLOSSARY
 class ReferenceContent(unittest.TestCase):
@@ -53,6 +57,7 @@ class ReferenceContent(unittest.TestCase):
         client=app.test_client()
         paths=['/learn/','/services/','/market-guides/','/glossary/']+['/learn/'+key+'/' for key in GUIDE_CONTENT]+['/'+key+'/' for key in BUSINESS_CONTENT]+['/market-guides/'+key+'/' for key in MARKET_GUIDES]+['/tools/'+key+'/' for key in TOOL_CONTENT]
         paths += ['/collections/'+slug(g)+'/' for g in GROUPS]+['/collections/'+slug(g)+'/'+slug(child)+'/' for g,children in GROUPS.items() for child in children]
+        paths += [href for g in MARKET_GUIDES.values() for _,href in g['buying_links']]
         paths += [g['related'] for g in list(GUIDE_CONTENT.values())+list(BUSINESS_CONTENT.values())+list(MARKET_GUIDES.values())+list(TOOL_CONTENT.values())]
         for path in set(paths):
             with self.subTest(path=path):

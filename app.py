@@ -182,7 +182,7 @@ def market_guides(code=None):
         return page('International sourcing research',body='Country-specific purchasing and import research; not a list of confirmed delivery destinations.',links=[(g['name'],'/market-guides/'+key+'/') for key,g in MARKET_GUIDES.items()])
     g=MARKET_GUIDES.get(code.lower())
     if not g:abort(404)
-    return page(g['title'],guide_content=g,body=g['intro'])
+    return page(g['title'],guide_content=g,body=g['intro'],links=g.get('buying_links', []))
 
 @app.route('/contact/',methods=['GET','POST'])
 def contact():
