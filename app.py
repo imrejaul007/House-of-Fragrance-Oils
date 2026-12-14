@@ -22,7 +22,7 @@ def headers(r):
     r.headers["X-Content-Type-Options"]="nosniff"
     r.headers["Referrer-Policy"]="same-origin"
     r.headers["Content-Security-Policy"]="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
-    if request.path.startswith(('/contact','/api','/staff','/account','/basket','/logout')):
+    if request.path.startswith(('/contact','/api','/staff','/account','/basket','/logout','/quick-order','/products/')):
         r.headers['Cache-Control']='no-store'
     if os.environ.get('AGGREGATE_METRICS')=='1' and r.status_code<400:
         event={'home':'home_view','shop':'catalog_view','detail':'product_view','contact':'enquiry' if request.method=='POST' else 'enquiry_view','ops.add':'basket_add','ops.basket_request':'basket_quote'}.get(request.endpoint)

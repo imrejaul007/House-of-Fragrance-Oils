@@ -4,7 +4,7 @@ import psycopg
 from app import app
 from manage import migrate
 
-@unittest.skipUnless(os.environ.get("RUN_DB_TESTS")=="1","requires disposable PostgreSQL")
+@unittest.skipUnless(os.environ.get("RUN_DB_TESTS")=="1" and os.environ.get("PGDATABASE","").endswith("_test"),"requires disposable PostgreSQL")
 class StoreTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
