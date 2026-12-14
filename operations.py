@@ -157,7 +157,7 @@ def account():
             allowed=attempt(c,'customer')
             if allowed and mode=='register':
                 if len(password)<12: abort(400)
-                customer=c.execute('INSERT INTO customers(email,name,password_hash) VALUES(%s,%s,%s) ON CONFLICT(email) DO NOTHING RETURNING id',(email,field('name',120),generate_password_hash(password))).fetchone()
+                customer=c.execute('INSERT INTO customers(email,name,password_hash) VALUES(%s,%s,%s) ON CONFLICT(email) DO NOTHING RETURNING id,auth_version',(email,field('name',120),generate_password_hash(password))).fetchone()
             elif allowed and mode=='login':
                 customer=c.execute('SELECT id,password_hash,auth_version FROM customers WHERE email=%s',(email,)).fetchone()
                 if not customer or not customer['password_hash'] or not check_password_hash(customer['password_hash'],password): customer=None
