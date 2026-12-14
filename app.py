@@ -4,6 +4,7 @@ import psycopg
 from psycopg.rows import dict_row
 from taxonomy import GROUPS, GUIDES, slug
 from operations import bp, csrf
+import commerce
 
 app=Flask(__name__)
 app.config.update(SECRET_KEY=os.environ["SECRET_KEY"], MAX_CONTENT_LENGTH=32768,
@@ -22,6 +23,12 @@ def headers(r):
     r.headers["Content-Security-Policy"]="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
     if request.path.startswith(('/contact','/api','/staff','/account','/basket','/logout')):
         r.headers['Cache-Control']='no-store'
+    if os.environ.get('AGGREGATE_METRICS')=='1' and r.status_code<400:
+        event={'home':'home_view','shop':'catalog_view','detail':'product_view','contact':'enquiry' if request.method=='POST' else 'enquiry_view','ops.add':'basket_add','ops.basket_request':'basket_quote'}.get(request.endpoint)
+        if event:
+            try:
+                with db() as c:c.execute("INSERT INTO metrics_daily(event,count) VALUES(%s,1) ON CONFLICT(day,event) DO UPDATE SET count=metrics_daily.count+1",(event,))
+            except psycopg.Error:app.logger.warning("Aggregate metric write failed")
     return r
 
 @app.errorhandler(psycopg.Error)
@@ -32,7 +39,7 @@ def unavailable(e):
 @app.get('/healthz')
 def health():
     with db() as c:
-        ready=c.execute("SELECT EXISTS(SELECT 1 FROM schema_migrations WHERE version=2) AS ready").fetchone()['ready']
+        ready=c.execute("SELECT EXISTS(SELECT 1 FROM schema_migrations WHERE version=3) AS ready").fetchone()['ready']
     return jsonify(ready=ready),200 if ready else 503
 
 @app.get('/robots.txt')
@@ -51,9 +58,17 @@ def home():
 @app.get('/quick-order/')
 def shop():
     q=request.args.get('q','').strip()[:120]
+    family=request.args.get('family','').strip()[:100]
+    department=request.args.get('department','').strip()[:100]
+    try: offset=max(0,min(100000,int(request.args.get('offset',0))))
+    except ValueError: abort(400)
     with db() as c:
-        products=c.execute("SELECT p.slug,p.name,p.description FROM products p WHERE p.state='approved' AND (p.name ILIKE %s OR p.description ILIKE %s) ORDER BY p.name LIMIT 100",('%'+q+'%','%'+q+'%')).fetchall()
-    return page('Explore materials',products=products,q=q,search=True)
+        products=c.execute("""SELECT p.slug,p.name,p.description FROM products p JOIN collections co ON co.id=p.collection_id JOIN departments d ON d.id=co.department_id
+        WHERE p.state='approved' AND (p.name ILIKE %s OR p.description ILIKE %s OR EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active AND v.sku ILIKE %s))
+        AND (%s='' OR p.fragrance_family=%s) AND (%s='' OR d.slug=%s) ORDER BY p.name,p.id LIMIT 101 OFFSET %s""",('%'+q+'%','%'+q+'%','%'+q+'%',family,family,department,department,offset)).fetchall()
+        families=c.execute("SELECT DISTINCT fragrance_family FROM products WHERE state='approved' AND fragrance_family IS NOT NULL ORDER BY fragrance_family").fetchall()
+    next_link=url_for('shop',q=q,family=family,department=department,offset=offset+100) if len(products)>100 else None
+    return page('Explore materials',products=products[:100],q=q,search=True,families=families,family=family,department=department,next_link=next_link)
 
 @app.get('/collections/<department>/')
 @app.get('/collections/<department>/<collection>/')
@@ -71,11 +86,13 @@ def category(department,collection=None):
 @app.get('/products/<product>/')
 def detail(product):
     with db() as c:
-        p=c.execute("SELECT id,name,description,origin_country,fragrance_family FROM products WHERE slug=%s AND state='approved'",(product,)).fetchone()
+        p=c.execute("SELECT id,name,description,origin_country,fragrance_family,notes_top,notes_middle,notes_base FROM products WHERE slug=%s AND state='approved'",(product,)).fetchone()
         if not p: abort(404)
         variants=c.execute("SELECT id,sku,pack_label,price_minor,currency,available_qty FROM variants WHERE product_id=%s AND active ORDER BY weight_g NULLS LAST",(p['id'],)).fetchall()
         docs=c.execute("SELECT id,kind,issuer,revision,issued_on FROM documents WHERE product_id=%s AND verified_at IS NOT NULL AND (expires_on IS NULL OR expires_on>=current_date)",(p['id'],)).fetchall()
-    return page(p['name'],product=p,variants=variants,docs=docs)
+        tests=c.execute("SELECT t.application,t.method,t.result,t.evidence_document_id FROM application_tests t JOIN documents d ON d.id=t.evidence_document_id WHERE t.product_id=%s AND t.approved_at IS NOT NULL AND d.verified_at IS NOT NULL AND (d.expires_on IS NULL OR d.expires_on>=current_date)",(p['id'],)).fetchall()
+        reviews=c.execute("SELECT r.rating,r.body FROM reviews r JOIN order_items i ON i.id=r.order_item_id JOIN variants v ON v.id=i.variant_id WHERE v.product_id=%s AND r.published_at IS NOT NULL ORDER BY r.published_at DESC LIMIT 50",(p['id'],)).fetchall()
+    return page(p['name'],product=p,variants=variants,docs=docs,tests=tests,reviews=reviews)
 
 @app.get('/learn/')
 @app.get('/learn/<guide>/')

@@ -74,9 +74,11 @@ def admin():
         collections=c.execute("SELECT co.id,d.name||' / '||co.name AS label FROM collections co JOIN departments d ON d.id=co.department_id ORDER BY label").fetchall()
         docs=c.execute("SELECT d.id,d.kind,d.revision,d.issuer,d.verified_at,p.name FROM documents d JOIN products p ON p.id=d.product_id ORDER BY d.id DESC LIMIT 100").fetchall()
         orders=c.execute("SELECT id,status,currency,destination FROM orders ORDER BY created_at DESC LIMIT 100").fetchall()
+        variants=c.execute('SELECT id,sku FROM variants ORDER BY id DESC LIMIT 300').fetchall()
+        pending_reviews=c.execute('SELECT id,rating,body,published_at FROM reviews ORDER BY created_at DESC LIMIT 100').fetchall()
         markets=c.execute("SELECT country_code,country_name,approved_at FROM market_profiles ORDER BY country_name").fetchall()
         metrics=c.execute("SELECT event,sum(count) AS total FROM metrics_daily WHERE day>=current_date-30 GROUP BY event").fetchall()
-    return view('Staff dashboard',admin=True,products=products,enquiries=enquiries,collections=collections,docs=docs,orders=orders,markets=markets,metrics=metrics)
+    return view('Staff dashboard',admin=True,products=products,enquiries=enquiries,collections=collections,docs=docs,orders=orders,markets=markets,metrics=metrics,variants=variants,pending_reviews=pending_reviews)
 @bp.post('/staff/product/')
 @staff_required
 def product_create():
@@ -157,7 +159,7 @@ def account():
         return redirect(url_for('ops.account'))
     if not session.get('customer'): return view('Customer account',account_form=True)
     with db() as c:
-        orders=c.execute("SELECT id,status,currency,created_at FROM orders WHERE customer_id=%s ORDER BY created_at DESC LIMIT 100",(session['customer'],)).fetchall()
+        orders=c.execute("SELECT o.id,o.status,o.currency,o.created_at FROM orders o JOIN customers c ON c.id=o.customer_id WHERE o.customer_id=%s AND c.verified_at IS NOT NULL ORDER BY o.created_at DESC LIMIT 100",(session['customer'],)).fetchall()
         points=c.execute('SELECT coalesce(sum(points),0) AS total FROM loyalty_ledger WHERE customer_id=%s',(session['customer'],)).fetchone()
     return view('My account',account=True,orders=orders,points=points['total'])
 @bp.post('/basket/add/')

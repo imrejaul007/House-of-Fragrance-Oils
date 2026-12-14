@@ -23,9 +23,10 @@ class StoreTest(unittest.TestCase):
         self.assertEqual(r.headers["X-Robots-Tag"],"noindex, nofollow")
 
     def test_routes(self):
-        for path in ["/","/shop/","/finder/","/quick-order/","/collections/fragrance-oils/","/collections/fragrance-oils/floral/","/learn/","/learn/fragrance-oil-fundamentals/","/tools/","/tools/batch/","/tools/spray/","/tools/blend/","/tools/cost/","/quality/","/shipping/","/policies/","/rewards/","/wholesale/","/cart/","/contact/"]:
+        for path in ["/","/shop/","/finder/","/quick-order/","/collections/fragrance-oils/","/collections/fragrance-oils/floral/","/learn/","/learn/fragrance-oil-fundamentals/","/tools/","/tools/batch/","/tools/spray/","/tools/blend/","/tools/cost/","/quality/","/shipping/","/policies/","/rewards/","/wholesale/","/contact/"]:
             with self.subTest(path=path):
                 self.assertEqual(self.client.get(path).status_code,200)
+        self.assertEqual(self.client.get("/cart/").status_code,302)
 
     def test_draft_excluded(self):
         with psycopg.connect() as c:

@@ -1,0 +1,147 @@
+"""Staff-confirmed B2B quotes. No payment processing or unverified dispatch."""
+import re, uuid
+from flask import request, session, abort, redirect, url_for
+from operations import bp, db, guard, field, number, audit, view, staff_required, customer_required
+
+@bp.get('/staff/enquiry/<uuid:eid>/')
+@staff_required
+def enquiry_detail(eid):
+    with db() as c:
+        e=c.execute("SELECT * FROM enquiries WHERE id=%s",(eid,)).fetchone()
+        if not e:abort(404)
+        items=c.execute("""SELECT i.quantity,v.id,v.sku,v.pack_label,v.currency,v.price_minor,v.available_qty,p.name
+        FROM enquiry_items i JOIN variants v ON v.id=i.variant_id JOIN products p ON p.id=v.product_id WHERE i.enquiry_id=%s""",(eid,)).fetchall()
+        customer=c.execute("SELECT id,email,verified_at FROM customers WHERE email=%s",(e['email'],)).fetchone()
+        order=c.execute("SELECT id FROM orders WHERE enquiry_id=%s",(eid,)).fetchone()
+    return view('Enquiry details',enquiry=e,items=items,verified_customer=customer,linked_order=order)
+
+@bp.post('/staff/customer/<int:cid>/verify/')
+@staff_required
+def customer_verify(cid):
+    guard();reference=field('reference',300)
+    if request.form.get('confirm')!='yes':abort(400)
+    with db() as c:
+        if not c.execute("UPDATE customers SET verified_at=now() WHERE id=%s RETURNING id",(cid,)).fetchone():abort(404)
+        c.execute("INSERT INTO customer_verification_events(customer_id,staff_id,reference) VALUES(%s,%s,%s)",(cid,session['staff'],reference))
+        audit(c,'verify','customer',cid)
+    return redirect(url_for('ops.admin'))
+
+@bp.post('/staff/enquiry/<uuid:eid>/quote/')
+@staff_required
+def make_quote(eid):
+    guard();shipping=number('shipping_minor');tax=number('tax_minor');currency=field('currency',3).upper()
+    if not re.fullmatch('[A-Z]{3}',currency) or request.form.get('confirm')!='yes':abort(400)
+    with db() as c:
+        e=c.execute("SELECT * FROM enquiries WHERE id=%s FOR UPDATE",(eid,)).fetchone()
+        if not e:abort(404)
+        customer=c.execute("SELECT id FROM customers WHERE email=%s AND verified_at IS NOT NULL",(e['email'],)).fetchone()
+        if not customer:abort(409)
+        rows=c.execute("""SELECT i.quantity,v.id,v.sku,v.price_minor,v.currency,v.active,p.state,
+        (SELECT t.unit_price_minor FROM wholesale_tiers t WHERE t.variant_id=v.id AND t.minimum_qty<=i.quantity ORDER BY t.minimum_qty DESC LIMIT 1) AS tier_price
+        FROM enquiry_items i JOIN variants v ON v.id=i.variant_id JOIN products p ON p.id=v.product_id WHERE i.enquiry_id=%s""",(eid,)).fetchall()
+        if not rows or any(not r['active'] or r['state']!='approved' or r['currency']!=currency or r['price_minor'] is None for r in rows):abort(409)
+        oid=uuid.uuid4()
+        if not c.execute("""INSERT INTO orders(id,customer_id,currency,enquiry_id,destination,notes,shipping_minor,tax_minor)
+        VALUES(%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT(enquiry_id) DO NOTHING RETURNING id""",(oid,customer['id'],currency,eid,e['country'],field('notes',2000,False),shipping,tax)).fetchone():abort(409)
+        for r in rows:
+            price=r['tier_price'] if r['tier_price'] is not None else r['price_minor']
+            c.execute("INSERT INTO order_items(order_id,variant_id,sku_snapshot,unit_price_minor,quantity) VALUES(%s,%s,%s,%s,%s)",(oid,r['id'],r['sku'],price,r['quantity']))
+        c.execute("UPDATE enquiries SET status='quoted' WHERE id=%s",(eid,));audit(c,'quote','order',oid)
+    return redirect(url_for('ops.staff_order',oid=oid))
+
+def order_data(c,oid,customer=None):
+    o=c.execute("SELECT * FROM orders WHERE id=%s"+(" AND customer_id=%s" if customer else ""), (oid,customer) if customer else (oid,)).fetchone()
+    if not o:abort(404)
+    items=c.execute("SELECT id,sku_snapshot,quantity,unit_price_minor FROM order_items WHERE order_id=%s ORDER BY id",(oid,)).fetchall()
+    total=sum(i['quantity']*i['unit_price_minor'] for i in items)+o['shipping_minor']+o['tax_minor']
+    return o,items,total
+@bp.get('/staff/order/<uuid:oid>/')
+@staff_required
+def staff_order(oid):
+    with db() as c:o,items,total=order_data(c,oid)
+    return view('Order administration',order=o,order_items=items,total=total,staff_order=True)
+@bp.get('/account/order/<uuid:oid>/')
+@customer_required
+def customer_order(oid):
+    with db() as c:
+        if not c.execute("SELECT id FROM customers WHERE id=%s AND verified_at IS NOT NULL",(session['customer'],)).fetchone():abort(403)
+        o,items,total=order_data(c,oid,session['customer'])
+    return view('My quotation',order=o,order_items=items,total=total)
+@bp.post('/account/order/<uuid:oid>/accept/')
+@customer_required
+def accept(oid):
+    guard()
+    with db() as c:
+        if not c.execute("""UPDATE orders SET accepted_at=now() WHERE id=%s AND customer_id=%s AND status='draft' AND accepted_at IS NULL
+        AND EXISTS(SELECT 1 FROM customers WHERE id=%s AND verified_at IS NOT NULL) RETURNING id""",(oid,session['customer'],session['customer'])).fetchone():abort(409)
+    return redirect(url_for('ops.customer_order',oid=oid))
+@bp.post('/staff/order/<uuid:oid>/state/')
+@staff_required
+def order_state(oid):
+    guard();new=field('state',20)
+    with db() as c:
+        o=c.execute("SELECT * FROM orders WHERE id=%s FOR UPDATE",(oid,)).fetchone()
+        if not o:abort(404)
+        old=o['status']
+        if new=='confirmed' and old=='draft' and o['accepted_at']:
+            # Lock variants in consistent order and reserve stock once.
+            items=c.execute("SELECT variant_id,sum(quantity)::integer AS quantity FROM order_items WHERE order_id=%s GROUP BY variant_id ORDER BY variant_id",(oid,)).fetchall()
+            if not items:abort(409)
+            for i in items:
+                if not c.execute("UPDATE variants SET available_qty=available_qty-%s WHERE id=%s AND active AND available_qty>=%s AND EXISTS(SELECT 1 FROM products WHERE id=variants.product_id AND state='approved') RETURNING id",(i['quantity'],i['variant_id'],i['quantity'])).fetchone():abort(409)
+        elif new=='paid' and old=='confirmed':
+            if request.form.get('confirm')!='yes':abort(400)
+            c.execute("UPDATE orders SET payment_reference=%s WHERE id=%s",(field('reference',200),oid))
+        elif new=='fulfilled' and old=='paid':
+            if request.form.get('confirm')!='yes':abort(400)
+            c.execute("UPDATE orders SET fulfillment_reference=%s WHERE id=%s",(field('reference',200),oid))
+        elif new=='cancelled' and old in ('draft','confirmed'):
+            if old=='confirmed':
+                for i in c.execute("SELECT variant_id,sum(quantity)::integer AS quantity FROM order_items WHERE order_id=%s GROUP BY variant_id ORDER BY variant_id",(oid,)):
+                    c.execute("UPDATE variants SET available_qty=available_qty+%s WHERE id=%s",(i['quantity'],i['variant_id']))
+        else:abort(409)
+        c.execute("UPDATE orders SET status=%s WHERE id=%s",(new,oid));audit(c,new,'order',oid)
+    return redirect(url_for('ops.staff_order',oid=oid))
+@bp.post('/staff/variant/tier/')
+@staff_required
+def tier():
+    guard();vid=number('variant_id',1);qty=number('minimum_qty',1,10000);price=number('price_minor')
+    with db() as c:
+        t=c.execute("INSERT INTO wholesale_tiers(variant_id,minimum_qty,unit_price_minor) VALUES(%s,%s,%s) ON CONFLICT(variant_id,minimum_qty) DO UPDATE SET unit_price_minor=excluded.unit_price_minor RETURNING id",(vid,qty,price)).fetchone()
+        audit(c,'upsert','tier',t['id'])
+    return redirect(url_for('ops.admin'))
+@bp.post('/staff/product/<int:pid>/evidence/')
+@staff_required
+def evidence(pid):
+    guard()
+    with db() as c:
+        did=number('document_id',1)
+        if not c.execute("SELECT id FROM documents WHERE id=%s AND product_id=%s AND kind='TEST' AND verified_at IS NOT NULL AND (expires_on IS NULL OR expires_on>=current_date)",(did,pid)).fetchone():abort(409)
+        t=c.execute("INSERT INTO application_tests(product_id,application,method,result,evidence_document_id,approved_at) VALUES(%s,%s,%s,%s,%s,now()) RETURNING id",(pid,field('application',100),field('method',2000),field('result',2000),did)).fetchone()
+        audit(c,'approve','application_test',t['id'])
+    return redirect(url_for('ops.admin'))
+@bp.post('/staff/product/<int:pid>/details/')
+@staff_required
+def product_details(pid):
+    guard();origin=field('origin',2,False).upper()
+    if origin and not re.fullmatch('[A-Z]{2}',origin):abort(400)
+    with db() as c:
+        if not c.execute("UPDATE products SET description=%s,fragrance_family=%s,origin_country=%s,notes_top=%s,notes_middle=%s,notes_base=%s WHERE id=%s AND state='draft' RETURNING id",(field('description',4000),field('family',100,False) or None,origin or None,field('top',300,False),field('middle',300,False),field('base',300,False),pid)).fetchone():abort(409)
+        audit(c,'edit_draft','product',pid)
+    return redirect(url_for('ops.admin'))
+@bp.post('/account/review/<int:item_id>/')
+@customer_required
+def review(item_id):
+    guard()
+    with db() as c:
+        if not c.execute("SELECT i.id FROM order_items i JOIN orders o ON o.id=i.order_id WHERE i.id=%s AND o.customer_id=%s AND o.status='fulfilled'",(item_id,session['customer'])).fetchone():abort(403)
+        if not c.execute("INSERT INTO reviews(order_item_id,rating,body) VALUES(%s,%s,%s) ON CONFLICT(order_item_id) DO NOTHING RETURNING id",(item_id,number('rating',1,5),field('body',2000))).fetchone():abort(409)
+    return redirect(url_for('ops.account'))
+@bp.post('/staff/review/<int:rid>/')
+@staff_required
+def moderate_review(rid):
+    guard();publish=request.form.get('publish')=='yes'
+    with db() as c:
+        if not c.execute("UPDATE reviews SET published_at=CASE WHEN %s THEN now() ELSE NULL END WHERE id=%s RETURNING id",(publish,rid)).fetchone():abort(404)
+        audit(c,'publish' if publish else 'hide','review',rid)
+    return redirect(url_for('ops.admin'))

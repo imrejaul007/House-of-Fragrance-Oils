@@ -1,0 +1,14 @@
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS enquiry_id uuid UNIQUE REFERENCES enquiries(id);
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS payment_reference text;
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS fulfillment_reference text;
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS shipping_minor bigint NOT NULL DEFAULT 0 CHECK(shipping_minor>=0);
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS tax_minor bigint NOT NULL DEFAULT 0 CHECK(tax_minor>=0);
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS accepted_at timestamptz;
+ALTER TABLE products ADD COLUMN IF NOT EXISTS notes_top text;
+ALTER TABLE products ADD COLUMN IF NOT EXISTS notes_middle text;
+ALTER TABLE products ADD COLUMN IF NOT EXISTS notes_base text;
+CREATE TABLE IF NOT EXISTS wholesale_tiers(id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, variant_id bigint NOT NULL REFERENCES variants(id), minimum_qty integer NOT NULL CHECK(minimum_qty>0), unit_price_minor bigint NOT NULL CHECK(unit_price_minor>=0), UNIQUE(variant_id,minimum_qty));
+CREATE TABLE IF NOT EXISTS customer_verification_events(id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,customer_id bigint NOT NULL REFERENCES customers(id),staff_id bigint NOT NULL REFERENCES staff(id),reference text NOT NULL,created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS delivery_quotes(id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,enquiry_id uuid REFERENCES enquiries(id), carrier text NOT NULL, service text NOT NULL, currency char(3) NOT NULL, amount_minor bigint NOT NULL CHECK(amount_minor>=0), reference text NOT NULL, valid_until date NOT NULL, created_at timestamptz NOT NULL DEFAULT now());
+CREATE INDEX IF NOT EXISTS orders_customer_idx ON orders(customer_id,created_at);
+INSERT INTO schema_migrations(version) VALUES(3) ON CONFLICT DO NOTHING;

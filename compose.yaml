@@ -22,6 +22,7 @@ services:
       PGDATABASE: house_fragrance_oils
       PGUSER: house_fragrance
       PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      AGGREGATE_METRICS: ${AGGREGATE_METRICS:-0}
       SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env}
     ports:
       - "127.0.0.1:${APP_PORT:-8087}:8000"
