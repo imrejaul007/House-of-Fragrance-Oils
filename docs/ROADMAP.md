@@ -9,3 +9,5 @@ No fake documents, claims, shipping coverage, product prices or reviews. Keep st
 Content update (2026-12-14): see docs/CONTENT_PHASES.md. All current catalog departments/collections now have original buying copy; learning studio expanded to 34 articles; 12 commercial pages, 12 regional sourcing guides, 8 calculator guidance blocks and glossary. Still missing: actual product-specific descriptions, reviewed translations, remaining country research, independent specialist approval, legal policies, authoritative evidence and launch verification. No indexing or live publishing authorized.
 
 Additional content phase 5: buyer guidance in all 13 non-English starter catalog languages. Native editorial review and complete translated guides, products and account workflows remain outstanding.
+
+Procurement update: supplier review, supplier offers, multi-line POs, partial receipt and inventory movement history implemented. Multi-warehouse, supplier portal and accounting integration remain pending.
