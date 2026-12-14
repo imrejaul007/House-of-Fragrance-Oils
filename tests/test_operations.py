@@ -214,3 +214,18 @@ class OperationsTest(unittest.TestCase):
         self.assertEqual(export.status_code,200)
         self.assertEqual(len(export.json['versions']),2)
         self.assertIn('no-store',export.headers['Cache-Control'])
+
+        # Bulk SKU ordering is atomic; invalid lines do not change existing basket.
+        get(buyer,"/quick-order/")
+        self.assertEqual(post(buyer,"/basket/bulk/",{"lines":key+" | 2\nunknown-ci-sku | 1"}).status_code,409)
+        with buyer.session_transaction() as sess:self.assertFalse(sess.get("basket"))
+        self.assertEqual(post(buyer,"/basket/bulk/",{"lines":key+" | 2\n"+key+" | 3"}).status_code,302)
+        with buyer.session_transaction() as sess:self.assertEqual(sess["basket"][str(variant)],5)
+        self.assertEqual(post(buyer,"/basket/update/",{"variant_id":variant,"quantity":4}).status_code,302)
+        self.assertIn(b"Quotation summary",get(buyer,"/basket/").data)
+        with psycopg.connect() as c:c.execute("UPDATE variants SET active=false WHERE id=%s",(variant,))
+        self.assertIn(b"no longer available",get(buyer,"/basket/").data)
+        self.assertEqual(post(buyer,"/basket/clear-unavailable/",{}).status_code,302)
+        with buyer.session_transaction() as sess:self.assertEqual(sess["basket"],{})
+        with psycopg.connect() as c:c.execute("UPDATE variants SET active=true WHERE id=%s",(variant,))
+        self.assertIn(b"Email verified",get(buyer,"/account/").data)

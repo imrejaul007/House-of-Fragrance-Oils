@@ -23,3 +23,5 @@ Usability update: private formula JSON export with all versions and printable qu
 Storefront UI rebuild: see docs/UI_REDESIGN.md. Public catalog/home/product shell redesigned with original illustration assets and verified catalog data. Production screenshots and genuine product photography remain required.
 
 Global discovery: 249 ISO destination enquiry entries, 14 researched/draft market guides, read-only JSON discovery and experimental stateless MCP JSON-RPC tools. No live commercial or crawler access is implied. MCP client interoperability and production access controls require verification.
+
+Customer UI consistency: shared storefront shell on basket, account, quick order, customer maker and public resource views; matching localized shell with RTL preserved. Bulk SKU ordering, quantity editing, stale-basket cleanup and account verification status are implemented. No live charge or shipment is enabled.

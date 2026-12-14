@@ -177,7 +177,8 @@ def account():
     with db() as c:
         orders=c.execute("SELECT o.id,o.status,o.currency,o.created_at FROM orders o JOIN customers c ON c.id=o.customer_id WHERE o.customer_id=%s AND c.verified_at IS NOT NULL ORDER BY o.created_at DESC LIMIT 100",(session['customer'],)).fetchall()
         points=c.execute('SELECT coalesce(sum(points),0) AS total FROM loyalty_ledger WHERE customer_id=%s',(session['customer'],)).fetchone()
-    return view('My account',account=True,orders=orders,points=points['total'])
+        profile=c.execute('SELECT name,email,verified_at FROM customers WHERE id=%s',(session['customer'],)).fetchone()
+    return view('My account',account=True,orders=orders,points=points['total'],profile=profile)
 @bp.post('/basket/add/')
 def add():
     guard();vid=number('variant_id',1);qty=number('quantity',1,10000)
@@ -194,14 +195,15 @@ def remove():
 def basket_rows(c):
     b=session.get('basket',{})
     if not b:return []
-    rows=c.execute("""SELECT v.id,v.sku,v.pack_label,v.price_minor,v.currency,v.available_qty,p.name FROM variants v JOIN products p ON p.id=v.product_id
+    rows=c.execute("""SELECT v.id,v.sku,v.pack_label,v.price_minor,v.currency,v.available_qty,p.name,p.slug,(SELECT id FROM product_images WHERE product_id=p.id AND approved_at IS NOT NULL ORDER BY sort_order,id LIMIT 1) AS image_id FROM variants v JOIN products p ON p.id=v.product_id
     WHERE v.id=ANY(%s) AND v.active AND p.state='approved' ORDER BY v.id""",([int(k) for k in b],)).fetchall()
     for row in rows:row['quantity']=b[str(row['id'])]
     return rows
 @bp.get('/basket/')
 def basket():
     with db() as c:rows=basket_rows(c)
-    return view('Quote basket',basket=True,rows=rows)
+    missing=sorted(set(session.get('basket',{}))-{str(r['id']) for r in rows})
+    return view('Quote basket',basket=True,rows=rows,missing=missing,total_packs=sum(r['quantity'] for r in rows),signed_in=valid_customer())
 @bp.post('/basket/request/')
 @customer_required
 def basket_request():
@@ -237,3 +239,49 @@ def markets(code=None):
             return view(market['country_name']+' sourcing',market=market)
         rows=c.execute('SELECT country_code,country_name FROM market_profiles WHERE approved_at IS NOT NULL ORDER BY country_name').fetchall()
     return view('International markets',markets=rows)
+
+@bp.post('/basket/update/')
+def basket_update():
+    guard();vid=number('variant_id',1);qty=number('quantity',1,10000)
+    b=session.get('basket',{})
+    if str(vid) not in b:abort(404)
+    with db() as c:
+        if not c.execute("SELECT v.id FROM variants v JOIN products p ON p.id=v.product_id WHERE v.id=%s AND v.active AND p.state='approved'",(vid,)).fetchone():abort(409)
+    b[str(vid)]=qty;session['basket']=b
+    return redirect(url_for('ops.basket'))
+
+@bp.post('/basket/clear-unavailable/')
+def basket_clear_unavailable():
+    guard()
+    with db() as c:rows=basket_rows(c)
+    session['basket']={str(r['id']):r['quantity'] for r in rows}
+    return redirect(url_for('ops.basket'))
+
+@bp.post('/basket/bulk/')
+def basket_bulk():
+    guard()
+    raw=field('lines',8000)
+    wanted={}
+    for line in raw.splitlines():
+        if not line.strip():continue
+        if line.count('|')!=1:abort(400)
+        sku,qty=(v.strip() for v in line.split('|'))
+        if not sku or len(sku)>100 or not qty.isascii() or not qty.isdigit() or len(qty)>5:abort(400)
+        n=int(qty)
+        if not 1<=n<=10000:abort(400)
+        wanted[sku]=wanted.get(sku,0)+n
+        if wanted[sku]>10000 or len(wanted)>30:abort(400)
+    if not wanted:abort(400)
+    with db() as c:
+        rows=c.execute("SELECT v.id,v.sku FROM variants v JOIN products p ON p.id=v.product_id WHERE v.sku=ANY(%s) AND v.active AND p.state='approved'",(list(wanted),)).fetchall()
+    if len(rows)!=len(wanted):
+        missing=sorted(set(wanted)-{r['sku'] for r in rows})
+        return view('Quick order',quick_order=True,rows=[],q='',bulk_input=raw,error='No basket changes made. Unavailable or unknown SKU: '+', '.join(missing)),409
+    b=dict(session.get('basket',{}))
+    for r in rows:
+        key=str(r['id']);n=b.get(key,0)+wanted[r['sku']]
+        if n>10000:abort(400)
+        b[key]=n
+    if len(b)>30:abort(400)
+    session['basket']=b
+    return redirect(url_for('ops.basket'))

@@ -18,7 +18,7 @@ try:
             page=browser.new_page(viewport={'width':width,'height':height})
             errors=[]
             page.on('pageerror',lambda error:errors.append(str(error)))
-            for path in ('/','/finder/','/learn/','/tools/batch/','/tools/ifra-check/','/tools/wick-selector/','/l/ar/buying-guide/'):
+            for path in ('/','/finder/','/learn/','/tools/batch/','/tools/ifra-check/','/tools/wick-selector/','/l/ar/buying-guide/','/basket/','/account/','/quick-order/','/languages/','/l/fr/shop/','/market-guides/'):
                 r=page.goto(root+path,wait_until='networkidle')
                 assert r and r.status==200,(width,path,r.status if r else None)
                 assert page.locator('h1').is_visible(),(width,path,'missing heading')
@@ -49,6 +49,9 @@ try:
                 Path('ui-screenshots').mkdir(exist_ok=True)
                 page.goto(root+'/')
                 page.screenshot(path=f'ui-screenshots/home-{width}.png',full_page=True)
+                for route in ('basket','account','quick-order'):
+                    page.goto(root+'/'+route+'/')
+                    page.screenshot(path=f'ui-screenshots/{route}-{width}.png',full_page=True)
                 page.goto(root+'/collections/fragrance-oils/')
                 page.screenshot(path=f'ui-screenshots/collection-{width}.png',full_page=True)
             page.close()
