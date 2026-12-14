@@ -58,15 +58,25 @@ def order_data(c,oid,customer=None):
 @bp.get('/staff/order/<uuid:oid>/')
 @staff_required
 def staff_order(oid):
-    with db() as c:o,items,total=order_data(c,oid)
-    return view('Order administration',order=o,order_items=items,total=total,staff_order=True)
+    from payments import enabled
+    with db() as c:
+        o,items,total=order_data(c,oid)
+        details=extra_order_data(c,oid)
+    return view('Order administration',order=o,order_items=items,total=total,staff_order=True,sandbox_enabled=enabled(),**details)
+
+def extra_order_data(c,oid):
+    return dict(refunds=c.execute("SELECT amount_minor,reason FROM refund_records WHERE order_id=%s ORDER BY id",(oid,)).fetchall(),
+        shipments=c.execute("SELECT carrier,tracking_number,service,dispatch_date FROM shipment_records WHERE order_id=%s ORDER BY id",(oid,)).fetchall(),
+        sandbox=c.execute("SELECT status FROM sandbox_checkouts WHERE order_id=%s",(oid,)).fetchone())
 @bp.get('/account/order/<uuid:oid>/')
 @customer_required
 def customer_order(oid):
     with db() as c:
         if not c.execute("SELECT id FROM customers WHERE id=%s AND verified_at IS NOT NULL",(session['customer'],)).fetchone():abort(403)
         o,items,total=order_data(c,oid,session['customer'])
-    return view('My quotation',order=o,order_items=items,total=total)
+        details=extra_order_data(c,oid)
+    from payments import enabled
+    return view('My quotation',order=o,order_items=items,total=total,sandbox_enabled=enabled(),**details)
 @bp.post('/account/order/<uuid:oid>/accept/')
 @customer_required
 def accept(oid):

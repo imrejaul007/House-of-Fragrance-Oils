@@ -5,7 +5,7 @@ import psycopg
 
 ROLE="house_fragrance_runtime"
 READ_ONLY=("schema_migrations","departments","collections","staff")
-READ_WRITE=("products","variants","documents","application_tests","batches","enquiries","enquiry_items","customers","orders","order_items","reviews","loyalty_ledger","login_limits","market_profiles","metrics_daily","wholesale_tiers","customer_verification_events","delivery_quotes","articles","account_codes","product_collections","product_images","product_specs")
+READ_WRITE=("products","variants","documents","application_tests","batches","enquiries","enquiry_items","customers","orders","order_items","reviews","loyalty_ledger","login_limits","market_profiles","metrics_daily","wholesale_tiers","customer_verification_events","delivery_quotes","articles","account_codes","product_collections","product_images","product_specs","sandbox_checkouts")
 def provision():
     password=os.environ.get("RUNTIME_DB_PASSWORD","")
     if len(password)<32:raise SystemExit("RUNTIME_DB_PASSWORD must have at least 32 characters")
@@ -24,7 +24,7 @@ def provision():
             c.execute(sql.SQL("GRANT SELECT ON TABLE {} TO {}").format(sql.Identifier(name),role))
         for name in READ_WRITE:
             c.execute(sql.SQL("GRANT SELECT, INSERT, UPDATE ON TABLE {} TO {}").format(sql.Identifier(name),role))
-        c.execute(sql.SQL("GRANT SELECT, INSERT ON TABLE audit_events TO {}").format(role))
+        c.execute(sql.SQL("GRANT SELECT, INSERT ON TABLE audit_events, payment_events, refund_records, shipment_records TO {}").format(role))
         c.execute(sql.SQL("GRANT SELECT ON TABLE staff_mfa TO {}").format(role))
         c.execute(sql.SQL("GRANT UPDATE(last_counter) ON TABLE staff_mfa TO {}").format(role))
         c.execute(sql.SQL("GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO {}").format(role))

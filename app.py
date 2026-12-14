@@ -8,6 +8,7 @@ import commerce
 import publishing
 import identity
 import catalog_ops
+import payments
 
 app=Flask(__name__)
 app.config.update(SECRET_KEY=os.environ["SECRET_KEY"], MAX_CONTENT_LENGTH=32768,
@@ -24,7 +25,7 @@ def headers(r):
     r.headers["X-Content-Type-Options"]="nosniff"
     r.headers["Referrer-Policy"]="no-referrer"
     r.headers["Content-Security-Policy"]="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
-    if request.path.startswith(('/contact','/api','/staff','/account','/basket','/logout','/quick-order','/products/')):
+    if request.path.startswith(('/contact','/api','/staff','/account','/basket','/logout','/quick-order','/products/','/webhooks/')):
         r.headers['Cache-Control']='no-store'
     if os.environ.get('AGGREGATE_METRICS')=='1' and r.status_code<400:
         event={'home':'home_view','shop':'catalog_view','detail':'product_view','contact':'enquiry' if request.method=='POST' else 'enquiry_view','ops.add':'basket_add','ops.basket_request':'basket_quote'}.get(request.endpoint)
@@ -42,7 +43,7 @@ def unavailable(e):
 @app.get('/healthz')
 def health():
     with db() as c:
-        ready=c.execute("SELECT EXISTS(SELECT 1 FROM schema_migrations WHERE version=6) AS ready").fetchone()['ready']
+        ready=c.execute("SELECT EXISTS(SELECT 1 FROM schema_migrations WHERE version=7) AS ready").fetchone()['ready']
     return jsonify(ready=ready),200 if ready else 503
 
 @app.get('/robots.txt')
