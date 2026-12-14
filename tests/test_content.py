@@ -61,3 +61,19 @@ class ReferenceContent(unittest.TestCase):
                 self.assertEqual(r.headers['X-Robots-Tag'],'noindex, nofollow')
         self.assertEqual(client.get('/learn/not-a-real-guide/').status_code,404)
         self.assertEqual(client.get('/market-guides/zz/').status_code,404)
+
+from content_library import LOCALIZED_BUYING
+class LocalizedContent(unittest.TestCase):
+    def test_localized_buying_pages(self):
+        from localization import LOCALES
+        from app import app
+        self.assertEqual(set(LOCALIZED_BUYING),set(LOCALES))
+        client=app.test_client()
+        for locale,g in LOCALIZED_BUYING.items():
+            with self.subTest(locale=locale):
+                r=client.get('/l/'+locale+'/buying-guide/')
+                self.assertEqual(r.status_code,200)
+                self.assertIn(g['title'].encode(),r.data)
+                self.assertIn(('lang="'+locale+'"').encode(),r.data)
+                self.assertEqual(r.headers['X-Robots-Tag'],'noindex, nofollow')
+        self.assertIn(b'dir="rtl"',client.get('/l/ar/buying-guide/').data)

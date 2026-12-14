@@ -2,6 +2,7 @@
 from flask import abort,request,session,redirect,url_for,render_template
 from operations import bp,db,guard,field,number,audit,staff_required,customer_required,csrf,view
 from publishing import origin
+from content_library import LOCALIZED_BUYING
 # UI translations are starter strings for these localized catalog routes, not the entire site.
 # name, shop, search, no items, request quotation, English details, staging, related languages
 LOCALES={
@@ -25,7 +26,7 @@ def alternate_products(c,pid,slug):
     return [('en',origin()+'/products/'+slug+'/')]+[(r['locale'],origin()+'/l/'+r['locale']+'/products/'+slug+'/') for r in locales if r['locale'] in LOCALES]
 @bp.get('/languages/')
 def languages():
-    return view('Choose catalog language',language_options=LOCALES)
+    return view('Choose catalog language',language_options=LOCALES,buying_options=LOCALIZED_BUYING)
 @bp.get('/l/<locale>/shop/')
 def localized_shop(locale):
     if locale not in LOCALES:abort(404)
@@ -35,7 +36,7 @@ def localized_shop(locale):
     with db() as c:
         rows=c.execute("""SELECT p.slug,t.name,t.description FROM product_translations t JOIN products p ON p.id=t.product_id
         WHERE t.locale=%s AND t.approved_at IS NOT NULL AND p.state='approved' AND (t.name ILIKE %s OR t.description ILIKE %s) ORDER BY t.name,p.id LIMIT 101 OFFSET %s""",(locale,'%'+q+'%','%'+q+'%',offset)).fetchall()
-    return render_template('localized.html',locale=locale,ui=LOCALES[locale],title=LOCALES[locale][1],rows=rows[:100],q=q,next_url=url_for('ops.localized_shop',locale=locale,q=q,offset=offset+100) if len(rows)>100 else None)
+    return render_template('localized.html',locale=locale,ui=LOCALES[locale],title=LOCALES[locale][1],buying_title=LOCALIZED_BUYING[locale]['title'],rows=rows[:100],q=q,next_url=url_for('ops.localized_shop',locale=locale,q=q,offset=offset+100) if len(rows)>100 else None)
 @bp.get('/l/<locale>/products/<slug>/')
 def localized_product(locale,slug):
     if locale not in LOCALES:abort(404)
@@ -80,3 +81,9 @@ def compare():
     keys=[k[:120] for k in request.args.getlist('p')[:4]]
     with db() as c:rows=c.execute("SELECT slug,name,fragrance_family,notes_top,notes_middle,notes_base,origin_country FROM products WHERE state='approved' AND slug=ANY(%s) ORDER BY name",(keys,)).fetchall()
     return view('Compare fragrances',compare_rows=rows)
+
+@bp.get('/l/<locale>/buying-guide/')
+def buying_guide(locale):
+    if locale not in LOCALES:abort(404)
+    g=LOCALIZED_BUYING[locale]
+    return render_template('localized.html',locale=locale,ui=LOCALES[locale],title=g['title'],buying=g,canonical=origin()+request.path if origin() else None)

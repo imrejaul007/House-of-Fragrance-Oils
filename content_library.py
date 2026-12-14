@@ -16,3 +16,5 @@ MARKET_GUIDES=read('market_guides.json')
 
 TOOL_CONTENT=read('tools.json')
 GLOSSARY=read('glossary.json')
+
+LOCALIZED_BUYING=read('localized_buying.json')

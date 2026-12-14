@@ -7,3 +7,5 @@ Still missing or incomplete: physical VPS provisioning, production browser accep
 No fake documents, claims, shipping coverage, product prices or reviews. Keep staging private/noindex. Before launch run current CI, mobile/desktop E2E, independent security review, provider E2E, backup restore, actual commercial/technical evidence review, confirm terms and get explicit approval for public indexing and real payment. No paid services purchased. See docs/ACCEPTANCE.md.
 
 Content update (2026-12-14): see docs/CONTENT_PHASES.md. All current catalog departments/collections now have original buying copy; learning studio expanded to 34 articles; 12 commercial pages, 12 regional sourcing guides, 8 calculator guidance blocks and glossary. Still missing: actual product-specific descriptions, reviewed translations, remaining country research, independent specialist approval, legal policies, authoritative evidence and launch verification. No indexing or live publishing authorized.
+
+Additional content phase 5: buyer guidance in all 13 non-English starter catalog languages. Native editorial review and complete translated guides, products and account workflows remain outstanding.

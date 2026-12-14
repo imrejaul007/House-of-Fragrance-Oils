@@ -15,8 +15,9 @@ def sitemap():
     if not root:abort(404)
     # Preview sitemap stays noindex. Only approved editorial/product/market URLs.
     paths=['/','/shop/','/learn/','/tools/','/markets/','/knowledge/']
-    from content_library import GUIDE_CONTENT, BUSINESS_CONTENT, MARKET_GUIDES, TOOL_CONTENT
+    from content_library import GUIDE_CONTENT, BUSINESS_CONTENT, MARKET_GUIDES, TOOL_CONTENT, LOCALIZED_BUYING
     paths+=['/learn/'+key+'/' for key in GUIDE_CONTENT]
+    paths+=['/l/'+key+'/buying-guide/' for key in LOCALIZED_BUYING]
     paths+=['/services/','/market-guides/','/glossary/']+['/tools/'+key+'/' for key in TOOL_CONTENT]+['/'+key+'/' for key in BUSINESS_CONTENT if key!='policies']+['/market-guides/'+key+'/' for key in MARKET_GUIDES]
     with db() as c:
         paths+=['/products/'+p['slug']+'/' for p in c.execute("SELECT slug FROM products WHERE state='approved' ORDER BY slug")]
