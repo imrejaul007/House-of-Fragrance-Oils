@@ -15,3 +15,5 @@ Procurement update: supplier review, supplier offers, multi-line POs, partial re
 Maker update: versioned private formula notebook and document-linked IFRA numerical comparison implemented; full regulatory assessment, wax/wick verified combinations and formula export pending.
 
 Documented wick/wax finder implemented, matching only exact wax SKU and diameter against a reviewed actual test report and identified variants. No live evidence has been supplied. Supplier and formulation modules have separate regression tests.
+
+Storefront update: responsive independent design refresh, enhanced material finder with notes/SKU search, documented application and stock/evidence filters, sorting, pagination and approved photos. Full browser visual review and design parity still pending.

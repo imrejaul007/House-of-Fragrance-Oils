@@ -201,3 +201,7 @@ class OperationsTest(unittest.TestCase):
         self.assertEqual(post(admin,"/staff/candle-combinations/",{"wax_id":vs[0],"wick_id":vs[1],"vessel_id":vs[2],"fragrance_id":0,"diameter":"70","percentage":"0","document_id":evidence,"method":"CI method","observations":"CI combination fixture","confirm":"yes"}).status_code,302)
         self.assertIn(b"CI combination fixture",get(guest,"/tools/wick-selector/?wax="+key+"-wax&diameter=70").data)
         self.assertNotIn(b"CI combination fixture",get(guest,"/tools/wick-selector/?wax="+key+"-wax&diameter=71").data)
+
+        # Discovery filters use current approved inventory and evidence, not synthetic suitability.
+        self.assertIn(key.encode(),get(guest,"/finder/?q="+key+"&available=1&evidence=1").data)
+        self.assertNotIn(("/products/"+key+"/").encode(),get(guest,"/finder/?q="+key+"&application=not-a-tested-application").data)

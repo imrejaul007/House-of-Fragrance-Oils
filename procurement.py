@@ -65,7 +65,7 @@ def purchase_detail(oid):
         o=c.execute('SELECT p.*,s.legal_name FROM purchase_orders p JOIN suppliers s ON s.id=p.supplier_id WHERE p.id=%s',(oid,)).fetchone()
         if not o:abort(404)
         items=c.execute('SELECT i.*,v.sku FROM purchase_items i JOIN variants v ON v.id=i.variant_id WHERE po_id=%s ORDER BY i.id',(oid,)).fetchall()
-        offers=c.execute("SELECT o.*,v.sku FROM supplier_offers o JOIN variants v ON v.id=o.variant_id WHERE supplier_id=%s AND currency=%s AND valid_until>=current_date ORDER BY v.sku",(o['supplier_id'],o['currency'])).fetchall()
+        offers=c.execute("SELECT o.*,v.sku FROM supplier_offers o JOIN variants v ON v.id=o.variant_id WHERE o.supplier_id=%s AND o.currency=%s AND o.valid_until>=current_date ORDER BY v.sku",(o['supplier_id'],o['currency'])).fetchall()
     return view('Purchase order',order=o,items=items,offers=offers,total=sum(i['quantity']*i['unit_cost_minor'] for i in items))
 @bp.post('/staff/purchase/<uuid:oid>/line/')
 @staff_required

@@ -73,15 +73,31 @@ def shop():
     q=request.args.get('q','').strip()[:120]
     family=request.args.get('family','').strip()[:100]
     department=request.args.get('department','').strip()[:100]
+    application=request.args.get('application','').strip()[:100]
+    available=request.args.get('available','')=='1'
+    evidence=request.args.get('evidence','')=='1'
+    sort=request.args.get('sort','name')
+    ordering={'name':'p.name,p.id','new':'p.created_at DESC,p.id DESC'}.get(sort,'p.name,p.id')
     try: offset=max(0,min(100000,int(request.args.get('offset',0))))
-    except ValueError: abort(400)
+    except ValueError:abort(400)
+    params=['%'+q+'%','%'+q+'%','%'+q+'%','%'+q+'%','%'+q+'%','%'+q+'%',family,family,department,department,department,application,application,available,evidence,offset]
     with db() as c:
-        products=c.execute("""SELECT p.slug,p.name,p.description FROM products p JOIN collections co ON co.id=p.collection_id JOIN departments d ON d.id=co.department_id
-        WHERE p.state='approved' AND (p.name ILIKE %s OR p.description ILIKE %s OR EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active AND v.sku ILIKE %s))
-        AND (%s='' OR p.fragrance_family=%s) AND (%s='' OR d.slug=%s OR EXISTS(SELECT 1 FROM product_collections pc JOIN collections cc ON cc.id=pc.collection_id JOIN departments dd ON dd.id=cc.department_id WHERE pc.product_id=p.id AND dd.slug=%s)) ORDER BY p.name,p.id LIMIT 101 OFFSET %s""",('%'+q+'%','%'+q+'%','%'+q+'%',family,family,department,department,department,offset)).fetchall()
+        products=c.execute("""SELECT p.slug,p.name,p.description,p.fragrance_family,
+        (SELECT id FROM product_images WHERE product_id=p.id AND approved_at IS NOT NULL ORDER BY sort_order,id LIMIT 1) AS image_id,
+        EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active AND v.available_qty>0) AS has_stock,
+        EXISTS(SELECT 1 FROM documents x WHERE x.product_id=p.id AND x.verified_at IS NOT NULL AND (x.expires_on IS NULL OR x.expires_on>=current_date)) AS has_docs
+        FROM products p JOIN collections co ON co.id=p.collection_id JOIN departments d ON d.id=co.department_id
+        WHERE p.state='approved' AND (p.name ILIKE %s OR p.description ILIKE %s OR p.notes_top ILIKE %s OR p.notes_middle ILIKE %s OR p.notes_base ILIKE %s OR EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active AND v.sku ILIKE %s))
+        AND (%s='' OR p.fragrance_family=%s)
+        AND (%s='' OR d.slug=%s OR EXISTS(SELECT 1 FROM product_collections pc JOIN collections cc ON cc.id=pc.collection_id JOIN departments dd ON dd.id=cc.department_id WHERE pc.product_id=p.id AND dd.slug=%s))
+        AND (%s='' OR EXISTS(SELECT 1 FROM application_tests t JOIN documents x ON x.id=t.evidence_document_id WHERE t.product_id=p.id AND t.application=%s AND t.approved_at IS NOT NULL AND x.verified_at IS NOT NULL AND (x.expires_on IS NULL OR x.expires_on>=current_date)))
+        AND (NOT %s OR EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active AND v.available_qty>0))
+        AND (NOT %s OR EXISTS(SELECT 1 FROM documents x WHERE x.product_id=p.id AND x.verified_at IS NOT NULL AND (x.expires_on IS NULL OR x.expires_on>=current_date)))
+        ORDER BY """+ordering+" LIMIT 101 OFFSET %s",params).fetchall()
         families=c.execute("SELECT DISTINCT fragrance_family FROM products WHERE state='approved' AND fragrance_family IS NOT NULL ORDER BY fragrance_family").fetchall()
-    next_link=url_for('shop',q=q,family=family,department=department,offset=offset+100) if len(products)>100 else None
-    return page('Explore materials',products=products[:100],q=q,search=True,families=families,family=family,department=department,next_link=next_link)
+        applications=c.execute("""SELECT DISTINCT t.application FROM application_tests t JOIN products p ON p.id=t.product_id JOIN documents x ON x.id=t.evidence_document_id WHERE p.state='approved' AND t.approved_at IS NOT NULL AND x.verified_at IS NOT NULL AND (x.expires_on IS NULL OR x.expires_on>=current_date) ORDER BY t.application""").fetchall()
+    filters=dict(q=q,family=family,department=department,application=application,available='1' if available else '',evidence='1' if evidence else '',sort=sort)
+    return page('Fragrance and material finder' if request.path=='/finder/' else 'Explore materials',products=products[:100],search=True,families=families,applications=applications,next_link=url_for('shop',offset=offset+100,**filters) if len(products)>100 else None,prev_link=url_for('shop',offset=max(0,offset-100),**filters) if offset else None,**filters)
 
 @app.get('/collections/<department>/')
 @app.get('/collections/<department>/<collection>/')
