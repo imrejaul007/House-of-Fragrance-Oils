@@ -76,7 +76,7 @@ with psycopg.connect(connect_timeout=10) as c:
     actual=[r[0] for r in c.execute("SELECT version FROM schema_migrations ORDER BY version")]
     expected=sorted(int(p.name.split("_",1)[0]) for p in Path("db").glob("*.sql"))
     depts,cols,countries=c.execute("SELECT (SELECT count(*) FROM departments),(SELECT count(*) FROM collections),(SELECT count(*) FROM country_registry)").fetchone()
-    restricted=not c.execute("SELECT has_schema_privilege(current_user, '\''public'\'', '\''CREATE'\'') OR has_table_privilege(current_user, '\''staff'\'', '\''INSERT'\'')").fetchone()[0]
+    restricted=not c.execute("SELECT has_schema_privilege(current_user, %s, %s) OR has_table_privilege(current_user, %s, %s)",("public","CREATE","staff","INSERT")).fetchone()[0]
     if db!="house_fragrance_oils" or user!="house_fragrance_runtime" or actual!=expected or (depts,cols,countries)!=(7,62,249) or not restricted:
         raise SystemExit("Database acceptance check failed")
     print(json.dumps({"database":db,"runtime_role":user,"migrations":actual,"departments":depts,"collections":cols,"country_territory_entries":countries,"restricted_role":restricted,"ready":True}))
