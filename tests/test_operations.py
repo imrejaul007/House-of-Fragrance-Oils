@@ -229,3 +229,31 @@ class OperationsTest(unittest.TestCase):
         with buyer.session_transaction() as sess:self.assertEqual(sess["basket"],{})
         with psycopg.connect() as c:c.execute("UPDATE variants SET active=true WHERE id=%s",(variant,))
         self.assertIn(b"Email verified",get(buyer,"/account/").data)
+
+        # General enquiry can be populated and quoted; cancellation preserves historical price snapshots.
+        contact=app.test_client();get(contact,"/contact/")
+        with contact.session_transaction() as sess:contact_token=sess["csrf"]
+        r=contact.post("/contact/",data={"csrf":contact_token,"name":"CI buyer","email":email.upper(),"country":"CI destination","request":"Additional sourcing request"},base_url="https://localhost")
+        self.assertEqual(r.status_code,200)
+        with psycopg.connect() as c:
+            eid2=c.execute("SELECT id FROM enquiries WHERE email=%s AND id<>%s ORDER BY created_at DESC LIMIT 1",(email,eid)).fetchone()[0]
+        self.assertEqual(get(admin,f"/staff/enquiry/{eid2}/").status_code,200)
+        self.assertEqual(post(admin,f"/staff/enquiry/{eid2}/line/",{"sku":key,"quantity":3}).status_code,302)
+        self.assertEqual(post(admin,f"/staff/enquiry/{eid2}/line/remove/",{"variant_id":variant}).status_code,302)
+        self.assertEqual(post(admin,f"/staff/enquiry/{eid2}/line/",{"sku":key,"quantity":2}).status_code,302)
+        self.assertEqual(post(admin,f"/staff/enquiry/{eid2}/freight/",{"carrier":"CI carrier","service":"Fixture","currency":"USD","amount_minor":100,"reference":"CI expiry","valid_until":(date.today()+timedelta(days=1)).isoformat(),"confirm":"yes"}).status_code,302)
+        with psycopg.connect() as c:freight2=c.execute("SELECT id FROM delivery_quotes WHERE enquiry_id=%s",(eid2,)).fetchone()[0]
+        quote_args={"shipping_minor":100,"tax_minor":0,"currency":"USD","confirm":"yes","freight_id":freight2}
+        self.assertEqual(post(admin,f"/staff/enquiry/{eid2}/quote/",quote_args).status_code,302)
+        with psycopg.connect() as c:
+            old=c.execute("SELECT id FROM orders WHERE enquiry_id=%s AND freight_quote_id=%s AND quote_expires_at<=now()+interval '2 days'",(eid2,freight2)).fetchone()[0]
+        self.assertEqual(post(admin,f"/staff/enquiry/{eid2}/line/",{"sku":key,"quantity":3}).status_code,409)
+        self.assertEqual(post(admin,f"/staff/enquiry/{eid2}/quote/",quote_args).status_code,409)
+        self.assertEqual(post(admin,f"/staff/order/{old}/state/",{"state":"cancelled"}).status_code,302)
+        self.assertEqual(post(admin,f"/staff/enquiry/{eid2}/line/",{"sku":key,"quantity":3}).status_code,302)
+        self.assertEqual(post(admin,f"/staff/enquiry/{eid2}/quote/",quote_args).status_code,302)
+        with psycopg.connect() as c:
+            self.assertEqual(c.execute("SELECT count(*) FROM orders WHERE enquiry_id=%s",(eid2,)).fetchone()[0],2)
+            self.assertEqual(c.execute("SELECT quantity FROM order_items WHERE order_id=%s",(old,)).fetchone()[0],2)
+            self.assertEqual(c.execute("SELECT i.quantity FROM order_items i JOIN orders o ON o.id=i.order_id WHERE o.enquiry_id=%s AND o.status='draft'",(eid2,)).fetchone()[0],3)
+        self.assertIn(str(old).encode(),get(admin,f"/staff/enquiry/{eid2}/").data)

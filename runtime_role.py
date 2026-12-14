@@ -25,6 +25,7 @@ def provision():
         for name in READ_WRITE:
             c.execute(sql.SQL("GRANT SELECT, INSERT, UPDATE ON TABLE {} TO {}").format(sql.Identifier(name),role))
         c.execute(sql.SQL("GRANT SELECT, INSERT ON TABLE audit_events, payment_events, refund_records, shipment_records, purchase_receipts, inventory_movements, formula_versions TO {}").format(role))
+        c.execute(sql.SQL("GRANT DELETE ON TABLE enquiry_items TO {}").format(role))
         c.execute(sql.SQL("GRANT SELECT ON TABLE staff_mfa TO {}").format(role))
         c.execute(sql.SQL("GRANT UPDATE(last_counter) ON TABLE staff_mfa TO {}").format(role))
         c.execute(sql.SQL("GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO {}").format(role))

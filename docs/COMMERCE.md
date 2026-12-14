@@ -8,3 +8,5 @@
 6. Staff approval of application results requires a verified TEST document for the same product. Evidence and genuine PDFs must be provided by suppliers/laboratory. An approval action does not replace independent technical review.
 
 No gateway charges are processed; no tax, carrier or origin estimates are invented. Need provider selection/credentials, business policies, and real product data before enabling public checkout.
+
+Quote revisions (migration 013): staff may add, update or remove lines on open enquiries before a quotation exists. One non-cancelled quotation per enquiry is enforced by a partial unique index; a cancelled draft or unpaid confirmed order can be replaced while its snapshot and audit history remain intact. A selected freight quote is recorded and expires no later than the end of the carrier validity date (UTC), or the standard seven-day quote deadline, whichever is earlier. No automatic cancellation or payment is introduced.

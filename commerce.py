@@ -12,9 +12,10 @@ def enquiry_detail(eid):
         items=c.execute("""SELECT i.quantity,v.id,v.sku,v.pack_label,v.currency,v.price_minor,v.available_qty,p.name
         FROM enquiry_items i JOIN variants v ON v.id=i.variant_id JOIN products p ON p.id=v.product_id WHERE i.enquiry_id=%s""",(eid,)).fetchall()
         customer=c.execute("SELECT id,email,verified_at FROM customers WHERE email=%s",(e['email'],)).fetchone()
-        order=c.execute("SELECT id FROM orders WHERE enquiry_id=%s",(eid,)).fetchone()
+        order=c.execute("SELECT id FROM orders WHERE enquiry_id=%s AND status<>'cancelled'",(eid,)).fetchone()
+        quote_history=c.execute('SELECT id,status,created_at,quote_expires_at FROM orders WHERE enquiry_id=%s ORDER BY created_at DESC,id DESC',(eid,)).fetchall()
         freight_rows=c.execute('SELECT * FROM delivery_quotes WHERE enquiry_id=%s ORDER BY id DESC',(eid,)).fetchall()
-    return view('Enquiry details',enquiry=e,items=items,verified_customer=customer,linked_order=order,freight_rows=freight_rows)
+    return view('Enquiry details',enquiry=e,items=items,verified_customer=customer,linked_order=order,freight_rows=freight_rows,quote_history=quote_history)
 
 @bp.post('/staff/customer/<int:cid>/verify/')
 @staff_required
@@ -32,14 +33,18 @@ def customer_verify(cid):
 def make_quote(eid):
     guard();shipping=number('shipping_minor');tax=number('tax_minor');currency=field('currency',3).upper()
     freight_id=request.form.get('freight_id','').strip()
+    fid=None;freight_cutoff=None
     if not re.fullmatch('[A-Z]{3}',currency) or request.form.get('confirm')!='yes':abort(400)
     with db() as c:
         e=c.execute("SELECT * FROM enquiries WHERE id=%s FOR UPDATE",(eid,)).fetchone()
         if not e:abort(404)
+        if e['status']=='closed':abort(409)
         if freight_id:
             try:fid=int(freight_id)
             except ValueError:abort(400)
-            if not c.execute('SELECT id FROM delivery_quotes WHERE id=%s AND enquiry_id=%s AND currency=%s AND amount_minor=%s AND valid_until>=current_date',(fid,eid,currency,shipping)).fetchone():abort(409)
+            freight=c.execute("SELECT id,(valid_until+1)::timestamp AT TIME ZONE 'UTC' AS cutoff FROM delivery_quotes WHERE id=%s AND enquiry_id=%s AND currency=%s AND amount_minor=%s AND (valid_until+1)::timestamp AT TIME ZONE 'UTC'>now()",(fid,eid,currency,shipping)).fetchone()
+            if not freight:abort(409)
+            freight_cutoff=freight['cutoff']
         customer=c.execute("SELECT id FROM customers WHERE email=%s AND verified_at IS NOT NULL",(e['email'],)).fetchone()
         if not customer:abort(409)
         rows=c.execute("""SELECT i.quantity,v.id,v.sku,v.price_minor,v.currency,v.active,p.state,
@@ -47,8 +52,8 @@ def make_quote(eid):
         FROM enquiry_items i JOIN variants v ON v.id=i.variant_id JOIN products p ON p.id=v.product_id WHERE i.enquiry_id=%s""",(eid,)).fetchall()
         if not rows or any(not r['active'] or r['state']!='approved' or r['currency']!=currency or r['price_minor'] is None for r in rows):abort(409)
         oid=uuid.uuid4()
-        if not c.execute("""INSERT INTO orders(id,customer_id,currency,enquiry_id,destination,notes,shipping_minor,tax_minor,quote_expires_at)
-        VALUES(%s,%s,%s,%s,%s,%s,%s,%s,now()+interval '7 days') ON CONFLICT(enquiry_id) DO NOTHING RETURNING id""",(oid,customer['id'],currency,eid,e['country'],field('notes',2000,False),shipping,tax)).fetchone():abort(409)
+        if not c.execute("""INSERT INTO orders(id,customer_id,currency,enquiry_id,destination,notes,shipping_minor,tax_minor,quote_expires_at,freight_quote_id)
+        VALUES(%s,%s,%s,%s,%s,%s,%s,%s,LEAST(now()+interval '7 days',COALESCE(%s::timestamptz,now()+interval '7 days')),%s) ON CONFLICT(enquiry_id) WHERE status<>'cancelled' DO NOTHING RETURNING id""",(oid,customer['id'],currency,eid,e['country'],field('notes',2000,False),shipping,tax,freight_cutoff,fid)).fetchone():abort(409)
         for r in rows:
             price=r['tier_price'] if r['tier_price'] is not None else r['price_minor']
             c.execute("INSERT INTO order_items(order_id,variant_id,sku_snapshot,unit_price_minor,quantity) VALUES(%s,%s,%s,%s,%s)",(oid,r['id'],r['sku'],price,r['quantity']))
@@ -118,6 +123,8 @@ def order_state(oid):
                     c.execute("UPDATE variants SET available_qty=available_qty+%s WHERE id=%s",(i['quantity'],i['variant_id']))
         else:abort(409)
         c.execute("UPDATE orders SET status=%s WHERE id=%s",(new,oid));audit(c,new,'order',oid)
+        if new=='cancelled' and o['enquiry_id']:
+            c.execute("UPDATE enquiries SET status='reviewed' WHERE id=%s AND status='quoted'",(o['enquiry_id'],))
     return redirect(url_for('ops.staff_order',oid=oid))
 @bp.post('/staff/variant/tier/')
 @staff_required
@@ -178,3 +185,33 @@ def customer_order_print(oid):
         o,items,total=order_data(c,oid,session['customer'])
         details=extra_order_data(c,oid)
     return render_template('quote_print.html',order=o,items=items,total=total,**details)
+
+def editable_enquiry(c,eid):
+    e=c.execute("SELECT id,status FROM enquiries WHERE id=%s FOR UPDATE",(eid,)).fetchone()
+    if not e:abort(404)
+    if e['status']=='closed' or c.execute("SELECT id FROM orders WHERE enquiry_id=%s AND status<>'cancelled'",(eid,)).fetchone():abort(409)
+    return e
+
+@bp.post('/staff/enquiry/<uuid:eid>/line/')
+@staff_required
+def enquiry_line(eid):
+    guard();sku=field('sku',100);quantity=number('quantity',1,10000)
+    with db() as c:
+        editable_enquiry(c,eid)
+        v=c.execute("SELECT v.id FROM variants v JOIN products p ON p.id=v.product_id WHERE v.sku=%s AND v.active AND p.state='approved'",(sku,)).fetchone()
+        if not v:abort(404)
+        count=c.execute("SELECT count(*) AS n FROM enquiry_items WHERE enquiry_id=%s",(eid,)).fetchone()['n']
+        if count>=30 and not c.execute("SELECT id FROM enquiry_items WHERE enquiry_id=%s AND variant_id=%s",(eid,v['id'])).fetchone():abort(400)
+        c.execute("INSERT INTO enquiry_items(enquiry_id,variant_id,quantity) VALUES(%s,%s,%s) ON CONFLICT(enquiry_id,variant_id) DO UPDATE SET quantity=excluded.quantity",(eid,v['id'],quantity))
+        audit(c,'upsert_line','enquiry',eid)
+    return redirect(url_for('ops.enquiry_detail',eid=eid))
+
+@bp.post('/staff/enquiry/<uuid:eid>/line/remove/')
+@staff_required
+def enquiry_line_remove(eid):
+    guard();vid=number('variant_id',1)
+    with db() as c:
+        editable_enquiry(c,eid)
+        if not c.execute("DELETE FROM enquiry_items WHERE enquiry_id=%s AND variant_id=%s RETURNING id",(eid,vid)).fetchone():abort(404)
+        audit(c,'remove_line','enquiry',eid)
+    return redirect(url_for('ops.enquiry_detail',eid=eid))

@@ -50,7 +50,7 @@ def unavailable(e):
 @app.get('/healthz')
 def health():
     with db() as c:
-        ready=c.execute("SELECT EXISTS(SELECT 1 FROM schema_migrations WHERE version=12) AS ready").fetchone()['ready']
+        ready=c.execute("SELECT EXISTS(SELECT 1 FROM schema_migrations WHERE version=13) AS ready").fetchone()['ready']
     return jsonify(ready=ready),200 if ready else 503
 
 @app.get('/robots.txt')
@@ -198,6 +198,7 @@ def contact():
     if not token or not hmac.compare_digest(token,request.form.get('csrf','')): abort(400)
     fields={k:request.form.get(k,'').strip() for k in ('name','email','country','request')}
     if any(not fields[k] or len(fields[k])>n for k,n in [('name',120),('email',254),('country',100),('request',4000)]) or '@' not in fields['email']: abort(400)
+    fields['email']=fields['email'].lower()
     # Do not put the contact details in URLs or logs.
     eid=uuid.uuid4()
     with db() as c:
