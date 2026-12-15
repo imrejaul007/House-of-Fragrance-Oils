@@ -1,6 +1,6 @@
 # Buyer support
 
-Apply all pending migrations including 016 (stock watches and returns), 017 (sourcing messages), 018 (invoice reconciliation) 019 (message notices), 020 (pack snapshots), 021 (quote notices) and 022 (volume price retirement), then refresh runtime grants before changing workers. Back up the database before upgrade and verify restoration on an isolated database. Revert the app to the last compatible build if needed and preserve the data.
+Apply all pending migrations including 016 (stock watches and returns), 017 (sourcing messages), 018 (invoice reconciliation), 019 (message notices), 020 (pack snapshots), 021 (quote notices) and 022 (volume price retirement), then refresh runtime grants before changing workers. Back up the database before upgrade and verify restoration on an isolated database. Revert the app to the last compatible build if needed and preserve the data.
 
 * Staff can review missing product data, evidence renewals, seller approvals and mail prerequisites at /staff/readiness/. The report is read-only. Document dates, file presence and product association are checked when listing tools and evidence. Each claim still requires human review.
 * The sourcing form supports English and the 13 catalog languages, including right-to-left Arabic. Verify phrasing with native speakers before publication. Validation and the status receipt use the chosen form language. Account and staff workflows use English.

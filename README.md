@@ -2,6 +2,8 @@
 
 A Flask and PostgreSQL catalog for fragrance oils and maker supplies with product evidence, multilingual buying guides, private formula tools, sourcing requests and staff-managed quotations.
 
+See the [portal profile, full collection list, services and launch plan](docs/PORTAL_GUIDE.md).
+
 Start with [the audit follow-up and release checklist](docs/AUDIT_REMEDIATION.md). It supersedes older staging notes where they conflict. [VPS setup](docs/VPS.md), [acceptance criteria](docs/ACCEPTANCE.md) and [the historical roadmap](docs/ROADMAP.md) cover infrastructure and commercial dependencies.
 
 The default deployment is staging and blocks indexing. Restrict staging access at the reverse proxy. Public mode requires a verified HTTPS origin and reviewed seller and commercial details. Real payments and automatic carrier fulfillment are outside this quote-only release. Never upload unlicensed content or unsupported product claims.
