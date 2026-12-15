@@ -17,6 +17,8 @@ class Page(HTMLParser):
         self.h1=0
         self.jsonld=False
         self.schemas=[]
+        self.social_images=[]
+        self.social_alt=[]
 
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
@@ -26,6 +28,8 @@ class Page(HTMLParser):
         if tag=='link' and a.get('rel')=='canonical':self.canonicals.append(a.get('href'))
         if tag=='meta' and a.get('name')=='robots':self.robots.append(a.get('content',''))
         if tag=='meta' and a.get('name')=='description':self.descriptions.append(a.get('content','').strip())
+        if tag=='meta' and a.get('property')=='og:image':self.social_images.append(a.get('content'))
+        if tag=='meta' and a.get('property')=='og:image:alt':self.social_alt.append(a.get('content','').strip())
         if tag=='h1':self.h1+=1
         if tag=='script' and a.get('type')=='application/ld+json':self.jsonld=True
 
@@ -64,6 +68,22 @@ def product_issues(url,schemas,base):
         yield url,'missing product description or name'
 
 
+def gallery_issues(url,doc,listed,base):
+    images=next((obj.get('image',[]) for obj in doc.schemas if isinstance(obj,dict)
+                 and obj.get('@type')=='Product'),[])
+    if not isinstance(images,list) or any(not isinstance(src,str) or not src.startswith(base+'/media/') for src in images):
+        yield url,'unexpected product image source'
+        return
+    if len(set(images))!=len(images):
+        yield url,'duplicate gallery image'
+    if doc.social_images!=images[:1]:
+        yield url,'social preview differs from the primary product photo'
+    if images and (len(doc.social_alt)!=1 or not doc.social_alt[0]):
+        yield url,'missing social preview image description'
+    if url.startswith(base+'/products/') and listed!=images[:8]:
+        yield url,'image sitemap disagrees with the product gallery'
+
+
 def verify(client):
     base=release.origin()
     if not (base and release.live()):raise ValueError('A private copy of the approved public release is required.')
@@ -71,6 +91,7 @@ def verify(client):
     failures=[]
     pages=set()
     groups={}
+    galleries={}
     def load(url):
         if not url.startswith(base+'/') or urlsplit(url).fragment:
             raise ValueError('Invalid canonical host or fragment in sitemap')
@@ -83,6 +104,10 @@ def verify(client):
         root=ET.fromstring(xml)
         if root.tag!='{http://www.sitemaps.org/schemas/sitemap/0.9}'+kind or not 1<=len(root)<=50000 or len(xml)>50*1024*1024:
             raise ValueError('Malformed or oversized sitemap '+url)
+        if kind=='urlset':
+            for row in root:
+                photos=row.findall('{http://www.google.com/schemas/sitemap-image/1.1}image/{*}loc')
+                if photos:galleries[row.findtext('{*}loc')]=[x.text for x in photos]
         return [row.findtext('{*}loc') for row in root]
 
     index=base+'/sitemap.xml'
@@ -105,6 +130,7 @@ def verify(client):
             groups[url]=(doc.lang,doc.alternates)
             if '/products/' in urlsplit(url).path:
                 failures.extend(product_issues(url,doc.schemas,base))
+                failures.extend(gallery_issues(url,doc,galleries.get(url,[]),base))
             if doc.canonicals!=[url]:failures.append((url,'canonical mismatch'))
             if doc.robots!=['index,follow'] or 'noindex' in r.headers.get('X-Robots-Tag','').lower():
                 failures.append((url,'indexing blocked or ambiguous'))
@@ -118,7 +144,7 @@ def verify(client):
         if 'noindex' not in load(base+path).headers.get('X-Robots-Tag','').lower():
             failures.append((path,'utility missing noindex'))
     failures.extend(language_issues(groups))
-    return dict(pages=len(pages),failures=failures)
+    return dict(pages=len(pages),listed_images=sum(map(len,galleries.values())),failures=failures)
 
 
 if __name__=='__main__':

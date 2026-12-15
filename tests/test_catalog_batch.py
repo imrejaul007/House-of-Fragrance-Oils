@@ -17,6 +17,19 @@ from manage import migrate
 
 
 class AssetTests(unittest.TestCase):
+    def test_gallery_release_check(self):
+        from verify_public import gallery_issues,Page
+        base='https://localhost'
+        url=base+'/products/fixture/'
+        src=base+'/media/4.jpg'
+        doc=Page()
+        doc.schemas=[{'@type':'Product','image':[src]}]
+        self.assertTrue(list(gallery_issues(url,doc,[src],base)))
+        doc.feed('<meta property="og:image" content="'+src+'"><meta property="og:image:alt" content="Pack">')
+        self.assertTrue(list(gallery_issues(url,doc,[],base)))
+        self.assertFalse(list(gallery_issues(url,doc,[src],base)))
+        self.assertFalse(list(gallery_issues(base+'/l/fr/products/fixture/',doc,[],base)))
+
     def test_relative_files_and_integrity(self):
         with tempfile.TemporaryDirectory() as root:
             folder=Path(root)/'assets'
