@@ -159,6 +159,10 @@ class OperationsTest(unittest.TestCase):
             self.assertEqual(price,800)
         with psycopg.connect() as c:
             c.execute("UPDATE variants SET pack_label='changed size' WHERE id=%s",(variant,))
+        from notify_enquiries import deliver_quote,drain
+        with patch('notify_enquiries.send_email') as mail:
+            self.assertFalse(deliver_quote(start))
+            mail.assert_not_called()
         blocked=get(buyer,f"/account/order/{oid}/")
         self.assertIn(b"replacement quotation",blocked.data)
         self.assertNotIn(b"Accept quotation",blocked.data)
@@ -166,6 +170,18 @@ class OperationsTest(unittest.TestCase):
         self.assertEqual(post(buyer,f"/account/order/{oid}/accept/",{}).status_code,409)
         with psycopg.connect() as c:c.execute("UPDATE variants SET pack_label='100g' WHERE id=%s",(variant,))
         self.assertEqual(get(guest,f"/account/order/{oid}/").status_code,302)
+        with patch('notify_enquiries.send_email') as mail:
+            mail.side_effect=OSError('offline')
+            later=[]
+            self.assertEqual(drain([('quotes',deliver_quote),('next',lambda *args:later.append(True))],start),1)
+            self.assertEqual(later,[True])
+            self.assertEqual(mail.call_count,1)
+            mail.side_effect=None
+            self.assertTrue(deliver_quote(start))
+            self.assertFalse(deliver_quote(start))
+            self.assertEqual(mail.call_args.args[0],email)
+            self.assertIn(f"/account/order/{oid}/",mail.call_args.args[2])
+            self.assertNotIn(key,mail.call_args.args[2])
         self.assertIn(b"USD 17.00",get(buyer,f"/account/order/{oid}/").data)
         self.assertIn(b"1700",get(buyer,f"/account/order/{oid}/").data)
         with psycopg.connect() as c:

@@ -30,7 +30,7 @@ services:
   app:
     build: .
     restart: unless-stopped
-    environment:
+    environment: &app_env
       PGHOST: db
       PGDATABASE: house_fragrance_oils
       PGUSER: house_fragrance_runtime
@@ -49,6 +49,7 @@ services:
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       SOURCING_INBOX: ${SOURCING_INBOX:-}
       NOTIFY_SINCE: ${NOTIFY_SINCE:-}
+      QUOTE_NOTICES: ${QUOTE_NOTICES:-0}
       MESSAGE_NOTICES: ${MESSAGE_NOTICES:-0}
       STOCK_ALERTS: ${STOCK_ALERTS:-0}
       BUYER_RECEIPTS: ${BUYER_RECEIPTS:-0}
@@ -63,5 +64,21 @@ services:
     depends_on:
       db:
         condition: service_healthy
+  notifications:
+    profiles: ["notifications"]
+    build: .
+    restart: "on-failure:3"
+    command: ["python", "notify_enquiries.py", "--loop"]
+    environment:
+      <<: *app_env
+      DB_POOL_SIZE: "1"
+      STRIPE_TEST_KEY: ""
+      STRIPE_WEBHOOK_SECRET: ""
+    depends_on:
+      db:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
 volumes:
   database:
