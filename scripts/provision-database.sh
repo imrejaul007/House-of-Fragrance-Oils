@@ -63,6 +63,9 @@ if [[ "$existing" == 1 ]]; then
   fi
   [[ -s "$backup" ]] || fail 'Backup is empty; no migrations run.'
   printf 'Pre-migration backup created at %s (secure it off-host).\n' "$backup"
+  if [[ "${GITHUB_ACTIONS:-false}" == true || "${VERIFY_RESTORE:-0}" == 1 ]]; then
+    bash scripts/verify-backup.sh "$backup" || fail 'Isolated restore failed; no migrations run.'
+  fi
 fi
 "${compose[@]}" build maintenance app
 "${compose[@]}" run --rm --no-deps -T maintenance python manage.py migrate

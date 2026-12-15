@@ -147,7 +147,7 @@ def doc_preview(did):
 def document(did):
     with db() as c:
         d=c.execute("""SELECT d.content FROM documents d JOIN products p ON p.id=d.product_id
-        WHERE d.id=%s AND p.state='approved' AND d.verified_at IS NOT NULL AND (d.expires_on IS NULL OR d.expires_on>=current_date)""",(did,)).fetchone()
+        WHERE d.id=%s AND """+release.product_condition()+""" AND d.verified_at IS NOT NULL AND (d.issued_on IS NULL OR d.issued_on<=current_date) AND (d.expires_on IS NULL OR d.expires_on>=current_date)""",(did,)).fetchone()
     if not d or not d['content']: abort(404)
     return Response(bytes(d['content']),mimetype='application/pdf',headers={'Content-Disposition':'attachment; filename="technical-document.pdf"'})
 @bp.post('/staff/enquiry/<uuid:eid>/')

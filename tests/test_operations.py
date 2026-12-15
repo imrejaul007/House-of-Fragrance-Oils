@@ -80,6 +80,13 @@ class OperationsTest(unittest.TestCase):
         self.assertEqual(get(admin,f"/staff/document/{doc}/").status_code,200)
         self.assertEqual(post(admin,f"/staff/document/{doc}/verify/",{"confirm":"yes"}).status_code,302)
         self.assertEqual(get(guest,f"/documents/{doc}/").status_code,200)
+        with psycopg.connect() as c:
+            c.execute("UPDATE documents SET issued_on=current_date+1 WHERE id=%s",(doc,))
+        self.assertEqual(get(guest,f"/documents/{doc}/").status_code,404)
+        self.assertNotIn(f"/documents/{doc}/".encode(),get(guest,f"/compare/?p={key}").data)
+        with psycopg.connect() as c:
+            c.execute("UPDATE documents SET issued_on=current_date WHERE id=%s",(doc,))
+        self.assertIn(f"/documents/{doc}/".encode(),get(guest,f"/compare/?p={key}").data)
         self.assertEqual(get(buyer,"/account/wholesale/").status_code,200)
         self.assertEqual(post(buyer,"/account/wholesale/",{"company":"CI company","application":"CI fixture"}).status_code,302)
         self.assertEqual(post(admin,f"/staff/wholesale/{cid}/",{"status":"approved","confirm":"yes"}).status_code,302)
@@ -121,6 +128,14 @@ class OperationsTest(unittest.TestCase):
         self.assertEqual(get(guest,f"/account/order/{oid}/").status_code,302)
         self.assertIn(b"USD 17.00",get(buyer,f"/account/order/{oid}/").data)
         self.assertIn(b"1700",get(buyer,f"/account/order/{oid}/").data)
+        with psycopg.connect() as c:
+            c.execute("UPDATE orders SET quote_expires_at=now()-interval '1 minute' WHERE id=%s",(oid,))
+        expired=get(buyer,f"/account/order/{oid}/")
+        self.assertIn(b'quotation has expired',expired.data)
+        self.assertNotIn(b'Accept quotation',expired.data)
+        self.assertEqual(post(buyer,f"/account/order/{oid}/accept/",{}).status_code,409)
+        with psycopg.connect() as c:
+            c.execute("UPDATE orders SET quote_expires_at=now()+interval '1 day' WHERE id=%s",(oid,))
         self.assertEqual(post(buyer,f"/account/order/{oid}/accept/",{}).status_code,302)
         self.assertEqual(post(admin,f"/staff/order/{oid}/state/",{"state":"confirmed"}).status_code,302)
         self.assertEqual(post(admin,f"/staff/order/{oid}/state/",{"state":"confirmed"}).status_code,409)

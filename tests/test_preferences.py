@@ -19,6 +19,12 @@ class Preferences(unittest.TestCase):
                 client.get('/market-guides/ae/?utm_source=chatgpt',headers=headers)
                 with client.session_transaction() as state:self.assertEqual('landing_context' in state,expected)
 
+    def test_currency_formatting(self):
+        from commerce import price
+        for value,code,display in [(107,"AED","AED 1.07"),(12,"KWD","KWD 0.012"),
+            (9001,"JPY","JPY 9,001"),(150,"ZZZ","150 ZZZ minor units")]:
+            self.assertEqual(price(value,code),display)
+
     def test_project(self):
         client=app.test_client()
         self.assertIn(b'Fine fragrance',client.get('/contact/?project=perfumery').data)
