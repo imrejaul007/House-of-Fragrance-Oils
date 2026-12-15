@@ -1,9 +1,11 @@
 """Bounded sitemap pages. Count groups first and fetch only the requested slice."""
-from xml.etree.ElementTree import Element, SubElement, tostring
+from xml.etree.ElementTree import Element, SubElement, tostring, register_namespace
 from flask import abort, Response
 import release
 from taxonomy import GROUPS, slug
 
+IMAGE_NS='http://www.google.com/schemas/sitemap-image/1.1'
+register_namespace('image',IMAGE_NS)
 LIMIT=10000
 MAX_BYTES=50*1024*1024
 
@@ -11,7 +13,12 @@ def xml(paths,index=False):
     doc=Element('sitemapindex' if index else 'urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
     for i,path in enumerate(paths):
         if i>=50000:raise ValueError('Sitemap overflow')
-        SubElement(SubElement(doc,'sitemap' if index else 'url'),'loc').text=release.absolute(path)
+        entry=SubElement(doc,'sitemap' if index else 'url')
+        href,photos=path if isinstance(path,tuple) else (path,())
+        SubElement(entry,'loc').text=release.absolute(href)
+        for iid in photos:
+            image=SubElement(entry,'{'+IMAGE_NS+'}image')
+            SubElement(image,'{'+IMAGE_NS+'}loc').text=release.absolute('/media/'+str(iid)+'.jpg')
     body=tostring(doc,encoding='utf-8',xml_declaration=True)
     if len(body)>MAX_BYTES:raise ValueError('Sitemap byte limit')
     response=Response(body,mimetype='application/xml')
@@ -52,7 +59,7 @@ def generate(c,name=None,number=None):
     pages=fixed(c)
     where=release.product_condition()
     queries={
-      'products':("SELECT '/products/'||p.slug||'/' AS path FROM products p WHERE "+where,()),
+      'products':("SELECT p.id,'/products/'||p.slug||'/' AS path FROM products p WHERE "+where,()),
       'articles':("SELECT '/knowledge/'||language_code||'/'||slug||'/' AS path FROM articles WHERE approved_at IS NOT NULL",()),
       'markets':("SELECT '/markets/'||lower(country_code)||'/' AS path FROM market_profiles WHERE approved_at IS NOT NULL",())}
     trans=" FROM product_translations t JOIN products p ON p.id=t.product_id WHERE t.approved_at IS NOT NULL AND "+where
@@ -72,6 +79,15 @@ def generate(c,name=None,number=None):
     def chunk(key,idx):
         if key=='pages':return pages
         query,args=queries[key]
+        if key=='products':
+            # Fetch the first eight approved images for each canonical page in this part.
+            # Bound the XML size even for long host names and extensive galleries.
+            rows=c.execute("""SELECT selected.path,ARRAY(
+                SELECT i.id FROM product_images i WHERE i.product_id=selected.id
+                AND i.approved_at IS NOT NULL ORDER BY i.sort_order,i.id LIMIT 8
+                ) AS photos FROM ("""+query+""" ORDER BY path LIMIT %s OFFSET %s) selected
+                ORDER BY selected.path""",(*args,LIMIT,idx*LIMIT))
+            return [(r['path'],r.get('photos',())) for r in rows]
         return [r['path'] for r in c.execute(query+' ORDER BY path LIMIT %s OFFSET %s',(*args,LIMIT,idx*LIMIT))]
     if name is not None:
         if number<1 or (number-1)*LIMIT>=counts.get(name,0):abort(404)

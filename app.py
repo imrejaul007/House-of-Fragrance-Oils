@@ -127,7 +127,7 @@ def cookies():
 def home():
     with db() as c:
         featured=c.execute("""SELECT p.slug,p.name,p.description,p.fragrance_family,
-        (SELECT id FROM product_images WHERE product_id=p.id AND approved_at IS NOT NULL ORDER BY sort_order,id LIMIT 1) AS image_id,
+        (SELECT json_build_object('id',id,'alt',alt_text) FROM product_images WHERE product_id=p.id AND approved_at IS NOT NULL ORDER BY sort_order,id LIMIT 1) AS cover,
         EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active AND v.available_qty>0) AS has_stock,
         EXISTS(SELECT 1 FROM documents x WHERE x.product_id=p.id AND x.verified_at IS NOT NULL AND x.content IS NOT NULL AND (x.issued_on IS NULL OR x.issued_on<=current_date) AND (x.expires_on IS NULL OR x.expires_on>=current_date)) AS has_docs
         FROM products p WHERE """+release.product_condition()+""" ORDER BY p.created_at DESC,p.id DESC LIMIT 8""").fetchall()
@@ -170,7 +170,7 @@ def category(department,collection=None):
     if label is None: abort(404)
     offset=release.offset_arg()
     with db() as c:
-        products=c.execute("""SELECT p.slug,p.name,p.description,p.fragrance_family,(SELECT id FROM product_images WHERE product_id=p.id AND approved_at IS NOT NULL ORDER BY sort_order,id LIMIT 1) AS image_id,
+        products=c.execute("""SELECT p.slug,p.name,p.description,p.fragrance_family,(SELECT json_build_object('id',id,'alt',alt_text) FROM product_images WHERE product_id=p.id AND approved_at IS NOT NULL ORDER BY sort_order,id LIMIT 1) AS cover,
         EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active AND v.available_qty>0) AS has_stock,
         EXISTS(SELECT 1 FROM documents x WHERE x.product_id=p.id AND x.verified_at IS NOT NULL AND x.content IS NOT NULL AND (x.issued_on IS NULL OR x.issued_on<=current_date) AND (x.expires_on IS NULL OR x.expires_on>=current_date)) AS has_docs
         FROM products p JOIN collections co ON co.id=p.collection_id JOIN departments d ON d.id=co.department_id WHERE """+release.product_condition()+""" AND

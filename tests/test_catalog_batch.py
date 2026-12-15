@@ -1,5 +1,8 @@
 """Import safety and publication checks using only disposable assets."""
 import hashlib
+import json
+from unittest.mock import patch
+from xml.etree import ElementTree as ET
 import os
 import tempfile
 import unittest
@@ -85,6 +88,39 @@ class CatalogueBatch(unittest.TestCase):
         self.assertFalse(conflict['applied'])
         self.assertEqual(conflict['errors'][0]['file'],'variants.csv')
         self.assertEqual(self.state()[0][2],8)
+
+    def test_photo_visibility_and_withdrawal(self):
+        self.assertTrue(batch.run(self.root,True)['applied'])
+        with psycopg.connect() as c:
+            pid=c.execute("UPDATE products SET state='approved' WHERE slug=%s RETURNING id",(self.slug,)).fetchone()[0]
+            c.execute('UPDATE variants SET active=true WHERE product_id=%s',(pid,))
+            iid=c.execute('SELECT id FROM product_images WHERE product_id=%s',(pid,)).fetchone()[0]
+        client=app.test_client()
+        origin='https://localhost'
+        photo=origin+f'/media/{iid}.jpg'
+        url=origin+'/products/'+self.slug+'/'
+        with patch.dict(os.environ,PUBLIC_SITE='1',PUBLIC_ORIGIN=origin):
+            for visible in (False,True,False):
+                with psycopg.connect() as c:
+                    c.execute("UPDATE product_images SET approved_at=CASE WHEN %s THEN now() ELSE NULL END WHERE id=%s",(visible,iid))
+                page=client.get(url)
+                self.assertEqual(page.status_code,200)
+                self.assertEqual(b'property="og:image"' in page.data,visible)
+                self.assertEqual(photo.encode() in page.data,visible)
+                self.assertEqual(client.get(photo).status_code,200 if visible else 404)
+                self.assertEqual(b'alt="Fixture pack"' in client.get('/shop/?q='+self.slug).data,visible)
+                images=client.get('/api/discovery/v1/product?sku='+self.sku).json['images']
+                self.assertEqual(images,[{'alt':'Fixture pack','url':photo}] if visible else [])
+                results=client.get('/api/discovery/v1/catalog?q='+self.sku).json['items']
+                self.assertEqual(results[0].get('image'),images[0] if visible else None)
+                rpc=client.post('/api/mcp',json={'jsonrpc':'2.0','id':1,'method':'tools/call',
+                    'params':{'name':'lookup_product','arguments':{'sku':self.sku}}})
+                self.assertEqual(json.loads(rpc.json['result']['content'][0]['text'])['images'],images)
+                xml=ET.fromstring(client.get('/sitemaps/products-1.xml').data)
+                node=next(entry for entry in xml if entry[0].text==url)
+                links=node.findall('{http://www.google.com/schemas/sitemap-image/1.1}image/{*}loc')
+                self.assertEqual([x.text for x in links],[photo] if visible else [])
+        with psycopg.connect() as c:c.execute("UPDATE products SET state='draft' WHERE id=%s",(pid,))
 
     def test_late_failure_rolls_back_all_files(self):
         (self.root/'file.pdf').write_bytes(b'changed contents')

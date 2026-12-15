@@ -49,7 +49,9 @@ def catalog_page(db,args):
                     offset=n,limit=limit)
     for row in rows:
         row['pack_details']=release.absolute('/products/'+row['slug']+'/')
-        row.pop('image_id',None)
+        cover=row.pop('cover',None)
+        if cover:
+            row['image']={'url':release.absolute('/media/'+str(cover['id'])+'.jpg'),'alt':cover['alt']}
         row['url']=release.absolute('/products/'+row['slug']+'/')
         row['recorded_stock']=row.pop('has_stock')
     return dict(items=rows[:limit],next_offset=n+limit if len(rows)>limit else None,availability='confirm by enquiry')

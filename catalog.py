@@ -7,7 +7,7 @@ def search(c,q='',family='',department='',application='',available=False,evidenc
     params=['%'+q+'%','%'+q+'%','%'+q+'%','%'+q+'%','%'+q+'%','%'+q+'%',family,family,department,department,department,application,application,available,evidence,q,limit+1,offset]
     return c.execute("""SELECT p.slug,p.name,p.description,p.fragrance_family,p.origin_country,
         ARRAY(SELECT code.sku FROM variants code WHERE code.product_id=p.id AND code.active ORDER BY code.sku LIMIT 100) AS skus,
-        (SELECT id FROM product_images WHERE product_id=p.id AND approved_at IS NOT NULL ORDER BY sort_order,id LIMIT 1) AS image_id,
+        (SELECT json_build_object('id',id,'alt',alt_text) FROM product_images WHERE product_id=p.id AND approved_at IS NOT NULL ORDER BY sort_order,id LIMIT 1) AS cover,
         EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active AND v.available_qty>0) AS has_stock,
         EXISTS(SELECT 1 FROM documents x WHERE x.product_id=p.id AND x.verified_at IS NOT NULL AND x.content IS NOT NULL AND (x.issued_on IS NULL OR x.issued_on<=current_date) AND (x.expires_on IS NULL OR x.expires_on>=current_date)) AS has_docs
         FROM products p JOIN collections co ON co.id=p.collection_id JOIN departments d ON d.id=co.department_id
@@ -55,6 +55,7 @@ def lookup(c,sku):
     row.pop('id')
     row.update(url=release.absolute('/products/'+row['slug']+'/'),sku=sku,availability='confirm by enquiry',
                quote=release.absolute('/contact/?'+urlencode(dict(product=row['slug'],sku=sku))),
+               images=[dict(url=release.absolute('/media/'+str(i['id'])+'.jpg'),alt=i['alt_text']) for i in data['images']],
                packs=[dict(sku=v['sku'],pack=v['pack_label']) for v in data['variants']],
                documents=[dict(kind=d['kind'],issuer=d['issuer'],revision=d['revision'],
                     issued_on=str(d['issued_on']) if d['issued_on'] else None,
