@@ -41,7 +41,7 @@ def digest(value):
 
 def review(path):
     entry=MANIFEST['reviews'].get(path,{})
-    value={**COPY,**COLLECTIONS}.get(path)
+    value=COPY.get(path,COLLECTIONS.get(path))
     if path=='seller':value=SELLER
     if not value or not entry.get('reviewer','').strip() or entry.get('sha256')!=digest(value):
         return None
@@ -105,6 +105,7 @@ INDEX={'home','shop','category','detail','learn','tools','glossary','info','serv
 def indexable():
     if not live() or request.method not in ('GET','HEAD') or request.endpoint not in INDEX:return False
     if request.path=='/finder/' or request.path.startswith('/international/') and request.path!='/international/':return False
+    if 'offset' in request.args and request.endpoint not in ('shop','category','detail','ops.localized_shop','ops.knowledge'):return False
     if any(k!='offset' and not k.startswith('utm_') and k not in ('gclid','fbclid','msclkid') for k in request.args):return False
     return getattr(g,'eligible',True) and available(request.path)
 

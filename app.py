@@ -38,7 +38,7 @@ def headers(r):
     r.headers["X-Content-Type-Options"]="nosniff"
     r.headers["Referrer-Policy"]="no-referrer"
     r.headers["Content-Security-Policy"]="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
-    if session.get('basket') or session.get('customer') or session.get('staff') or request.path.startswith(('/contact','/api','/staff','/account','/basket','/logout','/quick-order','/products/','/webhooks/')):
+    if session.get('basket') or session.get('customer') or session.get('staff') or request.endpoint=='ops.localized_product' or request.path.startswith(('/contact','/api','/staff','/account','/basket','/logout','/quick-order','/products/','/webhooks/')):
         r.headers['Cache-Control']='no-store'
     if request.method=='GET' and r.status_code==200 and request.endpoint in measurement.EVENTS:
         measurement.record(measurement.EVENTS[request.endpoint])
@@ -102,11 +102,12 @@ def shop():
     offset=release.offset_arg()
     with db() as c:
         products=materials.search(c,q,family,department,application,available,evidence,sort,offset)
+        alternates=localization.catalog_alternates(c) if request.path=='/shop/' and not (q or offset or family or department or application or evidence or available or sort!='name') else []
         families=c.execute("SELECT DISTINCT fragrance_family FROM products p WHERE "+release.product_condition()+" AND fragrance_family IS NOT NULL ORDER BY fragrance_family").fetchall()
         applications=c.execute("""SELECT DISTINCT t.application FROM application_tests t JOIN products p ON p.id=t.product_id JOIN documents x ON x.id=t.evidence_document_id WHERE """+release.product_condition()+""" AND t.approved_at IS NOT NULL AND x.verified_at IS NOT NULL AND (x.expires_on IS NULL OR x.expires_on>=current_date) ORDER BY t.application""").fetchall()
     filters=dict(q=q,family=family,department=department,application=application,available='1' if available else '',evidence='1' if evidence else '',sort=sort)
     g.eligible=request.path=='/shop/'
-    return page('Fragrance and material finder' if request.path=='/finder/' else 'Explore materials',products=products[:100],search=True,families=families,applications=applications,**release.paging(products,offset,**filters),**filters)
+    return page('Fragrance and material finder' if request.path=='/finder/' else 'Explore materials',products=products[:100],alternates=alternates,search=True,families=families,applications=applications,**release.paging(products,offset,**filters),**filters)
 
 @app.get('/collections/<department>/')
 @app.get('/collections/<department>/<collection>/')

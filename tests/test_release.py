@@ -77,3 +77,68 @@ class Pilot(unittest.TestCase):
             c.execute('DELETE FROM variants WHERE product_id=%s',(pid,))
             c.execute('DELETE FROM product_collections WHERE product_id=%s',(pid,))
             c.execute('DELETE FROM products WHERE id=%s',(pid,))
+
+    def test_full_route_inventory(self):
+        from global_discovery import countries
+        from localization import LOCALES
+        paths={'/','/shop/','/finder/','/services/','/contact/','/quick-order/','/markets/','/knowledge/',
+               '/languages/','/international/','/learn/','/tools/','/market-guides/','/tools/ifra-check/','/tools/wick-selector/'}
+        paths.update(release.COPY)
+        paths.update(release.COLLECTIONS)
+        paths.update('/international/'+c['code']+'/' for c in countries())
+        paths.update('/l/'+k+'/shop/' for k in LOCALES)
+        self.assertGreaterEqual(len(paths),428)
+        client=app.test_client()
+        with patch.dict(os.environ,PUBLIC_ORIGIN='https://localhost',PUBLIC_SITE='0'):
+            for path in sorted(paths):
+                with self.subTest(path=path):
+                    r=client.get(path,base_url='https://localhost')
+                    self.assertEqual(r.status_code,200)
+                    self.assertEqual(r.headers.get('X-Robots-Tag'),'noindex, nofollow')
+                    self.assertEqual(r.data.count(b'<h1'),1)
+                    self.assertEqual(r.data.count(b'rel="canonical"'),1)
+                    self.assertIn(('rel="canonical" href="https://localhost'+path+'"').encode(),r.data)
+                    self.assertRegex(r.get_data(as_text=True),r'<meta name="description" content="[^"]+">')
+        print('Verified route inventory:',len(paths))
+
+    def test_sitemap_with_50001_products(self):
+        class Row:
+            def __init__(self,rows):self.rows=rows
+            def __iter__(self):return iter(self.rows)
+            def fetchone(self):return self.rows[0]
+        class Fixture:
+            def execute(self,sql,args=()):
+                if 'count(*) AS n FROM (' in sql:return Row([{'n':50001 if 'FROM products p' in sql else 0}])
+                if 'ORDER BY path' in sql:
+                    size,offset=args
+                    return Row([{'path':'/products/p'+str(i)+'/'} for i in range(offset,min(offset+size,50001))])
+                return Row([])
+        with patch.dict(os.environ,PUBLIC_SITE='1',PUBLIC_ORIGIN='https://localhost'):
+            index=ElementTree.fromstring(sitemap.generate(Fixture()).data)
+            self.assertEqual(len(index),7)
+            urls=set()
+            for part in range(1,7):
+                xml=sitemap.generate(Fixture(),'products',part).data
+                self.assertLess(len(xml),50*1024*1024)
+                root=ElementTree.fromstring(xml)
+                self.assertLessEqual(len(root),10000)
+                urls.update(x[0].text for x in root)
+            self.assertEqual(len(urls),50001)
+
+    def test_agents_and_reviewed_content(self):
+        client=app.test_client()
+        def rpc(method,params):
+            return client.post('/api/mcp',json={'jsonrpc':'2.0','id':1,'method':method,'params':params}).json['result']
+        with patch.dict(os.environ,PUBLIC_SITE='1',PUBLIC_ORIGIN='https://localhost'):
+            for version in ('2025-03-26','2025-06-18','2025-11-25'):
+                self.assertEqual(rpc('initialize',{'protocolVersion':version})['protocolVersion'],version)
+            for name,args in [('lookup_product',{'sku':'nonexistent-test'}),('search_catalog',{'query':'test','limit':2}),
+                              ('list_departments',{}),('country_enquiry',{'code':'AE'}),('search_guides',{'query':'samples'})]:
+                result=rpc('tools/call',dict(name=name,arguments=args))
+                self.assertNotIn('editorial_draft',result['content'][0]['text'])
+            self.assertNotIn(b'/samples/',client.get('/api/discovery/v1/guides').data)
+            with patch.dict(release.MANIFEST['reviews'],{'/samples/':approval(release.COPY['/samples/'])}):
+                self.assertIn(b'/samples/',client.get('/api/discovery/v1/guides').data)
+                self.assertIn('/samples/',rpc('tools/call',dict(name='search_guides',arguments={'query':'samples'}))['content'][0]['text'])
+                self.assertIn(b'https://localhost/samples/',client.get('/sitemaps/pages-1.xml').data)
+                self.assertNotIn(b'noindex',client.get('/samples/').data)

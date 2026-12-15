@@ -4,8 +4,9 @@ from urllib.parse import urlencode
 
 def search(c,q='',family='',department='',application='',available=False,evidence=False,sort='name',offset=0,limit=100):
     ordering={'name':'p.name,p.id','new':'p.created_at DESC,p.id DESC'}.get(sort,'p.name,p.id')
-    params=['%'+q+'%','%'+q+'%','%'+q+'%','%'+q+'%','%'+q+'%','%'+q+'%',family,family,department,department,department,application,application,available,evidence,limit+1,offset]
+    params=['%'+q+'%','%'+q+'%','%'+q+'%','%'+q+'%','%'+q+'%','%'+q+'%',family,family,department,department,department,application,application,available,evidence,q,limit+1,offset]
     return c.execute("""SELECT p.slug,p.name,p.description,p.fragrance_family,p.origin_country,
+        ARRAY(SELECT code.sku FROM variants code WHERE code.product_id=p.id AND code.active ORDER BY code.sku LIMIT 100) AS skus,
         (SELECT id FROM product_images WHERE product_id=p.id AND approved_at IS NOT NULL ORDER BY sort_order,id LIMIT 1) AS image_id,
         EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active AND v.available_qty>0) AS has_stock,
         EXISTS(SELECT 1 FROM documents x WHERE x.product_id=p.id AND x.verified_at IS NOT NULL AND (x.expires_on IS NULL OR x.expires_on>=current_date)) AS has_docs
@@ -16,7 +17,7 @@ def search(c,q='',family='',department='',application='',available=False,evidenc
         AND (%s='' OR EXISTS(SELECT 1 FROM application_tests t JOIN documents x ON x.id=t.evidence_document_id WHERE t.product_id=p.id AND t.application=%s AND t.approved_at IS NOT NULL AND x.verified_at IS NOT NULL AND (x.expires_on IS NULL OR x.expires_on>=current_date)))
         AND (NOT %s OR EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active AND v.available_qty>0))
         AND (NOT %s OR EXISTS(SELECT 1 FROM documents x WHERE x.product_id=p.id AND x.verified_at IS NOT NULL AND (x.expires_on IS NULL OR x.expires_on>=current_date)))
-        ORDER BY """+ordering+" LIMIT %s OFFSET %s",params).fetchall()
+        ORDER BY EXISTS(SELECT 1 FROM variants exact WHERE exact.sku=%s AND exact.active AND exact.product_id=p.id) DESC, """+ordering+" LIMIT %s OFFSET %s",params).fetchall()
 
 def details(c,p,offset=0):
     # Pipeline independent reads on the same connection in one network exchange.

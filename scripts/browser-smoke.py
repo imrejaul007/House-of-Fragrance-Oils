@@ -18,7 +18,7 @@ try:
             page=browser.new_page(viewport={'width':width,'height':height})
             errors=[]
             page.on('pageerror',lambda error:errors.append(str(error)))
-            for path in ('/','/finder/','/learn/','/tools/batch/','/tools/ifra-check/','/tools/wick-selector/','/l/ar/buying-guide/','/basket/','/account/','/quick-order/','/languages/','/l/fr/shop/','/market-guides/'):
+            for path in ('/','/finder/','/learn/','/tools/batch/','/tools/ifra-check/','/tools/wick-selector/','/l/ar/buying-guide/','/basket/','/account/','/quick-order/','/languages/','/l/fr/shop/','/market-guides/','/contact/','/collections/fragrance-oils/floral/','/market-guides/ae/'):
                 r=page.goto(root+path,wait_until='networkidle')
                 assert r and r.status==200,(width,path,r.status if r else None)
                 assert page.locator('h1').is_visible(),(width,path,'missing heading')
@@ -44,6 +44,17 @@ try:
             page.get_by_role('button',name='Apply filters').click()
             page.wait_for_load_state('networkidle')
             assert 'evidence=1' in page.url
+            page.goto(root+'/market-guides/ae/')
+            page.locator('main a[href="/contact/?country=ae"]').first.click()
+            assert page.locator('input[name="country"]').input_value()=='United Arab Emirates'
+            page.goto(root+'/shop/')
+            card=page.locator('a.shop-product-card').first
+            assert card.count(), 'Expected the isolated test catalog fixtures'
+            card.click()
+            assert page.locator('.product-buy h1').is_visible()
+            assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 2'),(width,'product overflow')
+            page.get_by_role('link',name='Request quotation',exact=True).first.click()
+            assert page.locator('input[name=product]').input_value()
             assert not errors,errors
             if os.environ.get('CI'):
                 Path('ui-screenshots').mkdir(exist_ok=True)

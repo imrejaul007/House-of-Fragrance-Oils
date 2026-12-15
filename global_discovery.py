@@ -41,7 +41,7 @@ def register(app, page, db):
 
     @app.get('/api/discovery/v1')
     def discovery():
-        return jsonify(version='1', mcp=absolute('/api/mcp'), status='public' if release.live() else 'staging', shipping_confirmed=False, catalog=absolute('/api/discovery/v1/catalog'), guides=absolute('/api/discovery/v1/guides'), countries=absolute('/api/discovery/v1/countries'), quote=absolute('/contact/'), departments=[{'name':g,'url':'/collections/'+slug(g)+'/', 'collections':[{'name':x,'url':'/collections/'+slug(g)+'/'+slug(x)+'/'} for x in cs]} for g,cs in GROUPS.items()])
+        return jsonify(version='1', mcp=absolute('/api/mcp'), status='public' if release.live() else 'staging', shipping_confirmed=False, catalog=absolute('/api/discovery/v1/catalog'), guides=absolute('/api/discovery/v1/guides'), countries=absolute('/api/discovery/v1/countries'), quote=absolute('/contact/'), product_lookup=absolute('/api/discovery/v1/product?sku={sku}'), departments=[{'name':g,'url':absolute('/collections/'+slug(g)+'/'), 'collections':[{'name':x,'url':absolute('/collections/'+slug(g)+'/'+slug(x)+'/')} for x in cs]} for g,cs in GROUPS.items()])
 
     @app.get('/api/discovery/v1/countries')
     def discovery_countries():

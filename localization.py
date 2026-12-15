@@ -38,8 +38,9 @@ def localized_shop(locale):
     with db() as c:
         rows=c.execute("""SELECT p.slug,t.name,t.description FROM product_translations t JOIN products p ON p.id=t.product_id
         WHERE t.locale=%s AND t.approved_at IS NOT NULL AND """+release.product_condition()+""" AND (t.name ILIKE %s OR t.description ILIKE %s) ORDER BY t.name,p.id LIMIT 101 OFFSET %s""",(locale,'%'+q+'%','%'+q+'%',offset)).fetchall()
+        alternatives=catalog_alternates(c,locale) if not q and not offset else []
     g.eligible=bool(rows)
-    return render_template('localized.html',locale=locale,ui=LOCALES[locale],title=LOCALES[locale][1],description=LOCALIZED_BUYING[locale]['intro'] if release.available('/l/'+locale+'/buying-guide/') else LOCALES[locale][1]+' | House of Fragrance Oils',buying_title=LOCALIZED_BUYING[locale]['title'] if release.available('/l/'+locale+'/buying-guide/') else None,rows=rows[:100],q=q,**release.paging(rows,offset,q=q))
+    return render_template('localized.html',locale=locale,ui=LOCALES[locale],title=LOCALES[locale][1],alternates=alternatives,description=LOCALIZED_BUYING[locale]['intro'] if release.available('/l/'+locale+'/buying-guide/') else LOCALES[locale][1]+' | House of Fragrance Oils',buying_title=LOCALIZED_BUYING[locale]['title'] if release.available('/l/'+locale+'/buying-guide/') else None,rows=rows[:100],q=q,**release.paging(rows,offset,q=q))
 @bp.get('/l/<locale>/products/<slug>/')
 def localized_product(locale,slug):
     if locale not in LOCALES:abort(404)
@@ -107,3 +108,15 @@ LABELS={
  'ha':('Marufi','Yawa','Ƙara zuwa neman farashi','Takardu','Gwaje-gwaje'),
  'sw':('Kifurushi','Idadi','Ongeza kwenye ombi la bei','Nyaraka','Majaribio'),
  'hi':('पैक','मात्रा','कोटेशन में जोड़ें','दस्तावेज़','परीक्षण')}
+
+
+def catalog_alternates(c,locale='en'):
+    """Only group complete translations with the same underlying catalog."""
+    if not origin():return []
+    langs=c.execute("""WITH eligible AS (SELECT p.id FROM products p WHERE """+release.product_condition()+""")
+        SELECT t.locale FROM eligible e JOIN product_translations t ON t.product_id=e.id
+        WHERE t.approved_at IS NOT NULL GROUP BY t.locale
+        HAVING count(*)=(SELECT count(*) FROM eligible) ORDER BY t.locale""").fetchall()
+    targets=[(row['locale'],origin()+'/l/'+row['locale']+'/shop/') for row in langs if row['locale'] in LOCALES]
+    if not targets or (locale!='en' and locale not in dict(targets)):return []
+    return [('en',origin()+'/shop/')]+targets

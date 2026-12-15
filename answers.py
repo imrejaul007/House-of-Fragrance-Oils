@@ -48,6 +48,7 @@ def catalog_page(db,args):
                     args.get('available') in ('1',True),args.get('evidence') in ('1',True),
                     offset=n,limit=limit)
     for row in rows:
+        row['pack_details']=release.absolute('/products/'+row['slug']+'/')
         row.pop('image_id',None)
         row['url']=release.absolute('/products/'+row['slug']+'/')
         row['recorded_stock']=row.pop('has_stock')
