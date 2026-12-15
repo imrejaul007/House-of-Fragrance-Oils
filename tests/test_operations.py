@@ -71,6 +71,7 @@ class OperationsTest(unittest.TestCase):
         self.assertEqual(post(admin,team,{"body":"Packs checked"}).status_code,303)
         self.assertNotIn(str(eid).encode(),get(admin,"/staff/inbox/").data)
         self.assertIn(b'Packs checked',get(buyer,thread).data)
+        self.assertIn(b'hours to first response',get(admin,"/staff/").data)
         self.assertEqual(get(guest,thread).status_code,302)
         with psycopg.connect() as c:
             foreign=uuid.uuid4()
@@ -158,8 +159,30 @@ class OperationsTest(unittest.TestCase):
                 self.assertEqual(c.execute("SELECT status FROM orders WHERE id=%s",(oid,)).fetchone()[0],"confirmed")
                 self.assertEqual(c.execute("SELECT count(*) FROM payment_events WHERE event_id=%s",("evt_"+key,)).fetchone()[0],1)
         self.assertEqual(post(admin,f"/staff/order/{oid}/state/",{"state":"paid","reference":"CI reconciled","confirm":"yes"}).status_code,302)
+        invoice_path=f"/staff/order/{oid}/invoice/"
+        invoice=dict(reference="INV-"+key,issued_on=date.today().isoformat(),currency="USD",
+                     tax_minor=0,total_minor=1700,action="record",confirm="yes")
+        self.assertEqual(post(buyer,invoice_path,invoice).status_code,302)
+        self.assertEqual(post(admin,invoice_path,{**invoice,"total_minor":1701}).status_code,409)
+        self.assertEqual(post(admin,invoice_path,{**invoice,"tax_minor":1}).status_code,409)
+        self.assertEqual(post(admin,invoice_path,invoice).status_code,303)
+        self.assertEqual(post(admin,invoice_path,invoice).status_code,409)
+        self.assertIn(invoice["reference"].encode(),get(buyer,f"/account/order/{oid}/print/").data)
+        with psycopg.connect() as c:
+            iid=c.execute("SELECT id FROM invoice_records WHERE order_id=%s",(oid,)).fetchone()[0]
+        void=dict(action="void",invoice_id=iid,reference="CANCEL-"+key,confirm="yes")
+        self.assertEqual(post(admin,invoice_path,void).status_code,303)
+        self.assertEqual(post(admin,invoice_path,void).status_code,409)
+        self.assertEqual(post(admin,invoice_path,{**invoice,"reference":"NEW-"+key}).status_code,303)
         self.assertEqual(post(admin,f"/staff/order/{oid}/shipment/",{"carrier":"CI carrier","service":"CI fixture","tracking_number":key,"dispatch_date":date.today().isoformat(),"confirm":"yes"}).status_code,302)
         self.assertEqual(post(admin,f"/staff/order/{oid}/refund-record/",{"amount_minor":100,"reference":key,"reason":"CI fixture","confirm":"yes"}).status_code,302)
+        self.assertEqual(get(buyer,"/staff/reconciliation/").status_code,302)
+        self.assertIn(b"USD 16.00",get(admin,"/staff/reconciliation/").data)
+        export=get(admin,"/staff/reconciliation/?format=json")
+        self.assertEqual(export.headers['Cache-Control'],'no-store')
+        record=next(r for r in export.json["records"] if r["id"]==str(oid))
+        self.assertEqual((record["invoice"],int(record["net"]),record["shipment_count"]),("NEW-"+key,1600,1))
+        self.assertNotIn(email.encode(),export.data)
         self.assertEqual(post(admin,f"/staff/order/{oid}/refund-record/",{"amount_minor":1700,"reference":key+"-over","reason":"CI over-refund","confirm":"yes"}).status_code,409)
         self.assertEqual(post(admin,f"/staff/order/{oid}/state/",{"state":"fulfilled","reference":"CI dispatch","confirm":"yes"}).status_code,302)
         self.assertEqual(post(buyer,f"/account/review/{item}/",{"rating":5,"body":"CI fixture only"}).status_code,302)

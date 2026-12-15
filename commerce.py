@@ -94,10 +94,11 @@ def staff_order(oid):
 
 def extra_order_data(c,oid):
     from buyer_support import TRANSITIONS
+    from reconciliation import invoice_rows
     returns=c.execute("SELECT id,status,reason,reply,updated_at FROM return_requests WHERE order_id=%s ORDER BY created_at DESC",(oid,)).fetchall()
     freight=c.execute("""SELECT d.carrier,d.service,d.valid_until FROM orders o JOIN delivery_quotes d
         ON d.id=o.freight_quote_id AND d.enquiry_id=o.enquiry_id WHERE o.id=%s""",(oid,)).fetchone()
-    return dict(quoted_freight=freight,return_rows=returns, transitions=TRANSITIONS, refunds=c.execute("SELECT amount_minor,reason FROM refund_records WHERE order_id=%s ORDER BY id",(oid,)).fetchall(),
+    return dict(invoices=invoice_rows(c,oid),quoted_freight=freight,return_rows=returns, transitions=TRANSITIONS, refunds=c.execute("SELECT amount_minor,reason FROM refund_records WHERE order_id=%s ORDER BY id",(oid,)).fetchall(),
         shipments=c.execute("SELECT carrier,tracking_number,service,dispatch_date FROM shipment_records WHERE order_id=%s ORDER BY id",(oid,)).fetchall(),
         sandbox=c.execute("SELECT status FROM sandbox_checkouts WHERE order_id=%s",(oid,)).fetchone())
 @bp.get('/account/order/<uuid:oid>/')

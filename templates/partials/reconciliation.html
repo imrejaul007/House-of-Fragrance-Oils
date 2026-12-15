@@ -1,0 +1,30 @@
+{% if ledger is defined %}
+<p>Paid and fulfilled orders by creation date. Refunds are recorded separately from the original invoice. Net is the original total less recorded refunds.</p>
+<p><a href="/staff/reconciliation/?format=json&amp;offset={{ledger_offset}}">Download this page as JSON in minor units</a></p>
+{% for row in ledger %}<section class="card"><h2><a href="/staff/order/{{row.id}}/">{{row.id}}</a></h2>
+<p>{{row.created_at}} · {{row.status}} · payment reference {{row.payment_reference or 'missing'}}</p>
+<p>Invoice · {{row.invoice or 'Reference pending'}} · {{row.shipment_count}} shipment records</p>
+<p>Gross {{row.gross|int|price(row.currency)}} · refunded {{row.refunded|int|price(row.currency)}} · net {{row.net|int|price(row.currency)}}</p>
+{% if not row.shipment_count and row.status=='fulfilled' %}<strong>Check missing shipment record.</strong>{% endif %}
+</section>{% else %}<p>No paid orders recorded.</p>{% endfor %}
+{% endif %}
+{% if order and staff_order and order.status in ['paid','fulfilled'] %}
+<h2>External invoice reconciliation</h2>
+<p>Record an invoice already issued by the accounting system. This screen does not issue, cancel or refund anything with the provider. Buyers can see the invoice reference and date.</p>
+{% if invoices and not invoices[0].voided_at %}
+<form method="post" action="/staff/order/{{order.id}}/invoice/">{{token()}}
+<input type="hidden" name="invoice_id" value="{{invoices[0].id}}">
+<label>External cancellation reference<input name="reference" required maxlength="120"></label>
+<label><input type="checkbox" name="confirm" value="yes" required> I verified the external cancellation</label>
+<button name="action" value="void">Record cancellation</button></form>
+{% else %}
+<form method="post" action="/staff/order/{{order.id}}/invoice/">{{token()}}
+<label>Invoice number<input name="reference" maxlength="120" required></label>
+<label>Issue date<input name="issued_on" type="date" required></label>
+<label>Invoice currency<input name="currency" minlength="3" maxlength="3" required></label>
+<label>Invoice tax in minor units<input type="number" min="0" name="tax_minor" required></label>
+<label>Original invoice total including freight and tax in minor units<input type="number" min="0" name="total_minor" required></label>
+<label><input type="checkbox" name="confirm" value="yes" required> I verified the issued invoice against this order</label>
+<button name="action" value="record">Record invoice</button></form>
+{% endif %}
+{% endif %}
