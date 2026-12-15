@@ -69,6 +69,11 @@ class Pilot(unittest.TestCase):
                 paths.update(x[0].text for x in ElementTree.fromstring(part.data))
             for target in (url,'/collections/fragrance-oils/','/collections/fragrance-oils/floral/','/collections/fragrance-oils/all-fragrance-oils/'):
                 self.assertIn(release.absolute(target),paths)
+            for path in ('/learn/','/market-guides/'):
+                self.assertNotIn(release.absolute(path),paths)
+                self.assertIn(b'noindex',client.get(path).data)
+            self.assertIn(release.absolute('/projects/candles/'),paths)
+            self.assertIn(key.upper().encode(),client.get('/compare/?p='+key).data)
             self.assertNotIn(release.absolute('/samples/'),paths)
             with psycopg.connect() as c:c.execute("UPDATE products SET description='' WHERE id=%s",(pid,))
             self.assertEqual(client.get(url).status_code,404)
@@ -83,11 +88,14 @@ class Pilot(unittest.TestCase):
         from localization import LOCALES
         paths={'/','/shop/','/finder/','/services/','/contact/','/quick-order/','/markets/','/knowledge/',
                '/languages/','/international/','/learn/','/tools/','/market-guides/','/tools/ifra-check/','/tools/wick-selector/'}
+        from projects import PROJECTS
+        paths.update(['/projects/','/terms/','/privacy/','/returns/','/accessibility/','/cookies/','/compare/'])
+        paths.update('/projects/'+k+'/' for k in PROJECTS)
         paths.update(release.COPY)
         paths.update(release.COLLECTIONS)
         paths.update('/international/'+c['code']+'/' for c in countries())
         paths.update('/l/'+k+'/shop/' for k in LOCALES)
-        self.assertGreaterEqual(len(paths),428)
+        self.assertGreaterEqual(len(paths),441)
         client=app.test_client()
         with patch.dict(os.environ,PUBLIC_ORIGIN='https://localhost',PUBLIC_SITE='0'):
             for path in sorted(paths):

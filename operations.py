@@ -1,7 +1,7 @@
 import measurement
 import hashlib, hmac, os, re, secrets, uuid
 from functools import wraps
-from flask import Blueprint, abort, request, session, redirect, url_for, render_template, jsonify, Response
+from flask import g, Blueprint, abort, request, session, redirect, url_for, render_template, jsonify, Response
 from werkzeug.security import check_password_hash, generate_password_hash
 import psycopg
 from psycopg.rows import dict_row
@@ -173,7 +173,7 @@ def account():
             else: customer=None
         if not allowed: abort(429)
         if not customer: return view('Customer account',account_form=True,error='Unable to sign in or register'),400
-        basket=session.get('basket',{});session.clear();session['customer']=customer['id'];session['auth_version']=customer['auth_version'];session['basket']=basket
+        basket=session.get('basket',{});choice=session.get('metrics_choice','no');session.clear();session['metrics_choice']=choice;session['customer']=customer['id'];session['auth_version']=customer['auth_version'];session['basket']=basket
         return redirect(url_for('ops.account'))
     if not valid_customer(): return view('Customer account',account_form=True)
     with db() as c:
@@ -245,6 +245,7 @@ def markets(code=None):
             if not market:abort(404)
             return view(market['country_name']+' sourcing',market=market)
         rows=c.execute('SELECT country_code,country_name FROM market_profiles WHERE approved_at IS NOT NULL ORDER BY country_name').fetchall()
+    g.eligible=bool(rows)
     return view('International markets',markets=rows)
 
 @bp.post('/basket/update/')

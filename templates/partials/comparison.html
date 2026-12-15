@@ -1,0 +1,12 @@
+{% if compare_error %}<p role="alert">{{compare_error}}</p>{% endif %}
+<p><a href="/finder/">Choose up to four materials in the finder</a> · <a href="/contact/">Request sourcing help</a></p>
+<div class="grid">{% for r in compare_rows %}<section class="card">
+<h2>{{r.name}}</h2>
+<dl>{% for label,key in [('Family','fragrance_family'),('Origin','origin_country'),('Top','notes_top'),('Middle','notes_middle'),('Base','notes_base')] %}<dt>{{label}}</dt><dd>{{r[key] or 'Not published'}}</dd>{% endfor %}</dl>
+<h3>Pack options</h3>
+{% for v in r.variants %}<p>{{v.sku}} · {{v.pack_label}} · {{'Recorded stock' if v.available_qty>0 else 'Confirm availability'}}<br><a href="{{url_for('contact',product=r.slug,sku=v.sku)}}">Request a quote for {{v.pack_label}}</a></p>{% else %}<p>Ask about available packs.</p>{% endfor %}
+<h3>Current documents</h3>
+{% for d in r.docs %}<p><a href="/documents/{{d.id}}/">{{d.kind}} · {{d.issuer}} · {{d.revision}}</a></p>{% else %}<p>No reviewed documents published.</p>{% endfor %}
+<h3>Application tests</h3>
+{% for t in r.tests %}<p><a href="/documents/{{t.evidence_document_id}}/">{{t.application}}</a> · {{t.method}} · {{t.result}}</p>{% else %}<p>No reviewed tests published.</p>{% endfor %}
+<a href="/products/{{r.slug}}/">Product details</a></section>{% endfor %}</div>

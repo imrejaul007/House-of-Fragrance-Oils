@@ -18,7 +18,7 @@ try:
             page=browser.new_page(viewport={'width':width,'height':height})
             errors=[]
             page.on('pageerror',lambda error:errors.append(str(error)))
-            for path in ('/','/finder/','/learn/','/tools/batch/','/tools/ifra-check/','/tools/wick-selector/','/l/ar/buying-guide/','/basket/','/account/','/quick-order/','/languages/','/l/fr/shop/','/market-guides/','/contact/','/collections/fragrance-oils/floral/','/market-guides/ae/'):
+            for path in ('/','/projects/','/projects/candles/','/cookies/','/privacy/','/compare/','/finder/','/learn/','/tools/batch/','/tools/ifra-check/','/tools/wick-selector/','/l/ar/buying-guide/','/basket/','/account/','/quick-order/','/languages/','/l/fr/shop/','/market-guides/','/contact/','/collections/fragrance-oils/floral/','/market-guides/ae/'):
                 r=page.goto(root+path,wait_until='networkidle')
                 assert r and r.status==200,(width,path,r.status if r else None)
                 assert page.locator('h1').is_visible(),(width,path,'missing heading')
@@ -50,9 +50,20 @@ try:
             page.goto(root+'/shop/')
             card=page.locator('a.shop-product-card').first
             assert card.count(), 'Expected the isolated test catalog fixtures'
+            if page.locator('.compare-form').count():
+                page.locator('.compare-form input[name=p]').first.check()
+                page.get_by_role('button',name='Compare selected materials').click()
+                assert page.locator('main .card').count()
+                page.go_back()
             card.click()
             assert page.locator('.product-buy h1').is_visible()
             assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 2'),(width,'product overflow')
+            if page.locator('.pack-question').count():
+                page.locator('.variant-row input[name=quantity]').first.fill('7')
+                page.locator('.pack-question').first.click()
+                assert page.locator('input[name=quantity]').input_value()=='7'
+                assert 'csrf' not in page.url
+                page.go_back()
             page.get_by_role('link',name='Request quotation',exact=True).first.click()
             assert page.locator('input[name=product]').input_value()
             assert not errors,errors

@@ -6,6 +6,12 @@
 <label>Name<input name="name" autocomplete="name" required maxlength="120" value="{{fields.name}}"></label>
 <label>Email<input name="email" autocomplete="email" type="email" required maxlength="254" value="{{fields.email}}"></label>
 <label>Country / destination<input name="country" required maxlength="100" value="{{fields.country}}"></label>
+<fieldset><legend>Optional sourcing details</legend>
+<label>Intended application<input name="application" maxlength="120" value="{{fields.application}}"></label>
+<label>Destination city<input name="city" maxlength="100" value="{{fields.city}}" autocomplete="address-level2"></label>
+<label>Postal code<input name="postal" maxlength="24" value="{{fields.postal}}" autocomplete="postal-code"></label>
+<label>Preferred currency<input name="currency" placeholder="AED" maxlength="3" pattern="[A-Za-z]{3}" value="{{fields.currency}}"></label>
+<label>Documents needed<input name="documents" placeholder="Document type and intended use" maxlength="250" value="{{fields.documents}}"></label></fieldset>
 <label>Product reference (optional)<input name="product" maxlength="120" value="{{selected}}"></label>
 <label>Pack SKU (optional)<input name="sku" maxlength="100" value="{{selected_sku}}"></label>
 <label>Requested packs for this SKU<input type="number" name="quantity" min="1" max="10000" value="{{qty}}"></label>

@@ -21,6 +21,8 @@ import services
 import procurement
 import maker
 import compatibility
+import projects
+from operations import guard
 from content_library import collection_copy, GUIDE_CONTENT, BUSINESS_CONTENT, MARKET_GUIDES, TOOL_CONTENT, GLOSSARY
 
 app=Flask(__name__)
@@ -39,7 +41,7 @@ def headers(r):
     r.headers["X-Content-Type-Options"]="nosniff"
     r.headers["Referrer-Policy"]="no-referrer"
     r.headers["Content-Security-Policy"]="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
-    if session.get('basket') or session.get('customer') or session.get('staff') or request.endpoint=='ops.localized_product' or request.path.startswith(('/contact','/api','/staff','/account','/basket','/logout','/quick-order','/products/','/webhooks/')):
+    if r.status_code>=400 or session.get('basket') or session.get('customer') or session.get('staff') or request.endpoint=='ops.localized_product' or request.path.startswith(('/contact','/cookies','/quote-status','/compare','/api','/staff','/account','/basket','/logout','/quick-order','/products/','/webhooks/')):
         r.headers['Cache-Control']='no-store'
     if request.method=='GET' and r.status_code==200 and request.endpoint in measurement.EVENTS:
         measurement.record(measurement.EVENTS[request.endpoint])
@@ -48,7 +50,22 @@ def headers(r):
 @app.errorhandler(psycopg.Error)
 def unavailable(e):
     app.logger.error("Database operation failed: %s",type(e).__name__)
-    return "Database unavailable. Please retry later.",503
+    return error_page(503)
+
+def error_page(code):
+    title,message={
+        404:('Page unavailable','Check the address or browse the material catalogue.'),
+        500:('Something went wrong','Please try again. If you just submitted a request, check your account before resubmitting.'),
+        503:('Service temporarily unavailable','Please try again shortly. Your account and the catalogue may be unavailable while service recovers.')
+    }[code]
+    if request.path.startswith(('/api/','/webhooks/','/healthz')):
+        return jsonify(error=title),code
+    return page(title,body=message,links=[('Catalogue','/shop/'),('Account','/account/')]),code
+
+@app.errorhandler(404)
+@app.errorhandler(500)
+def missing_or_failed(e):
+    return error_page(e.code)
 
 @app.get('/healthz')
 def health():
@@ -67,13 +84,26 @@ def robots():
 def page(title,**kw):
     canonical=release.canonical()
     product=kw.get('product')
-    description=(product['description'] if product else kw.get('body') or (kw.get('editorial') or {}).get('intro') or title+' — House of Fragrance Oils sourcing and learning studio')
+    description=(product['description'] if product else kw.get('summary') or kw.get('body') or (kw.get('editorial') or {}).get('intro') or title+' — House of Fragrance Oils sourcing and learning studio')
     structured=materials.schema(product,kw,request.path) if product else None
     record=release.review(request.path)
     if record and canonical and kw.get('guide_content'):
         structured={'@context':'https://schema.org','@type':'Article','headline':title,
                     'url':canonical,'dateModified':record['date'],'author':{'@type':'Organization','name':'House of Fragrance Oils'}}
     return render_template('page.html',title=title,groups=GROUPS,slug=slug,ops_csrf=csrf() if product else None,canonical=canonical,description=description,structured=structured,**kw)
+
+projects.register(app,page)
+
+@app.route('/cookies/',methods=['GET','POST'])
+def cookies():
+    if request.method=='POST':
+        guard()
+        if request.form.get('choice') not in ('yes','no'):abort(400)
+        session['metrics_choice']=request.form['choice']
+        session.pop('landing_context',None)
+        return redirect('/cookies/?saved=1',303)
+    return page('Cookie choices',cookies_form=True,csrf=csrf(),blocked=measurement.blocked(),
+                configured=os.getenv('AGGREGATE_METRICS')=='1')
 
 @app.get('/')
 def home():
@@ -83,7 +113,7 @@ def home():
         EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active AND v.available_qty>0) AS has_stock,
         EXISTS(SELECT 1 FROM documents x WHERE x.product_id=p.id AND x.verified_at IS NOT NULL AND (x.expires_on IS NULL OR x.expires_on>=current_date)) AS has_docs
         FROM products p WHERE """+release.product_condition()+""" ORDER BY p.created_at DESC,p.id DESC LIMIT 8""").fetchall()
-    return page('Fragrance oils and maker supplies',home=True,featured=featured)
+    return page('Fragrance oils, candle supplies and perfumery materials',home=True,summary='Compare fragrance oils, waxes, packs and product documentation for candles, perfumery and home care. Plan a trial batch and request a written quote.',featured=featured)
 
 from global_discovery import register as register_discovery
 register_discovery(app, page, db)
@@ -107,7 +137,8 @@ def shop():
         families=c.execute("SELECT DISTINCT fragrance_family FROM products p WHERE "+release.product_condition()+" AND fragrance_family IS NOT NULL ORDER BY fragrance_family").fetchall()
         applications=c.execute("""SELECT DISTINCT t.application FROM application_tests t JOIN products p ON p.id=t.product_id JOIN documents x ON x.id=t.evidence_document_id WHERE """+release.product_condition()+""" AND t.approved_at IS NOT NULL AND x.verified_at IS NOT NULL AND (x.expires_on IS NULL OR x.expires_on>=current_date) ORDER BY t.application""").fetchall()
     filters=dict(q=q,family=family,department=department,application=application,available='1' if available else '',evidence='1' if evidence else '',sort=sort)
-    g.eligible=request.path=='/shop/'
+    g.eligible=request.path=='/shop/' and bool(products)
+    if not products and not offset and any((q,family,department,application,available,evidence)):measurement.record('empty_results')
     return page('Fragrance and material finder' if request.path=='/finder/' else 'Explore materials',products=products[:100],alternates=alternates,search=True,families=families,applications=applications,**release.paging(products,offset,**filters),**filters)
 
 @app.get('/collections/<department>/')
@@ -152,6 +183,8 @@ def learn(guide=None):
         clusters={}
         for key,g in GUIDE_CONTENT.items():
             if release.available('/learn/'+key+'/'):clusters.setdefault(g['cluster'],[]).append((g['title'],url_for('learn',guide=key)))
+        from flask import g as context
+        context.eligible=bool(clusters)
         return page('Learning studio',guide_clusters=clusters,body='Explore selection, testing and purchasing methods. Follow the links to compare relevant materials and request a written quote.')
     g=GUIDE_CONTENT.get(guide)
     if not g:abort(404)
@@ -186,6 +219,8 @@ def service_hub():
 @app.get('/market-guides/<code>/')
 def market_guides(code=None):
     if code is None:
+        from flask import g as context
+        context.eligible=any(release.available('/market-guides/'+key+'/') for key in MARKET_GUIDES)
         return page('International sourcing research',body='Country-specific purchasing and import research; not a list of confirmed delivery destinations.',links=[(g['name'],'/market-guides/'+key+'/') for key,g in MARKET_GUIDES.items() if release.available('/market-guides/'+key+'/')])
     g=MARKET_GUIDES.get(code.lower())
     if not g:abort(404)

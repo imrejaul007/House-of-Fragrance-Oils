@@ -4,6 +4,10 @@ from flask import abort, redirect, request, session, url_for
 import pycountry
 import measurement, release
 from localization import LOCALES
+from projects import PROJECTS
+
+DETAILS={'application':('Application',120),'city':('City',100),'postal':('Postal code',24),
+         'currency':('Preferred currency',3),'documents':('Documents requested',250)}
 
 def register(app,page,db):
     @app.get('/contact/received/')
@@ -27,7 +31,10 @@ def register(app,page,db):
             token=secrets.token_urlsafe(24)
             session['enquiry_tokens']=(pending+[token])[-8:]
         data={k:fields.get(k,'').strip() if posted else '' for k in ('name','email','country','request')}
+        for key in DETAILS:data[key]=fields.get(key,'').strip() if posted else ''
         if not posted:
+            project=PROJECTS.get(fields.get('project'))
+            if project:data['application']=project[0]
             code=fields.get('country','')
             country=pycountry.countries.get(alpha_2=code.upper()) if len(code)==2 else None
             data['country']=country.name if country else ''
@@ -45,6 +52,12 @@ def register(app,page,db):
             return form('Complete all required fields and check the length of your request.',422)
         if not re.fullmatch(r'[^\s@]+@[^\s@]+\.[^\s@]+',data['email']):
             return form('Enter a complete email address so we can reply.',422)
+        if any(len(data[k])>limit or any(ord(ch)<32 for ch in data[k]) for k,(_,limit) in DETAILS.items()):
+            return form('Check the optional sourcing details and remove line breaks.',422)
+        if data['currency'] and not re.fullmatch('[A-Za-z]{3}',data['currency']):
+            return form('Use a three-letter currency code, such as AED.',422)
+        data['currency']=data['currency'].upper()
+        brief='\n'.join([data['request']]+[label+' · '+data[k] for k,(label,_) in DETAILS.items() if data[k]])
         if sku and (not re.fullmatch('[0-9]{1,5}',qty) or not 1<=int(qty)<=10000):
             return form('Select between 1 and 10,000 packs.',422)
         if any(len(fields.get(k,''))>n or '\x00' in fields.get(k,'') for k,n in [('sku',100),('product',120)]):
@@ -61,7 +74,7 @@ def register(app,page,db):
                 pid,vid=row['id'],row['variant']
             result=c.execute("""INSERT INTO enquiries(id,name,email,country,request,product_id,language_code,submission_key,channel,landing,market)
                 VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT(submission_key) DO NOTHING RETURNING id""",
-                (uuid.uuid4(),data['name'],data['email'].lower(),data['country'],data['request'],pid,lang,key,*measurement.attribution())).fetchone()
+                (uuid.uuid4(),data['name'],data['email'].lower(),data['country'],brief,pid,lang,key,*measurement.attribution())).fetchone()
             if result and vid:
                 c.execute('INSERT INTO enquiry_items(enquiry_id,variant_id,quantity) VALUES(%s,%s,%s)',(result['id'],vid,int(qty)))
             eid=result['id'] if result else c.execute('SELECT id FROM enquiries WHERE submission_key=%s',(key,)).fetchone()['id']

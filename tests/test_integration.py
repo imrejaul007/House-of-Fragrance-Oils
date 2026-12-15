@@ -69,6 +69,7 @@ class StoreTest(unittest.TestCase):
             vid=c.execute("INSERT INTO variants(product_id,sku,pack_label,active) VALUES(%s,%s,'Test pack',true) RETURNING id",(pid,key)).fetchone()[0]
         try:
             with patch.dict(os.environ,AGGREGATE_METRICS='1',ATTRIBUTION='1'),patch('measurement.record') as events:
+                with buyer.session_transaction() as s:s['metrics_choice']='yes'
                 buyer.get('/market-guides/ae/?utm_source=chatgpt',base_url=base)
                 for _ in range(2):
                     result=buyer.get('/contact/?product='+key+'&sku='+key+'&country=ae&lang=ar',base_url=base)

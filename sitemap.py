@@ -25,9 +25,14 @@ def pieces(counts):
             yield '/sitemaps/'+name+'-'+str(part+1)+'.xml'
 
 def fixed(c):
-    paths=['/','/international/','/shop/','/learn/','/tools/','/markets/','/knowledge/',
-           '/tools/ifra-check/','/tools/wick-selector/','/languages/','/services/','/market-guides/','/contact/']
-    paths.extend(p for p in release.COPY if release.review(p))
+    from projects import PROJECTS
+    paths=['/','/international/','/tools/','/tools/ifra-check/','/tools/wick-selector/',
+           '/languages/','/services/','/contact/','/projects/','/returns/','/terms/','/privacy/','/accessibility/']
+    paths.extend('/projects/'+key+'/' for key in PROJECTS)
+    reviewed=[p for p in release.COPY if release.review(p)]
+    paths.extend(reviewed)
+    for hub in ('/learn/','/market-guides/'):
+        if any(p.startswith(hub) for p in reviewed):paths.append(hub)
     paths.extend('/collections/'+slug(name)+'/' for name in GROUPS)
     active=set()
     for row in c.execute("""SELECT DISTINCT d.slug AS department, co.slug AS collection
@@ -54,6 +59,8 @@ def generate(c,name=None,number=None):
     counts={}
     for key,(query,args) in queries.items():
         counts[key]=c.execute('SELECT count(*) AS n FROM ('+query+') entries',args).fetchone()['n']
+    for group,path in [('products','/shop/'),('articles','/knowledge/'),('markets','/markets/')]:
+        if counts[group]:pages.append(path)
     for r in c.execute('SELECT t.locale,count(*) AS n'+trans+' GROUP BY t.locale ORDER BY t.locale'):
         locale=r['locale']
         if locale not in LOCALES:continue

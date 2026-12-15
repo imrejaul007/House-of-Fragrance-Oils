@@ -3,7 +3,7 @@ import release
 from release import origin
 from urllib.parse import urlsplit
 from xml.etree.ElementTree import Element,SubElement,tostring
-from flask import request,abort,redirect,url_for,Response
+from flask import g,request,abort,redirect,url_for,Response
 from operations import bp,db,guard,field,number,audit,view,staff_required
 
 @bp.get('/sitemap.xml')
@@ -23,6 +23,7 @@ def knowledge(language=None,key=None):
             return view(article['title'],article=article)
         offset=release.offset_arg()
         articles=c.execute("SELECT title,summary,language_code,slug FROM articles WHERE approved_at IS NOT NULL ORDER BY title,id LIMIT 101 OFFSET %s",(offset,)).fetchall()
+    g.eligible=bool(articles)
     return view('Research and knowledge library',articles=articles[:100],**release.paging(articles,offset))
 
 @bp.post('/staff/article/')

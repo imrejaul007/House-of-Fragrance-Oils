@@ -12,14 +12,18 @@ _lock=threading.Lock()
 _worker=None
 log=logging.getLogger(__name__)
 
+def blocked():
+    return request.headers.get('DNT')=='1' or request.headers.get('Sec-GPC')=='1'
+
 def enabled():
-    return os.getenv('AGGREGATE_METRICS')=='1' and request.headers.get('DNT')!='1' and request.headers.get('Sec-GPC')!='1'
+    return os.getenv('AGGREGATE_METRICS')=='1' and session.get('metrics_choice')=='yes' and not blocked()
 
 def attribution():
     if not enabled() or os.getenv('ATTRIBUTION')!='1':return (None,None,None)
     return tuple(session.get('landing_context',('direct','other','-')))
 
 def landing():
+    if blocked():session.pop('landing_context',None)
     if not enabled() or os.getenv('ATTRIBUTION')!='1' or request.method!='GET':return
     if 'landing_context' in session or request.endpoint not in {*EVENTS,'international_country','category','learn','info'}:return
     try:host=(urlsplit(request.referrer or '').hostname or '').lower()

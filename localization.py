@@ -83,9 +83,17 @@ def favorites():
     return view('Saved products',favorite_rows=rows)
 @bp.get('/compare/')
 def compare():
-    keys=[k[:120] for k in request.args.getlist('p')[:4]]
-    with db() as c:rows=c.execute("SELECT slug,name,fragrance_family,notes_top,notes_middle,notes_base,origin_country FROM products WHERE state='approved' AND slug=ANY(%s) ORDER BY name",(keys,)).fetchall()
-    return view('Compare fragrances',compare_rows=rows)
+    keys=list(dict.fromkeys(request.args.getlist('p')))
+    if len(keys)>4 or any(len(k)>120 for k in keys):
+        return view('Compare fragrances',compare_rows=[],compare_error='Choose at most four materials.'),422
+    with db() as c:
+        rows=c.execute("""SELECT p.id,p.slug,p.name,p.fragrance_family,p.notes_top,p.notes_middle,
+            p.notes_base,p.origin_country FROM products p WHERE p.slug=ANY(%s) AND """
+            +release.product_condition()+" ORDER BY p.name",(keys,)).fetchall()
+        for row in rows:
+            row.update(catalog.details(c,row))
+    return view('Compare fragrances',compare_rows=rows,
+        compare_error='Some selections are no longer available.' if len(keys)!=len(rows) else '')
 
 @bp.get('/l/<locale>/buying-guide/')
 def buying_guide(locale):
