@@ -2,6 +2,8 @@
 Registry coverage is not a shipping promise. Editorial guides remain separate.
 """
 import pycountry
+import answers, catalog, release
+from release import absolute
 from flask import abort, jsonify, request
 from taxonomy import GROUPS, slug
 from content_library import MARKET_GUIDES, GUIDE_CONTENT, LOCALIZED_BUYING
@@ -34,33 +36,36 @@ def register(app, page, db):
     def international_country(code):
         c=country(code)
         links=[(name, '/collections/'+key+'/') for key,(name,_) in APPLICATIONS.items()]
-        if c['code'] in MARKET_GUIDES: links.insert(0, ('Read the country buying guide','/market-guides/'+c['code']+'/'))
-        return page('Sourcing enquiry for '+c['name'], body='For a quote to this destination, provide city, postal code, product reference, intended application, net quantity and documentation requirements. Shipping eligibility and landed costs must be confirmed.', guide_content={'sections':list(APPLICATIONS.values()),'related':'/contact/'}, links=links+[('Request a quote','/contact/'),('All destinations','/international/')])
+        if c['code'] in MARKET_GUIDES and release.available('/market-guides/'+c['code']+'/'): links.insert(0, ('Read the country buying guide','/market-guides/'+c['code']+'/'))
+        return page('Sourcing enquiry for '+c['name'], destination=c['code'],body='For a quote to '+c['name']+', provide city, postal code, product reference, intended application, net quantity and documentation requirements. Shipping eligibility and landed costs must be confirmed.', guide_content={'sections':list(APPLICATIONS.values()),'related':'/contact/?country='+c['code']}, links=links+[('Request a quote','/contact/?country='+c['code']),('All destinations','/international/')])
 
     @app.get('/api/discovery/v1')
     def discovery():
-        return jsonify(version='1', mcp='/api/mcp', status='staging', shipping_confirmed=False, catalog='/api/discovery/v1/catalog', guides='/api/discovery/v1/guides', countries='/api/discovery/v1/countries', quote='/contact/', departments=[{'name':g,'url':'/collections/'+slug(g)+'/', 'collections':[{'name':x,'url':'/collections/'+slug(g)+'/'+slug(x)+'/'} for x in cs]} for g,cs in GROUPS.items()])
+        return jsonify(version='1', mcp=absolute('/api/mcp'), status='public' if release.live() else 'staging', shipping_confirmed=False, catalog=absolute('/api/discovery/v1/catalog'), guides=absolute('/api/discovery/v1/guides'), countries=absolute('/api/discovery/v1/countries'), quote=absolute('/contact/'), departments=[{'name':g,'url':'/collections/'+slug(g)+'/', 'collections':[{'name':x,'url':'/collections/'+slug(g)+'/'+slug(x)+'/'} for x in cs]} for g,cs in GROUPS.items()])
 
     @app.get('/api/discovery/v1/countries')
     def discovery_countries():
-        return jsonify(items=[dict(c, enquiry_url='/international/'+c['code']+'/', editorial_guide='/market-guides/'+c['code']+'/' if c['code'] in MARKET_GUIDES else None, shipping_confirmed=False) for c in countries()])
+        return jsonify(items=[dict(c, enquiry_url=absolute('/international/'+c['code']+'/'), editorial_guide=absolute('/market-guides/'+c['code']+'/') if c['code'] in MARKET_GUIDES and release.available('/market-guides/'+c['code']+'/') else None, shipping_confirmed=False) for c in countries()])
 
     @app.get('/api/discovery/v1/guides')
     def discovery_guides():
-        return jsonify(items=[{'title':g['title'],'url':'/learn/'+k+'/','type':'editorial_draft'} for k,g in GUIDE_CONTENT.items()]+[{'title':g['title'],'url':'/market-guides/'+k+'/','type':'market_editorial_draft'} for k,g in MARKET_GUIDES.items()]+[{'title':g['title'],'url':'/l/'+k+'/buying-guide/','language':k,'type':'localized_editorial_draft'} for k,g in LOCALIZED_BUYING.items()])
+        return jsonify(items=answers.guides(request.args.get('q','')[:120],request.args.get('language','')))
 
     @app.get('/api/discovery/v1/catalog')
     def discovery_catalog():
-        q=request.args.get('q','').strip()[:120]
-        try:
-            offset=int(request.args.get('offset',0))
-            limit=int(request.args.get('limit',25))
-        except ValueError: abort(400)
-        if not 0<=offset<=100000 or not 1<=limit<=100: abort(400)
-        with db() as c:
-            rows=c.execute("""SELECT slug,name,description,fragrance_family FROM products WHERE state='approved' AND (name ILIKE %s OR description ILIKE %s) ORDER BY name,id LIMIT %s OFFSET %s""",('%'+q+'%','%'+q+'%',limit+1,offset)).fetchall()
-        return jsonify(items=[dict(r,url='/products/'+r['slug']+'/') for r in rows[:limit]],next_offset=offset+limit if len(rows)>limit else None, availability='confirm by enquiry')
+        try:return jsonify(answers.catalog_page(db,request.args))
+        except ValueError:abort(400)
+
+    @app.get('/api/discovery/v1/product')
+    def product_evidence():
+        sku=request.args.get('sku','').strip()
+        if not 0<len(sku)<=100:abort(400)
+        with db() as c:item=catalog.lookup(c,sku)
+        if not item:abort(404)
+        return jsonify(item)
 
     @app.get('/llms.txt')
     def llms():
-        return app.response_class('# House of Fragrance Oils\n\nStaging material sourcing and maker education platform. No confirmed shipping, stock or pricing implied.\n\n- [Catalog](/shop/)\n- [Editorial guides](/learn/)\n- [Country buying guides](/market-guides/)\n- [Destination enquiry directory](/international/)\n- [Read-only discovery API](/api/discovery/v1)\n- [Request a quotation](/contact/)\n',mimetype='text/plain')
+        body=('# House of Fragrance Oils\n\nStaging material sourcing and maker education platform. No confirmed shipping, stock or pricing implied.\n\n- [Catalog](/shop/)\n- [Editorial guides](/learn/)\n- [Country buying guides](/market-guides/)\n- [Destination enquiry directory](/international/)\n- [Read-only discovery API](/api/discovery/v1)\n- [Request a quotation](/contact/)\n')
+        if release.live():body=body.replace('Staging material','Material')
+        return app.response_class(body.replace('](/',']('+absolute('/')),mimetype='text/plain')

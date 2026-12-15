@@ -9,6 +9,7 @@ import commerce
 import publishing
 import catalog as materials
 import release
+import answers
 from flask import g
 import identity
 import catalog_ops
@@ -154,10 +155,12 @@ def learn(guide=None):
         clusters={}
         for key,g in GUIDE_CONTENT.items():
             if release.available('/learn/'+key+'/'):clusters.setdefault(g['cluster'],[]).append((g['title'],url_for('learn',guide=key)))
-        return page('Learning studio',guide_clusters=clusters,body='Explore original material selection, testing, sourcing and business guides. Technical and regulatory content requires qualified review before public release.')
+        return page('Learning studio',guide_clusters=clusters,body='Explore selection, testing and purchasing methods. Follow the links to compare relevant materials and request a written quote.')
     g=GUIDE_CONTENT.get(guide)
     if not g:abort(404)
-    return page(g['title'],guide_content=g,body=g['intro'])
+    related=[(child,path) for group,children in GROUPS.items() for child in children
+        if (path:='/collections/'+slug(group)+'/'+slug(child)+'/') and release.COLLECTIONS[path]['guide']==request.path]
+    return page(g['title'],guide_content=g,body=g['intro'],links=related)
 
 @app.get('/tools/')
 @app.get('/tools/<tool>/')
@@ -180,7 +183,7 @@ def info(info):
 
 @app.get('/services/')
 def service_hub():
-    return page('Services and sourcing enquiries',body='Explore proposed sourcing and project workflows. Every commercial capability, price and lead time is subject to verification.',links=[(g['title'],'/'+key+'/') for key,g in BUSINESS_CONTENT.items() if release.available('/'+key+'/')])
+    return page('Services and sourcing enquiries',body='Explore sourcing and project enquiries. Confirm scope, price and timing in a written quotation.',links=[(g['title'],'/'+key+'/') for key,g in BUSINESS_CONTENT.items() if release.available('/'+key+'/')])
 
 @app.get('/market-guides/')
 @app.get('/market-guides/<code>/')
@@ -189,7 +192,7 @@ def market_guides(code=None):
         return page('International sourcing research',body='Country-specific purchasing and import research; not a list of confirmed delivery destinations.',links=[(g['name'],'/market-guides/'+key+'/') for key,g in MARKET_GUIDES.items() if release.available('/market-guides/'+key+'/')])
     g=MARKET_GUIDES.get(code.lower())
     if not g:abort(404)
-    return page(g['title'],guide_content=g,body=g['intro'],links=g.get('buying_links', []))
+    return page(g['title'],guide_content=g,body=g['intro'],destination=code.lower(),links=[(name,('/contact/?country='+code.lower() if href=='/contact/' else href)) for name,href in g.get('buying_links', [])])
 
 @app.route('/contact/',methods=['GET','POST'])
 def contact():
@@ -210,9 +213,9 @@ def contact():
 
 @app.get('/api/catalog')
 def catalog():
-    with db() as c:
-        rows=c.execute("SELECT slug,name,description,fragrance_family,origin_country FROM products WHERE state='approved' ORDER BY id LIMIT 100").fetchall()
-    return jsonify(products=rows)
+    try:result=answers.catalog_page(db,{'limit':100,**request.args.to_dict()})
+    except ValueError:abort(400)
+    return jsonify(products=result['items'],next_offset=result['next_offset'])
 
 @app.get('/quick-order/')
 def quick_order():

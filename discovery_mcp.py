@@ -1,6 +1,7 @@
 """Read-only MCP JSON-RPC endpoint for staging discovery.
 No checkout, personal data, or unverified inventory claims.
 """
+import answers, catalog, release
 from flask import request, jsonify, Response
 from global_discovery import countries
 from content_library import MARKET_GUIDES, GUIDE_CONTENT
@@ -9,9 +10,27 @@ from taxonomy import GROUPS, slug
 TOOLS=[
  {'name':'list_departments','description':'List material departments and collection URLs.','inputSchema':{'type':'object','properties':{},'additionalProperties':False}},
  {'name':'country_enquiry','description':'Find a destination enquiry guide; shipping is not confirmed.','inputSchema':{'type':'object','properties':{'code':{'type':'string','pattern':'^[A-Za-z]{2}$'}},'required':['code'],'additionalProperties':False}},
- {'name':'search_guides','description':'Search editorial draft titles.','inputSchema':{'type':'object','properties':{'query':{'type':'string','maxLength':120}},'required':['query'],'additionalProperties':False}},
- {'name':'search_catalog','description':'Search approved product records; request a quote for availability.','inputSchema':{'type':'object','properties':{'query':{'type':'string','maxLength':120}},'required':['query'],'additionalProperties':False}}
+ {'name':'search_guides','description':'Search buyer questions, guidance and market evidence. Check status before citing.','inputSchema':{'type':'object','properties':{'query':{'type':'string','maxLength':120}},'required':['query'],'additionalProperties':False}},
+ {'name':'search_catalog','description':'Search by name, note, SKU, family, application or department. Confirm stock by enquiry.','inputSchema':{'type':'object','properties':{'query':{'type':'string','maxLength':120}},'required':['query'],'additionalProperties':False}}
 ]
+
+TEXT={'type':'string','maxLength':120}
+PAGE={'offset':{'type':'integer','minimum':0},'limit':{'type':'integer','minimum':1,'maximum':100}}
+TOOLS[2]['inputSchema']['properties'].update(language=TEXT,**PAGE)
+TOOLS[3]['inputSchema']['properties'].update(family=TEXT,application=TEXT,department=TEXT,
+    available={'type':'boolean'},evidence={'type':'boolean'},**PAGE)
+TOOLS.append({'name':'lookup_product','description':'Return approved packs and current reviewed document links for an exact SKU.',
+    'inputSchema':{'type':'object','properties':{'sku':{'type':'string','minLength':1,'maxLength':100}},
+        'required':['sku'],'additionalProperties':False}})
+
+def valid(schema,args):
+    if not isinstance(args,dict) or set(args)-set(schema['properties']) or set(schema.get('required',[]))-set(args):return False
+    for key,value in args.items():
+        rule=schema['properties'][key]
+        if rule['type']=='string' and (not isinstance(value,str) or not rule.get('minLength',0)<=len(value)<=rule.get('maxLength',120)):return False
+        if rule['type']=='integer' and (type(value)!=int or not rule['minimum']<=value<=rule.get('maximum',2147483647)):return False
+        if rule['type']=='boolean' and type(value)!=bool:return False
+    return True
 
 def register_mcp(app,db):
     import json
@@ -30,28 +49,32 @@ def register_mcp(app,db):
         method=msg['method'];params=msg.get('params',{})
         if not isinstance(params,dict):return err(-32602,'Invalid params')
         if method=='initialize':
-            return reply({'protocolVersion':'2025-03-26','capabilities':{'tools':{}},'serverInfo':{'name':'house-of-fragrance-oils','version':'0.1.0'},'instructions':'Staging only. No confirmed shipping or commercial availability.'})
+            version=params.get('protocolVersion')
+            if version not in ('2025-03-26','2025-06-18','2025-11-25'):version='2025-03-26'
+            return reply({'protocolVersion':version,'capabilities':{'tools':{}},'serverInfo':{'name':'house-of-fragrance-oils','version':'0.1.0'},'instructions':('Public catalog. ' if release.live() else 'Staging only. ')+'Enquire for availability and shipping.'})
         if method=='notifications/initialized':return Response(status=202)
         if method=='ping':return reply({})
         if method=='tools/list':return reply({'tools':TOOLS})
         if method!='tools/call':return err(-32601,'Method not found')
         if 'id' not in msg:return Response(status=202)
         name=params.get('name');args=params.get('arguments',{})
-        if not isinstance(args,dict):return err(-32602,'Invalid arguments')
+        tool=next((t for t in TOOLS if t['name']==name),None)
+        if not tool or not valid(tool['inputSchema'],args):return err(-32602,'Invalid arguments')
         if name=='list_departments' and not args:
-            data=[{'name':g,'url':'/collections/'+slug(g)+'/', 'collections':cs} for g,cs in GROUPS.items()]
+            data=[{'name':g,'url':release.absolute('/collections/'+slug(g)+'/'), 'collections':cs} for g,cs in GROUPS.items()]
         elif name=='country_enquiry' and set(args)=={'code'} and isinstance(args['code'],str):
             code=args['code'].lower()
             c=next((c for c in countries() if c['code']==code),None)
             if not c:return err(-32602,'Unknown country code')
-            data=dict(c,shipping_confirmed=False,url='/international/'+code+'/',editorial_guide='/market-guides/'+code+'/' if code in MARKET_GUIDES else None)
-        elif name in ('search_guides','search_catalog') and set(args)=={'query'} and isinstance(args['query'],str) and len(args['query'])<=120:
-            q=args['query'].strip()
-            if name=='search_guides':
-                data=[{'title':g['title'],'url':'/learn/'+k+'/','status':'editorial_draft'} for k,g in GUIDE_CONTENT.items() if q.casefold() in g['title'].casefold()][:25]
-            else:
-                with db() as c:
-                    rows=c.execute("SELECT slug,name,description FROM products WHERE state='approved' AND (name ILIKE %s OR description ILIKE %s) ORDER BY name,id LIMIT 25",('%'+q+'%','%'+q+'%')).fetchall()
-                data=[dict(r,url='/products/'+r['slug']+'/',availability='confirm by enquiry') for r in rows]
+            data=dict(c,shipping_confirmed=False,url=release.absolute('/international/'+code+'/'),editorial_guide=release.absolute('/market-guides/'+code+'/') if code in MARKET_GUIDES and release.available('/market-guides/'+code+'/') else None)
+        elif name=='search_guides':
+            n,size=answers.bounds(args)
+            hits=answers.guides(args['query'],args.get('language',''))
+            data=dict(items=hits[n:n+size],next_offset=n+size if len(hits)>n+size else None)
+        elif name=='search_catalog':
+            data=answers.catalog_page(db,args)
+        elif name=='lookup_product':
+            with db() as c:data=catalog.lookup(c,args['sku'].strip())
+            if not data:data={'status':'unknown','availability':'confirm by enquiry'}
         else:return err(-32602,'Unknown tool or invalid arguments')
         return reply({'content':[{'type':'text','text':json.dumps(data,ensure_ascii=False)}]})

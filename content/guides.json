@@ -75,9 +75,18 @@
       [
         "Translate preferences into a brief",
         "State the three dominant impressions you want, the notes to avoid, target application and an acceptable reference profile. Do not infer natural ingredient presence from a descriptor."
+      ],
+      [
+        "Scope of the reference",
+        "Use the sensory reference for vocabulary and panel planning. The suggested evaluation is a working method for comparing samples. It does not establish a product lifetime or a guaranteed performance score."
       ]
     ],
-    "sources": [],
+    "sources": [
+      [
+        "ISO 13299 · General guidance for developing sensory profiles",
+        "https://www.iso.org/standard/58042.html"
+      ]
+    ],
     "related": "/collections/fragrance-oils/"
   },
   "blending-fragrance-oils": {
@@ -326,7 +335,12 @@
         "Trial the intended formulation and check consistency on a representative lot. Agree change notification, lot identification and written commercial terms. Request a fresh quotation when the material or destination changes."
       ]
     ],
-    "sources": [],
+    "sources": [
+      [
+        "International Trade Administration · Preparing a pro forma invoice",
+        "https://www.trade.gov/pro-forma-invoice"
+      ]
+    ],
     "related": "/wholesale/"
   },
   "product-costing-and-margins": {
@@ -347,7 +361,12 @@
         "Recalculate at lower production yield, different freight costs and realistic order volumes. A positive gross margin does not prove profitability after overhead, returns or sales expenses."
       ]
     ],
-    "sources": [],
+    "sources": [
+      [
+        "Small Business Administration · Break-even calculator",
+        "https://www.sba.gov/counseling/plan-your-business/break-even-point-calculator/"
+      ]
+    ],
     "related": "/tools/cost/"
   },
   "launching-a-maker-business": {
@@ -368,7 +387,12 @@
         "Publish only verified origin, performance, safety and availability statements. Establish genuine customer feedback channels and assess product-specific obligations in the market where it will be sold."
       ]
     ],
-    "sources": [],
+    "sources": [
+      [
+        "Small Business Administration · Break-even calculator",
+        "https://www.sba.gov/counseling/plan-your-business/break-even-point-calculator/"
+      ]
+    ],
     "related": "/learn/product-costing-and-margins/"
   },
   "packaging-and-labeling-checklist": {
@@ -567,9 +591,18 @@
       [
         "Data table example",
         "Keep columns for date, elapsed days, total system mass, visible changes, scent observation and environmental notes. Record any spill or reed replacement because either can invalidate a simple comparison."
+      ],
+      [
+        "Scope of the reference",
+        "Use the sensory reference for vocabulary and panel planning. The suggested evaluation is a working method for comparing samples. It does not establish a product lifetime or a guaranteed performance score."
       ]
     ],
-    "sources": [],
+    "sources": [
+      [
+        "ISO 13299 · General guidance for developing sensory profiles",
+        "https://www.iso.org/standard/58042.html"
+      ]
+    ],
     "related": "/learn/reed-diffuser-formulation/"
   },
   "fabric-spray-stain-and-residue-evaluation": {
@@ -592,9 +625,18 @@
       [
         "Example observation record",
         "Record the fabric swatch code, initial appearance, sample identity, observation date and visible change after drying. Photograph the control and test sample side by side under consistent lighting."
+      ],
+      [
+        "Scope of the reference",
+        "The cited textile standard describes wash and dry procedures. A scent or stain score is a separate observation. Document the substrate and controls used in your trial."
       ]
     ],
-    "sources": [],
+    "sources": [
+      [
+        "ISO 6330 · Reference washing and drying procedures for textile tests",
+        "https://www.iso.org/standard/75934.html"
+      ]
+    ],
     "related": "/learn/room-and-linen-spray-formulation/"
   },
   "laundry-fragrance-retention": {
@@ -617,9 +659,18 @@
       [
         "Example comparison sheet",
         "For each trial record the detergent version, textile type, machine programme, drying method and observation interval. A difference between two formulations is only interpretable when the relevant conditions are comparable."
+      ],
+      [
+        "Scope of the reference",
+        "The cited textile standard describes wash and dry procedures. A scent or stain score is a separate observation. Document the substrate and controls used in your trial."
       ]
     ],
-    "sources": [],
+    "sources": [
+      [
+        "ISO 6330 · Reference washing and drying procedures for textile tests",
+        "https://www.iso.org/standard/75934.html"
+      ]
+    ],
     "related": "/collections/fragrance-oils/laundry-and-home-care-oils/"
   },
   "perfume-concentration-and-dilution-mathematics": {
@@ -664,9 +715,18 @@
       [
         "Archive the original",
         "Link the original document and receiving inspection to the batch. If a product is resampled or reformulated, preserve the old record and add a new version rather than overwriting it."
+      ],
+      [
+        "Scope of the reference",
+        "The reference is a document-format example from a different industry. Ask for the actual fragrance specification and the report for your lot."
       ]
     ],
-    "sources": [],
+    "sources": [
+      [
+        "WHO model certificate · Example from pharmaceutical testing, for document structure only",
+        "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/quality-control/who-model-certificate-of-analysis.pdf"
+      ]
+    ],
     "related": "/quality/"
   },
   "flashpoint-density-and-viscosity": {
@@ -813,9 +873,18 @@
       [
         "Example acceptance decision",
         "A sample with an attractive scent but unresolved compatibility or documentation remains conditional. Record the missing evidence and next test instead of averaging an important safety gap into an overall positive score."
+      ],
+      [
+        "Scope of the reference",
+        "Use the sensory reference for vocabulary and panel planning. The suggested evaluation is a working method for comparing samples. It does not establish a product lifetime or a guaranteed performance score."
       ]
     ],
-    "sources": [],
+    "sources": [
+      [
+        "ISO 13299 · General guidance for developing sensory profiles",
+        "https://www.iso.org/standard/58042.html"
+      ]
+    ],
     "related": "/collections/fragrance-oils/discovery-sets/"
   },
   "cost-of-importing-fragrance-materials": {
@@ -836,7 +905,12 @@
         "Ask the broker and seller to identify the importer, customs classification and the agreed delivery terms. Do not assume a universal duty rate or that a carrier quote includes customs charges."
       ]
     ],
-    "sources": [],
+    "sources": [
+      [
+        "International Trade Administration · Components of export pricing",
+        "https://www.trade.gov/determine-total-export-price"
+      ]
+    ],
     "related": "/learn/international-fragrance-shipping/"
   },
   "batch-records-for-fragrance-makers": {
@@ -855,9 +929,18 @@
       [
         "Retain the history",
         "Keep batch records and approved label versions so an issue can be traced to relevant lots. Define an appropriate retention policy and controlled access to confidential formulas."
+      ],
+      [
+        "Scope of the reference",
+        "The quality management reference gives general context. Confirm the actual supplier, product and batch records independently before relying on them."
       ]
     ],
-    "sources": [],
+    "sources": [
+      [
+        "ISO · Quality management systems overview",
+        "https://www.iso.org/standard/9001"
+      ]
+    ],
     "related": "/tools/yield/"
   },
   "private-label-fragrance-project-brief": {
@@ -882,7 +965,12 @@
         "Request an agreed product specification, actual sample identity, packaging drawing, approved artwork, documentation responsibility matrix and written change-control process. Do not assume a sales quotation includes each deliverable."
       ]
     ],
-    "sources": [],
+    "sources": [
+      [
+        "International Trade Administration · Preparing a pro forma invoice",
+        "https://www.trade.gov/pro-forma-invoice"
+      ]
+    ],
     "related": "/contact/"
   },
   "supplier-qualification-for-fragrance-oils": {
@@ -905,9 +993,18 @@
       [
         "Example evaluation matrix",
         "Rate document completeness, sample conformity, communication and delivery performance independently. Keep mandatory evidence as a pass/fail requirement instead of allowing a low price to compensate for missing material identity."
+      ],
+      [
+        "Scope of the reference",
+        "The quality management reference gives general context. Confirm the actual supplier, product and batch records independently before relying on them."
       ]
     ],
-    "sources": [],
+    "sources": [
+      [
+        "ISO · Quality management systems overview",
+        "https://www.iso.org/standard/9001"
+      ]
+    ],
     "related": "/learn/wholesale-fragrance-sourcing/"
   }
 }
