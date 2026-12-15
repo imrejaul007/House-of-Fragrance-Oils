@@ -33,7 +33,19 @@ PROJECTS={
 COLLECTION_URLS={item:'/collections/'+slug(group)+'/'+slug(item)+'/'
                  for group,items in GROUPS.items() for item in items}
 
+def checklist(key):
+    title,brief,items,tool,label=PROJECTS[key]
+    tool_path='/tools/'+tool+'/'
+    return dict(key=key,title=title,brief=brief,url=release.absolute('/projects/'+key+'/'),
+        collections=[dict(name=item,url=release.absolute(COLLECTION_URLS[item])) for item in items],
+        tool=dict(name=label,url=release.absolute(tool_path)) if release.available(tool_path) else None,
+        enquiry=release.absolute('/contact/?project='+key),availability='confirm by enquiry')
+
 def register(app,page):
+    @app.get('/api/discovery/v1/projects')
+    def discovery_projects():
+        return dict(items=[checklist(k) for k in PROJECTS])
+
     @app.get('/projects/')
     @app.get('/projects/<key>/')
     def projects(key=None):

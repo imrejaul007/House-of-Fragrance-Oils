@@ -90,6 +90,11 @@ def page(title,**kw):
     product=kw.get('product')
     description=(product['description'] if product else kw.get('summary') or kw.get('body') or (kw.get('editorial') or {}).get('intro') or title+' — House of Fragrance Oils sourcing and learning studio')
     structured=materials.schema(product,kw,request.path) if product else None
+    if request.endpoint=='projects' and canonical:
+        listed=[(name,path) for name,path in kw['links'] if path.startswith(('/projects/','/collections/')) and path!='/projects/']
+        structured={'@context':'https://schema.org','@type':'ItemList','name':title,'url':canonical,
+                    'itemListElement':[dict({'@type':'ListItem'},position=pos,name=name,url=release.absolute(path))
+                                      for pos,(name,path) in enumerate(listed,1)]}
     record=release.review(request.path)
     if record and canonical and kw.get('guide_content'):
         structured={'@context':'https://schema.org','@type':'Article','headline':title,

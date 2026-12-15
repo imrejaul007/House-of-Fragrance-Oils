@@ -27,6 +27,16 @@ def country(code):
     if not c: abort(404)
     return {'code':c.alpha_2.lower(),'name':c.name}
 
+def approved_markets(db,code=None):
+    if not release.live():return {}
+    with db() as c:
+        rows=c.execute("""SELECT country_code,currency,sourcing_summary,shipping_summary,customs_summary,
+            approved_at FROM market_profiles WHERE approved_at IS NOT NULL"""
+            +(" AND country_code=%s" if code else ""), (code.upper(),) if code else ()).fetchall()
+    return {r['country_code'].lower():dict(url=absolute('/markets/'+r['country_code'].lower()+'/'),
+        sourcing=r['sourcing_summary'],shipping=r['shipping_summary'],customs=r['customs_summary'],
+        currency=r['currency'],reviewed=r['approved_at'].date().isoformat()) for r in rows}
+
 def register(app, page, db):
     @app.get('/international/')
     def international():
@@ -36,16 +46,19 @@ def register(app, page, db):
     def international_country(code):
         c=country(code)
         links=[(name, '/collections/'+key+'/') for key,(name,_) in APPLICATIONS.items()]
+        market=approved_markets(db,c['code']).get(c['code'])
+        if market:links.insert(0,('View verified sourcing information','/markets/'+c['code']+'/'))
         if c['code'] in MARKET_GUIDES and release.available('/market-guides/'+c['code']+'/'): links.insert(0, ('Read the country buying guide','/market-guides/'+c['code']+'/'))
         return page('Sourcing enquiry for '+c['name'], destination=c['code'],body='For a quote to '+c['name']+', provide city, postal code, product reference, intended application, net quantity and documentation requirements. Shipping eligibility and landed costs must be confirmed.', guide_content={'sections':list(APPLICATIONS.values()),'related':'/contact/?country='+c['code']}, links=links+[('Request a quote','/contact/?country='+c['code']),('All destinations','/international/')])
 
     @app.get('/api/discovery/v1')
     def discovery():
-        return jsonify(version='1', mcp=absolute('/api/mcp'), status='public' if release.live() else 'staging', shipping_confirmed=False, catalog=absolute('/api/discovery/v1/catalog'), guides=absolute('/api/discovery/v1/guides'), countries=absolute('/api/discovery/v1/countries'), quote=absolute('/contact/'), product_lookup=absolute('/api/discovery/v1/product?sku={sku}'), departments=[{'name':g,'url':absolute('/collections/'+slug(g)+'/'), 'collections':[{'name':x,'url':absolute('/collections/'+slug(g)+'/'+slug(x)+'/')} for x in cs]} for g,cs in GROUPS.items()])
+        return jsonify(version='1', projects=absolute('/api/discovery/v1/projects'),mcp=absolute('/api/mcp'), status='public' if release.live() else 'staging', shipping_confirmed=False, catalog=absolute('/api/discovery/v1/catalog'), guides=absolute('/api/discovery/v1/guides'), countries=absolute('/api/discovery/v1/countries'), quote=absolute('/contact/'), product_lookup=absolute('/api/discovery/v1/product?sku={sku}'), departments=[{'name':g,'url':absolute('/collections/'+slug(g)+'/'), 'collections':[{'name':x,'url':absolute('/collections/'+slug(g)+'/'+slug(x)+'/')} for x in cs]} for g,cs in GROUPS.items()])
 
     @app.get('/api/discovery/v1/countries')
     def discovery_countries():
-        return jsonify(items=[dict(c, enquiry_url=absolute('/international/'+c['code']+'/'), editorial_guide=absolute('/market-guides/'+c['code']+'/') if c['code'] in MARKET_GUIDES and release.available('/market-guides/'+c['code']+'/') else None, shipping_confirmed=False) for c in countries()])
+        profiles=approved_markets(db)
+        return jsonify(items=[dict(c,market_url=profiles.get(c['code'],{}).get('url'), enquiry_url=absolute('/international/'+c['code']+'/'), editorial_guide=absolute('/market-guides/'+c['code']+'/') if c['code'] in MARKET_GUIDES and release.available('/market-guides/'+c['code']+'/') else None, shipping_confirmed=False) for c in countries()])
 
     @app.get('/api/discovery/v1/guides')
     def discovery_guides():
@@ -66,6 +79,10 @@ def register(app, page, db):
 
     @app.get('/llms.txt')
     def llms():
-        body=('# House of Fragrance Oils\n\nStaging material sourcing and maker education platform. No confirmed shipping, stock or pricing implied.\n\n- [Catalog](/shop/)\n- [Editorial guides](/learn/)\n- [Country buying guides](/market-guides/)\n- [Destination enquiry directory](/international/)\n- [Read-only discovery API](/api/discovery/v1)\n- [Request a quotation](/contact/)\n')
-        if release.live():body=body.replace('Staging material','Material')
+        body=('# House of Fragrance Oils\n\nStaging material sourcing and maker education platform. No confirmed shipping, stock or pricing implied.\n\n- [Shop by project](/projects/)\n- [Project checklists](/api/discovery/v1/projects)\n- [Catalog](/shop/)\n- [Editorial guides](/learn/)\n- [Country buying guides](/market-guides/)\n- [Destination enquiry directory](/international/)\n- [Read-only discovery API](/api/discovery/v1)\n- [Request a quotation](/contact/)\n')
+        if release.live():
+            body=body.replace('Staging material','Material')
+            for prefix,label in [('/learn/','Editorial guides'),('/market-guides/','Country buying guides')]:
+                if not any(p.startswith(prefix) and release.review(p) for p in release.COPY):
+                    body=body.replace('- ['+label+']('+prefix+')\n','')
         return app.response_class(body.replace('](/',']('+absolute('/')),mimetype='text/plain')

@@ -97,6 +97,40 @@ class Pilot(unittest.TestCase):
             c.execute('DELETE FROM product_collections WHERE product_id=%s',(pid,))
             c.execute('DELETE FROM products WHERE id=%s',(pid,))
 
+    def test_release_sitemap_pages(self):
+        from verify_public import verify
+        seller={k:'CI placeholder' for k in release.SELLER}
+        seller['email']='seller@example.invalid'
+        approved={p:approval(v) for p,v in release.COPY.items()}
+        approved['seller']=approval(seller)
+        with patch.dict(os.environ,PUBLIC_SITE='1',PUBLIC_ORIGIN='https://localhost'), \
+                patch.dict(release.SELLER,seller),patch.dict(release.MANIFEST['reviews'],approved):
+            result=verify(app.test_client(use_cookies=False))
+            self.assertFalse(result['failures'],result['failures'][:10])
+            self.assertGreater(result['pages'],len(release.COPY))
+            print('Public fixture sitemap pages checked:',result['pages'])
+
+    def test_market_publication(self):
+        client=app.test_client()
+        def profile():
+            return json.loads(client.post('/api/mcp',json={'jsonrpc':'2.0','id':1,'method':'tools/call',
+                'params':{'name':'country_enquiry','arguments':{'code':'NZ'}}}).json['result']['content'][0]['text'])
+        with patch.dict(os.environ,PUBLIC_SITE='1',PUBLIC_ORIGIN='https://localhost'):
+            with psycopg.connect() as c:
+                c.execute("INSERT INTO market_profiles(country_code,country_name,currency,sourcing_summary) VALUES('NZ','New Zealand','NZD','CI market evidence')")
+            try:
+                self.assertIsNone(profile()['market'])
+                self.assertEqual(client.get('/markets/nz/').status_code,404)
+                with psycopg.connect() as c:c.execute("UPDATE market_profiles SET approved_at=now() WHERE country_code='NZ'")
+                item=profile()
+                self.assertFalse(item['shipping_confirmed'])
+                self.assertEqual(item['market']['sourcing'],'CI market evidence')
+                self.assertIn(b'CI market evidence',client.get(item['market']['url']).data)
+                self.assertIn(b'/markets/nz/',client.get('/international/nz/').data)
+                self.assertIn(b'/markets/nz/',client.get('/api/discovery/v1/countries').data)
+            finally:
+                with psycopg.connect() as c:c.execute("DELETE FROM market_profiles WHERE country_code='NZ'")
+
     def test_full_route_inventory(self):
         from global_discovery import countries
         from localization import LOCALES

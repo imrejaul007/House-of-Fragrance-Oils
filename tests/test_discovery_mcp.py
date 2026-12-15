@@ -1,4 +1,4 @@
-import unittest
+import unittest,json
 class MCPTests(unittest.TestCase):
     def test_protocol(self):
         from app import app
@@ -6,7 +6,15 @@ class MCPTests(unittest.TestCase):
         def rpc(method,params=None):
             return c.post('/api/mcp',json={'jsonrpc':'2.0','id':1,'method':method,'params':params or {}})
         self.assertEqual(rpc('initialize').json['result']['protocolVersion'],'2025-03-26')
-        self.assertEqual(len(rpc('tools/list').json['result']['tools']),5)
+        self.assertEqual(len(rpc('tools/list').json['result']['tools']),6)
+        projects=c.get('/api/discovery/v1/projects').json['items']
+        self.assertEqual(len(projects),6)
+        for item in projects:
+            result=rpc('tools/call',{'name':'project_checklist','arguments':{'key':item['key']}})
+            self.assertEqual(json.loads(result.json['result']['content'][0]['text']),item)
+            html=c.get(item['url']).data
+            for group in item['collections']:self.assertIn(group['url'].encode(),html)
+        self.assertEqual(rpc('tools/call',{'name':'project_checklist','arguments':{'key':'missing'}}).json['error']['code'],-32602)
         self.assertIn('shipping_confirmed',rpc('tools/call',{'name':'country_enquiry','arguments':{'code':'US'}}).json['result']['content'][0]['text'])
         self.assertEqual(rpc('tools/call',{'name':'country_enquiry','arguments':{'code':'ZZ'}}).json['error']['code'],-32602)
         self.assertEqual(rpc('tools/call',{'name':'search_catalog','arguments':{'query':'x'*121}}).json['error']['code'],-32602)

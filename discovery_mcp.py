@@ -3,7 +3,8 @@ No checkout, personal data, or unverified inventory claims.
 """
 import answers, catalog, release
 from flask import request, jsonify, Response
-from global_discovery import countries
+from global_discovery import countries, approved_markets
+from projects import PROJECTS,checklist
 from content_library import MARKET_GUIDES, GUIDE_CONTENT
 from taxonomy import GROUPS, slug
 
@@ -23,11 +24,15 @@ TOOLS.append({'name':'lookup_product','description':'Return approved packs and c
     'inputSchema':{'type':'object','properties':{'sku':{'type':'string','minLength':1,'maxLength':100}},
         'required':['sku'],'additionalProperties':False}})
 
+TOOLS.append({'name':'project_checklist','description':'List project sourcing checklists or retrieve one by project key. Materials are categories, with availability by enquiry.',
+    'inputSchema':{'type':'object','properties':{'key':{'type':'string','enum':list(PROJECTS)}},'additionalProperties':False}})
+
 def valid(schema,args):
     if not isinstance(args,dict) or set(args)-set(schema['properties']) or set(schema.get('required',[]))-set(args):return False
     for key,value in args.items():
         rule=schema['properties'][key]
         if rule['type']=='string' and (not isinstance(value,str) or not rule.get('minLength',0)<=len(value)<=rule.get('maxLength',120)):return False
+        if 'enum' in rule and value not in rule['enum']:return False
         if rule['type']=='integer' and (type(value)!=int or not rule['minimum']<=value<=rule.get('maximum',2147483647)):return False
         if rule['type']=='boolean' and type(value)!=bool:return False
     return True
@@ -66,7 +71,9 @@ def register_mcp(app,db):
             code=args['code'].lower()
             c=next((c for c in countries() if c['code']==code),None)
             if not c:return err(-32602,'Unknown country code')
-            data=dict(c,shipping_confirmed=False,url=release.absolute('/international/'+code+'/'),editorial_guide=release.absolute('/market-guides/'+code+'/') if code in MARKET_GUIDES and release.available('/market-guides/'+code+'/') else None)
+            data=dict(c,market=approved_markets(db,code).get(code),enquiry_url=release.absolute('/contact/?country='+code),shipping_confirmed=False,url=release.absolute('/international/'+code+'/'),editorial_guide=release.absolute('/market-guides/'+code+'/') if code in MARKET_GUIDES and release.available('/market-guides/'+code+'/') else None)
+        elif name=='project_checklist':
+            data=checklist(args['key']) if 'key' in args else dict(items=[checklist(k) for k in PROJECTS])
         elif name=='search_guides':
             n,size=answers.bounds(args)
             hits=answers.guides(args['query'],args.get('language',''))
