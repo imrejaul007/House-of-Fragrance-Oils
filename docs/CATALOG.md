@@ -40,3 +40,8 @@ The primary collection is protected. Removing an additional membership leaves th
 ## Check publication
 
 Compare the product page, catalogue card, exact SKU discovery endpoint and MCP lookup. The canonical product sitemap carries up to eight approved image URLs per listing in gallery order. The product page and exact lookup expose the full approved gallery. Public social previews use the first approved image. Withdrawn images must disappear from newly generated output. External crawlers and social preview caches can retain older snapshots.
+
+
+## Maintain commercial details
+
+Use the pack editor to enter a missing currency and the price in minor units. Retire existing volume prices without a verified currency before setting one. Once assigned, a different currency or pack requires a new SKU. Current volume prices can be updated or retired at their threshold. Changes affect future quotations. The original price, name and size stay on each issued quotation. A stale edit returns a conflict so staff can reload the latest data. Stock changes require a correction reference.

@@ -17,3 +17,17 @@ class RuntimePermissions(unittest.TestCase):
             self.assertTrue(c.execute("SELECT has_table_privilege(current_user,'product_collections','DELETE')").fetchone()[0])
             self.assertFalse(c.execute("SELECT has_table_privilege(current_user,'products','DELETE')").fetchone()[0])
             self.assertTrue(c.execute("SELECT has_table_privilege(current_user,'enquiries','INSERT')").fetchone()[0])
+        # Execute the worker queries as the actual least-privilege user. Even an
+        # empty query fails if it tries to lock an append-only table for update.
+        from datetime import datetime,timezone
+        from psycopg.rows import dict_row
+        from notify_enquiries import deliver_message,deliver_quote,deliver_stock,deliver
+        def runtime_db():
+            return psycopg.connect(user=ROLE,password=password,row_factory=dict_row)
+        since=datetime(2099,1,1,tzinfo=timezone.utc)
+        with patch('notify_enquiries.db',runtime_db),patch('notify_enquiries.send_email') as mail:
+            for handler in (deliver_message,deliver_quote,deliver_stock):
+                self.assertFalse(handler(since))
+            for target in ('staff','buyer'):
+                self.assertFalse(deliver(target,since))
+            mail.assert_not_called()

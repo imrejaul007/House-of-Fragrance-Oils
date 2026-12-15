@@ -88,7 +88,6 @@ def admin():
         collections=c.execute("SELECT co.id,d.name||' / '||co.name AS label FROM collections co JOIN departments d ON d.id=co.department_id ORDER BY label").fetchall()
         docs=c.execute("SELECT d.id,d.kind,d.revision,d.issuer,d.verified_at,p.name FROM documents d JOIN products p ON p.id=d.product_id ORDER BY d.id DESC LIMIT 100").fetchall()
         orders=c.execute("SELECT id,status,currency,destination FROM orders ORDER BY created_at DESC LIMIT 100").fetchall()
-        variants=c.execute('SELECT id,sku FROM variants ORDER BY id DESC LIMIT 300').fetchall()
         pending_reviews=c.execute('SELECT id,rating,body,published_at FROM reviews ORDER BY created_at DESC LIMIT 100').fetchall()
         markets=c.execute("SELECT country_code,country_name,approved_at FROM market_profiles ORDER BY country_name").fetchall()
         articles=c.execute('SELECT id,slug,language_code,title,approved_at FROM articles ORDER BY updated_at DESC LIMIT 100').fetchall()
@@ -98,7 +97,7 @@ def admin():
         wholesale_rows=c.execute('SELECT w.*,c.email FROM wholesale_accounts w JOIN customers c ON c.id=w.customer_id ORDER BY w.customer_id DESC LIMIT 100').fetchall()
         reward_rows=c.execute("SELECT r.*,c.email FROM redemption_requests r JOIN customers c ON c.id=r.customer_id WHERE r.status='requested' ORDER BY r.created_at LIMIT 100").fetchall()
     from localization import LOCALES
-    return view('Staff dashboard',admin=True,locale_options=LOCALES,wholesale_rows=wholesale_rows,reward_rows=reward_rows,products=products[:100],q=q,image_rows=image_rows,next_admin=url_for('ops.admin',q=q,offset=offset+100) if len(products)>100 else None,enquiries=enquiries,collections=collections,docs=docs,orders=orders,markets=markets,metrics=metrics,weekly=weekly,funnel=funnel,variants=variants,pending_reviews=pending_reviews,articles=articles)
+    return view('Staff dashboard',admin=True,locale_options=LOCALES,wholesale_rows=wholesale_rows,reward_rows=reward_rows,products=products[:100],q=q,image_rows=image_rows,next_admin=url_for('ops.admin',q=q,offset=offset+100) if len(products)>100 else None,enquiries=enquiries,collections=collections,docs=docs,orders=orders,markets=markets,metrics=metrics,weekly=weekly,funnel=funnel,pending_reviews=pending_reviews,articles=articles)
 @bp.post('/staff/product/')
 @staff_required
 def product_create():

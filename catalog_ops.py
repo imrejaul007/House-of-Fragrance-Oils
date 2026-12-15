@@ -137,8 +137,8 @@ def catalog_records(pid=None):
     n=release.offset_arg(50)
     queries={
         'packs':("""variants""","""r.sku,r.pack_label,r.currency,r.available_qty,r.price_minor,r.active,
-            ARRAY(SELECT t.minimum_qty::text || ' packs at ' || t.unit_price_minor::text
-                  FROM wholesale_tiers t WHERE t.variant_id=r.id ORDER BY t.minimum_qty) AS tiers"""),
+            ARRAY(SELECT jsonb_build_object('qty',t.minimum_qty,'price',t.unit_price_minor,'version',t.xmin::text)
+                  FROM wholesale_tiers t WHERE t.variant_id=r.id AND t.retired_at IS NULL ORDER BY t.minimum_qty) AS tiers"""),
         'documents':('documents','r.kind,r.issuer,r.revision,r.verified_at,r.issued_on,r.expires_on'),
         'images':('product_images','r.alt_text,r.approved_at,r.sort_order')
     }
@@ -166,13 +166,17 @@ def pack_edit(vid):
     guard()
     price,stock=number('price_minor'),number('stock')
     with db() as c:
-        row=c.execute("SELECT available_qty,currency,xmin::text AS version FROM variants WHERE id=%s FOR UPDATE",(vid,)).fetchone()
+        row=c.execute("SELECT product_id,available_qty,currency,xmin::text AS version FROM variants WHERE id=%s FOR UPDATE",(vid,)).fetchone()
         if not row:abort(404)
-        if field('version',20)!=row['version'] or not row['currency']:abort(409)
+        if field('version',20)!=row['version']:abort(409)
+        currency=row['currency'] or field('currency',3).upper()
+        if not (len(currency)==3 and currency.isascii() and currency.isalpha()):abort(400)
+        if not row['currency'] and c.execute("SELECT id FROM wholesale_tiers WHERE variant_id=%s AND retired_at IS NULL",(vid,)).fetchone():
+            abort(409)
         if stock!=row['available_qty']:
             ref=field('reference',100)
             c.execute("SELECT set_config('hfo.inventory_reason','stock_correction',true),set_config('hfo.inventory_reference',%s,true)",(ref,))
-        c.execute("UPDATE variants SET price_minor=%s,available_qty=%s,active=%s WHERE id=%s",
-                  (price,stock,request.form.get('active')=='yes',vid))
+        c.execute("UPDATE variants SET currency=%s,price_minor=%s,available_qty=%s,active=%s WHERE id=%s",
+                  (currency,price,stock,request.form.get('active')=='yes',vid))
         audit(c,'edit','variant',vid)
-    return redirect(url_for('ops.catalog_records',q=field('q',120,False)))
+    return redirect(url_for('ops.catalog_records',pid=row['product_id']))

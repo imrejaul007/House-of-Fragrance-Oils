@@ -50,7 +50,7 @@ def make_quote(eid):
         customer=c.execute("SELECT id FROM customers WHERE email=%s AND verified_at IS NOT NULL",(e['email'],)).fetchone()
         if not customer:abort(409)
         rows=c.execute("""SELECT i.quantity,v.id,v.sku,v.price_minor,v.currency,v.active,p.state,p.name,v.pack_label,
-        (SELECT t.unit_price_minor FROM wholesale_tiers t WHERE t.variant_id=v.id AND t.minimum_qty<=i.quantity ORDER BY t.minimum_qty DESC LIMIT 1) AS tier_price
+        (SELECT t.unit_price_minor FROM wholesale_tiers t WHERE t.variant_id=v.id AND t.retired_at IS NULL AND t.minimum_qty<=i.quantity ORDER BY t.minimum_qty DESC LIMIT 1) AS tier_price
         FROM enquiry_items i JOIN variants v ON v.id=i.variant_id JOIN products p ON p.id=v.product_id WHERE i.enquiry_id=%s
         ORDER BY v.id FOR SHARE OF v,p""",(eid,)).fetchall()
         if not rows or any(not r['name'].strip() or not r['pack_label'].strip() or not r['active'] or r['state']!='approved' or r['currency']!=currency or r['price_minor'] is None for r in rows):abort(409)
@@ -176,11 +176,30 @@ def order_state(oid):
 @bp.post('/staff/variant/tier/')
 @staff_required
 def tier():
-    guard();vid=number('variant_id',1);qty=number('minimum_qty',1,10000);price=number('price_minor')
+    guard()
+    vid=number('variant_id',1)
+    qty=number('minimum_qty',1,10000)
+    retire=request.form.get('retire')=='yes'
     with db() as c:
-        t=c.execute("INSERT INTO wholesale_tiers(variant_id,minimum_qty,unit_price_minor) VALUES(%s,%s,%s) ON CONFLICT(variant_id,minimum_qty) DO UPDATE SET unit_price_minor=excluded.unit_price_minor RETURNING id",(vid,qty,price)).fetchone()
-        audit(c,'upsert','tier',t['id'])
-    return redirect(url_for('ops.admin'))
+        pack=c.execute("SELECT product_id,currency,price_minor FROM variants WHERE id=%s FOR UPDATE",(vid,)).fetchone()
+        if not pack:abort(404)
+        current=c.execute("""SELECT id,xmin::text AS version FROM wholesale_tiers
+            WHERE variant_id=%s AND minimum_qty=%s AND retired_at IS NULL FOR UPDATE""",(vid,qty)).fetchone()
+        if field('version',20,False)!=(current['version'] if current else ''):abort(409)
+        if retire:
+            if not current:abort(409)
+            c.execute("UPDATE wholesale_tiers SET retired_at=now() WHERE id=%s",(current['id'],))
+            audit(c,'retire','tier',current['id'])
+        else:
+            if not pack['currency'] or pack['price_minor'] is None:abort(409)
+            price=number('price_minor')
+            t=c.execute("""INSERT INTO wholesale_tiers(variant_id,minimum_qty,unit_price_minor)
+                VALUES(%s,%s,%s) ON CONFLICT(variant_id,minimum_qty) DO UPDATE
+                SET unit_price_minor=excluded.unit_price_minor,retired_at=NULL RETURNING id""",
+                (vid,qty,price)).fetchone()
+            audit(c,'upsert','tier',t['id'])
+    return redirect(url_for('ops.catalog_records',pid=pack['product_id']))
+
 @bp.post('/staff/product/<int:pid>/evidence/')
 @staff_required
 def evidence(pid):

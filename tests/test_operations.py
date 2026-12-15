@@ -186,6 +186,15 @@ class OperationsTest(unittest.TestCase):
             oid=c.execute("SELECT id FROM orders WHERE enquiry_id=%s",(eid,)).fetchone()[0]
             item,price=c.execute("SELECT id,unit_price_minor FROM order_items WHERE order_id=%s",(oid,)).fetchone()
             self.assertEqual(price,800)
+            tier_version=c.execute("SELECT xmin::text FROM wholesale_tiers WHERE variant_id=%s AND minimum_qty=2",(variant,)).fetchone()[0]
+        tiers='/staff/variant/tier/'
+        update={"variant_id":variant,"minimum_qty":2,"price_minor":800}
+        self.assertIn(b'Retire price',get(admin,f'/staff/catalog/?q={key}').data)
+        self.assertEqual(post(admin,tiers,update).status_code,409)
+        self.assertEqual(post(admin,tiers,{**update,'version':tier_version,'retire':'yes'}).status_code,302)
+        self.assertEqual(post(admin,tiers,{**update,'version':tier_version}).status_code,409)
+        self.assertNotIn(b'Retire price',get(admin,f'/staff/catalog/?q={key}').data)
+        self.assertEqual(post(admin,tiers,update).status_code,302)
         with psycopg.connect() as c:
             c.execute("UPDATE variants SET pack_label='changed size' WHERE id=%s",(variant,))
         from notify_enquiries import deliver_quote,drain
@@ -350,6 +359,13 @@ class OperationsTest(unittest.TestCase):
                 p=c.execute("INSERT INTO products(slug,name,collection_id,state) VALUES(%s,%s,%s,'approved') RETURNING id",(key+'-'+suffix,'CI '+suffix,collection)).fetchone()[0]
                 vs.append(c.execute("INSERT INTO variants(product_id,sku,pack_label,active) VALUES(%s,%s,'CI pack',true) RETURNING id",(p,key+'-'+suffix)).fetchone()[0])
             evidence=c.execute("INSERT INTO documents(product_id,kind,revision,issuer,storage_key,sha256,content,verified_at) SELECT product_id,'TEST','CI','CI fixture','ci.pdf',%s,%s,now() FROM variants WHERE id=%s RETURNING id",('c'*64,b'%PDF-1.4 CI only',vs[0])).fetchone()[0]
+        with psycopg.connect() as c:
+            c.execute("UPDATE variants SET currency=NULL,price_minor=NULL WHERE id=%s",(vs[0],))
+            initial=c.execute("SELECT xmin::text FROM variants WHERE id=%s",(vs[0],)).fetchone()[0]
+        first={"version":initial,"stock":0,"active":"yes","price_minor":123,"currency":"aed"}
+        self.assertEqual(post(admin,f"/staff/pack/{vs[0]}/",first).status_code,302)
+        with psycopg.connect() as c:
+            self.assertEqual(c.execute("SELECT currency FROM variants WHERE id=%s",(vs[0],)).fetchone()[0],'AED')
         self.assertEqual(get(admin,"/staff/candle-combinations/").status_code,200)
         self.assertEqual(post(admin,"/staff/candle-combinations/",{"wax_id":vs[0],"wick_id":vs[1],"vessel_id":vs[2],"fragrance_id":0,"diameter":"70","percentage":"0","document_id":evidence,"method":"CI method","observations":"CI combination fixture","confirm":"yes"}).status_code,302)
         self.assertIn(b"CI combination fixture",get(guest,"/tools/wick-selector/?wax="+key+"-wax&diameter=70").data)
