@@ -62,6 +62,9 @@ class OperationsTest(unittest.TestCase):
         self.assertEqual(post(admin,f"/staff/enquiry/{eid}/quote/",{"shipping_minor":100,"tax_minor":0,"currency":"USD","confirm":"yes"}).status_code,409)
         self.assertEqual(get(buyer,f"/account/requests/{eid}/").status_code,403)
         self.assertEqual(post(admin,f"/staff/customer/{cid}/verify/",{"reference":"CI independent check fixture","confirm":"yes"}).status_code,302)
+        from notify_enquiries import deliver_message
+        from datetime import datetime,timezone
+        start=datetime.now(timezone.utc)-timedelta(seconds=1)
         thread=f"/account/requests/{eid}/"
         team=f"/staff/enquiry/{eid}/messages/"
         self.assertEqual(post(buyer,thread,{"body":"Missing token"},False).status_code,400)
@@ -71,6 +74,17 @@ class OperationsTest(unittest.TestCase):
         self.assertEqual(post(admin,team,{"body":"Packs checked"}).status_code,303)
         self.assertNotIn(str(eid).encode(),get(admin,"/staff/inbox/").data)
         self.assertIn(b'Packs checked',get(buyer,thread).data)
+        with patch.dict(os.environ,SOURCING_INBOX=staff_email), patch('notify_enquiries.send_email') as sent:
+            sent.side_effect=OSError('test mail unavailable')
+            with self.assertRaises(OSError):deliver_message(start)
+            sent.reset_mock()
+            sent.side_effect=None
+            self.assertTrue(deliver_message(start))
+            self.assertTrue(deliver_message(start))
+            self.assertFalse(deliver_message(start))
+            self.assertEqual([call.args[0] for call in sent.call_args_list],[staff_email,email])
+            self.assertIn(thread,sent.call_args.args[2])
+            self.assertNotIn('Packs checked',sent.call_args.args[2])
         self.assertIn(b'hours to first response',get(admin,"/staff/").data)
         self.assertEqual(get(guest,thread).status_code,302)
         with psycopg.connect() as c:

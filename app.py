@@ -45,7 +45,7 @@ def headers(r):
     r.headers["X-Content-Type-Options"]="nosniff"
     r.headers["Referrer-Policy"]="no-referrer"
     r.headers["Content-Security-Policy"]="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
-    if r.status_code>=400 or session.get('basket') or session.get('customer') or session.get('staff') or request.endpoint=='ops.localized_product' or request.path.startswith(('/contact','/cookies','/quote-status','/compare','/api','/staff','/account','/basket','/logout','/quick-order','/products/','/webhooks/')):
+    if r.status_code>=400 or session.get('last_enquiry') or session.get('basket') or session.get('customer') or session.get('staff') or request.endpoint=='ops.localized_product' or request.path.startswith(('/contact','/cookies','/quote-status','/compare','/api','/staff','/account','/basket','/logout','/quick-order','/products/','/webhooks/')):
         r.headers['Cache-Control']='no-store'
     if request.method=='GET' and r.status_code==200 and request.endpoint in measurement.EVENTS:
         measurement.record(measurement.EVENTS[request.endpoint])
@@ -57,7 +57,12 @@ def unavailable(e):
     return error_page(503)
 
 def error_page(code):
+    g.rendering_error=True
     title,message={
+        400:('Request could not be processed','Check the fields and reopen the form if the session has expired.'),
+        403:('Access unavailable','Sign in with the matching account and check email verification.'),
+        409:('The record has changed or is unavailable','Review the latest details before trying again. If a pack or quote is unavailable, contact the sourcing team.'),
+        413:('Submission too large','Shorten your message or reduce the file size before trying again.'),
         404:('Page unavailable','Check the address or browse the material catalogue.'),
         500:('Something went wrong','Please try again. If you just submitted a request, check your account before resubmitting.'),
         503:('Service temporarily unavailable','Please try again shortly. Your account and the catalogue may be unavailable while service recovers.')
@@ -66,6 +71,10 @@ def error_page(code):
         return jsonify(error=title),code
     return page(title,body=message,links=[('Catalogue','/shop/'),('Account','/account/')]),code
 
+@app.errorhandler(400)
+@app.errorhandler(403)
+@app.errorhandler(409)
+@app.errorhandler(413)
 @app.errorhandler(404)
 @app.errorhandler(500)
 def missing_or_failed(e):

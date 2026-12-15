@@ -103,6 +103,7 @@ INDEX={'home','projects','support_policy','shop','category','detail','learn','to
        'ops.ifra_check','ops.wick_selector'}
 
 def indexable():
+    if getattr(g,'rendering_error',False):return False
     if not live() or request.method not in ('GET','HEAD') or request.endpoint not in INDEX:return False
     if request.path=='/finder/' or request.path.startswith('/international/') and request.path!='/international/':return False
     if 'offset' in request.args and request.endpoint not in ('shop','category','detail','ops.localized_shop','ops.knowledge'):return False

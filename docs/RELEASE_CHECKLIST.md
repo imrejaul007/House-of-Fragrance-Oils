@@ -1,0 +1,32 @@
+# House of Fragrance Oils release checklist
+
+The application defaults to a private preview. This checklist distinguishes tests run on disposable data from acceptance on the actual store.
+
+## 1. Database and recovery
+
+- Take a protected backup of the dedicated database. A second run of the provisioning script takes a custom-format backup before migrations. Store an encrypted copy off the host.
+- Run `bash scripts/verify-backup.sh backups/FILE.dump` on a trusted archive from this project. This starts an isolated, network-disabled PostgreSQL 16 container. It restores the data, checks the schema and taxonomy, reports counts and removes its temporary volume. Compare counts with the backup source. The test omits roles and grants. Reapply runtime grants separately.
+- Set `VERIFY_RESTORE=1` when provisioning to exercise the restore before migration. GitHub Actions does this on disposable databases. Leave enough disk space for the archive and restored copy.
+- Apply migrations in sequence and run `python manage.py grant-runtime` via the maintenance service before changing workers. Versions 016 through 019 add stock watches, returns, private messages, invoice references and message delivery records. Check that /healthz returns HTTP 200. For rollback keep the database and use the last compatible application build. Do not overwrite customer records.
+
+## 2. Catalogue and editorial approval
+
+Open /staff/readiness/ to check product information, documents due for renewal, approval coverage, HTTPS origin and mail settings. A reviewer must reconcile actual stock, photos, permitted uses, delivery routes, sample terms and commercial policy. The release manifest in content/release.json must contain genuine approved seller details and current review digests. See [audit remediation](AUDIT_REMEDIATION.md).
+
+Verify the six /projects/ checklists against the materials available. Use /finder/ to select up to four items, then compare names, packs, documents and application tests. Check the exact SKU, destination, quantity and language on the enquiry form. A recorded stock indication still requires confirmation.
+
+## 3. Buyer and staff acceptance
+
+- Use a controlled buyer and staff account to verify registration, email verification, guest receipt refresh, basket retry and ownership isolation. At /account/requests/ the verified email owner can see messages and associated offers. Staff can reply from the enquiry record and use /staff/inbox/ to find conversations awaiting a reply.
+- Optional `MESSAGE_NOTICES=1` adds authenticated thread links to the existing notification worker. It requires the public release, SMTP settings, SOURCING_INBOX, a timezone-aware NOTIFY_SINCE and a running schedule. This is disabled by default. No message body is included. A failed send can be retried. An interruption after SMTP acceptance but before commit can duplicate mail.
+- Test quotation expiry, acceptance, staff confirmation, reservation, cancellation, payment reconciliation, shipment, return, repeat order and stock alerts. Hosted checkout is test-only. Accountant and carrier proofs must come from the actual providers.
+- Record independently issued invoices only on paid or fulfilled orders. Currency, original total and tax must match. External cancellation requires a separate cancellation reference. The staff view at /staff/reconciliation/ exposes up to 50 orders per page and a matching JSON download. Values are minor units. Keep exports private. Reconcile refunds, references and tracking with the providers. This feature does not calculate taxes, issue invoices or execute payments.
+- The staff dashboard counts the first in-portal reply or offer by enquiry week. External responses are absent. Campaign attribution and aggregate page events require configuration and session consent. Confirm that withdrawal at /cookies/ stops optional measurement.
+
+## 4. Search and assistant checks
+
+Run `python verify_public.py` on an isolated copy of the approved release with PUBLIC_SITE=1 and the canonical HTTPS origin. It uses the application in process, walks the sitemap index and checks duplicate entries, HTTP responses, canonicals, robot directives, descriptions, headings and JSON-LD parsing. It also checks exclusion of account, basket, finder, cookie and destination utility pages. The process exits nonzero for failures. It makes no external HTTP calls. It cannot verify the edge cache, TLS or crawler access.
+
+Compare /api/discovery/v1/projects with the project_checklist MCP tool. A destination can have separate editorial research and approved market information. Neither confirms delivery for a specific request. Cross-check country_enquiry, the market page and exact SKU lookup using real, approved evidence.
+
+After authorized deployment, check the external HTTPS host, alternate-host redirects, robots, sitemap, canonical headers, mobile layout, Search Console and field performance. Record genuine enquiries and check delivery to the monitored inbox. Public indexing, ranking, AI citations and provider delivery require live observation.

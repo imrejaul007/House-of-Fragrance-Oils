@@ -42,12 +42,39 @@ def deliver_stock(since):
         return True
 
 
+def deliver_message(since):
+    """Send a link to the authenticated thread. Never put the message in email."""
+    with db() as c:
+        row=c.execute("""SELECT m.id,m.enquiry_id,m.staff_id IS NOT NULL AS to_buyer,u.email
+            FROM sourcing_messages m JOIN enquiries e ON e.id=m.enquiry_id
+            JOIN customers u ON u.email=e.email AND u.verified_at IS NOT NULL
+            WHERE m.created_at>=%s AND (m.staff_id IS NOT NULL OR m.customer_id=u.id)
+            AND NOT EXISTS(SELECT 1 FROM message_notices n WHERE n.message_id=m.id)
+            ORDER BY m.created_at,m.id LIMIT 1 FOR UPDATE OF m SKIP LOCKED""",(since,)).fetchone()
+        if not row:return False
+        # A second worker can have committed between the snapshot and row lock.
+        if c.execute("SELECT 1 FROM message_notices WHERE message_id=%s",(row['id'],)).fetchone():return True
+        ref=str(row['enquiry_id'])
+        if row['to_buyer']:
+            target=row['email']
+            path='/account/requests/'+ref+'/'
+        else:
+            target=os.environ['SOURCING_INBOX']
+            path='/staff/enquiry/'+ref+'/messages/'
+        send_email(target,'New sourcing message','Sign in to view a message about your sourcing request.\n'+release.absolute(path))
+        c.execute("INSERT INTO message_notices(message_id) VALUES(%s)",(row['id'],))
+        return True
+
+
 def run():
     if not release.live() or not configured() or not os.getenv('SOURCING_INBOX'):
         raise SystemExit('Public mode, SMTP and a sourcing inbox are required.')
     release.validate()
     since=datetime.fromisoformat(os.environ['NOTIFY_SINCE'])
     if since.tzinfo is None:raise SystemExit('Include a timezone in NOTIFY_SINCE')
+    if os.getenv('MESSAGE_NOTICES')=='1':
+        for _ in range(30):
+            if not deliver_message(since):break
     if os.getenv('STOCK_ALERTS')=='1':
         for _ in range(30):
             if not deliver_stock(since):break
