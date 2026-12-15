@@ -39,8 +39,19 @@ def live():
 def digest(value):
     return hashlib.sha256(json.dumps(value,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
 
+SELLER_FIELDS=('name','email','dispatch','privacy','returns','terms','samples','minimums','response')
+
+def seller_issues():
+    missing=[k for k in SELLER_FIELDS if not isinstance(SELLER.get(k),str) or not SELLER[k].strip()]
+    if 'email' not in missing and not re.fullmatch(r'[^@\s]+@[^@\s]+\.[^@\s]+',SELLER['email']):
+        missing.append('email')
+    return missing
+
 def review(path):
-    entry=MANIFEST['reviews'].get(path,{})
+    reviews=MANIFEST.get('reviews')
+    if not isinstance(reviews,dict):return None
+    entry=reviews.get(path,{})
+    if not isinstance(entry,dict) or not isinstance(entry.get('reviewer'),str):return None
     value=COPY.get(path,COLLECTIONS.get(path))
     if path=='seller':value=SELLER
     if not value or not entry.get('reviewer','').strip() or entry.get('sha256')!=digest(value):
@@ -57,8 +68,7 @@ def available(path):
 def validate():
     if live():
         if not origin():raise RuntimeError('PUBLIC_SITE requires an HTTPS PUBLIC_ORIGIN')
-        if not review('seller') or not all(str(SELLER.get(k,'')).strip() for k in
-            ('name','email','dispatch','privacy','returns','terms','samples','minimums','response')):
+        if not review('seller') or seller_issues():
             raise RuntimeError('A reviewed seller profile and policies are required')
         if not all(review(p) for p in ('/about/','/policies/','/wholesale/','/samples/')):
             raise RuntimeError('Review the business pages before launch')

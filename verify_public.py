@@ -10,6 +10,8 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__()
         self.canonicals=[]
+        self.lang=None
+        self.alternates=[]
         self.robots=[]
         self.descriptions=[]
         self.h1=0
@@ -18,6 +20,9 @@ class Page(HTMLParser):
 
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
+        if tag=='html':self.lang=a.get('lang')
+        if tag=='link' and a.get('rel')=='alternate' and 'hreflang' in a:
+            self.alternates.append((a['hreflang'],a.get('href')))
         if tag=='link' and a.get('rel')=='canonical':self.canonicals.append(a.get('href'))
         if tag=='meta' and a.get('name')=='robots':self.robots.append(a.get('content',''))
         if tag=='meta' and a.get('name')=='description':self.descriptions.append(a.get('content','').strip())
@@ -31,12 +36,41 @@ class Page(HTMLParser):
         if tag=='script':self.jsonld=False
 
 
+def language_issues(groups):
+    for url,(lang,links) in groups.items():
+        if not links:continue
+        targets=dict(links)
+        if len(targets)!=len(links) or not lang or targets.get(lang)!=url:
+            yield url,'duplicate language or missing self reference'
+        for code,target in links:
+            if target not in groups:
+                yield url,'alternate missing from sitemap'
+                continue
+            other_lang,other_links=groups[target]
+            if other_lang!=code or dict(other_links)!=targets:
+                yield url,'alternate language or return links disagree'
+
+
+def product_issues(url,schemas,base):
+    products=[x for x in schemas if isinstance(x,dict) and x.get('@type')=='Product']
+    if len(products)!=1:
+        yield url,'expected one Product'
+        return
+    product=products[0]
+    canonical_id=base+'/products/'+url.split('/products/',1)[1]+'#product'
+    if product.get('url')!=url or product.get('@id')!=canonical_id:
+        yield url,'product identity mismatch'
+    if any(not isinstance(product.get(k),str) or not product[k].strip() for k in ('name','description')):
+        yield url,'missing product description or name'
+
+
 def verify(client):
     base=release.origin()
     if not (base and release.live()):raise ValueError('A private copy of the approved public release is required.')
     release.validate()
     failures=[]
     pages=set()
+    groups={}
     def load(url):
         if not url.startswith(base+'/') or urlsplit(url).fragment:
             raise ValueError('Invalid canonical host or fragment in sitemap')
@@ -68,6 +102,9 @@ def verify(client):
             except ValueError:
                 failures.append((url,'invalid structured data or HTML'))
                 continue
+            groups[url]=(doc.lang,doc.alternates)
+            if '/products/' in urlsplit(url).path:
+                failures.extend(product_issues(url,doc.schemas,base))
             if doc.canonicals!=[url]:failures.append((url,'canonical mismatch'))
             if doc.robots!=['index,follow'] or 'noindex' in r.headers.get('X-Robots-Tag','').lower():
                 failures.append((url,'indexing blocked or ambiguous'))
@@ -80,6 +117,7 @@ def verify(client):
     for path in ('/account/','/basket/','/finder/','/cookies/','/international/ae/'):
         if 'noindex' not in load(base+path).headers.get('X-Robots-Tag','').lower():
             failures.append((path,'utility missing noindex'))
+    failures.extend(language_issues(groups))
     return dict(pages=len(pages),failures=failures)
 
 

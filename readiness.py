@@ -39,7 +39,7 @@ WITH audit AS (
 def review_status():
     keys = ('seller','/about/','/policies/','/wholesale/','/samples/')
     missing = [k for k in keys if not release.review(k)]
-    fields = [k for k in release.SELLER if not str(release.SELLER[k] or '').strip()]
+    fields = release.seller_issues()
     try:
         valid_cutoff = datetime.fromisoformat(os.getenv('NOTIFY_SINCE','')).tzinfo is not None
     except ValueError:

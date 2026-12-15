@@ -24,6 +24,32 @@ class Policy(unittest.TestCase):
                 with patch.dict(release.COPY['/samples/'],title='Modified'):
                     self.assertFalse(release.available('/samples/'))
 
+    def test_inventory(self):
+        from review_inventory import inventory
+        rows=list(inventory())
+        self.assertEqual(len(rows),1+len(release.COPY)+len(release.COLLECTIONS))
+        self.assertEqual(rows[0][3],release.digest(release.SELLER))
+
+    def test_review_record_types(self):
+        with patch.dict(release.SELLER,{k:'reviewed' for k in release.SELLER_FIELDS}):
+            self.assertEqual(release.seller_issues(),['email'])
+            with patch.dict(release.SELLER,email='test@example.invalid',terms=None,name=False):
+                self.assertEqual(release.seller_issues(),['name','terms'])
+        with patch.dict(release.MANIFEST['reviews'],{'/samples/':dict(reviewer=None)}):
+            self.assertIsNone(release.review('/samples/'))
+
+    def test_alternates_and_product_identity(self):
+        from verify_public import language_issues,product_issues
+        en,fr='https://localhost/products/oil/','https://localhost/l/fr/products/oil/'
+        refs=[('en',en),('fr',fr)]
+        groups={en:('en',refs),fr:('fr',list(reversed(refs)))}
+        self.assertFalse(list(language_issues(groups)))
+        self.assertTrue(list(language_issues({en:groups[en]})))
+        self.assertTrue(list(language_issues({**groups,fr:('fr',[('fr',fr)])})))
+        valid={'@type':'Product','url':fr,'@id':en+'#product','name':'Test','description':'Example'}
+        self.assertFalse(list(product_issues(fr,[valid],'https://localhost')))
+        self.assertTrue(list(product_issues(fr,[dict(valid,url=en)],'https://localhost')))
+
     def test_contact_languages(self):
         from enquiries import LABELS
         from localization import LOCALES
@@ -51,6 +77,26 @@ class Policy(unittest.TestCase):
 class Pilot(unittest.TestCase):
     @classmethod
     def setUpClass(cls):migrate()
+
+    def test_import_rollback(self):
+        from manage import import_catalog,import_variants
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        key='batch-'+uuid.uuid4().hex
+        with TemporaryDirectory() as directory:
+            path=Path(directory)/'records.csv'
+            header='slug,name,department,collection\n'
+            row=f'{key},Batch fixture,fragrance-oils,woody\n'
+            path.write_text(header+row+row)
+            with self.assertRaisesRegex(ValueError,'Duplicate product slug'):import_catalog(path)
+            path.write_text(header+row)
+            import_catalog(path)
+            row=f'{key},{key},100g,10,1000,USD\n'
+            path.write_text('product_slug,sku,pack_label,available_qty,price_minor,currency\n'+row+row)
+            with self.assertRaisesRegex(ValueError,'Duplicate SKU'):import_variants(path)
+            with psycopg.connect() as c:
+                self.assertIsNone(c.execute("SELECT id FROM variants WHERE sku=%s",(key,)).fetchone())
+                c.execute("DELETE FROM products WHERE slug=%s AND state='draft'",(key,))
 
     def test_public_routes(self):
         key='pilot-'+uuid.uuid4().hex
