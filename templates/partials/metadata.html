@@ -1,0 +1,10 @@
+<meta name="robots" content="{{ 'index,follow' if can_index() else 'noindex,nofollow' }}">
+{% set url = seo_canonical() %}
+{% if url %}<link rel="canonical" href="{{url}}">{% endif %}
+{% for lang,href in alternates %}<link rel="alternate" hreflang="{{lang}}" href="{{href}}">{% endfor %}
+{% set fallback = {'ops.knowledge':'Explore reviewed sourcing research, methods and evidence for fragrance and maker materials.', 'ops.markets':'Browse verified market profiles, customs information and shipping enquiry options.', 'ops.languages':'Choose your catalog language and explore sourcing guides for fragrance materials.', 'quick_order':'Find active pack codes and add multiple materials to a quotation request.', 'ops.ifra_check':'Compare a proposed percentage with one reviewed product document for the specified category.', 'ops.wick_selector':'Look up reviewed combinations for a specific wax and vessel diameter.'} %}
+<meta name="description" content="{{seo_summary(description or (product.description if product else '') or (buying.intro if buying else '') or (article.summary if article else '') or (market.sourcing_summary if market else '') or fallback.get(request.endpoint,title+' | House of Fragrance Oils'))}}">
+{% if structured %}<script type="application/ld+json">{{structured|tojson}}</script>{% endif %}
+{% if public_site() and request.path=='/' %}
+<script type="application/ld+json">{{{'@context':'https://schema.org','@type':'Organization','@id':url+'#organization','name':seller.name,'email':seller.email,'url':url}|tojson}}</script>
+{% endif %}

@@ -1,0 +1,73 @@
+"""Bounded sitemap pages. Count groups first and fetch only the requested slice."""
+from xml.etree.ElementTree import Element, SubElement, tostring
+from flask import abort, Response
+import release
+from taxonomy import GROUPS, slug
+
+LIMIT=10000
+MAX_BYTES=50*1024*1024
+
+def xml(paths,index=False):
+    doc=Element('sitemapindex' if index else 'urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
+    for i,path in enumerate(paths):
+        if i>=50000:raise ValueError('Sitemap overflow')
+        SubElement(SubElement(doc,'sitemap' if index else 'url'),'loc').text=release.absolute(path)
+    body=tostring(doc,encoding='utf-8',xml_declaration=True)
+    if len(body)>MAX_BYTES:raise ValueError('Sitemap byte limit')
+    response=Response(body,mimetype='application/xml')
+    response.set_etag(__import__('hashlib').sha256(body).hexdigest())
+    response.headers['Cache-Control']='public, max-age=60, must-revalidate'
+    return response
+
+def pieces(counts):
+    for name,n in counts.items():
+        for part in range((n+LIMIT-1)//LIMIT):
+            yield '/sitemaps/'+name+'-'+str(part+1)+'.xml'
+
+def fixed(c):
+    paths=['/','/international/','/shop/','/learn/','/tools/','/markets/','/knowledge/',
+           '/tools/ifra-check/','/tools/wick-selector/','/languages/','/services/','/market-guides/','/contact/']
+    paths.extend(p for p in release.COPY if release.review(p))
+    paths.extend('/collections/'+slug(name)+'/' for name in GROUPS)
+    active=set()
+    for row in c.execute("""SELECT DISTINCT d.slug AS department, co.slug AS collection
+            FROM collections co JOIN departments d ON d.id=co.department_id
+            JOIN (SELECT id AS product_id,collection_id FROM products UNION ALL
+                  SELECT product_id,collection_id FROM product_collections) m ON m.collection_id=co.id
+            JOIN products p ON p.id=m.product_id WHERE """+release.product_condition()):
+        root='/collections/'+row['department']+'/'
+        active.add(root+row['collection']+'/')
+        if row['department']=='fragrance-oils':active.add(root+'all-fragrance-oils/')
+    paths.extend(sorted(active))
+    return paths
+
+def generate(c,name=None,number=None):
+    if not release.origin():abort(404)
+    from localization import LOCALES
+    pages=fixed(c)
+    where=release.product_condition()
+    queries={
+      'products':("SELECT '/products/'||p.slug||'/' AS path FROM products p WHERE "+where,()),
+      'articles':("SELECT '/knowledge/'||language_code||'/'||slug||'/' AS path FROM articles WHERE approved_at IS NOT NULL",()),
+      'markets':("SELECT '/markets/'||lower(country_code)||'/' AS path FROM market_profiles WHERE approved_at IS NOT NULL",())}
+    trans=" FROM product_translations t JOIN products p ON p.id=t.product_id WHERE t.approved_at IS NOT NULL AND "+where
+    counts={}
+    for key,(query,args) in queries.items():
+        counts[key]=c.execute('SELECT count(*) AS n FROM ('+query+') entries',args).fetchone()['n']
+    for r in c.execute('SELECT t.locale,count(*) AS n'+trans+' GROUP BY t.locale ORDER BY t.locale'):
+        locale=r['locale']
+        if locale not in LOCALES:continue
+        pages.append('/l/'+locale+'/shop/')
+        key='products-'+locale
+        counts[key]=r['n']
+        queries[key]=("SELECT '/l/'||t.locale||'/products/'||p.slug||'/' AS path"+trans+" AND t.locale=%s",(locale,))
+    counts['pages']=len(pages)
+    def chunk(key,idx):
+        if key=='pages':return pages
+        query,args=queries[key]
+        return [r['path'] for r in c.execute(query+' ORDER BY path LIMIT %s OFFSET %s',(*args,LIMIT,idx*LIMIT))]
+    if name is not None:
+        if number<1 or (number-1)*LIMIT>=counts.get(name,0):abort(404)
+        return xml(chunk(name,number-1))
+    if release.live() or sum(counts.values())>LIMIT:return xml(pieces(counts),True)
+    return xml(p for key in counts for p in chunk(key,0))

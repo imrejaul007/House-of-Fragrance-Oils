@@ -2,6 +2,8 @@
 from flask import abort,request,session,redirect,url_for,render_template
 from operations import bp,db,guard,field,number,audit,staff_required,customer_required,csrf,view
 from publishing import origin
+import release
+from flask import g
 from content_library import LOCALIZED_BUYING
 # UI translations are starter strings for these localized catalog routes, not the entire site.
 # name, shop, search, no items, request quotation, English details, staging, related languages
@@ -26,23 +28,23 @@ def alternate_products(c,pid,slug):
     return [('en',origin()+'/products/'+slug+'/')]+[(r['locale'],origin()+'/l/'+r['locale']+'/products/'+slug+'/') for r in locales if r['locale'] in LOCALES]
 @bp.get('/languages/')
 def languages():
-    return view('Choose catalog language',language_options=LOCALES,buying_options=LOCALIZED_BUYING)
+    return view('Choose catalog language',language_options=LOCALES,buying_options={k:v for k,v in LOCALIZED_BUYING.items() if release.available('/l/'+k+'/buying-guide/')})
 @bp.get('/l/<locale>/shop/')
 def localized_shop(locale):
     if locale not in LOCALES:abort(404)
     q=request.args.get('q','').strip()[:120]
-    try:offset=max(0,min(100000,int(request.args.get('offset',0))))
-    except ValueError:abort(400)
+    offset=release.offset_arg()
     with db() as c:
         rows=c.execute("""SELECT p.slug,t.name,t.description FROM product_translations t JOIN products p ON p.id=t.product_id
-        WHERE t.locale=%s AND t.approved_at IS NOT NULL AND p.state='approved' AND (t.name ILIKE %s OR t.description ILIKE %s) ORDER BY t.name,p.id LIMIT 101 OFFSET %s""",(locale,'%'+q+'%','%'+q+'%',offset)).fetchall()
-    return render_template('localized.html',locale=locale,ui=LOCALES[locale],title=LOCALES[locale][1],buying_title=LOCALIZED_BUYING[locale]['title'],rows=rows[:100],q=q,next_url=url_for('ops.localized_shop',locale=locale,q=q,offset=offset+100) if len(rows)>100 else None)
+        WHERE t.locale=%s AND t.approved_at IS NOT NULL AND """+release.product_condition()+""" AND (t.name ILIKE %s OR t.description ILIKE %s) ORDER BY t.name,p.id LIMIT 101 OFFSET %s""",(locale,'%'+q+'%','%'+q+'%',offset)).fetchall()
+    g.eligible=bool(rows)
+    return render_template('localized.html',locale=locale,ui=LOCALES[locale],title=LOCALES[locale][1],description=LOCALIZED_BUYING[locale]['intro'] if release.available('/l/'+locale+'/buying-guide/') else LOCALES[locale][1]+' | House of Fragrance Oils',buying_title=LOCALIZED_BUYING[locale]['title'] if release.available('/l/'+locale+'/buying-guide/') else None,rows=rows[:100],q=q,**release.paging(rows,offset,q=q))
 @bp.get('/l/<locale>/products/<slug>/')
 def localized_product(locale,slug):
     if locale not in LOCALES:abort(404)
     with db() as c:
         p=c.execute("""SELECT p.id,p.slug,t.name,t.description FROM product_translations t JOIN products p ON p.id=t.product_id
-        WHERE t.locale=%s AND p.slug=%s AND t.approved_at IS NOT NULL AND p.state='approved'""",(locale,slug)).fetchone()
+        WHERE t.locale=%s AND p.slug=%s AND t.approved_at IS NOT NULL AND """+release.product_condition()+"""""",(locale,slug)).fetchone()
         if not p:abort(404)
         alternates=alternate_products(c,p['id'],slug)
         images=c.execute("SELECT id FROM product_images WHERE product_id=%s AND approved_at IS NOT NULL ORDER BY sort_order,id LIMIT 4",(p['id'],)).fetchall()
