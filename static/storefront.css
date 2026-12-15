@@ -28,3 +28,14 @@
 .scent-spicy{background:#efd6c6}.scent-spicy .scent-orb{background:radial-gradient(circle at 25% 20%,#efd8b8,#bd6846 58%,#7d4223)}
 .scent-fruity .scent-orb{background:radial-gradient(circle at 25% 20%,#f7cecc,#b74555 58%,#632e42)}
 @media(min-width:761px){.scent-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.store-hero-copy h1{font-size:clamp(42px,4.6vw,76px)}}
+
+.hfo-store .sourcing-form {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:24px;background:var(--soft);max-width:900px;border-radius:8px;margin-block:20px}
+.sourcing-form label {display:grid;align-content:end;gap:6px}
+.sourcing-form fieldset {grid-column:1/-1;min-width:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));border:1px solid #bdcdbf;padding:14px}
+.hfo-store .card,.hfo-store main p,.hfo-store main bdi {overflow-wrap:anywhere}
+
+.hfo-store .sourcing-form :is(input,textarea){width:100%;min-width:0;min-height:46px;font:inherit;border:1px solid #99aca1;border-radius:4px;padding:9px}
+.sourcing-form :is(label:last-of-type,p,button){grid-column:1/-1}
+.sourcing-form textarea{min-height:126px}
+.sourcing-form button{justify-self:start}
+@media(max-width:660px){.hfo-store .sourcing-form{grid-template-columns:1fr;padding:16px}}

@@ -1,11 +1,11 @@
 {
   "about": {
     "title": "About House of Fragrance Oils",
-    "intro": "A material sourcing and maker education platform for fragrance, candles, home care, perfumery and related supplies.",
+    "intro": "House of Fragrance Oils helps makers, perfumers and buying teams source fragrance oils, waxes, containers, bases and tools for the products they make.",
     "sections": [
       [
         "Our approach",
-        "We organize materials by intended use and sensory profile, with a clear separation between general education and exact-product evidence. We want buyers to compare relevant data before choosing a fragrance or production material."
+        "Start with what you are making. A candle maker may need a wax, vessel and wick to test together. A perfumer may need a concentrate, base and bottle. Browse by application or scent family, compare available documents and decide what to trial."
       ],
       [
         "How the platform works",
@@ -251,7 +251,19 @@
       ],
       [
         "Can I get documents and a freight quotation?",
-        "Request exact-product documents and an actual shipment quote. Current technical records and carrier acceptance depend on the specific material. The platform does not publish fabricated documents or generic delivery guarantees."
+        "Request exact-product documents and an actual shipment quote. Current technical records and carrier acceptance depend on the specific material."
+      ],
+      [
+        "How do I follow up on a request?",
+        "Save your reference. You can refresh the receipt in the same browser session. Sign in and verify the email you used to see your sourcing history and any formal quotations."
+      ],
+      [
+        "Can I order the same materials again?",
+        "Open a fulfilled order in your account to add its packs to your quote basket. If a pack has changed, ask for a replacement. We check prices, freight and availability again."
+      ],
+      [
+        "What if a pack arrives damaged?",
+        "Open the fulfilled order, request a review and include the SKU, quantity and a description of the damage. Keep the packaging and await written instructions before sending goods back."
       ]
     ],
     "sources": [

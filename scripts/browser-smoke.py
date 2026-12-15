@@ -48,6 +48,10 @@ try:
             page.locator('main a[href="/contact/?country=ae"]').first.click()
             assert page.locator('input[name="country"]').input_value()=='United Arab Emirates'
             page.goto(root+'/shop/')
+            page.goto(root+'/contact/?lang=ar')
+            assert page.locator('.sourcing-form').get_attribute('dir') == 'rtl'
+            assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 2')
+            page.goto(root+'/shop/')
             card=page.locator('a.shop-product-card').first
             assert card.count(), 'Expected the isolated test catalog fixtures'
             if page.locator('.compare-form').count():

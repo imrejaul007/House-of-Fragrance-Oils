@@ -1,20 +1,20 @@
-<p>Send the details for a written response. Formal account quotations require a verified email. You can <a href="/account/">create an account</a> or <a href="/account/security/">verify your address</a> separately.</p>
+{% if lang=="en" %}<p>Send the details for a written response. Formal account quotations require a verified email. You can <a href="/account/">create an account</a> or <a href="/account/security/">verify your address</a> separately.</p>{% endif %}
 {% if error %}<p role="alert">{{error}}</p>{% endif %}
-<form method="post" action="/contact/">
+<form class="sourcing-form" lang="{{lang}}" dir="{{'rtl' if lang=='ar' else 'ltr'}}" method="post" action="/contact/">
 <input type="hidden" name="csrf" value="{{csrf}}">
 <input type="hidden" name="lang" value="{{lang}}">
-<label>Name<input name="name" autocomplete="name" required maxlength="120" value="{{fields.name}}"></label>
-<label>Email<input name="email" autocomplete="email" type="email" required maxlength="254" value="{{fields.email}}"></label>
-<label>Country / destination<input name="country" required maxlength="100" value="{{fields.country}}"></label>
-<fieldset><legend>Optional sourcing details</legend>
-<label>Intended application<input name="application" maxlength="120" value="{{fields.application}}"></label>
-<label>Destination city<input name="city" maxlength="100" value="{{fields.city}}" autocomplete="address-level2"></label>
-<label>Postal code<input name="postal" maxlength="24" value="{{fields.postal}}" autocomplete="postal-code"></label>
-<label>Preferred currency<input name="currency" placeholder="AED" maxlength="3" pattern="[A-Za-z]{3}" value="{{fields.currency}}"></label>
-<label>Documents needed<input name="documents" placeholder="Document type and intended use" maxlength="250" value="{{fields.documents}}"></label></fieldset>
-<label>Product reference (optional)<input name="product" maxlength="120" value="{{selected}}"></label>
-<label>Pack SKU (optional)<input name="sku" maxlength="100" value="{{selected_sku}}"></label>
-<label>Requested packs for this SKU<input type="number" name="quantity" min="1" max="10000" value="{{qty}}"></label>
-<label>Materials, quantity and application<textarea name="request" required maxlength="4000">{{fields.request}}</textarea></label>
-<p>We store your request for sourcing review. Do not submit payment details or sensitive personal information. <a href="/policies/">Read our privacy and commercial policies</a>.</p>
-<button>Submit enquiry</button></form>
+<label>{{labels.name}}<input name="name" autocomplete="name" required maxlength="120" value="{{fields.name}}"></label>
+<label>{{labels.email}}<input dir="ltr" name="email" autocomplete="email" type="email" required maxlength="254" value="{{fields.email}}"></label>
+<label>{{labels.destination}}<input name="country" required maxlength="100" value="{{fields.country}}"></label>
+<label>{{labels.product}}<input name="product" maxlength="120" value="{{selected}}"></label>
+<label>{{labels.pack}}<input dir="ltr" name="sku" maxlength="100" value="{{selected_sku}}"></label>
+<label>{{labels.quantity}}<input type="number" name="quantity" min="1" max="10000" value="{{qty}}"></label>
+<fieldset><legend>{{labels.extra}}</legend>
+<label>{{labels.application}}<input name="application" maxlength="120" value="{{fields.application}}"></label>
+<label>{{labels.city}}<input name="city" maxlength="100" value="{{fields.city}}" autocomplete="address-level2"></label>
+<label>{{labels.postal}}<input name="postal" maxlength="24" value="{{fields.postal}}" autocomplete="postal-code"></label>
+<label>{{labels.currency}}<input name="currency" placeholder="AED" maxlength="3" pattern="[A-Za-z]{3}" value="{{fields.currency}}"></label>
+<label>{{labels.documents}}<input name="documents" maxlength="250" value="{{fields.documents}}"></label></fieldset>
+<label>{{labels.description}}<textarea name="request" required maxlength="4000">{{fields.request}}</textarea></label>
+<p>{{labels.privacy}} <a href="/policies/">{{labels.terms}}</a>.</p>
+<button>{{labels.send}}</button></form>

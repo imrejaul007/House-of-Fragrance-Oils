@@ -24,6 +24,20 @@ class Policy(unittest.TestCase):
                 with patch.dict(release.COPY['/samples/'],title='Modified'):
                     self.assertFalse(release.available('/samples/'))
 
+    def test_contact_languages(self):
+        from enquiries import LABELS
+        from localization import LOCALES
+        from html import unescape
+        self.assertEqual(set(LABELS),set(LOCALES)|{'en'})
+        client=app.test_client()
+        for lang,labels in LABELS.items():
+            self.assertEqual(set(labels),set(LABELS['en']))
+            data=unescape(client.get('/contact/?lang='+lang+'&quantity=7').get_data(as_text=True))
+            self.assertIn(labels['heading'],data)
+            self.assertIn(labels['send'],data)
+            self.assertIn('value="7"',data)
+            if lang=='ar':self.assertIn('dir="rtl"',data)
+
     def test_discovery(self):
         for term,path in [('samples','/samples/'),('bulk','/wholesale/'),('UAE','/market-guides/ae/'),('Dubai','/market-guides/ae/')]:
             self.assertIn(path,[r['url'] for r in answers.guides(term)[:3]])

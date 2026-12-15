@@ -1,4 +1,5 @@
 import measurement
+import release
 import hashlib, hmac, os, re, secrets, uuid
 from functools import wraps
 from flask import g, Blueprint, abort, request, session, redirect, url_for, render_template, jsonify, Response
@@ -185,7 +186,7 @@ def account():
 def add():
     guard();vid=number('variant_id',1);qty=number('quantity',1,10000)
     with db() as c:
-        if not c.execute("SELECT v.id FROM variants v JOIN products p ON p.id=v.product_id WHERE v.id=%s AND v.active AND p.state='approved'",(vid,)).fetchone(): abort(404)
+        if not c.execute("SELECT v.id FROM variants v JOIN products p ON p.id=v.product_id WHERE v.id=%s AND v.active AND "+release.product_condition(),(vid,)).fetchone(): abort(404)
     basket=session.get('basket',{})
     if len(basket)>=30 and str(vid) not in basket:return limit_error()
     total=basket.get(str(vid),0)+qty
@@ -202,7 +203,7 @@ def basket_rows(c):
     b=session.get('basket',{})
     if not b:return []
     rows=c.execute("""SELECT v.id,v.sku,v.pack_label,v.price_minor,v.currency,v.available_qty,p.name,p.slug,(SELECT id FROM product_images WHERE product_id=p.id AND approved_at IS NOT NULL ORDER BY sort_order,id LIMIT 1) AS image_id FROM variants v JOIN products p ON p.id=v.product_id
-    WHERE v.id=ANY(%s) AND v.active AND p.state='approved' ORDER BY v.id""",([int(k) for k in b],)).fetchall()
+    WHERE v.id=ANY(%s) AND v.active AND """+release.product_condition()+" ORDER BY v.id",([int(k) for k in b],)).fetchall()
     for row in rows:row['quantity']=b[str(row['id'])]
     return rows
 @bp.get('/basket/')
@@ -254,7 +255,7 @@ def basket_update():
     b=session.get('basket',{})
     if str(vid) not in b:abort(404)
     with db() as c:
-        if not c.execute("SELECT v.id FROM variants v JOIN products p ON p.id=v.product_id WHERE v.id=%s AND v.active AND p.state='approved'",(vid,)).fetchone():abort(409)
+        if not c.execute("SELECT v.id FROM variants v JOIN products p ON p.id=v.product_id WHERE v.id=%s AND v.active AND "+release.product_condition(),(vid,)).fetchone():abort(409)
     b[str(vid)]=qty;session['basket']=b
     return redirect(url_for('ops.basket'))
 
@@ -281,7 +282,7 @@ def basket_bulk():
         if wanted[sku]>10000 or len(wanted)>30:return limit_error()
     if not wanted:abort(400)
     with db() as c:
-        rows=c.execute("SELECT v.id,v.sku FROM variants v JOIN products p ON p.id=v.product_id WHERE v.sku=ANY(%s) AND v.active AND p.state='approved'",(list(wanted),)).fetchall()
+        rows=c.execute("SELECT v.id,v.sku FROM variants v JOIN products p ON p.id=v.product_id WHERE v.sku=ANY(%s) AND v.active AND "+release.product_condition(),(list(wanted),)).fetchall()
     if len(rows)!=len(wanted):
         missing=sorted(set(wanted)-{r['sku'] for r in rows})
         return view('Quick order',quick_order=True,rows=[],q='',bulk_input=raw,error='No basket changes made. Unavailable or unknown SKU: '+', '.join(missing)),409

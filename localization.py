@@ -73,13 +73,13 @@ def country_registry():
 def favorite():
     guard();pid=number('product_id',1);active=request.form.get('active')!='no'
     with db() as c:
-        if not c.execute("SELECT id FROM products WHERE id=%s AND state='approved'",(pid,)).fetchone():abort(404)
+        if not c.execute("SELECT id FROM products p WHERE p.id=%s AND "+release.product_condition(),(pid,)).fetchone():abort(404)
         c.execute("INSERT INTO favorites(customer_id,product_id,active) VALUES(%s,%s,%s) ON CONFLICT(customer_id,product_id) DO UPDATE SET active=excluded.active",(session['customer'],pid,active))
     return redirect(url_for('ops.favorites'))
 @bp.get('/account/favorites/')
 @customer_required
 def favorites():
-    with db() as c:rows=c.execute("SELECT p.id,p.slug,p.name,p.description FROM favorites f JOIN products p ON p.id=f.product_id WHERE f.customer_id=%s AND f.active AND p.state='approved' ORDER BY p.name",(session['customer'],)).fetchall()
+    with db() as c:rows=c.execute("SELECT p.id,p.slug,p.name,p.description FROM favorites f JOIN products p ON p.id=f.product_id WHERE f.customer_id=%s AND f.active AND "+release.product_condition()+" ORDER BY p.name",(session['customer'],)).fetchall()
     return view('Saved products',favorite_rows=rows)
 @bp.get('/compare/')
 def compare():

@@ -4,7 +4,10 @@ from flask import abort, redirect, request, session, url_for
 import pycountry
 import measurement, release
 from localization import LOCALES
+from content_library import read
 from projects import PROJECTS
+
+LABELS=read('enquiry_labels.json')
 
 DETAILS={'application':('Application',120),'city':('City',100),'postal':('Postal code',24),
          'currency':('Preferred currency',3),'documents':('Documents requested',250)}
@@ -16,7 +19,8 @@ def register(app,page,db):
         with db() as c:
             row=c.execute("SELECT status FROM enquiries WHERE id=%s",(session['last_enquiry'],)).fetchone()
         if not row:abort(404)
-        return page('Enquiry recorded',receipt_status=row['status'],body='Reference '+session['last_enquiry']+
+        lang=session.get('enquiry_lang','en')
+        return page(LABELS[lang]['receipt'],lang=lang,receipt_status=row['status'],body='Reference '+session['last_enquiry']+
             '. No payment or stock reservation has been made.')
 
     @app.route('/contact/',methods=['GET','POST'])
@@ -44,7 +48,7 @@ def register(app,page,db):
         if lang not in LOCALES:lang='en'
         qty=fields.get('quantity','1')
         def form(error='',status=200):
-            return page('Sourcing enquiry',contact=True,csrf=token,fields=data,selected=product,
+            return page(LABELS[lang]['heading'],labels=LABELS[lang],contact=True,csrf=token,fields=data,selected=product,
                 selected_sku=sku,qty=qty,lang=lang,error=error),status
         if not posted:return form()
         if any(not data[k] or len(data[k])>n or '\x00' in data[k] for k,n in
@@ -81,4 +85,5 @@ def register(app,page,db):
         if result:measurement.record('enquiry')
         session['enquiry_tokens']=[k for k in pending if k!=token]
         session['last_enquiry']=str(eid)
+        session['enquiry_lang']=lang
         return redirect(url_for('receipt'),303)
