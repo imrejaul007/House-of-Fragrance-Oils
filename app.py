@@ -7,6 +7,7 @@ from taxonomy import GROUPS, GUIDES, slug
 from operations import bp, csrf
 import commerce
 import publishing
+import catalog as materials
 import release
 from flask import g
 import identity
@@ -70,7 +71,11 @@ def page(title,**kw):
     canonical=release.canonical()
     product=kw.get('product')
     description=(product['description'] if product else kw.get('body') or (kw.get('editorial') or {}).get('intro') or title+' — House of Fragrance Oils sourcing and learning studio')
-    structured={"@context":"https://schema.org","@type":"Product","name":product['name'],"description":product['description'],"url":canonical} if product and canonical else None
+    structured=materials.schema(product,kw,request.path) if product else None
+    record=release.review(request.path)
+    if record and canonical and kw.get('guide_content'):
+        structured={'@context':'https://schema.org','@type':'Article','headline':title,
+                    'url':canonical,'dateModified':record['date'],'author':{'@type':'Organization','name':'House of Fragrance Oils'}}
     return render_template('page.html',title=title,groups=GROUPS,slug=slug,ops_csrf=csrf() if product else None,canonical=canonical,description=description,structured=structured,**kw)
 
 @app.get('/')
@@ -98,22 +103,9 @@ def shop():
     available=request.args.get('available','')=='1'
     evidence=request.args.get('evidence','')=='1'
     sort=request.args.get('sort','name')
-    ordering={'name':'p.name,p.id','new':'p.created_at DESC,p.id DESC'}.get(sort,'p.name,p.id')
     offset=release.offset_arg()
-    params=['%'+q+'%','%'+q+'%','%'+q+'%','%'+q+'%','%'+q+'%','%'+q+'%',family,family,department,department,department,application,application,available,evidence,offset]
     with db() as c:
-        products=c.execute("""SELECT p.slug,p.name,p.description,p.fragrance_family,
-        (SELECT id FROM product_images WHERE product_id=p.id AND approved_at IS NOT NULL ORDER BY sort_order,id LIMIT 1) AS image_id,
-        EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active AND v.available_qty>0) AS has_stock,
-        EXISTS(SELECT 1 FROM documents x WHERE x.product_id=p.id AND x.verified_at IS NOT NULL AND (x.expires_on IS NULL OR x.expires_on>=current_date)) AS has_docs
-        FROM products p JOIN collections co ON co.id=p.collection_id JOIN departments d ON d.id=co.department_id
-        WHERE """+release.product_condition()+""" AND (p.name ILIKE %s OR p.description ILIKE %s OR p.notes_top ILIKE %s OR p.notes_middle ILIKE %s OR p.notes_base ILIKE %s OR EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active AND v.sku ILIKE %s))
-        AND (%s='' OR p.fragrance_family=%s)
-        AND (%s='' OR d.slug=%s OR EXISTS(SELECT 1 FROM product_collections pc JOIN collections cc ON cc.id=pc.collection_id JOIN departments dd ON dd.id=cc.department_id WHERE pc.product_id=p.id AND dd.slug=%s))
-        AND (%s='' OR EXISTS(SELECT 1 FROM application_tests t JOIN documents x ON x.id=t.evidence_document_id WHERE t.product_id=p.id AND t.application=%s AND t.approved_at IS NOT NULL AND x.verified_at IS NOT NULL AND (x.expires_on IS NULL OR x.expires_on>=current_date)))
-        AND (NOT %s OR EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active AND v.available_qty>0))
-        AND (NOT %s OR EXISTS(SELECT 1 FROM documents x WHERE x.product_id=p.id AND x.verified_at IS NOT NULL AND (x.expires_on IS NULL OR x.expires_on>=current_date)))
-        ORDER BY """+ordering+" LIMIT 101 OFFSET %s",params).fetchall()
+        products=materials.search(c,q,family,department,application,available,evidence,sort,offset)
         families=c.execute("SELECT DISTINCT fragrance_family FROM products p WHERE "+release.product_condition()+" AND fragrance_family IS NOT NULL ORDER BY fragrance_family").fetchall()
         applications=c.execute("""SELECT DISTINCT t.application FROM application_tests t JOIN products p ON p.id=t.product_id JOIN documents x ON x.id=t.evidence_document_id WHERE """+release.product_condition()+""" AND t.approved_at IS NOT NULL AND x.verified_at IS NOT NULL AND (x.expires_on IS NULL OR x.expires_on>=current_date) ORDER BY t.application""").fetchall()
     filters=dict(q=q,family=family,department=department,application=application,available='1' if available else '',evidence='1' if evidence else '',sort=sort)
@@ -142,18 +134,18 @@ def category(department,collection=None):
 @app.get('/products/<product>/')
 def detail(product):
     with db() as c:
-        p=c.execute("SELECT id,slug,name,description,origin_country,fragrance_family,notes_top,notes_middle,notes_base FROM products p WHERE slug=%s AND "+release.product_condition(),(product,)).fetchone()
+        p=c.execute("SELECT p.id,p.slug,p.name,p.description,p.origin_country,p.fragrance_family,p.notes_top,p.notes_middle,p.notes_base,d.slug AS dept,d.name AS department,co.name AS category,co.slug AS collection FROM products p JOIN collections co ON co.id=p.collection_id JOIN departments d ON d.id=co.department_id WHERE p.slug=%s AND "+release.product_condition(),(product,)).fetchone()
         if not p: abort(404)
-        variants=c.execute("SELECT id,sku,pack_label,price_minor,currency,available_qty FROM variants WHERE product_id=%s AND active ORDER BY weight_g NULLS LAST",(p['id'],)).fetchall()
-        docs=c.execute("SELECT id,kind,issuer,revision,issued_on FROM documents WHERE product_id=%s AND verified_at IS NOT NULL AND (expires_on IS NULL OR expires_on>=current_date)",(p['id'],)).fetchall()
-        tests=c.execute("SELECT t.application,t.method,t.result,t.evidence_document_id FROM application_tests t JOIN documents d ON d.id=t.evidence_document_id WHERE t.product_id=%s AND t.approved_at IS NOT NULL AND d.verified_at IS NOT NULL AND (d.expires_on IS NULL OR d.expires_on>=current_date)",(p['id'],)).fetchall()
-        reviews=c.execute("SELECT r.rating,r.body FROM reviews r JOIN order_items i ON i.id=r.order_item_id JOIN variants v ON v.id=i.variant_id WHERE v.product_id=%s AND r.published_at IS NOT NULL ORDER BY r.published_at DESC LIMIT 50",(p['id'],)).fetchall()
-        batches=c.execute("SELECT b.batch_code,b.coa_document_id FROM batches b JOIN documents d ON d.id=b.coa_document_id WHERE b.product_id=%s AND d.verified_at IS NOT NULL AND (d.expires_on IS NULL OR d.expires_on>=current_date)",(p['id'],)).fetchall()
-        images=c.execute("SELECT id,alt_text FROM product_images WHERE product_id=%s AND approved_at IS NOT NULL ORDER BY sort_order,id",(p['id'],)).fetchall()
-        specs=c.execute("SELECT s.label,s.value,s.document_id FROM product_specs s JOIN documents d ON d.id=s.document_id WHERE s.product_id=%s AND d.verified_at IS NOT NULL AND (d.expires_on IS NULL OR d.expires_on>=current_date) ORDER BY s.label",(p['id'],)).fetchall()
+        offset=release.offset_arg(50)
+        data=materials.details(c,p,offset)
+        if offset and not data['reviews']:abort(404)
         alternates=localization.alternate_products(c,p['id'],product)
         related=c.execute("SELECT slug,name FROM products p WHERE "+release.product_condition()+" AND id<>%s AND fragrance_family=%s ORDER BY name LIMIT 6",(p['id'],p['fragrance_family'])).fetchall()
-    return page(p['name'],product=p,variants=variants,docs=docs,tests=tests,reviews=reviews,batches=batches,images=images,specs=specs,alternates=alternates,related=related)
+    root='/collections/'+p['dept']+'/'
+    trail=[('Home','/'),(p['department'],root),(p['category'],root+p['collection']+'/'),(p['name'],request.path)]
+    return page(p['name'],product=p,alternates=alternates if not offset else [],related=related,trail=trail,
+                prev_link=release.page_url(offset-50) if offset else None,
+                next_link=release.page_url(offset+50) if data['more'] else None,**data)
 
 @app.get('/learn/')
 @app.get('/learn/<guide>/')

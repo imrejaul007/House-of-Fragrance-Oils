@@ -8,3 +8,6 @@
 {% if public_site() and request.path=='/' %}
 <script type="application/ld+json">{{{'@context':'https://schema.org','@type':'Organization','@id':url+'#organization','name':seller.name,'email':seller.email,'url':url}|tojson}}</script>
 {% endif %}
+{% if trail and url %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{% for name,link in trail %}{{{'@type':'ListItem','position':loop.index,'name':name,'item':absolute(link)}|tojson}}{% if not loop.last %},{% endif %}{% endfor %}]}</script>
+{% endif %}

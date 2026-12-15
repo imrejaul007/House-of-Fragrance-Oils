@@ -3,6 +3,7 @@ from flask import abort,request,session,redirect,url_for,render_template
 from operations import bp,db,guard,field,number,audit,staff_required,customer_required,csrf,view
 from publishing import origin
 import release
+import catalog
 from flask import g
 from content_library import LOCALIZED_BUYING
 # UI translations are starter strings for these localized catalog routes, not the entire site.
@@ -44,12 +45,13 @@ def localized_product(locale,slug):
     if locale not in LOCALES:abort(404)
     with db() as c:
         p=c.execute("""SELECT p.id,p.slug,t.name,t.description FROM product_translations t JOIN products p ON p.id=t.product_id
-        WHERE t.locale=%s AND p.slug=%s AND t.approved_at IS NOT NULL AND """+release.product_condition()+"""""",(locale,slug)).fetchone()
+        WHERE t.locale=%s AND p.slug=%s AND t.approved_at IS NOT NULL AND """+release.product_condition(),(locale,slug)).fetchone()
         if not p:abort(404)
         alternates=alternate_products(c,p['id'],slug)
-        images=c.execute("SELECT id FROM product_images WHERE product_id=%s AND approved_at IS NOT NULL ORDER BY sort_order,id LIMIT 4",(p['id'],)).fetchall()
-    canonical=origin()+request.path if origin() else None
-    return render_template('localized.html',locale=locale,ui=LOCALES[locale],title=p['name'],product=p,canonical=canonical,alternates=alternates,images=images)
+        data=catalog.details(c,p)
+    return render_template('localized.html',locale=locale,ui=LOCALES[locale],title=p['name'],product=p,
+        alternates=alternates,labels=LABELS[locale],csrf=csrf(),structured=catalog.schema(p,data,request.path),**data)
+
 @bp.post('/staff/product/<int:pid>/translation/')
 @staff_required
 def translation_save(pid):
@@ -88,4 +90,20 @@ def compare():
 def buying_guide(locale):
     if locale not in LOCALES:abort(404)
     g=LOCALIZED_BUYING[locale]
-    return render_template('localized.html',locale=locale,ui=LOCALES[locale],title=g['title'],buying=g,canonical=origin()+request.path if origin() else None)
+    return render_template('localized.html',locale=locale,ui=LOCALES[locale],title=g['title'],buying=g,alternates=[(k,release.absolute('/l/'+k+'/buying-guide/')) for k in LOCALIZED_BUYING if release.available('/l/'+k+'/buying-guide/')] if origin() else [],canonical=origin()+request.path if origin() else None)
+
+# Pack, quantity, quote basket, documents and application evidence.
+LABELS={
+ 'fr':('Format','Quantité','Ajouter au devis','Documents','Essais'),
+ 'de':('Packung','Menge','Zur Angebotsanfrage','Dokumente','Anwendungstests'),
+ 'es':('Formato','Cantidad','Añadir a la solicitud','Documentos','Pruebas'),
+ 'it':('Formato','Quantità','Aggiungi al preventivo','Documenti','Prove'),
+ 'pt':('Embalagem','Quantidade','Adicionar ao pedido de cotação','Documentos','Testes'),
+ 'pl':('Opakowanie','Ilość','Dodaj do zapytania','Dokumenty','Testy'),
+ 'ar':('العبوة','الكمية','أضف إلى طلب عرض السعر','المستندات','اختبارات الاستخدام'),
+ 'ru':('Упаковка','Количество','Добавить в запрос','Документы','Испытания'),
+ 'ja':('容量','数量','見積もりに追加','資料','用途試験'),
+ 'zh':('包装','数量','加入询价单','文件','应用测试'),
+ 'ha':('Marufi','Yawa','Ƙara zuwa neman farashi','Takardu','Gwaje-gwaje'),
+ 'sw':('Kifurushi','Idadi','Ongeza kwenye ombi la bei','Nyaraka','Majaribio'),
+ 'hi':('पैक','मात्रा','कोटेशन में जोड़ें','दस्तावेज़','परीक्षण')}
