@@ -20,8 +20,8 @@ def register(app,page,db):
             row=c.execute("SELECT status FROM enquiries WHERE id=%s",(session['last_enquiry'],)).fetchone()
         if not row:abort(404)
         lang=session.get('enquiry_lang','en')
-        return page(LABELS[lang]['receipt'],lang=lang,receipt_status=row['status'],body='Reference '+session['last_enquiry']+
-            '. No payment or stock reservation has been made.')
+        return page(LABELS[lang]['receipt'],lang=lang,receipt_status=LABELS[lang]['flow_'+row['status']],
+            labels=LABELS[lang],receipt_ref=session['last_enquiry'])
 
     @app.route('/contact/',methods=['GET','POST'])
     def contact():
@@ -53,19 +53,20 @@ def register(app,page,db):
         if not posted:return form()
         if any(not data[k] or len(data[k])>n or '\x00' in data[k] for k,n in
                [('name',120),('email',254),('country',100),('request',4000)]):
-            return form('Complete all required fields and check the length of your request.',422)
+            return form(LABELS[lang]['flow_invalid'],422)
         if not re.fullmatch(r'[^\s@]+@[^\s@]+\.[^\s@]+',data['email']):
-            return form('Enter a complete email address so we can reply.',422)
+            return form(LABELS[lang]['flow_email_error'],422)
         if any(len(data[k])>limit or any(ord(ch)<32 for ch in data[k]) for k,(_,limit) in DETAILS.items()):
-            return form('Check the optional sourcing details and remove line breaks.',422)
+            return form(LABELS[lang]['flow_optional_error'],422)
         if data['currency'] and not re.fullmatch('[A-Za-z]{3}',data['currency']):
-            return form('Use a three-letter currency code, such as AED.',422)
+            return form(LABELS[lang]['flow_code_error'],422)
         data['currency']=data['currency'].upper()
         brief='\n'.join([data['request']]+[label+' · '+data[k] for k,(label,_) in DETAILS.items() if data[k]])
+        if len(brief)>4000:return form(LABELS[lang]['flow_invalid'],422)
         if sku and (not re.fullmatch('[0-9]{1,5}',qty) or not 1<=int(qty)<=10000):
-            return form('Select between 1 and 10,000 packs.',422)
+            return form(LABELS[lang]['flow_quantity_error'],422)
         if any(len(fields.get(k,''))>n or '\x00' in fields.get(k,'') for k,n in [('sku',100),('product',120)]):
-            return form('Check the product code or clear it for a general enquiry.',422)
+            return form(LABELS[lang]['flow_pack_error'],422)
         key=hashlib.sha256(token.encode()).hexdigest()
         with db() as c:
             pid=vid=None
@@ -74,7 +75,7 @@ def register(app,page,db):
                     LEFT JOIN variants v ON v.product_id=p.id AND v.active AND v.sku=%s
                     WHERE (%s='' OR p.slug=%s) AND (%s='' OR v.id IS NOT NULL)
                     AND """+release.product_condition(),(sku,product,product,sku)).fetchone()
-                if not row:return form('This product and pack combination is unavailable. Check both codes or clear them for a general enquiry.',422)
+                if not row:return form(LABELS[lang]['flow_pack_error'],422)
                 pid,vid=row['id'],row['variant']
             result=c.execute("""INSERT INTO enquiries(id,name,email,country,request,product_id,language_code,submission_key,channel,landing,market)
                 VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT(submission_key) DO NOTHING RETURNING id""",

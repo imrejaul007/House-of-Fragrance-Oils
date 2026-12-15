@@ -1,5 +1,5 @@
 {% if lang=="en" %}<p>Send the details for a written response. Formal account quotations require a verified email. You can <a href="/account/">create an account</a> or <a href="/account/security/">verify your address</a> separately.</p>{% endif %}
-{% if error %}<p role="alert">{{error}}</p>{% endif %}
+{% if error %}<p role="alert" lang="{{lang}}" dir="auto">{{error}}</p>{% endif %}
 <form class="sourcing-form" lang="{{lang}}" dir="{{'rtl' if lang=='ar' else 'ltr'}}" method="post" action="/contact/">
 <input type="hidden" name="csrf" value="{{csrf}}">
 <input type="hidden" name="lang" value="{{lang}}">

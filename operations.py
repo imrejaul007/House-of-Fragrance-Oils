@@ -254,6 +254,7 @@ def basket_request():
     session.pop('basket',None)
     session.pop('basket_nonce',None)
     session['last_enquiry']=str(eid)
+    session['enquiry_lang']='en'
     return redirect(url_for('receipt'),303)
 @bp.route('/staff/market/',methods=['POST'])
 @staff_required

@@ -80,10 +80,17 @@ class StoreTest(unittest.TestCase):
                 bad=buyer.post('/contact/',base_url=base,data={**payload,'email':'wrong'})
                 self.assertEqual(bad.status_code,422)
                 self.assertIn(b'Trial pack',bad.data)
+                self.assertIn('أدخل عنوان'.encode(),bad.data)
+                too_long=buyer.post('/contact/',base_url=base,data={**payload,'request':'x'*4000,'city':'Dubai'})
+                self.assertEqual(too_long.status_code,422)
                 for token in (t1,t2):
                     r=buyer.post('/contact/',base_url=base,data={**payload,'csrf':token})
                     self.assertEqual(r.status_code,303)
-                    for _ in range(2):self.assertEqual(buyer.get(r.location,base_url=base).status_code,200)
+                    for _ in range(2):
+                        receipt=buyer.get(r.location,base_url=base)
+                        self.assertEqual(receipt.status_code,200)
+                        self.assertIn('الرقم المرجعي'.encode(),receipt.data)
+                        self.assertIn('تم الاستلام'.encode(),receipt.data)
                 with psycopg.connect() as c:
                     self.assertEqual(c.execute("SELECT count(*) FROM enquiries e JOIN enquiry_items i ON i.enquiry_id=e.id WHERE e.product_id=%s AND e.language_code='ar' AND e.channel='assistant' AND e.market='ae' AND i.quantity=3",(pid,)).fetchone()[0],2)
                 events.reset_mock()
