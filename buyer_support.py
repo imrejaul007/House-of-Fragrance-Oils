@@ -22,7 +22,9 @@ def requests():
     with db() as c:
         user = verified(c)
         rows = c.execute("""
-            SELECT e.id,e.created_at,e.status,e.country,o.id AS quote,o.status AS state,
+            SELECT e.id,e.created_at,e.status,e.country,
+                   (SELECT m.staff_id IS NOT NULL FROM sourcing_messages m WHERE m.enquiry_id=e.id ORDER BY id DESC LIMIT 1) AS replied,
+                   o.id AS quote,o.status AS state,
                    o.quote_expires_at, o.quote_expires_at <= now() AS expired
             FROM enquiries e LEFT JOIN orders o ON o.enquiry_id=e.id
                 AND o.customer_id=%s AND o.status<>'cancelled'

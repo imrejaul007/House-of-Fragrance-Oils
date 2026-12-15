@@ -1,0 +1,12 @@
+{% if order.status=='draft' %}
+{% if order.expired %}<p role="status">This quotation has expired. Request updated pricing and freight before proceeding.</p>
+{% elif order.accepted_at %}<p>Accepted on {{order.accepted_at}}. Stock is reserved only after staff confirmation. No payment has been taken by this action.</p>
+{% else %}<p>Review the destination, pack quantities, freight and tax. Acceptance sends this quote for confirmation. It does not take payment or reserve stock.</p>{% endif %}
+{% elif order.status=='confirmed' %}<p>Confirmed. Stock has been reserved. Payment confirmation is pending.</p>
+{% elif order.status=='paid' %}<p>Payment recorded. Check the shipment records for dispatch updates.</p>
+{% elif order.status=='fulfilled' %}<p>Fulfilment recorded. Check the tracking and refund records below.</p>
+{% elif order.status=='cancelled' %}<p>Cancelled. This quotation can no longer be accepted.</p>{% endif %}
+{% if quoted_freight %}<p>Quoted delivery · {{quoted_freight.carrier}} · {{quoted_freight.service}} · carrier quote valid through {{quoted_freight.valid_until}}</p>
+{% else %}<p>No carrier quotation is attached. Confirm delivery arrangements before proceeding.</p>{% endif %}
+{% if public_site() %}<p>{{seller.name}} · {{seller.email}} · {{seller.dispatch}}</p>{% endif %}
+{% if order.enquiry_id %}<a href="{{'/staff/enquiry/' if staff_order else '/account/requests/'}}{{order.enquiry_id}}/{{'messages/' if staff_order else ''}}">Discuss this request</a>{% endif %}

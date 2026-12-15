@@ -208,6 +208,7 @@ def basket_rows(c):
     return rows
 @bp.get('/basket/')
 def basket():
+    session.setdefault('basket_nonce',secrets.token_urlsafe(24))
     with db() as c:rows=basket_rows(c)
     missing=sorted(set(session.get('basket',{}))-{str(r['id']) for r in rows})
     return view('Quote basket',basket=True,rows=rows,missing=missing,total_packs=sum(r['quantity'] for r in rows),signed_in=valid_customer())
@@ -220,12 +221,23 @@ def basket_request():
         if not rows or len(rows)!=len(session.get('basket',{})): abort(409)
         customer=c.execute('SELECT name,email FROM customers WHERE id=%s',(session['customer'],)).fetchone()
         if not customer: abort(403)
-        eid=uuid.uuid4()
-        c.execute("INSERT INTO enquiries(id,name,email,country,request,channel,landing,market) VALUES(%s,%s,%s,%s,%s,%s,%s,%s)",(eid,customer['name'],customer['email'],destination,notes or 'Basket quote',*measurement.attribution()))
-        for r in rows:c.execute('INSERT INTO enquiry_items(enquiry_id,variant_id,quantity) VALUES(%s,%s,%s)',(eid,r['id'],r['quantity']))
-    measurement.record('basket_quote')
+        nonce=session.get('basket_nonce')
+        if not nonce:abort(409)
+        key=hashlib.sha256(('basket:'+str(session['customer'])+':'+nonce).encode()).hexdigest()
+        created=c.execute("""INSERT INTO enquiries(id,name,email,country,request,channel,landing,market,submission_key)
+            VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT(submission_key) DO NOTHING RETURNING id""",
+            (uuid.uuid4(),customer['name'],customer['email'],destination,notes or 'Basket quote',*measurement.attribution(),key)).fetchone()
+        if created:
+            eid=created['id']
+            for r in rows:
+                c.execute('INSERT INTO enquiry_items(enquiry_id,variant_id,quantity) VALUES(%s,%s,%s)',(eid,r['id'],r['quantity']))
+        else:
+            eid=c.execute("SELECT id FROM enquiries WHERE submission_key=%s",(key,)).fetchone()['id']
+    if created:measurement.record('basket_quote')
     session.pop('basket',None)
-    return view('Quote requested',message='Reference '+str(eid)+'. No payment, reservation or order has been made.')
+    session.pop('basket_nonce',None)
+    session['last_enquiry']=str(eid)
+    return redirect(url_for('receipt'),303)
 @bp.route('/staff/market/',methods=['POST'])
 @staff_required
 def market_save():

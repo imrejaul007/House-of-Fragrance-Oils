@@ -12,6 +12,7 @@ import release
 import answers
 import measurement, enquiries
 import buyer_support
+import correspondence
 from flask import g
 import identity
 import catalog_ops
@@ -32,6 +33,7 @@ app.config.update(SECRET_KEY=os.environ["SECRET_KEY"], MAX_CONTENT_LENGTH=32768,
 app.register_blueprint(bp)
 release.configure(app)
 app.before_request(measurement.landing)
+app.jinja_env.filters["price"]=commerce.price
 app.jinja_env.globals.update(store_groups=GROUPS,store_slug=slug)
 
 @app.after_request

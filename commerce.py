@@ -62,11 +62,26 @@ def make_quote(eid):
     measurement.record('quote_issued')
     return redirect(url_for('ops.staff_order',oid=oid))
 
+def price(amount,currency):
+    """Format only supported exponents. Preserve raw amounts for other currencies."""
+    code=currency.strip().upper()
+    if code in ('USD','EUR','GBP','AED','INR','SAR','QAR','CAD','AUD','CHF','CNY','SGD'):scale=2
+    elif code in ('BHD','KWD','OMR'):scale=3
+    elif code in ('JPY','KRW'):scale=0
+    else:return f'{amount} {code} minor units'
+    units,fraction=divmod(abs(amount),10**scale)
+    remainder=f'.{fraction:0{scale}d}' if scale else ''
+    return f"{code} {'-' if amount<0 else ''}{units:,}{remainder}"
+
 def order_data(c,oid,customer=None):
-    o=c.execute("SELECT * FROM orders WHERE id=%s"+(" AND customer_id=%s" if customer else ""), (oid,customer) if customer else (oid,)).fetchone()
+    o=c.execute("SELECT *,quote_expires_at<=now() AS expired FROM orders WHERE id=%s"+(" AND customer_id=%s" if customer else ""), (oid,customer) if customer else (oid,)).fetchone()
     if not o:abort(404)
     items=c.execute("SELECT id,sku_snapshot,quantity,unit_price_minor FROM order_items WHERE order_id=%s ORDER BY id",(oid,)).fetchall()
     total=sum(i['quantity']*i['unit_price_minor'] for i in items)+o['shipping_minor']+o['tax_minor']
+    o['next_states']={'confirmed':['paid','cancelled'],'paid':['fulfilled']}.get(o['status'],[])
+    if o['status']=='draft':
+        o['next_states']=['cancelled']
+        if o['accepted_at'] and not o['expired']:o['next_states'].insert(0,'confirmed')
     return o,items,total
 @bp.get('/staff/order/<uuid:oid>/')
 @staff_required
@@ -80,7 +95,9 @@ def staff_order(oid):
 def extra_order_data(c,oid):
     from buyer_support import TRANSITIONS
     returns=c.execute("SELECT id,status,reason,reply,updated_at FROM return_requests WHERE order_id=%s ORDER BY created_at DESC",(oid,)).fetchall()
-    return dict(return_rows=returns, transitions=TRANSITIONS, refunds=c.execute("SELECT amount_minor,reason FROM refund_records WHERE order_id=%s ORDER BY id",(oid,)).fetchall(),
+    freight=c.execute("""SELECT d.carrier,d.service,d.valid_until FROM orders o JOIN delivery_quotes d
+        ON d.id=o.freight_quote_id AND d.enquiry_id=o.enquiry_id WHERE o.id=%s""",(oid,)).fetchone()
+    return dict(quoted_freight=freight,return_rows=returns, transitions=TRANSITIONS, refunds=c.execute("SELECT amount_minor,reason FROM refund_records WHERE order_id=%s ORDER BY id",(oid,)).fetchall(),
         shipments=c.execute("SELECT carrier,tracking_number,service,dispatch_date FROM shipment_records WHERE order_id=%s ORDER BY id",(oid,)).fetchall(),
         sandbox=c.execute("SELECT status FROM sandbox_checkouts WHERE order_id=%s",(oid,)).fetchone())
 @bp.get('/account/order/<uuid:oid>/')
@@ -186,7 +203,7 @@ def staff_order_print(oid):
     with db() as c:
         o,items,total=order_data(c,oid)
         details=extra_order_data(c,oid)
-    return render_template('quote_print.html',order=o,items=items,total=total,**details)
+    return render_template('quote_print.html',staff_order=True,order=o,items=items,total=total,**details)
 @bp.get('/account/order/<uuid:oid>/print/')
 @customer_required
 def customer_order_print(oid):

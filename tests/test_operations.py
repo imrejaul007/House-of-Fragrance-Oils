@@ -44,8 +44,15 @@ class OperationsTest(unittest.TestCase):
         self.assertEqual(get(buyer,"/account/").status_code,200)
         self.assertEqual(post(buyer,"/account/",{"name":"Fixture Buyer","email":email,"password":password,"mode":"register"}).status_code,302)
         self.assertEqual(get(buyer,"/basket/").status_code,200)
-        self.assertEqual(post(buyer,"/basket/request/",{"destination":"CI destination","notes":"CI test"}).status_code,200)
+        with buyer.session_transaction() as s:before=dict(s)
+        for attempt in range(2):
+            if attempt:
+                with buyer.session_transaction() as s:s.update(before)
+            r=post(buyer,"/basket/request/",{"destination":"CI destination","notes":"CI test"})
+            self.assertEqual(r.status_code,303)
+            self.assertIn(b'Enquiry recorded',get(buyer,r.location).data)
         with psycopg.connect() as c:
+            self.assertEqual(c.execute("SELECT count(*) FROM enquiries WHERE email=%s",(email,)).fetchone()[0],1)
             eid=c.execute("SELECT id FROM enquiries WHERE email=%s",(email,)).fetchone()[0]
             cid=c.execute("SELECT id FROM customers WHERE email=%s",(email,)).fetchone()[0]
         get(admin,"/staff/login/")
@@ -53,7 +60,23 @@ class OperationsTest(unittest.TestCase):
         self.assertEqual(get(admin,"/staff/").status_code,200)
         self.assertEqual(get(admin,f"/staff/enquiry/{eid}/").status_code,200)
         self.assertEqual(post(admin,f"/staff/enquiry/{eid}/quote/",{"shipping_minor":100,"tax_minor":0,"currency":"USD","confirm":"yes"}).status_code,409)
+        self.assertEqual(get(buyer,f"/account/requests/{eid}/").status_code,403)
         self.assertEqual(post(admin,f"/staff/customer/{cid}/verify/",{"reference":"CI independent check fixture","confirm":"yes"}).status_code,302)
+        thread=f"/account/requests/{eid}/"
+        team=f"/staff/enquiry/{eid}/messages/"
+        self.assertEqual(post(buyer,thread,{"body":"Missing token"},False).status_code,400)
+        self.assertEqual(post(buyer,thread,{"body":"Check <packs>"}).status_code,303)
+        self.assertIn(str(eid).encode(),get(admin,"/staff/inbox/").data)
+        self.assertIn(b'Check &lt;packs&gt;',get(admin,team).data)
+        self.assertEqual(post(admin,team,{"body":"Packs checked"}).status_code,303)
+        self.assertNotIn(str(eid).encode(),get(admin,"/staff/inbox/").data)
+        self.assertIn(b'Packs checked',get(buyer,thread).data)
+        self.assertEqual(get(guest,thread).status_code,302)
+        with psycopg.connect() as c:
+            foreign=uuid.uuid4()
+            c.execute("INSERT INTO enquiries(id,name,email,country,request) VALUES(%s,'Other','other@example.invalid','CI','Private')",(foreign,))
+        self.assertEqual(get(buyer,f"/account/requests/{foreign}/").status_code,404)
+        self.assertEqual(post(buyer,f"/account/requests/{foreign}/",{"body":"Wrong account"}).status_code,404)
         self.assertEqual(get(admin,f"/staff/document/{doc}/").status_code,200)
         self.assertEqual(post(admin,f"/staff/document/{doc}/verify/",{"confirm":"yes"}).status_code,302)
         self.assertEqual(get(guest,f"/documents/{doc}/").status_code,200)
@@ -96,6 +119,7 @@ class OperationsTest(unittest.TestCase):
             item,price=c.execute("SELECT id,unit_price_minor FROM order_items WHERE order_id=%s",(oid,)).fetchone()
             self.assertEqual(price,800)
         self.assertEqual(get(guest,f"/account/order/{oid}/").status_code,302)
+        self.assertIn(b"USD 17.00",get(buyer,f"/account/order/{oid}/").data)
         self.assertIn(b"1700",get(buyer,f"/account/order/{oid}/").data)
         self.assertEqual(post(buyer,f"/account/order/{oid}/accept/",{}).status_code,302)
         self.assertEqual(post(admin,f"/staff/order/{oid}/state/",{"state":"confirmed"}).status_code,302)

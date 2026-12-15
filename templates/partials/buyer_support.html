@@ -4,6 +4,7 @@
 <section class="card">
   <h2>{{row.country}} · {{row.created_at.date()}}</h2>
   <p>Reference <bdi>{{row.id}}</bdi> · {{row.status}}</p>
+  <p><a href="/account/requests/{{row.id}}/">View request and messages</a>{% if row.replied %} · Team replied{% endif %}</p>
   {% if row.quote %}
   <a href="/account/order/{{row.quote}}/">Quotation · {{'expired' if row.expired and row.state=='draft' else row.state}}</a>
   {% endif %}

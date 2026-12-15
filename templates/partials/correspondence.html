@@ -1,0 +1,23 @@
+{% if inbox is defined %}
+<p>Open requests whose latest message came from a buyer. New enquiries are listed on the <a href="/staff/">dashboard</a>.</p>
+{% for row in inbox %}<p><a href="/staff/enquiry/{{row.id}}/messages/">{{row.country}} · {{row.created_at}} · {{row.id}}</a></p>
+{% else %}<p>No buyer messages awaiting a reply.</p>{% endfor %}
+{% endif %}
+{% if conversation %}
+{% if team_view %}<a href="/staff/enquiry/{{conversation.id}}/">Enquiry details</a> · <a href="/staff/inbox/">Inbox</a>
+{% else %}<a href="/account/requests/">All requests and quotations</a>{% endif %}
+<h2>Original enquiry</h2>
+<p><bdi>{{conversation.id}}</bdi> · {{conversation.created_at}} · {{conversation.country}} · {{conversation.status}}</p>
+{% for line in conversation.request.splitlines() %}<div>{{line}}</div>{% endfor %}
+{% if thread_packs %}<h3>Current requested packs</h3>{% for pack in thread_packs %}<p>{{pack.sku}} × {{pack.quantity}}</p>{% endfor %}{% endif %}
+{% if conversation.status!='closed' %}
+<form method="post">{{token()}}
+<label>Message visible to the buyer and sourcing team<textarea name="body" maxlength="2000" required></textarea></label>
+<p>Keep payment details and sensitive data out of messages. Replies appear here in the account. Use the quotation to review prices, freight and validity.</p>
+<button>Post reply</button></form>
+{% else %}<p>This conversation has closed. <a href="/contact/">Start a new request</a></p>{% endif %}
+<h2>Latest messages</h2>
+{% for m in messages %}<article class="card"><h3>{{'Sourcing team' if m.from_team else 'Buyer'}} · {{m.created_at}}</h3>
+{% for line in m.body.splitlines() %}<div>{{line}}</div>{% endfor %}</article>
+{% else %}<p>No replies yet.</p>{% endfor %}
+{% endif %}
