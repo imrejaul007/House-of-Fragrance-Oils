@@ -1,5 +1,5 @@
 """Project checklists use the same collection names as the catalogue."""
-from flask import abort
+from flask import abort, request
 from taxonomy import GROUPS, slug
 import release
 
