@@ -1,0 +1,15 @@
+<h2>Release settings</h2>
+<p>{{'Public mode' if readiness.public else 'Staging'}} · {{readiness.origin or 'HTTPS origin missing'}}</p>
+<p>Seller fields to complete · {{readiness.fields|join(', ') or 'None'}}</p>
+<p>Missing or changed approvals · {{readiness.missing|join(', ') or 'None'}}</p>
+<p>Editorial reviews · {{readiness.approved}} of {{readiness.total}}. Department and collection reviews · {{readiness.reviewed_collections}} of {{readiness.collection_total}}.</p>
+<p>Mail configuration · {{'Settings present. Check delivery and worker logs.' if readiness.mail else 'Check SMTP, sourcing inbox and notification start time.'}}</p>
+<h2>Product review</h2>
+<p>{{stats.products}} active or draft records · {{stats.approved}} approved · {{stats.flagged}} need review, including {{stats.published_flags}} approved.</p>
+<p>Check the relevance of the files and commercial terms separately. A complete record alone cannot establish suitability, stock or permission to publish.</p>
+<form method="get"><label>Find a product, collection or missing field<input name="q" value="{{q}}" maxlength="120"></label><button>Search</button><a href="/staff/readiness/">Clear</a></form>
+{% for row in issues %}
+<section class="card"><h3>{{row.name}} · {{row.state}}</h3>
+<p>{{row.collection}} · {{row.gaps|join(' · ')}}</p>
+<a href="{{url_for('ops.admin',q=row.slug)}}">Open product record</a></section>
+{% else %}<p>No matching flagged products.</p>{% endfor %}

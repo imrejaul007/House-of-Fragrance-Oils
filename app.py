@@ -12,6 +12,7 @@ import release
 import answers
 import measurement, enquiries
 import buyer_support
+import readiness
 import correspondence
 from flask import g
 import identity

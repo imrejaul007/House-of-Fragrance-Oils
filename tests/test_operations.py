@@ -290,6 +290,9 @@ class OperationsTest(unittest.TestCase):
             self.assertEqual(c.execute("SELECT i.quantity FROM order_items i JOIN orders o ON o.id=i.order_id WHERE o.enquiry_id=%s AND o.status='draft'",(eid2,)).fetchone()[0],3)
         self.assertIn(str(old).encode(),get(admin,f"/staff/enquiry/{eid2}/").data)
 
+        self.assertEqual(get(guest,"/staff/readiness/").status_code,302)
+        self.assertIn(b"Product review",get(admin,"/staff/readiness/").data)
+        self.assertIn(key.encode(),get(admin,"/staff/readiness/?q="+key).data)
         # A verified buyer can follow guest and basket enquiries without a public lookup.
         self.assertIn(str(eid2).encode(),get(buyer,"/account/requests/").data)
         self.assertEqual(get(outsider,"/account/requests/").status_code,403)
