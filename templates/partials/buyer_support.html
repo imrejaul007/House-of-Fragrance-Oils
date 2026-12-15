@@ -1,0 +1,58 @@
+{% if requests_list is defined %}
+<p>Requests sent with your verified email appear here. Open a quotation to check its terms and expiry.</p>
+{% for row in requests_list %}
+<section class="card">
+  <h2>{{row.country}} · {{row.created_at.date()}}</h2>
+  <p>Reference <bdi>{{row.id}}</bdi> · {{row.status}}</p>
+  {% if row.quote %}
+  <a href="/account/order/{{row.quote}}/">Quotation · {{'expired' if row.expired and row.state=='draft' else row.state}}</a>
+  {% endif %}
+</section>
+{% else %}<p>You have no sourcing requests. <a href="/contact/">Start an enquiry</a></p>{% endfor %}
+{% endif %}
+{% if watch_list is defined %}
+<p>Check the latest recorded stock below. Where email delivery is enabled, each alert sends one message. Confirm availability before ordering.</p>
+{% for row in watch_list %}
+<section class="card">
+  {% if row.eligible %}
+  <a href="/products/{{row.slug}}/">{{row.name}} · {{row.pack_label}} · {{row.sku}}</a>
+  <p>{{'Stock recorded' if row.stocked else 'Awaiting stock'}}{% if row.sent_at %} · Alert sent {{row.sent_at.date()}}{% endif %}</p>
+  {% else %}<p>Pack no longer listed</p>{% endif %}
+  <form method="post" action="/account/watch/{{row.variant_id}}/">{{token()}}
+    {% if row.eligible and row.sent_at and not row.stocked %}<button name="action" value="start">Watch again</button>{% endif %}
+    <button name="action" value="stop">Remove alert</button>
+  </form>
+</section>
+{% else %}<p>No active alerts. <a href="/shop/">Browse the catalogue</a></p>{% endfor %}
+{% endif %}
+{% if cases is defined %}
+{% for r in cases %}<p><a href="/staff/order/{{r.order_id}}/">{{r.order_id}}</a> · {{r.status}} · {{r.created_at.date()}}</p>
+{% else %}<p>No open returns.</p>{% endfor %}
+{% endif %}
+{% if order and order.status=='fulfilled' %}
+<section class="card">
+{% if not staff_order %}
+<h2>Order again</h2>
+<p>Add these packs to your existing quote basket. Prices, freight and availability will be checked again.</p>
+<form method="post" action="/account/order/{{order.id}}/reorder/">{{token()}}<button>Add previous quantities to quote basket</button></form>
+{% endif %}
+<h2>Returns and delivery issues</h2>
+<p>Wait for written instructions before returning any material. A case update does not issue a refund.</p>
+{% for r in return_rows %}
+<h3>{{r.status|capitalize}} · {{r.updated_at.date()}}</h3><p>{{r.reason}}</p>
+{% if r.reply %}<p>Response · {{r.reply}}</p>{% endif %}
+{% if staff_order and r.status in transitions %}
+<form method="post" action="/staff/returns/{{r.id}}/">{{token()}}
+<label>Decision<select required name="status"><option value="">Select an action</option>
+{% for status in transitions[r.status] %}<option value="{{status}}">{{status|capitalize}}</option>{% endfor %}</select></label>
+<label>Response visible to customer<textarea name="reply" maxlength="1600" required></textarea></label>
+<button>Save decision</button></form>
+{% endif %}
+{% endfor %}
+{% if not staff_order and (not return_rows or return_rows[0].status not in transitions) %}
+<form method="post" action="/account/order/{{order.id}}/return/">{{token()}}
+<label>Which packs are affected? Include SKU, quantity and the issue. Leave out payment details.
+<textarea name="reason" maxlength="1600" required></textarea></label><button>Request a review</button></form>
+{% endif %}
+</section>
+{% endif %}

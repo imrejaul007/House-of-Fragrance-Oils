@@ -9,8 +9,11 @@ def register(app,page,db):
     @app.get('/contact/received/')
     def receipt():
         if not session.get('last_enquiry'):abort(404)
-        return page('Enquiry recorded',body='Reference '+session['last_enquiry']+
-            '. Your request is in the sourcing queue. No payment or stock reservation has been made.')
+        with db() as c:
+            row=c.execute("SELECT status FROM enquiries WHERE id=%s",(session['last_enquiry'],)).fetchone()
+        if not row:abort(404)
+        return page('Enquiry recorded',receipt_status=row['status'],body='Reference '+session['last_enquiry']+
+            '. No payment or stock reservation has been made.')
 
     @app.route('/contact/',methods=['GET','POST'])
     def contact():

@@ -78,7 +78,9 @@ def staff_order(oid):
     return view('Order administration',order=o,order_items=items,total=total,staff_order=True,sandbox_enabled=enabled(),**details)
 
 def extra_order_data(c,oid):
-    return dict(refunds=c.execute("SELECT amount_minor,reason FROM refund_records WHERE order_id=%s ORDER BY id",(oid,)).fetchall(),
+    from buyer_support import TRANSITIONS
+    returns=c.execute("SELECT id,status,reason,reply,updated_at FROM return_requests WHERE order_id=%s ORDER BY created_at DESC",(oid,)).fetchall()
+    return dict(return_rows=returns, transitions=TRANSITIONS, refunds=c.execute("SELECT amount_minor,reason FROM refund_records WHERE order_id=%s ORDER BY id",(oid,)).fetchall(),
         shipments=c.execute("SELECT carrier,tracking_number,service,dispatch_date FROM shipment_records WHERE order_id=%s ORDER BY id",(oid,)).fetchall(),
         sandbox=c.execute("SELECT status FROM sandbox_checkouts WHERE order_id=%s",(oid,)).fetchone())
 @bp.get('/account/order/<uuid:oid>/')

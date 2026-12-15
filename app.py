@@ -11,6 +11,7 @@ import catalog as materials
 import release
 import answers
 import measurement, enquiries
+import buyer_support
 from flask import g
 import identity
 import catalog_ops

@@ -265,3 +265,32 @@ class OperationsTest(unittest.TestCase):
             self.assertEqual(c.execute("SELECT quantity FROM order_items WHERE order_id=%s",(old,)).fetchone()[0],2)
             self.assertEqual(c.execute("SELECT i.quantity FROM order_items i JOIN orders o ON o.id=i.order_id WHERE o.enquiry_id=%s AND o.status='draft'",(eid2,)).fetchone()[0],3)
         self.assertIn(str(old).encode(),get(admin,f"/staff/enquiry/{eid2}/").data)
+
+        # A verified buyer can follow guest and basket enquiries without a public lookup.
+        self.assertIn(str(eid2).encode(),get(buyer,"/account/requests/").data)
+        self.assertEqual(get(outsider,"/account/requests/").status_code,403)
+        self.assertEqual(get(guest,"/contact/received/").status_code,404)
+        self.assertEqual(post(buyer,f"/account/order/{oid}/reorder/",{}).status_code,303)
+        with buyer.session_transaction() as s:self.assertEqual(s["basket"][str(variant)],2)
+        self.assertEqual(post(buyer,f"/account/order/{oid}/return/",{"reason":"Damaged pack"}).status_code,303)
+        self.assertEqual(post(buyer,f"/account/order/{oid}/return/",{"reason":"Duplicate"}).status_code,303)
+        with psycopg.connect() as c:
+            cases=c.execute("SELECT id FROM return_requests WHERE order_id=%s",(oid,)).fetchall()
+            self.assertEqual(len(cases),1)
+            c.execute("UPDATE variants SET available_qty=0 WHERE id=%s",(variant,))
+        self.assertIn(str(oid).encode(),get(admin,"/staff/returns/").data)
+        path=f"/staff/returns/{cases[0][0]}/"
+        self.assertEqual(post(admin,path,{"status":"closed","reply":"Too soon"}).status_code,409)
+        self.assertEqual(post(admin,path,{"status":"reviewing","reply":"Please confirm batch"}).status_code,303)
+        self.assertIn(b"Please confirm batch",get(buyer,f"/account/order/{oid}/").data)
+        self.assertEqual(post(buyer,f"/account/watch/{variant}/",{"action":"start"}).status_code,303)
+        self.assertIn(key.encode(),get(buyer,"/account/watches/").data)
+        from notify_enquiries import deliver_stock
+        with patch("notify_enquiries.send_email") as mail:
+            self.assertFalse(deliver_stock(date.today()-timedelta(days=1)))
+            with psycopg.connect() as c:c.execute("UPDATE variants SET available_qty=1 WHERE id=%s",(variant,))
+            self.assertTrue(deliver_stock(date.today()-timedelta(days=1)))
+            self.assertFalse(deliver_stock(date.today()-timedelta(days=1)))
+            mail.assert_called_once()
+        self.assertEqual(post(buyer,f"/account/watch/{variant}/",{"action":"stop"}).status_code,303)
+        self.assertNotIn(key.encode(),get(buyer,"/account/watches/").data)
