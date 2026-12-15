@@ -1,4 +1,4 @@
-import images
+import images, catalog_batch
 import argparse, csv, getpass, hashlib, re, base64, secrets
 from werkzeug.security import generate_password_hash
 from pathlib import Path
@@ -81,18 +81,11 @@ def staff_mfa(email):
     print("Enter this secret manually in an authenticator (time-based, SHA-1, 6 digits, 30 seconds). Keep private:",secret)
 
 def attach_image(product,alt,filename):
-    from PIL import Image, ImageOps
-    import io
     if not alt.strip() or len(alt)>200:raise SystemExit("Descriptive alt text required")
-    p=Path(filename)
-    if p.stat().st_size>15*1024*1024:raise SystemExit("Image too large")
-    Image.MAX_IMAGE_PIXELS=25_000_000
-    with Image.open(p) as original:
-        if original.width*original.height>25_000_000:raise SystemExit("Too many pixels")
-        picture=ImageOps.exif_transpose(original).convert('RGB')
-        picture.thumbnail((1800,1800))
-        out=io.BytesIO();picture.save(out,format='JPEG',quality=85,optimize=True)
-    data=out.getvalue();digest=hashlib.sha256(data).hexdigest()
+    path=Path(filename)
+    if path.stat().st_size>15*1024*1024:raise SystemExit("Image too large")
+    data=catalog_batch.clean_picture(path)
+    digest=hashlib.sha256(data).hexdigest()
     with psycopg.connect() as c:
         row=c.execute("SELECT id FROM products WHERE slug=%s",(product,)).fetchone()
         if not row:raise SystemExit("Unknown product")
@@ -118,6 +111,10 @@ def import_variants(filename):
 if __name__ == "__main__":
     p=argparse.ArgumentParser()
     sub=p.add_subparsers(dest='command',required=True)
+    batch=sub.add_parser('catalog-batch',help='Validate catalogue files or apply them as one transaction')
+    batch.add_argument('directory')
+    batch.add_argument('--apply',action='store_true',help='Save the whole batch after validation')
+    sub.add_parser('catalog-templates',help='Write missing CSV templates').add_argument('directory')
     sub.add_parser('migrate')
     sub.add_parser('grant-runtime')
     sub.add_parser('render-images')
@@ -130,7 +127,9 @@ if __name__ == "__main__":
     s=sub.add_parser('attach-document')
     for name in ('product','kind','revision','issuer','filename'): s.add_argument(name)
     a=p.parse_args()
-    if a.command=='migrate': migrate()
+    if a.command=='catalog-batch': catalog_batch.main(a.directory,a.apply)
+    elif a.command=='catalog-templates': catalog_batch.templates(a.directory)
+    elif a.command=='migrate': migrate()
     elif a.command=='render-images': images.backfill()
     elif a.command=='grant-runtime':
         from runtime_role import provision
