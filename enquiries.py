@@ -1,0 +1,68 @@
+"""Quote requests carry validated catalog references and safe, editable destination fields."""
+import hashlib, re, secrets, uuid
+from flask import abort, redirect, request, session, url_for
+import pycountry
+import measurement, release
+from localization import LOCALES
+
+def register(app,page,db):
+    @app.get('/contact/received/')
+    def receipt():
+        if not session.get('last_enquiry'):abort(404)
+        return page('Enquiry recorded',body='Reference '+session['last_enquiry']+
+            '. Your request is in the sourcing queue. No payment or stock reservation has been made.')
+
+    @app.route('/contact/',methods=['GET','POST'])
+    def contact():
+        posted=request.method=='POST'
+        fields=(request.form if posted else request.args)
+        pending=session.get('enquiry_tokens',[])
+        if posted:
+            token=fields.get('csrf','')
+            if not token or token not in pending:abort(400)
+        else:
+            token=secrets.token_urlsafe(24)
+            session['enquiry_tokens']=(pending+[token])[-8:]
+        data={k:fields.get(k,'').strip() if posted else '' for k in ('name','email','country','request')}
+        if not posted:
+            code=fields.get('country','')
+            country=pycountry.countries.get(alpha_2=code.upper()) if len(code)==2 else None
+            data['country']=country.name if country else ''
+        product=fields.get('product','').strip()[:120]
+        sku=fields.get('sku','').strip()[:100]
+        lang=fields.get('lang','en')
+        if lang not in LOCALES:lang='en'
+        qty=fields.get('quantity','1')
+        def form(error='',status=200):
+            return page('Sourcing enquiry',contact=True,csrf=token,fields=data,selected=product,
+                selected_sku=sku,qty=qty,lang=lang,error=error),status
+        if not posted:return form()
+        if any(not data[k] or len(data[k])>n or '\x00' in data[k] for k,n in
+               [('name',120),('email',254),('country',100),('request',4000)]):
+            return form('Complete all required fields and check the length of your request.',422)
+        if not re.fullmatch(r'[^\s@]+@[^\s@]+\.[^\s@]+',data['email']):
+            return form('Enter a complete email address so we can reply.',422)
+        if sku and (not re.fullmatch('[0-9]{1,5}',qty) or not 1<=int(qty)<=10000):
+            return form('Select between 1 and 10,000 packs.',422)
+        if any(len(fields.get(k,''))>n or '\x00' in fields.get(k,'') for k,n in [('sku',100),('product',120)]):
+            return form('Check the product code or clear it for a general enquiry.',422)
+        key=hashlib.sha256(token.encode()).hexdigest()
+        with db() as c:
+            pid=vid=None
+            if product or sku:
+                row=c.execute("""SELECT p.id,v.id AS variant FROM products p
+                    LEFT JOIN variants v ON v.product_id=p.id AND v.active AND v.sku=%s
+                    WHERE (%s='' OR p.slug=%s) AND (%s='' OR v.id IS NOT NULL)
+                    AND """+release.product_condition(),(sku,product,product,sku)).fetchone()
+                if not row:return form('This product and pack combination is unavailable. Check both codes or clear them for a general enquiry.',422)
+                pid,vid=row['id'],row['variant']
+            result=c.execute("""INSERT INTO enquiries(id,name,email,country,request,product_id,language_code,submission_key,channel,landing,market)
+                VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT(submission_key) DO NOTHING RETURNING id""",
+                (uuid.uuid4(),data['name'],data['email'].lower(),data['country'],data['request'],pid,lang,key,*measurement.attribution())).fetchone()
+            if result and vid:
+                c.execute('INSERT INTO enquiry_items(enquiry_id,variant_id,quantity) VALUES(%s,%s,%s)',(result['id'],vid,int(qty)))
+            eid=result['id'] if result else c.execute('SELECT id FROM enquiries WHERE submission_key=%s',(key,)).fetchone()['id']
+        if result:measurement.record('enquiry')
+        session['enquiry_tokens']=[k for k in pending if k!=token]
+        session['last_enquiry']=str(eid)
+        return redirect(url_for('receipt'),303)

@@ -45,15 +45,58 @@ class StoreTest(unittest.TestCase):
         self.assertEqual(self.client.post("/contact/",data={"name":"Test"}).status_code,400)
         self.client.get("/contact/",base_url="https://localhost")
         with self.client.session_transaction() as s:
-            token=s["csrf"]
+            token=s["enquiry_tokens"][-1]
         data={"csrf":token,"name":"CI Test","email":"ci@example.invalid","country":"Test","request":"CI fixture"}
         try:
             r=self.client.post("/contact/",data=data,base_url="https://localhost")
-            self.assertEqual(r.status_code,200)
-            self.assertIn(b"Enquiry recorded",r.data)
+            self.assertEqual(r.status_code,303)
+            self.assertIn(b"Enquiry recorded",self.client.get(r.location,base_url="https://localhost").data)
             with psycopg.connect() as c:
                 self.assertEqual(c.execute("select count(*) from enquiries where email='ci@example.invalid'").fetchone()[0],1)
             self.assertEqual(self.client.post("/contact/",data=data,base_url="https://localhost").status_code,400)
         finally:
             with psycopg.connect() as c:
                 c.execute("delete from enquiries where email='ci@example.invalid'")
+
+    def test_two_tabs_preserve_context_and_quantities(self):
+        from unittest.mock import patch
+        import uuid
+        key='enquiry-'+uuid.uuid4().hex
+        buyer=app.test_client()
+        base='https://localhost'
+        with psycopg.connect() as c:
+            pid=c.execute("INSERT INTO products(slug,name,collection_id,state,description) VALUES(%s,'Context test',(SELECT id FROM collections LIMIT 1),'approved','Test item') RETURNING id",(key,)).fetchone()[0]
+            vid=c.execute("INSERT INTO variants(product_id,sku,pack_label,active) VALUES(%s,%s,'Test pack',true) RETURNING id",(pid,key)).fetchone()[0]
+        try:
+            with patch.dict(os.environ,AGGREGATE_METRICS='1',ATTRIBUTION='1'),patch('measurement.record') as events:
+                buyer.get('/market-guides/ae/?utm_source=chatgpt',base_url=base)
+                for _ in range(2):
+                    result=buyer.get('/contact/?product='+key+'&sku='+key+'&country=ae&lang=ar',base_url=base)
+                    self.assertIn(b'United Arab Emirates',result.data)
+                with buyer.session_transaction() as s:t1,t2=s['enquiry_tokens']
+                payload=dict(name='Test Buyer',country='AE',lang='ar',sku=key,product=key,quantity='3',
+                             request='Trial pack',email=key+'@example.invalid',csrf=t1)
+                bad=buyer.post('/contact/',base_url=base,data={**payload,'email':'wrong'})
+                self.assertEqual(bad.status_code,422)
+                self.assertIn(b'Trial pack',bad.data)
+                for token in (t1,t2):
+                    r=buyer.post('/contact/',base_url=base,data={**payload,'csrf':token})
+                    self.assertEqual(r.status_code,303)
+                    for _ in range(2):self.assertEqual(buyer.get(r.location,base_url=base).status_code,200)
+                with psycopg.connect() as c:
+                    self.assertEqual(c.execute("SELECT count(*) FROM enquiries e JOIN enquiry_items i ON i.enquiry_id=e.id WHERE e.product_id=%s AND e.language_code='ar' AND e.channel='assistant' AND e.market='ae' AND i.quantity=3",(pid,)).fetchone()[0],2)
+                events.reset_mock()
+                self.assertEqual(buyer.post('/basket/request/',base_url=base).status_code,302)
+                events.assert_not_called()
+                buyer.get('/products/'+key+'/',base_url=base)
+                with buyer.session_transaction() as s:
+                    s['basket']={str(vid):9999}
+                    token=s['ops_csrf']
+                for path,args in [('/basket/add/',dict(quantity=2,variant_id=vid)),('/basket/bulk/',dict(lines=key+' | 2'))]:
+                    self.assertEqual(buyer.post(path,base_url=base,data={**args,'csrf':token}).status_code,400)
+                    with buyer.session_transaction() as s:self.assertEqual(s['basket'][str(vid)],9999)
+        finally:
+            with psycopg.connect() as c:
+                c.execute('DELETE FROM enquiries WHERE product_id=%s',(pid,))
+                c.execute('DELETE FROM variants WHERE product_id=%s',(pid,))
+                c.execute('DELETE FROM products WHERE id=%s',(pid,))

@@ -1,3 +1,4 @@
+import measurement
 import hashlib, hmac, os, re, secrets, uuid
 from functools import wraps
 from flask import Blueprint, abort, request, session, redirect, url_for, render_template, jsonify, Response
@@ -82,7 +83,7 @@ def admin():
     with db() as c:
         products=c.execute("SELECT id,slug,name,state,description,fragrance_family,origin_country,notes_top,notes_middle,notes_base FROM products WHERE name ILIKE %s OR slug ILIKE %s ORDER BY id DESC LIMIT 101 OFFSET %s",('%'+q+'%','%'+q+'%',offset)).fetchall()
         image_rows=c.execute("SELECT i.id,i.alt_text,i.approved_at,p.name FROM product_images i JOIN products p ON p.id=i.product_id ORDER BY i.id DESC LIMIT 100").fetchall()
-        enquiries=c.execute("SELECT id,name,email,country,request,status FROM enquiries ORDER BY created_at DESC LIMIT 100").fetchall()
+        enquiries=c.execute("SELECT id,name,email,country,request,status,staff_notified_at,receipt_sent_at FROM enquiries ORDER BY created_at DESC LIMIT 100").fetchall()
         collections=c.execute("SELECT co.id,d.name||' / '||co.name AS label FROM collections co JOIN departments d ON d.id=co.department_id ORDER BY label").fetchall()
         docs=c.execute("SELECT d.id,d.kind,d.revision,d.issuer,d.verified_at,p.name FROM documents d JOIN products p ON p.id=d.product_id ORDER BY d.id DESC LIMIT 100").fetchall()
         orders=c.execute("SELECT id,status,currency,destination FROM orders ORDER BY created_at DESC LIMIT 100").fetchall()
@@ -90,11 +91,12 @@ def admin():
         pending_reviews=c.execute('SELECT id,rating,body,published_at FROM reviews ORDER BY created_at DESC LIMIT 100').fetchall()
         markets=c.execute("SELECT country_code,country_name,approved_at FROM market_profiles ORDER BY country_name").fetchall()
         articles=c.execute('SELECT id,slug,language_code,title,approved_at FROM articles ORDER BY updated_at DESC LIMIT 100').fetchall()
+        funnel=measurement.dashboard(c)
         metrics=c.execute("SELECT event,sum(count) AS total FROM metrics_daily WHERE day>=current_date-30 GROUP BY event").fetchall()
         wholesale_rows=c.execute('SELECT w.*,c.email FROM wholesale_accounts w JOIN customers c ON c.id=w.customer_id ORDER BY w.customer_id DESC LIMIT 100').fetchall()
         reward_rows=c.execute("SELECT r.*,c.email FROM redemption_requests r JOIN customers c ON c.id=r.customer_id WHERE r.status='requested' ORDER BY r.created_at LIMIT 100").fetchall()
     from localization import LOCALES
-    return view('Staff dashboard',admin=True,locale_options=LOCALES,wholesale_rows=wholesale_rows,reward_rows=reward_rows,products=products[:100],q=q,image_rows=image_rows,next_admin=url_for('ops.admin',q=q,offset=offset+100) if len(products)>100 else None,enquiries=enquiries,collections=collections,docs=docs,orders=orders,markets=markets,metrics=metrics,variants=variants,pending_reviews=pending_reviews,articles=articles)
+    return view('Staff dashboard',admin=True,locale_options=LOCALES,wholesale_rows=wholesale_rows,reward_rows=reward_rows,products=products[:100],q=q,image_rows=image_rows,next_admin=url_for('ops.admin',q=q,offset=offset+100) if len(products)>100 else None,enquiries=enquiries,collections=collections,docs=docs,orders=orders,markets=markets,metrics=metrics,funnel=funnel,variants=variants,pending_reviews=pending_reviews,articles=articles)
 @bp.post('/staff/product/')
 @staff_required
 def product_create():
@@ -185,8 +187,12 @@ def add():
     with db() as c:
         if not c.execute("SELECT v.id FROM variants v JOIN products p ON p.id=v.product_id WHERE v.id=%s AND v.active AND p.state='approved'",(vid,)).fetchone(): abort(404)
     basket=session.get('basket',{})
-    if len(basket)>=30 and str(vid) not in basket: abort(400)
-    basket[str(vid)]=min(10000,basket.get(str(vid),0)+qty);session['basket']=basket
+    if len(basket)>=30 and str(vid) not in basket:return limit_error()
+    total=basket.get(str(vid),0)+qty
+    if total>10000:return limit_error()
+    basket[str(vid)]=total
+    session['basket']=basket
+    measurement.record('basket_add')
     return redirect(url_for('ops.basket'))
 @bp.post('/basket/remove/')
 def remove():
@@ -214,8 +220,9 @@ def basket_request():
         customer=c.execute('SELECT name,email FROM customers WHERE id=%s',(session['customer'],)).fetchone()
         if not customer: abort(403)
         eid=uuid.uuid4()
-        c.execute("INSERT INTO enquiries(id,name,email,country,request) VALUES(%s,%s,%s,%s,%s)",(eid,customer['name'],customer['email'],destination,notes or 'Basket quote'))
+        c.execute("INSERT INTO enquiries(id,name,email,country,request,channel,landing,market) VALUES(%s,%s,%s,%s,%s,%s,%s,%s)",(eid,customer['name'],customer['email'],destination,notes or 'Basket quote',*measurement.attribution()))
         for r in rows:c.execute('INSERT INTO enquiry_items(enquiry_id,variant_id,quantity) VALUES(%s,%s,%s)',(eid,r['id'],r['quantity']))
+    measurement.record('basket_quote')
     session.pop('basket',None)
     return view('Quote requested',message='Reference '+str(eid)+'. No payment, reservation or order has been made.')
 @bp.route('/staff/market/',methods=['POST'])
@@ -270,7 +277,7 @@ def basket_bulk():
         n=int(qty)
         if not 1<=n<=10000:abort(400)
         wanted[sku]=wanted.get(sku,0)+n
-        if wanted[sku]>10000 or len(wanted)>30:abort(400)
+        if wanted[sku]>10000 or len(wanted)>30:return limit_error()
     if not wanted:abort(400)
     with db() as c:
         rows=c.execute("SELECT v.id,v.sku FROM variants v JOIN products p ON p.id=v.product_id WHERE v.sku=ANY(%s) AND v.active AND p.state='approved'",(list(wanted),)).fetchall()
@@ -280,8 +287,12 @@ def basket_bulk():
     b=dict(session.get('basket',{}))
     for r in rows:
         key=str(r['id']);n=b.get(key,0)+wanted[r['sku']]
-        if n>10000:abort(400)
+        if n>10000:return limit_error()
         b[key]=n
-    if len(b)>30:abort(400)
+    if len(b)>30:return limit_error()
     session['basket']=b
+    measurement.record('basket_bulk_add')
     return redirect(url_for('ops.basket'))
+
+def limit_error():
+    return view('Basket limit',message='No changes were made. The quote basket accepts 30 different SKUs and up to 10,000 packs of each SKU. Review your existing quantity before adding more.'),400

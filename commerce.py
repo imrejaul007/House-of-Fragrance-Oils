@@ -1,4 +1,5 @@
 """Staff-confirmed B2B quotes. No payment processing or unverified dispatch."""
+import measurement
 import re, uuid
 from flask import request, session, abort, redirect, url_for, render_template
 from operations import bp, db, guard, field, number, audit, view, staff_required, customer_required
@@ -7,7 +8,7 @@ from operations import bp, db, guard, field, number, audit, view, staff_required
 @staff_required
 def enquiry_detail(eid):
     with db() as c:
-        e=c.execute("SELECT * FROM enquiries WHERE id=%s",(eid,)).fetchone()
+        e=c.execute("SELECT e.*,p.slug AS requested_product FROM enquiries e LEFT JOIN products p ON p.id=e.product_id WHERE e.id=%s",(eid,)).fetchone()
         if not e:abort(404)
         items=c.execute("""SELECT i.quantity,v.id,v.sku,v.pack_label,v.currency,v.price_minor,v.available_qty,p.name
         FROM enquiry_items i JOIN variants v ON v.id=i.variant_id JOIN products p ON p.id=v.product_id WHERE i.enquiry_id=%s""",(eid,)).fetchall()
@@ -58,6 +59,7 @@ def make_quote(eid):
             price=r['tier_price'] if r['tier_price'] is not None else r['price_minor']
             c.execute("INSERT INTO order_items(order_id,variant_id,sku_snapshot,unit_price_minor,quantity) VALUES(%s,%s,%s,%s,%s)",(oid,r['id'],r['sku'],price,r['quantity']))
         c.execute("UPDATE enquiries SET status='quoted' WHERE id=%s",(eid,));audit(c,'quote','order',oid)
+    measurement.record('quote_issued')
     return redirect(url_for('ops.staff_order',oid=oid))
 
 def order_data(c,oid,customer=None):
@@ -95,6 +97,7 @@ def accept(oid):
     with db() as c:
         if not c.execute("""UPDATE orders SET accepted_at=now() WHERE id=%s AND customer_id=%s AND status='draft' AND accepted_at IS NULL AND (quote_expires_at IS NULL OR quote_expires_at>now())
         AND EXISTS(SELECT 1 FROM customers WHERE id=%s AND verified_at IS NOT NULL) RETURNING id""",(oid,session['customer'],session['customer'])).fetchone():abort(409)
+    measurement.record('quote_accepted')
     return redirect(url_for('ops.customer_order',oid=oid))
 @bp.post('/staff/order/<uuid:oid>/state/')
 @staff_required

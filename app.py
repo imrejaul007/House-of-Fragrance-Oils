@@ -10,6 +10,7 @@ import publishing
 import catalog as materials
 import release
 import answers
+import measurement, enquiries
 from flask import g
 import identity
 import catalog_ops
@@ -27,6 +28,7 @@ app.config.update(SECRET_KEY=os.environ["SECRET_KEY"], MAX_CONTENT_LENGTH=32768,
 
 app.register_blueprint(bp)
 release.configure(app)
+app.before_request(measurement.landing)
 app.jinja_env.globals.update(store_groups=GROUPS,store_slug=slug)
 
 def db():
@@ -41,12 +43,8 @@ def headers(r):
     r.headers["Content-Security-Policy"]="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
     if session.get('basket') or session.get('customer') or session.get('staff') or request.path.startswith(('/contact','/api','/staff','/account','/basket','/logout','/quick-order','/products/','/webhooks/')):
         r.headers['Cache-Control']='no-store'
-    if os.environ.get('AGGREGATE_METRICS')=='1' and r.status_code<400:
-        event={'home':'home_view','shop':'catalog_view','detail':'product_view','contact':'enquiry' if request.method=='POST' else 'enquiry_view','ops.add':'basket_add','ops.basket_request':'basket_quote'}.get(request.endpoint)
-        if event:
-            try:
-                with db() as c:c.execute("INSERT INTO metrics_daily(event,count) VALUES(%s,1) ON CONFLICT(day,event) DO UPDATE SET count=metrics_daily.count+1",(event,))
-            except psycopg.Error:app.logger.warning("Aggregate metric write failed")
+    if request.method=='GET' and r.status_code==200 and request.endpoint in measurement.EVENTS:
+        measurement.record(measurement.EVENTS[request.endpoint])
     return r
 
 @app.errorhandler(psycopg.Error)
@@ -194,22 +192,7 @@ def market_guides(code=None):
     if not g:abort(404)
     return page(g['title'],guide_content=g,body=g['intro'],destination=code.lower(),links=[(name,('/contact/?country='+code.lower() if href=='/contact/' else href)) for name,href in g.get('buying_links', [])])
 
-@app.route('/contact/',methods=['GET','POST'])
-def contact():
-    if request.method=='GET':
-        session['csrf']=secrets.token_urlsafe(32)
-        return page('Sourcing enquiry',contact=True,csrf=session['csrf'])
-    token=session.get('csrf','')
-    if not token or not hmac.compare_digest(token,request.form.get('csrf','')): abort(400)
-    fields={k:request.form.get(k,'').strip() for k in ('name','email','country','request')}
-    if any(not fields[k] or len(fields[k])>n for k,n in [('name',120),('email',254),('country',100),('request',4000)]) or '@' not in fields['email']: abort(400)
-    fields['email']=fields['email'].lower()
-    # Do not put the contact details in URLs or logs.
-    eid=uuid.uuid4()
-    with db() as c:
-        c.execute("INSERT INTO enquiries(id,name,email,country,request) VALUES(%s,%s,%s,%s,%s)",(eid,fields['name'],fields['email'],fields['country'],fields['request']))
-    session.pop('csrf',None)
-    return page('Enquiry recorded',body='Reference '+str(eid)+'. Your request was saved for review. No order was placed and no email was sent.')
+enquiries.register(app,page,db)
 
 @app.get('/api/catalog')
 def catalog():
