@@ -248,6 +248,12 @@ class OperationsTest(unittest.TestCase):
         self.assertIn(b"CI combination fixture",get(guest,"/tools/wick-selector/?wax="+key+"-wax&diameter=70").data)
         self.assertNotIn(b"CI combination fixture",get(guest,"/tools/wick-selector/?wax="+key+"-wax&diameter=71").data)
 
+        with psycopg.connect() as c:
+            c.execute("UPDATE documents SET issued_on=current_date+1 WHERE id IN (%s,%s)",(ifra_doc,evidence))
+        self.assertNotIn(b"CI combination fixture",get(guest,"/tools/wick-selector/?wax="+key+"-wax&diameter=70").data)
+        self.assertIn(b"No unambiguous",get(guest,"/tools/ifra-check/?product="+key+"&category=5A&proposed=3").data)
+        with psycopg.connect() as c:
+            c.execute("UPDATE documents SET issued_on=current_date WHERE id IN (%s,%s)",(ifra_doc,evidence))
         # Discovery filters use current approved inventory and evidence, not synthetic suitability.
         self.assertIn(key.encode(),get(guest,"/finder/?q="+key+"&available=1&evidence=1").data)
         self.assertNotIn(("/products/"+key+"/").encode(),get(guest,"/finder/?q="+key+"&application=not-a-tested-application").data)

@@ -14,7 +14,7 @@ def spec_save(pid):
     guard()
     with db() as c:
         did=number('document_id',1)
-        if not c.execute("SELECT id FROM documents WHERE id=%s AND product_id=%s AND verified_at IS NOT NULL AND (expires_on IS NULL OR expires_on>=current_date)",(did,pid)).fetchone():abort(409)
+        if not c.execute("SELECT id FROM documents WHERE id=%s AND product_id=%s AND verified_at IS NOT NULL AND content IS NOT NULL AND (issued_on IS NULL OR issued_on<=current_date) AND (expires_on IS NULL OR expires_on>=current_date)",(did,pid)).fetchone():abort(409)
         s=c.execute("""INSERT INTO product_specs(product_id,label,value,document_id) VALUES(%s,%s,%s,%s)
         ON CONFLICT(product_id,label) DO UPDATE SET value=excluded.value,document_id=excluded.document_id,approved_at=now() RETURNING id""",(pid,field('label',100),field('value',500),did)).fetchone()
         audit(c,'approve','spec',s['id'])

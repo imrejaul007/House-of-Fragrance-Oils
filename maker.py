@@ -58,7 +58,7 @@ def formula_detail(fid):
 @staff_required
 def ifra_admin():
     with db() as c:
-        docs=c.execute("""SELECT d.id,d.revision,p.name FROM documents d JOIN products p ON p.id=d.product_id WHERE d.kind='IFRA' AND d.verified_at IS NOT NULL AND (d.expires_on IS NULL OR d.expires_on>=current_date) ORDER BY d.id DESC LIMIT 300""").fetchall()
+        docs=c.execute("""SELECT d.id,d.revision,p.name FROM documents d JOIN products p ON p.id=d.product_id WHERE d.kind='IFRA' AND d.verified_at IS NOT NULL AND d.content IS NOT NULL AND (d.issued_on IS NULL OR d.issued_on<=current_date) AND (d.expires_on IS NULL OR d.expires_on>=current_date) ORDER BY d.id DESC LIMIT 300""").fetchall()
         limits=c.execute('SELECT l.*,p.name FROM ifra_limits l JOIN products p ON p.id=l.product_id ORDER BY l.id DESC LIMIT 300').fetchall()
     return view('IFRA document data entry',ifra_admin=True,docs=docs,limits=limits)
 @bp.post('/staff/ifra/')
@@ -68,7 +68,7 @@ def ifra_save():
     if not re.fullmatch(r'[1-9][0-9]?[A-Z]?[1-2]?',cat) or request.form.get('confirm')!='yes':abort(400)
     value=decimal_value(field('maximum',30),0,100)
     with db() as c:
-        d=c.execute("SELECT product_id FROM documents WHERE id=%s AND kind='IFRA' AND verified_at IS NOT NULL AND (expires_on IS NULL OR expires_on>=current_date)",(did,)).fetchone()
+        d=c.execute("SELECT product_id FROM documents WHERE id=%s AND kind='IFRA' AND verified_at IS NOT NULL AND content IS NOT NULL AND (issued_on IS NULL OR issued_on<=current_date) AND (expires_on IS NULL OR expires_on>=current_date)",(did,)).fetchone()
         if not d:abort(409)
         r=c.execute("""INSERT INTO ifra_limits(product_id,document_id,category,amendment,maximum_pct,reviewed_by)
         VALUES(%s,%s,%s,%s,%s,%s) ON CONFLICT(document_id,category) DO NOTHING RETURNING id""",(d['product_id'],did,cat,field('amendment',80),value,session['staff'])).fetchone()
@@ -93,10 +93,10 @@ def ifra_check():
     proposed=request.args.get('proposed','').strip()[:30]
     result=None
     with db() as c:
-        products=c.execute("""SELECT DISTINCT p.slug,p.name FROM products p JOIN ifra_limits l ON l.product_id=p.id JOIN documents d ON d.id=l.document_id WHERE p.state='approved' AND l.revoked_at IS NULL AND d.verified_at IS NOT NULL AND (d.expires_on IS NULL OR d.expires_on>=current_date) AND (p.name ILIKE %s OR p.slug ILIKE %s) ORDER BY p.name,p.slug LIMIT 101 OFFSET %s""",('%'+q+'%','%'+q+'%',n)).fetchall()
+        products=c.execute("""SELECT DISTINCT p.slug,p.name FROM products p JOIN ifra_limits l ON l.product_id=p.id JOIN documents d ON d.id=l.document_id AND d.product_id=p.id AND d.kind='IFRA' WHERE """+release.product_condition()+""" AND l.revoked_at IS NULL AND d.verified_at IS NOT NULL AND d.content IS NOT NULL AND (d.issued_on IS NULL OR d.issued_on<=current_date) AND (d.expires_on IS NULL OR d.expires_on>=current_date) AND (p.name ILIKE %s OR p.slug ILIKE %s) ORDER BY p.name,p.slug LIMIT 101 OFFSET %s""",('%'+q+'%','%'+q+'%',n)).fetchall()
         if key and cat and proposed:
             pct=decimal_value(proposed,0,100)
-            rows=c.execute("""SELECT l.maximum_pct,l.amendment,d.id AS document_id,d.revision,d.issuer,d.issued_on FROM ifra_limits l JOIN products p ON p.id=l.product_id JOIN documents d ON d.id=l.document_id WHERE p.slug=%s AND p.state='approved' AND l.category=%s AND l.revoked_at IS NULL AND d.verified_at IS NOT NULL AND (d.expires_on IS NULL OR d.expires_on>=current_date) ORDER BY l.id""",(key,cat)).fetchall()
+            rows=c.execute("""SELECT l.maximum_pct,l.amendment,d.id AS document_id,d.revision,d.issuer,d.issued_on FROM ifra_limits l JOIN products p ON p.id=l.product_id JOIN documents d ON d.id=l.document_id AND d.product_id=p.id AND d.kind='IFRA' WHERE p.slug=%s AND """+release.product_condition()+""" AND l.category=%s AND l.revoked_at IS NULL AND d.verified_at IS NOT NULL AND d.content IS NOT NULL AND (d.issued_on IS NULL OR d.issued_on<=current_date) AND (d.expires_on IS NULL OR d.expires_on>=current_date) ORDER BY l.id""",(key,cat)).fetchall()
             if len(rows)==1:
                 result={'status':'at_or_below' if pct<=rows[0]['maximum_pct'] else 'above','row':rows[0],'proposed':pct}
             else:result={'status':'unknown','count':len(rows)}

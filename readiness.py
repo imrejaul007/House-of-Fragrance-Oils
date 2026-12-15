@@ -21,10 +21,13 @@ WITH audit AS (
                 THEN 'Approved photo and alt text' END,
             CASE WHEN NOT EXISTS(SELECT 1 FROM documents d WHERE d.product_id=p.id
                     AND d.verified_at IS NOT NULL AND d.content IS NOT NULL
+                    AND (d.issued_on IS NULL OR d.issued_on<=current_date)
                     AND (d.expires_on IS NULL OR d.expires_on>=current_date))
                 THEN 'Current documents' END,
             CASE WHEN EXISTS(SELECT 1 FROM documents d WHERE d.product_id=p.id
-                    AND d.verified_at IS NOT NULL AND d.expires_on BETWEEN current_date AND current_date+30)
+                    AND d.verified_at IS NOT NULL AND d.content IS NOT NULL
+                    AND (d.issued_on IS NULL OR d.issued_on<=current_date)
+                    AND d.expires_on BETWEEN current_date AND current_date+30)
                 THEN 'Document due for renewal' END
         ],NULL) AS gaps
     FROM products p JOIN collections co ON co.id=p.collection_id
