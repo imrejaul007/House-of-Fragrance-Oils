@@ -47,15 +47,19 @@ def staff_create(email):
 def import_catalog(filename):
     # All imports are drafts; do not overwrite approved products.
     with open(filename,newline='',encoding='utf-8-sig') as f, psycopg.connect() as c:
+        count=0
         for row in csv.DictReader(f):
+            count+=1
             key=row['slug'].strip()
             name=row['name'].strip()
             if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',key) or not name or len(key)>120 or len(name)>200:
                 raise ValueError('Invalid slug or name')
             co=c.execute("SELECT co.id FROM collections co JOIN departments d ON d.id=co.department_id WHERE d.slug=%s AND co.slug=%s",(row['department'],row['collection'])).fetchone()
             if not co: raise ValueError('Unknown collection for '+key)
-            c.execute("INSERT INTO products(slug,name,collection_id,description,fragrance_family) VALUES(%s,%s,%s,%s,%s) ON CONFLICT(slug) DO NOTHING",(key,name,co[0],row.get('description',''),row.get('fragrance_family') or None))
-    print('Draft import complete')
+            inserted=c.execute("INSERT INTO products(slug,name,collection_id,description,fragrance_family) VALUES(%s,%s,%s,%s,%s) ON CONFLICT(slug) DO NOTHING",(key,name,co[0],row.get('description',''),row.get('fragrance_family') or None))
+            if not inserted.rowcount:raise ValueError(f'Duplicate product slug {key} at record {count}. Batch rolled back.')
+        if not count:raise ValueError('Empty catalog')
+    print(f'{count} draft products imported')
 
 def attach_document(product,kind,revision,issuer,filename):
     data=Path(filename).read_bytes()
@@ -98,13 +102,18 @@ def attach_image(product,alt,filename):
 
 def import_variants(filename):
     with open(filename,newline='',encoding='utf-8-sig') as f, psycopg.connect() as c:
+        count=0
         for r in csv.DictReader(f):
-            p=c.execute("SELECT id,state FROM products WHERE slug=%s",(r['product_slug'],)).fetchone()
+            count+=1
+            for field in ('product_slug','sku','pack_label'):r[field]=r[field].strip()
+            p=c.execute("SELECT id,state FROM products WHERE slug=%s FOR SHARE",(r['product_slug'],)).fetchone()
             if not p or p[1]!='draft':raise ValueError("Import only to draft products")
             qty=int(r['available_qty']);price=int(r['price_minor']);cur=r['currency'].strip().upper()
             if not (0<=qty<=100000000 and 0<=price<=100000000 and re.fullmatch('[A-Z]{3}',cur) and 0<len(r['sku'])<=100 and 0<len(r['pack_label'])<=100):raise ValueError("Invalid variant")
-            c.execute("INSERT INTO variants(product_id,sku,pack_label,price_minor,currency,available_qty,active) VALUES(%s,%s,%s,%s,%s,%s,false) ON CONFLICT(sku) DO NOTHING",(p[0],r['sku'],r['pack_label'],price,cur,qty))
-    print("Draft variants imported; review and activate individually")
+            inserted=c.execute("INSERT INTO variants(product_id,sku,pack_label,price_minor,currency,available_qty,active) VALUES(%s,%s,%s,%s,%s,%s,false) ON CONFLICT(sku) DO NOTHING",(p[0],r['sku'],r['pack_label'],price,cur,qty))
+            if not inserted.rowcount:raise ValueError(f'Duplicate SKU at record {count}. Batch rolled back.')
+        if not count:raise ValueError('Empty variant file')
+    print(f'{count} inactive packs imported. Review and activate individually.')
 
 if __name__ == "__main__":
     p=argparse.ArgumentParser()

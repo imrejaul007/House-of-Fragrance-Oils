@@ -55,3 +55,47 @@ def image(iid,width=None):
         response.set_etag(etag)
         response.headers['Cache-Control']='public, no-cache, must-revalidate' if release.live() else 'no-store'
         return response
+
+@bp.get('/staff/catalog/')
+@staff_required
+def catalog_records():
+    import release
+    from operations import view
+    section=request.args.get('section','packs')
+    q=request.args.get('q','').strip()
+    if len(q)>120:abort(400)
+    n=release.offset_arg(50)
+    queries={
+        'packs':("""variants""","""r.sku,r.pack_label,r.currency,r.available_qty,r.price_minor,r.active,
+            ARRAY(SELECT t.minimum_qty::text || ' packs at ' || t.unit_price_minor::text
+                  FROM wholesale_tiers t WHERE t.variant_id=r.id ORDER BY t.minimum_qty) AS tiers"""),
+        'documents':('documents','r.kind,r.issuer,r.revision,r.verified_at,r.issued_on,r.expires_on'),
+        'images':('product_images','r.alt_text,r.approved_at')
+    }
+    if section not in queries:abort(404)
+    table,cols=queries[section]
+    with db() as c:
+        rows=c.execute(f"""SELECT p.name,p.slug,r.id,r.product_id,r.xmin::text AS version,{cols}
+            FROM {table} r JOIN products p ON p.id=r.product_id
+            WHERE p.name ILIKE %s OR p.slug ILIKE %s OR
+              EXISTS (SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.sku ILIKE %s)
+            ORDER BY r.id DESC LIMIT 51 OFFSET %s""",('%'+q+'%',)*3+(n,)).fetchall()
+    return view('Catalog records',records=rows[:50],section=section,q=q,
+                **release.paging(rows,n,50,section=section,q=q))
+
+@bp.post('/staff/pack/<int:vid>/')
+@staff_required
+def pack_edit(vid):
+    guard()
+    price,stock=number('price_minor'),number('stock')
+    with db() as c:
+        row=c.execute("SELECT available_qty,currency,xmin::text AS version FROM variants WHERE id=%s FOR UPDATE",(vid,)).fetchone()
+        if not row:abort(404)
+        if field('version',20)!=row['version'] or not row['currency']:abort(409)
+        if stock!=row['available_qty']:
+            ref=field('reference',100)
+            c.execute("SELECT set_config('hfo.inventory_reason','stock_correction',true),set_config('hfo.inventory_reference',%s,true)",(ref,))
+        c.execute("UPDATE variants SET price_minor=%s,available_qty=%s,active=%s WHERE id=%s",
+                  (price,stock,request.form.get('active')=='yes',vid))
+        audit(c,'edit','variant',vid)
+    return redirect(url_for('ops.catalog_records',q=field('q',120,False)))

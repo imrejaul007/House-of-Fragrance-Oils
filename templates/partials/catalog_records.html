@@ -1,0 +1,36 @@
+<nav aria-label="Catalog sections">
+{% for id,title in [('packs','Packs and tiers'),('documents','Documents'),('images','Images')] %}
+<a {% if id==section %}aria-current="page"{% endif %} href="{{url_for('ops.catalog_records',section=id,q=q)}}">{{title}}</a>
+{% endfor %}</nav>
+<form method="get"><input type="hidden" name="section" value="{{section}}">
+<label>Product name, slug or SKU<input name="q" maxlength="120" value="{{q}}"></label><button>Search</button></form>
+{% for r in records %}
+<section class="card"><h2>{{r.name}} · {{r.slug}}</h2>
+{% if section=='packs' %}
+<h3>{{r.sku}} · {{r.pack_label}} · {{r.currency}}</h3>
+<p>Create a new SKU for a different pack or currency. Prices use minor currency units.</p>
+<form method="post" action="/staff/pack/{{r.id}}/">{{token()}}
+<input type="hidden" name="version" value="{{r.version}}"><input type="hidden" name="q" value="{{q}}">
+<label>Unit price<input type="number" min="0" name="price_minor" value="{{r.price_minor if r.price_minor is not none else ''}}" required></label>
+<label>Available packs<input type="number" min="0" name="stock" value="{{r.available_qty}}" required></label>
+<label>Stock correction reference (required for changes)<input name="reference" maxlength="100"></label>
+<label><input type="checkbox" name="active" value="yes" {% if r.active %}checked{% endif %}> Active</label>
+<button>Update pack</button></form>
+<p>Volume prices · {{r.tiers|join(' · ') or 'None'}}</p>
+<form method="post" action="/staff/variant/tier/">{{token()}}<input type="hidden" name="variant_id" value="{{r.id}}">
+<label>Minimum packs<input name="minimum_qty" type="number" min="1" max="10000" required></label>
+<label>Unit price<input name="price_minor" type="number" min="0" required></label><button>Save volume price</button></form>
+{% elif section=='documents' %}
+<p>Record {{r.id}} · {{r.kind}} · {{r.issuer}} · {{r.revision}} · {{r.verified_at or 'Unverified'}}</p>
+<a href="/staff/document/{{r.id}}/">Download for review</a>
+<form method="post" action="/staff/document/{{r.id}}/verify/">{{token()}}<input type="hidden" name="version" value="{{r.version}}">
+<label>Issue date<input type="date" name="issued_on" value="{{r.issued_on or ''}}"></label>
+<label>Expiry date<input type="date" name="expires_on" value="{{r.expires_on or ''}}"></label>
+<label><input type="checkbox" name="confirm" value="yes" required> Authenticity, scope and validity reviewed</label>
+<button>Verify document</button></form>
+{% if r.verified_at %}<form method="post" action="/staff/document/{{r.id}}/verify/">{{token()}}<input type="hidden" name="version" value="{{r.version}}"><button name="withdraw" value="yes">Withdraw approval</button></form>{% endif %}
+{% else %}
+<p>{{r.alt_text}} · {{r.approved_at or 'Pending'}}</p><a href="/staff/image/{{r.id}}/">Preview image</a>
+<form action="/staff/image/{{r.id}}/" method="post">{{token()}}<button name="approve" value="yes">Approve</button><button name="approve" value="no">Hide</button></form>
+{% endif %}</section>
+{% else %}<p>No matching records in this section.</p>{% endfor %}

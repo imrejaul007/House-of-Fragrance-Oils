@@ -124,20 +124,36 @@ def variant(pid):
     if not re.fullmatch('[A-Z]{3}',currency): abort(400)
     with db() as c:
         v=c.execute("""INSERT INTO variants(product_id,sku,pack_label,price_minor,currency,available_qty,active)
-        VALUES(%s,%s,%s,%s,%s,%s,%s) ON CONFLICT(sku) DO UPDATE SET pack_label=excluded.pack_label,price_minor=excluded.price_minor,currency=excluded.currency,available_qty=excluded.available_qty,active=excluded.active
-        WHERE variants.product_id=excluded.product_id RETURNING id""",(pid,field('sku',100),field('pack_label',100),number('price_minor'),currency,number('stock'),request.form.get('active')=='yes')).fetchone()
+        VALUES(%s,%s,%s,%s,%s,%s,%s) ON CONFLICT(sku) DO NOTHING RETURNING id""",(pid,field('sku',100),field('pack_label',100),number('price_minor'),currency,number('stock'),request.form.get('active')=='yes')).fetchone()
         if not v: abort(409)
-        audit(c,'upsert','variant',v['id'])
+        audit(c,'create','variant',v['id'])
     return redirect(url_for('ops.admin'))
 @bp.post('/staff/document/<int:did>/verify/')
 @staff_required
 def doc_verify(did):
+    from datetime import date
     guard()
-    if request.form.get('confirm')!='yes': abort(400)
+    withdraw=request.form.get('withdraw')=='yes'
+    if not withdraw and request.form.get('confirm')!='yes':abort(400)
     with db() as c:
-        if not c.execute("UPDATE documents SET verified_at=now(),reviewed_by=%s WHERE id=%s AND content IS NOT NULL RETURNING id",(session['staff'],did)).fetchone(): abort(404)
-        audit(c,'verify','document',did)
-    return redirect(url_for('ops.admin'))
+        d=c.execute("SELECT issued_on,expires_on,xmin::text AS version FROM documents WHERE id=%s AND content IS NOT NULL FOR UPDATE",(did,)).fetchone()
+        if not d:abort(404)
+        if request.form.get('version',d['version'])!=d['version']:abort(409)
+        if withdraw:
+            c.execute("UPDATE documents SET verified_at=NULL,reviewed_by=NULL WHERE id=%s",(did,))
+        else:
+            def validity(name):
+                if name not in request.form:return d[name]
+                raw=field(name,10,False)
+                if not raw:return None
+                try:return date.fromisoformat(raw)
+                except ValueError:abort(400)
+            start,end=validity('issued_on'),validity('expires_on')
+            today=c.execute("SELECT current_date AS today").fetchone()['today']
+            if (start and start>today) or (end and end<today):abort(400)
+            c.execute("UPDATE documents SET issued_on=%s,expires_on=%s,verified_at=now(),reviewed_by=%s WHERE id=%s",(start,end,session['staff'],did))
+        audit(c,'withdraw' if withdraw else 'verify','document',did)
+    return redirect(url_for('ops.catalog_records',section='documents') if 'version' in request.form else url_for('ops.admin'))
 @bp.get('/staff/document/<int:did>/')
 @staff_required
 def doc_preview(did):
@@ -150,7 +166,7 @@ def document(did):
         d=c.execute("""SELECT d.content FROM documents d JOIN products p ON p.id=d.product_id
         WHERE d.id=%s AND """+release.product_condition()+""" AND d.verified_at IS NOT NULL AND (d.issued_on IS NULL OR d.issued_on<=current_date) AND (d.expires_on IS NULL OR d.expires_on>=current_date)""",(did,)).fetchone()
     if not d or not d['content']: abort(404)
-    return Response(bytes(d['content']),mimetype='application/pdf',headers={'Content-Disposition':'attachment; filename="technical-document.pdf"'})
+    return Response(bytes(d['content']),mimetype='application/pdf',headers={'Content-Disposition':'attachment; filename="technical-document.pdf"','Cache-Control':'no-store'})
 @bp.post('/staff/enquiry/<uuid:eid>/')
 @staff_required
 def enquiry_status(eid):

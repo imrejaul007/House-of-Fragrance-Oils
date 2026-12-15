@@ -92,7 +92,24 @@ class OperationsTest(unittest.TestCase):
             c.execute("INSERT INTO enquiries(id,name,email,country,request) VALUES(%s,'Other','other@example.invalid','CI','Private')",(foreign,))
         self.assertEqual(get(buyer,f"/account/requests/{foreign}/").status_code,404)
         self.assertEqual(post(buyer,f"/account/requests/{foreign}/",{"body":"Wrong account"}).status_code,404)
+        self.assertEqual(get(guest,"/staff/catalog/").status_code,302)
+        for section in ('packs','documents','images'):
+            result=get(admin,f"/staff/catalog/?section={section}&q={key}")
+            self.assertEqual(result.status_code,200)
+            if section!='images':self.assertIn(('Fixture '+key).encode(),result.data)
+        with psycopg.connect() as c:
+            version=c.execute("SELECT xmin::text FROM variants WHERE id=%s",(variant,)).fetchone()[0]
+        edit={"price_minor":1000,"active":"yes","stock":10,"version":version}
+        self.assertEqual(post(admin,f"/staff/product/{product}/variant/",{**edit,"sku":key,"pack_label":"other","currency":"EUR"}).status_code,409)
+        self.assertEqual(post(admin,f"/staff/pack/{variant}/",{**edit,"stock":12}).status_code,400)
+        self.assertEqual(post(admin,f"/staff/pack/{variant}/",edit).status_code,302)
+        self.assertEqual(post(admin,f"/staff/pack/{variant}/",edit).status_code,409)
         self.assertEqual(get(admin,f"/staff/document/{doc}/").status_code,200)
+        verify=f"/staff/document/{doc}/verify/"
+        self.assertEqual(post(admin,verify,{"confirm":"yes","expires_on":"2000-01-01"}).status_code,400)
+        self.assertEqual(post(admin,verify,{"confirm":"yes","issued_on":"2020-01-01"}).status_code,302)
+        self.assertEqual(post(admin,verify,{"withdraw":"yes"}).status_code,302)
+        self.assertEqual(get(guest,f"/documents/{doc}/").status_code,404)
         self.assertEqual(post(admin,f"/staff/document/{doc}/verify/",{"confirm":"yes"}).status_code,302)
         self.assertEqual(get(guest,f"/documents/{doc}/").status_code,200)
         with psycopg.connect() as c:
