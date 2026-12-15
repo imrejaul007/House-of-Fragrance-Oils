@@ -42,7 +42,7 @@ def reorder(oid):
         user = verified(c)
         rows = c.execute("""
             SELECT i.variant_id, i.quantity,
-                (v.active AND v.sku=i.sku_snapshot AND """ + release.product_condition() + """) AS eligible
+                (v.active AND v.sku=i.sku_snapshot AND v.pack_label=i.pack_snapshot AND p.name=i.name_snapshot AND """ + release.product_condition() + """) AS eligible
             FROM orders o JOIN order_items i ON i.order_id=o.id
             LEFT JOIN variants v ON v.id=i.variant_id LEFT JOIN products p ON p.id=v.product_id
             WHERE o.id=%s AND o.customer_id=%s AND o.status='fulfilled'

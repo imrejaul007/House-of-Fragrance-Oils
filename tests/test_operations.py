@@ -140,6 +140,14 @@ class OperationsTest(unittest.TestCase):
             oid=c.execute("SELECT id FROM orders WHERE enquiry_id=%s",(eid,)).fetchone()[0]
             item,price=c.execute("SELECT id,unit_price_minor FROM order_items WHERE order_id=%s",(oid,)).fetchone()
             self.assertEqual(price,800)
+        with psycopg.connect() as c:
+            c.execute("UPDATE variants SET pack_label='changed size' WHERE id=%s",(variant,))
+        blocked=get(buyer,f"/account/order/{oid}/")
+        self.assertIn(b"replacement quotation",blocked.data)
+        self.assertNotIn(b"Accept quotation",blocked.data)
+        self.assertIn(b"100g",get(buyer,f"/account/order/{oid}/print/").data)
+        self.assertEqual(post(buyer,f"/account/order/{oid}/accept/",{}).status_code,409)
+        with psycopg.connect() as c:c.execute("UPDATE variants SET pack_label='100g' WHERE id=%s",(variant,))
         self.assertEqual(get(guest,f"/account/order/{oid}/").status_code,302)
         self.assertIn(b"USD 17.00",get(buyer,f"/account/order/{oid}/").data)
         self.assertIn(b"1700",get(buyer,f"/account/order/{oid}/").data)

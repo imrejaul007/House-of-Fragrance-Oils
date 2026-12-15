@@ -1,5 +1,6 @@
 """Staff-confirmed B2B quotes. No payment processing or unverified dispatch."""
 import measurement
+import release
 import re, uuid
 from flask import request, session, abort, redirect, url_for, render_template
 from operations import bp, db, guard, field, number, audit, view, staff_required, customer_required
@@ -48,16 +49,17 @@ def make_quote(eid):
             freight_cutoff=freight['cutoff']
         customer=c.execute("SELECT id FROM customers WHERE email=%s AND verified_at IS NOT NULL",(e['email'],)).fetchone()
         if not customer:abort(409)
-        rows=c.execute("""SELECT i.quantity,v.id,v.sku,v.price_minor,v.currency,v.active,p.state,
+        rows=c.execute("""SELECT i.quantity,v.id,v.sku,v.price_minor,v.currency,v.active,p.state,p.name,v.pack_label,
         (SELECT t.unit_price_minor FROM wholesale_tiers t WHERE t.variant_id=v.id AND t.minimum_qty<=i.quantity ORDER BY t.minimum_qty DESC LIMIT 1) AS tier_price
-        FROM enquiry_items i JOIN variants v ON v.id=i.variant_id JOIN products p ON p.id=v.product_id WHERE i.enquiry_id=%s""",(eid,)).fetchall()
-        if not rows or any(not r['active'] or r['state']!='approved' or r['currency']!=currency or r['price_minor'] is None for r in rows):abort(409)
+        FROM enquiry_items i JOIN variants v ON v.id=i.variant_id JOIN products p ON p.id=v.product_id WHERE i.enquiry_id=%s
+        ORDER BY v.id FOR SHARE OF v,p""",(eid,)).fetchall()
+        if not rows or any(not r['name'].strip() or not r['pack_label'].strip() or not r['active'] or r['state']!='approved' or r['currency']!=currency or r['price_minor'] is None for r in rows):abort(409)
         oid=uuid.uuid4()
         if not c.execute("""INSERT INTO orders(id,customer_id,currency,enquiry_id,destination,notes,shipping_minor,tax_minor,quote_expires_at,freight_quote_id)
         VALUES(%s,%s,%s,%s,%s,%s,%s,%s,LEAST(now()+interval '7 days',COALESCE(%s::timestamptz,now()+interval '7 days')),%s) ON CONFLICT(enquiry_id) WHERE status<>'cancelled' DO NOTHING RETURNING id""",(oid,customer['id'],currency,eid,e['country'],field('notes',2000,False),shipping,tax,freight_cutoff,fid)).fetchone():abort(409)
         for r in rows:
             price=r['tier_price'] if r['tier_price'] is not None else r['price_minor']
-            c.execute("INSERT INTO order_items(order_id,variant_id,sku_snapshot,unit_price_minor,quantity) VALUES(%s,%s,%s,%s,%s)",(oid,r['id'],r['sku'],price,r['quantity']))
+            c.execute("INSERT INTO order_items(order_id,variant_id,sku_snapshot,unit_price_minor,quantity,name_snapshot,pack_snapshot) VALUES(%s,%s,%s,%s,%s,%s,%s)",(oid,r['id'],r['sku'],price,r['quantity'],r['name'],r['pack_label']))
         c.execute("UPDATE enquiries SET status='quoted' WHERE id=%s",(eid,));audit(c,'quote','order',oid)
     measurement.record('quote_issued')
     return redirect(url_for('ops.staff_order',oid=oid))
@@ -73,15 +75,28 @@ def price(amount,currency):
     remainder=f'.{fraction:0{scale}d}' if scale else ''
     return f"{code} {'-' if amount<0 else ''}{units:,}{remainder}"
 
+def matching_packs(c, oid, lock=False):
+    # Use the quotation's agreed prices. Only check product identity and eligibility.
+    rows=c.execute("""SELECT i.id,
+            (v.active AND v.sku=i.sku_snapshot AND v.pack_label=i.pack_snapshot
+             AND p.name=i.name_snapshot AND """+release.product_condition()+""") AS matches
+        FROM order_items i JOIN variants v ON v.id=i.variant_id
+        JOIN products p ON p.id=v.product_id WHERE i.order_id=%s
+        ORDER BY v.id""" + (" FOR UPDATE OF v FOR SHARE OF p" if lock else ""), (oid,)).fetchall()
+    return (bool(rows) and all(row['matches'] for row in rows)
+            and len(rows)==c.execute("SELECT count(*) AS n FROM order_items WHERE order_id=%s",(oid,)).fetchone()['n'])
+
+
 def order_data(c,oid,customer=None):
     o=c.execute("SELECT *,quote_expires_at<=now() AS expired FROM orders WHERE id=%s"+(" AND customer_id=%s" if customer else ""), (oid,customer) if customer else (oid,)).fetchone()
     if not o:abort(404)
-    items=c.execute("SELECT id,sku_snapshot,quantity,unit_price_minor FROM order_items WHERE order_id=%s ORDER BY id",(oid,)).fetchall()
+    items=c.execute("SELECT id,sku_snapshot,name_snapshot,pack_snapshot,quantity,unit_price_minor FROM order_items WHERE order_id=%s ORDER BY id",(oid,)).fetchall()
     total=sum(i['quantity']*i['unit_price_minor'] for i in items)+o['shipping_minor']+o['tax_minor']
+    o['changed_pack']=o['status']=='draft' and not matching_packs(c,oid)
     o['next_states']={'confirmed':['paid','cancelled'],'paid':['fulfilled']}.get(o['status'],[])
     if o['status']=='draft':
         o['next_states']=['cancelled']
-        if o['accepted_at'] and not o['expired']:o['next_states'].insert(0,'confirmed')
+        if o['accepted_at'] and not o['expired'] and not o['changed_pack']:o['next_states'].insert(0,'confirmed')
     return o,items,total
 @bp.get('/staff/order/<uuid:oid>/')
 @staff_required
@@ -115,6 +130,9 @@ def customer_order(oid):
 def accept(oid):
     guard()
     with db() as c:
+        if not c.execute("SELECT id FROM orders WHERE id=%s AND customer_id=%s AND status='draft' FOR UPDATE",
+                         (oid,session['customer'])).fetchone():abort(409)
+        if not matching_packs(c,oid,lock=True):abort(409)
         if not c.execute("""UPDATE orders SET accepted_at=now() WHERE id=%s AND customer_id=%s AND status='draft' AND accepted_at IS NULL AND (quote_expires_at IS NULL OR quote_expires_at>now())
         AND EXISTS(SELECT 1 FROM customers WHERE id=%s AND verified_at IS NOT NULL) RETURNING id""",(oid,session['customer'],session['customer'])).fetchone():abort(409)
     measurement.record('quote_accepted')
@@ -134,7 +152,8 @@ def order_state(oid):
         old=o['status']
         if new=='confirmed' and old=='draft' and o['accepted_at']:
             if not c.execute('SELECT id FROM orders WHERE id=%s AND (quote_expires_at IS NULL OR quote_expires_at>now())',(oid,)).fetchone():abort(409)
-            # Lock variants in consistent order and reserve stock once.
+            if not matching_packs(c,oid,lock=True):abort(409)
+            # Reserve the locked variants once.
             items=c.execute("SELECT variant_id,sum(quantity)::integer AS quantity FROM order_items WHERE order_id=%s GROUP BY variant_id ORDER BY variant_id",(oid,)).fetchall()
             if not items:abort(409)
             for i in items:

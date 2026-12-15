@@ -1,5 +1,6 @@
 {% if order.status=='draft' %}
-{% if order.expired %}<p role="status">This quotation has expired. Request updated pricing and freight before proceeding.</p>
+{% if order.changed_pack %}<p role="alert">A quoted pack is unavailable, has changed, or has no original pack record. Request a replacement quotation before proceeding.</p>
+{% elif order.expired %}<p role="status">This quotation has expired. Request updated pricing and freight before proceeding.</p>
 {% elif order.accepted_at %}<p>Accepted on {{order.accepted_at}}. Stock is reserved only after staff confirmation. No payment has been taken by this action.</p>
 {% else %}<p>Review the destination, pack quantities, freight and tax. Acceptance sends this quote for confirmation. It does not take payment or reserve stock.</p>{% endif %}
 {% elif order.status=='confirmed' %}<p>Confirmed. Stock has been reserved. Payment confirmation is pending.</p>
