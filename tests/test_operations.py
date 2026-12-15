@@ -128,6 +128,22 @@ class OperationsTest(unittest.TestCase):
             co2=c.execute("SELECT co.id,d.slug,co.slug FROM collections co JOIN departments d ON d.id=co.department_id WHERE co.id<>%s ORDER BY co.id LIMIT 1",(co,)).fetchone()
         self.assertEqual(post(admin,f"/staff/product/{product}/collection/",{"collection_id":co2[0]}).status_code,302)
         self.assertIn(key.encode(),get(guest,f"/collections/{co2[1]}/{co2[2]}/").data)
+        review_url=f"/staff/product/{product}/review/"
+        self.assertEqual(get(guest,review_url).status_code,302)
+        for section in ("packs","documents","images"):
+            screen=get(admin,review_url+"?section="+section)
+            self.assertEqual(screen.status_code,200)
+            self.assertIn(b"Primary collection",screen.data)
+            self.assertIn(b"Remove from",screen.data)
+        with psycopg.connect() as c:
+            member_version=c.execute("SELECT xmin::text FROM product_collections WHERE product_id=%s AND collection_id=%s",(product,co2[0])).fetchone()[0]
+        unlink=f"/staff/product/{product}/collection/{co2[0]}/remove/"
+        self.assertEqual(post(admin,f"/staff/product/{product}/collection/{co}/remove/",{"version":member_version}).status_code,409)
+        self.assertEqual(post(admin,unlink,{"version":member_version},False).status_code,400)
+        self.assertEqual(post(admin,unlink,{"version":member_version}).status_code,303)
+        self.assertNotIn(b"Remove from",get(admin,review_url).data)
+        self.assertEqual(post(admin,f"/staff/product/{product}/collection/",{"collection_id":co2[0]}).status_code,302)
+        self.assertEqual(post(admin,unlink,{"version":member_version}).status_code,409)
         self.assertEqual(post(admin,f"/staff/product/{product}/spec/",{"label":"CI specification","value":"fixture only","document_id":doc}).status_code,302)
         self.assertIn(b"CI specification",get(guest,f"/products/{key}/").data)
         with tempfile.TemporaryDirectory() as tmp:
@@ -135,7 +151,20 @@ class OperationsTest(unittest.TestCase):
             attach_image(key,"CI fixture image",str(photo))
         with psycopg.connect() as c:image_id=c.execute("SELECT id FROM product_images WHERE product_id=%s",(product,)).fetchone()[0]
         self.assertEqual(get(guest,f"/media/{image_id}.jpg").status_code,404)
-        self.assertEqual(post(admin,f"/staff/image/{image_id}/",{"approve":"yes"}).status_code,302)
+        def current_version():
+            with psycopg.connect() as c:
+                return c.execute("SELECT xmin::text FROM product_images WHERE id=%s",(image_id,)).fetchone()[0]
+        original=current_version()
+        self.assertEqual(get(admin,f"/staff/image/{image_id}/?thumbnail=1").status_code,200)
+        self.assertIn(b"Photo description",get(admin,review_url+"?section=images").data)
+        photo_url=f"/staff/product/{product}/photo/{image_id}/"
+        photo_args=dict(alt_text="Updated pack image",sort_order=5,version=original,confirm="yes")
+        self.assertEqual(post(admin,photo_url,photo_args).status_code,303)
+        self.assertEqual(post(admin,photo_url,photo_args).status_code,409)
+        self.assertEqual(get(guest,f"/media/{image_id}.jpg").status_code,404)
+        self.assertEqual(post(admin,f"/staff/image/{image_id}/",{"approve":"yes","version":original}).status_code,409)
+        self.assertEqual(post(admin,f"/staff/image/{image_id}/",{"approve":"yes","version":current_version()}).status_code,302)
+        self.assertIn(b"Updated pack image",get(guest,f"/products/{key}/").data)
         self.assertEqual(get(guest,f"/media/{image_id}.jpg").status_code,200)
         for size in [96,320,640,1200]:
             target=f"/media/{image_id}/{size}.jpg"

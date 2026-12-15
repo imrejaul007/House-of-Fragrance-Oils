@@ -11,5 +11,5 @@
 {% for row in issues %}
 <section class="card"><h3>{{row.name}} · {{row.state}}</h3>
 <p>{{row.collection}} · {{row.gaps|join(' · ')}}</p>
-<a href="{{url_for('ops.admin',q=row.slug)}}">Open product record</a></section>
+<a href="{{url_for('ops.catalog_records',pid=row.id)}}">Open product record</a></section>
 {% else %}<p>No matching flagged products.</p>{% endfor %}

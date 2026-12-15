@@ -1,11 +1,33 @@
+{% if focus %}
+<section class="card">
+<h2>{{focus.name}}</h2>
+<p>{{focus.slug}} · {{focus.state}} · <a href="{{url_for('ops.admin',q=focus.slug)}}">Edit listing and publication status</a></p>
+<p>{{focus.description or 'Missing description'}}</p>
+<p>{{focus.active}} active packs · {{focus.visible}} approved photos · {{focus.verified}} current documents</p>
+<h3>Primary collection</h3><p>{{focus.primary_label}}</p>
+<h3>Additional collections</h3>
+{% for m in memberships if m.version %}
+<form method="post" action="{{url_for('ops.remove_collection',pid=focus.id,cid=m.id)}}">{{token()}}
+<input type="hidden" name="version" value="{{m.version}}">
+<button>Remove from {{m.label}}</button></form>
+{% else %}<p>No additional collections.</p>{% endfor %}
+{% if memberships|rejectattr('version')|list %}
+<form method="post" action="{{url_for('ops.collection_add',pid=focus.id)}}">{{token()}}
+<input type="hidden" name="review" value="yes">
+<label>Additional collection<select name="collection_id" required><option value="">Select a collection</option>
+{% for m in memberships if not m.version %}<option value="{{m.id}}">{{m.label}}</option>{% endfor %}
+</select></label><button>Assign collection</button></form>
+{% endif %}
+<a href="/staff/catalog/">All catalog records</a></section>
+{% endif %}
 <nav aria-label="Catalog sections">
 {% for id,title in [('packs','Packs and tiers'),('documents','Documents'),('images','Images')] %}
-<a {% if id==section %}aria-current="page"{% endif %} href="{{url_for('ops.catalog_records',section=id,q=q)}}">{{title}}</a>
+<a {% if id==section %}aria-current="page"{% endif %} href="{{url_for('ops.catalog_records',section=id,pid=focus.id) if focus else url_for('ops.catalog_records',section=id,q=q)}}">{{title}}</a>
 {% endfor %}</nav>
-<form method="get"><input type="hidden" name="section" value="{{section}}">
-<label>Product name, slug or SKU<input name="q" maxlength="120" value="{{q}}"></label><button>Search</button></form>
+{% if not focus %}<form method="get"><input type="hidden" name="section" value="{{section}}">
+<label>Product name, slug or SKU<input name="q" maxlength="120" value="{{q}}"></label><button>Search</button></form>{% endif %}
 {% for r in records %}
-<section class="card"><h2>{{r.name}} · {{r.slug}}</h2>
+<section class="card"><h2>{{r.name}} · {{r.slug}}</h2>{% if not focus %}<a href="{{url_for('ops.catalog_records',pid=r.product_id,section=section)}}">Review this product</a>{% endif %}
 {% if section=='packs' %}
 <h3>{{r.sku}} · {{r.pack_label}} · {{r.currency}}</h3>
 <p>Create a new SKU for a different pack or currency. Prices use minor currency units.</p>
@@ -30,7 +52,14 @@
 <button>Verify document</button></form>
 {% if r.verified_at %}<form method="post" action="/staff/document/{{r.id}}/verify/">{{token()}}<input type="hidden" name="version" value="{{r.version}}"><button name="withdraw" value="yes">Withdraw approval</button></form>{% endif %}
 {% else %}
+<img src="/staff/image/{{r.id}}/?thumbnail=1" alt="{{r.alt_text}}" width="180" loading="lazy">
+<form method="post" action="{{url_for('ops.photo_properties',pid=r.product_id,iid=r.id)}}">{{token()}}
+<input type="hidden" name="version" value="{{r.version}}">
+<label>Photo description<input name="alt_text" maxlength="200" value="{{r.alt_text}}" required></label>
+<label>Gallery order, lowest first<input name="sort_order" type="number" min="0" max="100000000" required value="{{r.sort_order}}"></label>
+<label><input type="checkbox" name="confirm" value="yes" required> I checked this description and position. Changes to approved images appear immediately.</label>
+<button>Save description and order</button></form>
 <p>{{r.alt_text}} · {{r.approved_at or 'Pending'}}</p><a href="/staff/image/{{r.id}}/">Preview image</a>
-<form action="/staff/image/{{r.id}}/" method="post">{{token()}}<button name="approve" value="yes">Approve</button><button name="approve" value="no">Hide</button></form>
+<form action="/staff/image/{{r.id}}/" method="post">{{token()}}<input type="hidden" name="version" value="{{r.version}}"><button name="approve" value="yes">Approve rights and accuracy</button><button name="approve" value="no">Hide</button></form>
 {% endif %}</section>
 {% else %}<p>No matching records in this section.</p>{% endfor %}

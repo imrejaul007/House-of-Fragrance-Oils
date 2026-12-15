@@ -14,4 +14,6 @@ class RuntimePermissions(unittest.TestCase):
             self.assertFalse(c.execute("SELECT has_table_privilege(current_user,'staff','INSERT')").fetchone()[0])
             self.assertFalse(c.execute("SELECT has_table_privilege(current_user,'audit_events','UPDATE')").fetchone()[0])
             self.assertFalse(c.execute("SELECT has_schema_privilege(current_user,'public','CREATE')").fetchone()[0])
+            self.assertTrue(c.execute("SELECT has_table_privilege(current_user,'product_collections','DELETE')").fetchone()[0])
+            self.assertFalse(c.execute("SELECT has_table_privilege(current_user,'products','DELETE')").fetchone()[0])
             self.assertTrue(c.execute("SELECT has_table_privilege(current_user,'enquiries','INSERT')").fetchone()[0])

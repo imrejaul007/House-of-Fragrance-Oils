@@ -83,7 +83,7 @@ def admin():
     except ValueError:abort(400)
     with db() as c:
         products=c.execute("SELECT id,slug,name,state,description,fragrance_family,origin_country,notes_top,notes_middle,notes_base FROM products WHERE name ILIKE %s OR slug ILIKE %s ORDER BY id DESC LIMIT 101 OFFSET %s",('%'+q+'%','%'+q+'%',offset)).fetchall()
-        image_rows=c.execute("SELECT i.id,i.alt_text,i.approved_at,p.name FROM product_images i JOIN products p ON p.id=i.product_id ORDER BY i.id DESC LIMIT 100").fetchall()
+        image_rows=c.execute("SELECT i.id,i.alt_text,i.approved_at,p.name,i.xmin::text AS version FROM product_images i JOIN products p ON p.id=i.product_id ORDER BY i.id DESC LIMIT 100").fetchall()
         enquiries=c.execute("SELECT id,name,email,country,request,status,staff_notified_at,receipt_sent_at FROM enquiries ORDER BY created_at DESC LIMIT 100").fetchall()
         collections=c.execute("SELECT co.id,d.name||' / '||co.name AS label FROM collections co JOIN departments d ON d.id=co.department_id ORDER BY label").fetchall()
         docs=c.execute("SELECT d.id,d.kind,d.revision,d.issuer,d.verified_at,p.name FROM documents d JOIN products p ON p.id=d.product_id ORDER BY d.id DESC LIMIT 100").fetchall()
