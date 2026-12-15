@@ -35,6 +35,7 @@ services:
       PGDATABASE: house_fragrance_oils
       PGUSER: house_fragrance_runtime
       PGPASSWORD: ${RUNTIME_DB_PASSWORD:?Set RUNTIME_DB_PASSWORD in .env}
+      DB_POOL_SIZE: ${DB_POOL_SIZE:-2}
       PUBLIC_SITE: ${PUBLIC_SITE:-0}
       PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-}
       REQUIRE_STAFF_MFA: ${REQUIRE_STAFF_MFA:-1}

@@ -1,3 +1,4 @@
+import images
 import argparse, csv, getpass, hashlib, re, base64, secrets
 from werkzeug.security import generate_password_hash
 from pathlib import Path
@@ -91,7 +92,8 @@ def attach_image(product,alt,filename):
     with psycopg.connect() as c:
         row=c.execute("SELECT id FROM products WHERE slug=%s",(product,)).fetchone()
         if not row:raise SystemExit("Unknown product")
-        c.execute("INSERT INTO product_images(product_id,alt_text,content,sha256) VALUES(%s,%s,%s,%s) ON CONFLICT DO NOTHING",(row[0],alt,data,digest))
+        stored=c.execute("INSERT INTO product_images(product_id,alt_text,content,sha256) VALUES(%s,%s,%s,%s) ON CONFLICT DO NOTHING RETURNING id",(row[0],alt,data,digest)).fetchone()
+        if stored:images.generate(c,stored[0],data)
     print("Image stored as pending approval")
 
 def import_variants(filename):
@@ -109,6 +111,7 @@ if __name__ == "__main__":
     sub=p.add_subparsers(dest='command',required=True)
     sub.add_parser('migrate')
     sub.add_parser('grant-runtime')
+    sub.add_parser('render-images')
     sub.add_parser('enquiries')
     v=sub.add_parser('import-variants');v.add_argument('filename')
     i=sub.add_parser('attach-image');i.add_argument('product');i.add_argument('alt');i.add_argument('filename')
@@ -119,6 +122,7 @@ if __name__ == "__main__":
     for name in ('product','kind','revision','issuer','filename'): s.add_argument(name)
     a=p.parse_args()
     if a.command=='migrate': migrate()
+    elif a.command=='render-images': images.backfill()
     elif a.command=='grant-runtime':
         from runtime_role import provision
         provision()

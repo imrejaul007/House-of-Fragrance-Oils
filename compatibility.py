@@ -46,12 +46,15 @@ def candle_revoke(rid):
     return redirect(url_for('ops.candle_admin'))
 @bp.get('/tools/wick-selector/')
 def wick_selector():
+    import release
+    q=request.args.get('q','').strip()[:100]
+    n=release.offset_arg()
     key=request.args.get('wax','').strip()[:100]
     diameter=request.args.get('diameter','').strip()[:30]
     with db() as c:
-        waxes=c.execute('SELECT DISTINCT wv.sku,w.name '+BASE+' ORDER BY w.name,wv.sku LIMIT 300').fetchall()
+        waxes=c.execute('SELECT DISTINCT wv.sku,w.name '+BASE+' AND (w.name ILIKE %s OR wv.sku ILIKE %s) ORDER BY w.name,wv.sku LIMIT 101 OFFSET %s',('%'+q+'%','%'+q+'%',n)).fetchall()
         results=[]
         if key and diameter:
             dia=decimal_value(diameter,1,10000)
             results=c.execute("""SELECT w.name AS wax,wv.sku AS wax_sku,k.name AS wick,kv.sku AS wick_sku,v.name AS vessel,vv.sku AS vessel_sku,f.name AS fragrance,fv.sku AS fragrance_sku,x.fragrance_finished_pct,x.vessel_diameter_mm,x.method,x.observations,d.id AS document_id,d.revision """+BASE+' AND wv.sku=%s AND x.vessel_diameter_mm=%s ORDER BY x.id DESC LIMIT 100',(key,dia)).fetchall()
-    return view('Documented wick and wax finder',wick_selector=True,waxes=waxes,key=key,diameter=diameter,results=results,searched=bool(key and diameter))
+    return view('Documented wick and wax finder',wick_selector=True,waxes=waxes[:100],q=q,**release.paging(waxes,n,q=q),key=key,diameter=diameter,results=results,searched=bool(key and diameter))

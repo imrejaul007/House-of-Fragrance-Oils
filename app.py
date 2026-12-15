@@ -2,7 +2,7 @@ import os, secrets, uuid, hmac
 from pathlib import Path
 from flask import Flask, render_template, request, abort, jsonify, session, redirect, url_for
 import psycopg
-from psycopg.rows import dict_row
+from database import db
 from taxonomy import GROUPS, GUIDES, slug
 from operations import bp, csrf
 import commerce
@@ -30,9 +30,6 @@ app.register_blueprint(bp)
 release.configure(app)
 app.before_request(measurement.landing)
 app.jinja_env.globals.update(store_groups=GROUPS,store_slug=slug)
-
-def db():
-    return psycopg.connect(row_factory=dict_row, connect_timeout=5)
 
 @app.after_request
 def headers(r):

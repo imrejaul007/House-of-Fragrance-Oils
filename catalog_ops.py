@@ -34,7 +34,24 @@ def staff_image(iid):
     if not r:abort(404)
     return Response(bytes(r['content']),mimetype='image/jpeg',headers={'Cache-Control':'no-store'})
 @bp.get('/media/<int:iid>.jpg')
-def image(iid):
-    with db() as c:r=c.execute("SELECT i.content FROM product_images i JOIN products p ON p.id=i.product_id WHERE i.id=%s AND i.approved_at IS NOT NULL AND p.state='approved'",(iid,)).fetchone()
-    if not r:abort(404)
-    return Response(bytes(r['content']),mimetype='image/jpeg',headers={'Cache-Control':'no-store'})
+@bp.get('/media/<int:iid>/<int:width>.jpg')
+def image(iid,width=None):
+    import release
+    from images import WIDTHS
+    if width is not None and width not in WIDTHS:abort(404)
+    with db() as c:
+        approved=c.execute("""SELECT i.sha256 FROM product_images i JOIN products p ON p.id=i.product_id
+            WHERE i.id=%s AND i.approved_at IS NOT NULL AND """+release.product_condition(),(iid,)).fetchone()
+        if not approved:abort(404)
+        etag=approved['sha256']+'-'+str(width or 'original')+'-v1'
+        if request.if_none_match.contains(etag):
+            response=Response(status=304)
+        else:
+            row=c.execute("""SELECT coalesce(s.content,i.content) AS content FROM product_images i
+                LEFT JOIN image_sizes s ON s.image_id=i.id AND s.width=%s
+                WHERE i.id=%s AND i.approved_at IS NOT NULL""",(width,iid)).fetchone()
+            if not row:abort(404)
+            response=Response(bytes(row['content']),mimetype='image/jpeg')
+        response.set_etag(etag)
+        response.headers['Cache-Control']='public, no-cache, must-revalidate' if release.live() else 'no-store'
+        return response

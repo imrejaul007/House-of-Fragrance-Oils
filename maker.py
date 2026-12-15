@@ -85,19 +85,22 @@ def ifra_revoke(lid):
     return redirect(url_for('ops.ifra_admin'))
 @bp.get('/tools/ifra-check/')
 def ifra_check():
+    import release
+    q=request.args.get('q','').strip()[:100]
+    n=release.offset_arg()
     key=request.args.get('product','').strip()[:120]
     cat=request.args.get('category','').strip().upper()[:8]
     proposed=request.args.get('proposed','').strip()[:30]
     result=None
     with db() as c:
-        products=c.execute("""SELECT DISTINCT p.slug,p.name FROM products p JOIN ifra_limits l ON l.product_id=p.id JOIN documents d ON d.id=l.document_id WHERE p.state='approved' AND l.revoked_at IS NULL AND d.verified_at IS NOT NULL AND (d.expires_on IS NULL OR d.expires_on>=current_date) ORDER BY p.name LIMIT 300""").fetchall()
+        products=c.execute("""SELECT DISTINCT p.slug,p.name FROM products p JOIN ifra_limits l ON l.product_id=p.id JOIN documents d ON d.id=l.document_id WHERE p.state='approved' AND l.revoked_at IS NULL AND d.verified_at IS NOT NULL AND (d.expires_on IS NULL OR d.expires_on>=current_date) AND (p.name ILIKE %s OR p.slug ILIKE %s) ORDER BY p.name,p.slug LIMIT 101 OFFSET %s""",('%'+q+'%','%'+q+'%',n)).fetchall()
         if key and cat and proposed:
             pct=decimal_value(proposed,0,100)
             rows=c.execute("""SELECT l.maximum_pct,l.amendment,d.id AS document_id,d.revision,d.issuer,d.issued_on FROM ifra_limits l JOIN products p ON p.id=l.product_id JOIN documents d ON d.id=l.document_id WHERE p.slug=%s AND p.state='approved' AND l.category=%s AND l.revoked_at IS NULL AND d.verified_at IS NOT NULL AND (d.expires_on IS NULL OR d.expires_on>=current_date) ORDER BY l.id""",(key,cat)).fetchall()
             if len(rows)==1:
                 result={'status':'at_or_below' if pct<=rows[0]['maximum_pct'] else 'above','row':rows[0],'proposed':pct}
             else:result={'status':'unknown','count':len(rows)}
-    return view('IFRA documented limit comparison',ifra_check=True,products=products,key=key,category=cat,proposed=proposed,result=result)
+    return view('IFRA documented limit comparison',ifra_check=True,products=products[:100],q=q,**release.paging(products,n,q=q),key=key,category=cat,proposed=proposed,result=result)
 
 @bp.get('/account/formula/<uuid:fid>/export/')
 @customer_required

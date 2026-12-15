@@ -94,7 +94,7 @@ def paging(rows,n,limit=100,**filters):
 def canonical():
     if not origin():return None
     n=request.args.get('offset',type=int,default=0) if request.endpoint in (
-        'shop','category','ops.knowledge','ops.localized_shop','detail','quick_order') else 0
+        'shop','category','ops.knowledge','ops.localized_shop','detail','quick_order','ops.ifra_check','ops.wick_selector') else 0
     return absolute(page_url(n))
 
 INDEX={'home','shop','category','detail','learn','tools','glossary','info','service_hub',
@@ -120,7 +120,7 @@ def guard_request():
     if path!=request.path:
         return redirect(path+('?' + request.query_string.decode('latin1') if request.query_string else ''),308)
     if not available(path):abort(404)
-    if request.endpoint in ('shop','category','ops.knowledge','ops.localized_shop','detail','quick_order') and 'offset' in request.args:
+    if request.endpoint in ('shop','category','ops.knowledge','ops.localized_shop','detail','quick_order','ops.ifra_check','ops.wick_selector') and 'offset' in request.args:
         n=offset_arg(50 if request.endpoint=='detail' else 100)
         if not n or str(n)!=request.args['offset'] or len(request.args.getlist('offset'))!=1:
             return redirect(page_url(n,**{k:v for k,v in request.args.items() if k!='offset'}),308)

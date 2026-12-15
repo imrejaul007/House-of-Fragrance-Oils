@@ -4,7 +4,7 @@ from psycopg import sql
 import psycopg
 
 ROLE="house_fragrance_runtime"
-READ_ONLY=("schema_migrations","departments","collections","staff","country_registry")
+READ_ONLY=("image_sizes","schema_migrations","departments","collections","staff","country_registry")
 READ_WRITE=("products","variants","documents","application_tests","batches","enquiries","enquiry_items","customers","orders","order_items","reviews","loyalty_ledger","login_limits","market_profiles","metrics_daily","wholesale_tiers","customer_verification_events","delivery_quotes","articles","account_codes","product_collections","product_images","product_specs","sandbox_checkouts","product_translations","favorites","redemption_requests","wholesale_accounts","suppliers","supplier_offers","purchase_orders","purchase_items","formulas","ifra_limits","candle_combinations")
 def provision():
     password=os.environ.get("RUNTIME_DB_PASSWORD","")

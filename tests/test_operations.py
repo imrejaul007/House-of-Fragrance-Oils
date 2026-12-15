@@ -75,6 +75,13 @@ class OperationsTest(unittest.TestCase):
         self.assertEqual(get(guest,f"/media/{image_id}.jpg").status_code,404)
         self.assertEqual(post(admin,f"/staff/image/{image_id}/",{"approve":"yes"}).status_code,302)
         self.assertEqual(get(guest,f"/media/{image_id}.jpg").status_code,200)
+        for size in [96,320,640,1200]:
+            target=f"/media/{image_id}/{size}.jpg"
+            pic=get(guest,target)
+            self.assertEqual(pic.status_code,200)
+            self.assertTrue(pic.data.startswith(b'\xff\xd8'))
+            self.assertEqual(guest.get(target,headers={'If-None-Match':pic.headers['ETag']}).status_code,304)
+        self.assertEqual(get(guest,f"/media/{image_id}/888.jpg").status_code,404)
         self.assertEqual(post(admin,f"/staff/product/{product}/translation/",{"locale":"fr","name":"Parfum test","description":"Description de test"}).status_code,302)
         self.assertEqual(get(guest,f"/l/fr/products/{key}/").status_code,404)
         self.assertEqual(post(admin,f"/staff/product/{product}/translation/",{"locale":"fr","name":"Parfum test","description":"Description de test","reviewer":"CI fixture","confirm":"yes"}).status_code,302)
@@ -232,9 +239,10 @@ class OperationsTest(unittest.TestCase):
 
         # General enquiry can be populated and quoted; cancellation preserves historical price snapshots.
         contact=app.test_client();get(contact,"/contact/")
-        with contact.session_transaction() as sess:contact_token=sess["csrf"]
+        with contact.session_transaction() as sess:contact_token=sess["enquiry_tokens"][-1]
         r=contact.post("/contact/",data={"csrf":contact_token,"name":"CI buyer","email":email.upper(),"country":"CI destination","request":"Additional sourcing request"},base_url="https://localhost")
-        self.assertEqual(r.status_code,200)
+        self.assertEqual(r.status_code,303)
+        self.assertIn(b"Enquiry recorded",get(contact,r.location).data)
         with psycopg.connect() as c:
             eid2=c.execute("SELECT id FROM enquiries WHERE email=%s AND id<>%s ORDER BY created_at DESC LIMIT 1",(email,eid)).fetchone()[0]
         self.assertEqual(get(admin,f"/staff/enquiry/{eid2}/").status_code,200)

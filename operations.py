@@ -7,7 +7,7 @@ import psycopg
 from psycopg.rows import dict_row
 
 bp=Blueprint('ops',__name__)
-def db(): return psycopg.connect(row_factory=dict_row,connect_timeout=5)
+from database import db
 def csrf():
     if 'ops_csrf' not in session: session['ops_csrf']=secrets.token_urlsafe(32)
     return session['ops_csrf']
