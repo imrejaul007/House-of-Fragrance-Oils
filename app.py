@@ -13,6 +13,7 @@ import answers
 import measurement, enquiries
 import buyer_support
 import readiness
+import pilot
 import correspondence
 import reconciliation
 from flask import g
@@ -127,16 +128,32 @@ def cookies():
 def home():
     with db() as c:
         featured=c.execute("""SELECT p.slug,p.name,p.description,p.fragrance_family,
-        (SELECT json_build_object('id',id,'alt',alt_text) FROM product_images WHERE product_id=p.id AND approved_at IS NOT NULL ORDER BY sort_order,id LIMIT 1) AS cover,
+        (SELECT json_build_object('id',id,'alt',alt_text) FROM product_images WHERE product_id=p.id AND approved_at IS NOT NULL AND trim(alt_text)<>'' ORDER BY sort_order,id LIMIT 1) AS cover,
         EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active AND v.available_qty>0) AS has_stock,
         EXISTS(SELECT 1 FROM documents x WHERE x.product_id=p.id AND x.verified_at IS NOT NULL AND x.content IS NOT NULL AND (x.issued_on IS NULL OR x.issued_on<=current_date) AND (x.expires_on IS NULL OR x.expires_on>=current_date)) AS has_docs
-        FROM products p WHERE """+release.product_condition()+""" ORDER BY p.created_at DESC,p.id DESC LIMIT 8""").fetchall()
+        FROM products p WHERE """+release.product_condition()+"""
+        AND EXISTS (SELECT 1 FROM product_images i WHERE i.product_id=p.id
+            AND i.approved_at IS NOT NULL AND trim(i.alt_text)<>'')
+        AND EXISTS (SELECT 1 FROM documents d WHERE d.product_id=p.id
+            AND d.verified_at IS NOT NULL AND d.content IS NOT NULL
+            AND (d.issued_on IS NULL OR d.issued_on<=current_date)
+            AND (d.expires_on IS NULL OR d.expires_on>=current_date))
+        ORDER BY p.created_at DESC,p.id DESC LIMIT 8""").fetchall()
     return page('Fragrance oils, candle supplies and perfumery materials',home=True,summary='Compare fragrance oils, waxes, packs and product documentation for candles, perfumery and home care. Plan a trial batch and request a written quote.',featured=featured)
 
 from global_discovery import register as register_discovery
 register_discovery(app, page, db)
 from discovery_mcp import register_mcp
 register_mcp(app, db)
+
+@app.get('/pilot/')
+@app.get('/pilot/<key>/')
+def sample_pilot(key=None):
+    if release.live():
+        abort(404)
+    if key is not None and key not in pilot.GROUPS:
+        abort(404)
+    return page('Fragrance oil sourcing pilot', pilot_groups=pilot.groups(key))
 
 @app.get('/shop/')
 @app.get('/finder/')
@@ -145,18 +162,21 @@ def shop():
     family=request.args.get('family','').strip()[:100]
     department=request.args.get('department','').strip()[:100]
     application=request.args.get('application','').strip()[:100]
+    outcome=request.args.get('outcome','')
+    if outcome not in ('','passed','failed','inconclusive','unclassified'):
+        abort(400)
     available=request.args.get('available','')=='1'
     evidence=request.args.get('evidence','')=='1'
     sort=request.args.get('sort','name')
     offset=release.offset_arg()
     with db() as c:
-        products=materials.search(c,q,family,department,application,available,evidence,sort,offset)
-        alternates=localization.catalog_alternates(c) if request.path=='/shop/' and not (q or offset or family or department or application or evidence or available or sort!='name') else []
+        products=materials.search(c,q,family,department,application,available,evidence,sort,offset,outcome=outcome)
+        alternates=localization.catalog_alternates(c) if request.path=='/shop/' and not (q or offset or family or department or application or evidence or available or outcome or sort!='name') else []
         families=c.execute("SELECT DISTINCT fragrance_family FROM products p WHERE "+release.product_condition()+" AND fragrance_family IS NOT NULL ORDER BY fragrance_family").fetchall()
         applications=c.execute("""SELECT DISTINCT t.application FROM application_tests t JOIN products p ON p.id=t.product_id JOIN documents x ON x.id=t.evidence_document_id AND x.product_id=t.product_id AND x.kind='TEST' WHERE """+release.product_condition()+""" AND t.approved_at IS NOT NULL AND x.verified_at IS NOT NULL AND x.content IS NOT NULL AND (x.issued_on IS NULL OR x.issued_on<=current_date) AND (x.expires_on IS NULL OR x.expires_on>=current_date) ORDER BY t.application""").fetchall()
-    filters=dict(q=q,family=family,department=department,application=application,available='1' if available else '',evidence='1' if evidence else '',sort=sort)
+    filters=dict(q=q,family=family,department=department,outcome=outcome,application=application,available='1' if available else '',evidence='1' if evidence else '',sort=sort)
     g.eligible=request.path=='/shop/' and bool(products)
-    if not products and not offset and any((q,family,department,application,available,evidence)):measurement.record('empty_results')
+    if not products and not offset and any((q,family,department,application,available,evidence,outcome)):measurement.record('empty_results')
     return page('Fragrance and material finder' if request.path=='/finder/' else 'Explore materials',products=products[:100],alternates=alternates,search=True,families=families,applications=applications,**release.paging(products,offset,**filters),**filters)
 
 @app.get('/collections/<department>/')

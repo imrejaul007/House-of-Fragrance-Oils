@@ -1,7 +1,14 @@
 {
   "seller": {
-    "name": "", "email": "", "dispatch": "", "privacy": "", "returns": "",
-    "terms": "", "samples": "", "minimums": "", "response": ""
+    "name": "House of Fragrance Oils",
+    "email": "",
+    "dispatch": "",
+    "privacy": "",
+    "returns": "Contact House of Fragrance Oils with the quotation reference, product code, lot and packaging details before returning any material. Keep the goods and packaging available for review.",
+    "terms": "House of Fragrance Oils is the sole seller. Check the exact material, pack count, currency, freight, tax treatment and expiry on the written quotation. An enquiry does not reserve stock or authorize payment.",
+    "samples": "Wholesale fragrance oil samples are paid. The standard minimum is 100 ml per fragrance. Individual 12 ml wholesale testers are unavailable. Discovery sets require a separate written offer confirming contents and sample charges.",
+    "minimums": "Standard wholesale fragrance oil orders start at 100 ml per fragrance and USD 300 per order. Confirm pack availability and the terms of any separately quoted discovery set before ordering.",
+    "response": ""
   },
   "reviews": {}
 }

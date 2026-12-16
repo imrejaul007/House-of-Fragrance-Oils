@@ -37,6 +37,12 @@ def register(app,page,db):
         data={k:fields.get(k,'').strip() if posted else '' for k in ('name','email','country','request')}
         for key in DETAILS:data[key]=fields.get(key,'').strip() if posted else ''
         if not posted:
+            if not release.live() and fields.get('trial'):
+                import pilot
+                brief=pilot.request_brief(fields['trial'])
+                if brief is None:
+                    abort(404)
+                data.update(brief)
             project=PROJECTS.get(fields.get('project'))
             if project:data['application']=project[0]
             code=fields.get('country','')

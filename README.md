@@ -9,3 +9,5 @@ Start with [the audit follow-up and release checklist](docs/AUDIT_REMEDIATION.md
 The default deployment is staging and blocks indexing. Restrict staging access at the reverse proxy. Public mode requires a verified HTTPS origin and reviewed seller and commercial details. Real payments and automatic carrier fulfillment are outside this quote-only release. Never upload unlicensed content or unsupported product claims.
 
 Run tests only on a disposable database as in [.github/workflows/ci.yml](.github/workflows/ci.yml). Use the maintenance account to migrate, grant runtime access and backfill image sizes before upgrading existing storefronts.
+
+See [Phase 1 readiness and the 24-oil sourcing pilot](docs/PILOT.md) for the private staging pages, evidence workflow and operating checks.

@@ -46,7 +46,7 @@ def catalog_page(db,args):
     with db() as c:
         rows=catalog.search(c,q,clean('family'),clean('department'),clean('application'),
                     args.get('available') in ('1',True),args.get('evidence') in ('1',True),
-                    offset=n,limit=limit)
+                    offset=n,limit=limit,outcome=clean('outcome'))
     for row in rows:
         row['pack_details']=release.absolute('/products/'+row['slug']+'/')
         cover=row.pop('cover',None)

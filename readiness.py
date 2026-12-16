@@ -68,3 +68,14 @@ def readiness():
             ORDER BY state, id LIMIT 51 OFFSET %s""", ('%'+q+'%',)*4+(offset,)).fetchall()
     return view('Publication review', readiness=review_status(), stats=stats, issues=rows[:50],
                 q=q, **release.paging(rows,offset,50,q=q))
+
+
+@bp.get('/staff/readiness/phase-one.json')
+@staff_required
+def pilot_status():
+    from phase_one import snapshot
+    from flask import jsonify
+    with db() as c:
+        response = jsonify(snapshot(c))
+    response.headers['Cache-Control'] = 'private, no-store'
+    return response

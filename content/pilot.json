@@ -1,0 +1,218 @@
+{
+  "oils": [
+    {
+      "ref": "TRIAL-01",
+      "name": "Almond",
+      "family": "Gourmand",
+      "question": "Is the impression closer to a toasted nut, a cherry kernel or confectionery icing?",
+      "comparison": "Compare with Vanilla on coded strips. Record any change from dry to sugary after resting."
+    },
+    {
+      "ref": "TRIAL-02",
+      "name": "Chocolate",
+      "family": "Gourmand",
+      "question": "Does the cocoa impression stay dry or turn milky in the trial?",
+      "comparison": "Compare with Coffee at the same review point. Photograph any wax color change next to an unscented control."
+    },
+    {
+      "ref": "TRIAL-03",
+      "name": "Coffee",
+      "family": "Gourmand",
+      "question": "Can the panel distinguish roasted coffee from sweet caramel after cooling?",
+      "comparison": "Record the first impression and the later roasted character separately. Compare with Chocolate."
+    },
+    {
+      "ref": "TRIAL-04",
+      "name": "Vanilla",
+      "family": "Gourmand",
+      "question": "Does a plain vanilla direction remain recognizable beside a creamier profile?",
+      "comparison": "Use Vanilla Ice Cream as a coded comparison. Request composition and discoloration data for the actual grade."
+    },
+    {
+      "ref": "TRIAL-05",
+      "name": "Vanilla Ice Cream",
+      "family": "Gourmand",
+      "question": "Is the impression creamy, buttery or mostly sweet?",
+      "comparison": "Compare with Vanilla in the same approved wax system. Record any change in tone after storage."
+    },
+    {
+      "ref": "TRIAL-06",
+      "name": "Blueberry",
+      "family": "Fruity",
+      "question": "Can the panel tell a blueberry impression from generic mixed berries?",
+      "comparison": "Compare with Strawberry using hidden sample names and note how often assessors identify each."
+    },
+    {
+      "ref": "TRIAL-07",
+      "name": "Apple",
+      "family": "Fruity",
+      "question": "Does the fruit read as fresh peel, juice or cooked apple?",
+      "comparison": "Compare with Green Apple in a matched trial and record tartness and sweetness independently."
+    },
+    {
+      "ref": "TRIAL-08",
+      "name": "Green Apple",
+      "family": "Fruity",
+      "question": "Does a green or tart impression remain after the opening?",
+      "comparison": "Compare with Apple at identical observation times and note whether the two still justify separate purchases."
+    },
+    {
+      "ref": "TRIAL-09",
+      "name": "Mango",
+      "family": "Fruity",
+      "question": "Does the profile suggest ripe pulp or a sweet drink?",
+      "comparison": "Use Raw Mango as the comparison. Track the balance of sweetness and green character during evaluation."
+    },
+    {
+      "ref": "TRIAL-10",
+      "name": "Raw Mango",
+      "family": "Fruity",
+      "question": "Can the evaluator distinguish an unripe mango direction from citrus acidity?",
+      "comparison": "Compare with Mango and note the point at which the green impression becomes hard to perceive."
+    },
+    {
+      "ref": "TRIAL-11",
+      "name": "Pineapple",
+      "family": "Fruity",
+      "question": "Is the first impression closer to tart pineapple or syrupy fruit?",
+      "comparison": "Evaluate beside Mango and record whether the two are still distinguishable in the same trial medium."
+    },
+    {
+      "ref": "TRIAL-12",
+      "name": "Strawberry",
+      "family": "Fruity",
+      "question": "Does the sample recall fresh strawberry or a cooked preserve?",
+      "comparison": "Compare with Blueberry. Keep the visual label hidden until both assessors finish scoring."
+    },
+    {
+      "ref": "TRIAL-13",
+      "name": "Jasmine",
+      "family": "Floral",
+      "question": "Is the floral impression airy, lush or indolic at the later checkpoint?",
+      "comparison": "Compare with Lily Flower on the same blotter stock. Log intensity and preference separately."
+    },
+    {
+      "ref": "TRIAL-14",
+      "name": "Lily Flower",
+      "family": "Floral",
+      "question": "Does the profile read as green petals, watery flowers or powder?",
+      "comparison": "Compare with Jasmine. Ask for the exact fragrance mixture identity before interpreting a flower name."
+    },
+    {
+      "ref": "TRIAL-15",
+      "name": "Rose",
+      "family": "Floral",
+      "question": "Does the rose impression shift toward petals, jam or powder as it settles?",
+      "comparison": "Compare with Tea Rose under blind codes. Record the last time both samples are still distinguishable."
+    },
+    {
+      "ref": "TRIAL-16",
+      "name": "Tea Rose",
+      "family": "Floral",
+      "question": "Can a lighter floral impression be distinguished from the Rose reference?",
+      "comparison": "Evaluate alongside Rose without revealing the names. Ask whether the profiles share a supplier grade."
+    },
+    {
+      "ref": "TRIAL-17",
+      "name": "Lavender",
+      "family": "Herbal",
+      "question": "Does the opening lean aromatic, floral or camphoraceous?",
+      "comparison": "Review once at opening and once after resting. Ask for a composition disclosure before inferring botanical origin."
+    },
+    {
+      "ref": "TRIAL-18",
+      "name": "Lemon",
+      "family": "Citrus",
+      "question": "How quickly does the peel impression change toward zest or sweetness?",
+      "comparison": "Use synchronized strips and record the first clear shift. Compare the later impression with Lavender."
+    },
+    {
+      "ref": "TRIAL-19",
+      "name": "Sandal Rose",
+      "family": "Woody",
+      "question": "Which impression dominates over time, soft wood or floral petals?",
+      "comparison": "Evaluate beside Rose. Ask for the material identity separately from its sandal-style description."
+    },
+    {
+      "ref": "TRIAL-20",
+      "name": "White Oud",
+      "family": "Woody",
+      "question": "Does the sample read as light woods, musk or a heavier resinous profile?",
+      "comparison": "Compare with Purple Oud. Require specific origin evidence for any claim about natural agarwood."
+    },
+    {
+      "ref": "TRIAL-21",
+      "name": "Purple Oud",
+      "family": "Woody",
+      "question": "How does the balance of woods and sweetness change through drydown?",
+      "comparison": "Evaluate beside White Oud. Record the supplier grade and ask what the color name signifies."
+    },
+    {
+      "ref": "TRIAL-22",
+      "name": "Peach",
+      "family": "Fruity",
+      "question": "Does the impression suggest peach skin, ripe flesh or a creamy accord?",
+      "comparison": "Compare with Water Melon on matched strips and assess the transition from fruit to drydown."
+    },
+    {
+      "ref": "TRIAL-23",
+      "name": "Raspberry",
+      "family": "Fruity",
+      "question": "Does a tart berry impression persist or become candy-like?",
+      "comparison": "Compare with Peach as a contrasting fruit direction. Score freshness independently of preference."
+    },
+    {
+      "ref": "TRIAL-24",
+      "name": "Water Melon",
+      "family": "Fruity",
+      "question": "Is a watery melon impression recognizable after the opening?",
+      "comparison": "Compare with Peach and record the later profile without consulting the product name."
+    }
+  ],
+  "sets": [
+    {
+      "key": "candle",
+      "title": "Candle trials",
+      "application": "Candle development",
+      "intro": "Compare five gourmand directions and seven fruit profiles. Start with the apple and mango pairs to decide whether neighboring profiles deserve separate trials.",
+      "protocol": "Ask for each oil’s wax evidence first. Keep a control and record the exact wax, vessel and wick. Separate cold impressions from performance under a reviewed burn protocol.",
+      "guide": "choosing-fragrance-for-candles",
+      "members": [
+        "TRIAL-01",
+        "TRIAL-02",
+        "TRIAL-03",
+        "TRIAL-04",
+        "TRIAL-05",
+        "TRIAL-06",
+        "TRIAL-07",
+        "TRIAL-08",
+        "TRIAL-09",
+        "TRIAL-10",
+        "TRIAL-11",
+        "TRIAL-12"
+      ]
+    },
+    {
+      "key": "fine",
+      "title": "Fine fragrance trials",
+      "application": "Fine fragrance development",
+      "intro": "Compare floral, aromatic, woody and fruit directions. Start with Rose and Tea Rose, then try the two oud profiles in a separate session.",
+      "protocol": "Use coded blotters for the initial comparison. Obtain the relevant application documents before any base evaluation. This is a sourcing brief for concentrates, with no skin-use claim.",
+      "guide": "fine-fragrance-formulation",
+      "members": [
+        "TRIAL-13",
+        "TRIAL-14",
+        "TRIAL-15",
+        "TRIAL-16",
+        "TRIAL-17",
+        "TRIAL-18",
+        "TRIAL-19",
+        "TRIAL-20",
+        "TRIAL-21",
+        "TRIAL-22",
+        "TRIAL-23",
+        "TRIAL-24"
+      ]
+    }
+  ]
+}

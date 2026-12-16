@@ -207,7 +207,14 @@ def evidence(pid):
     with db() as c:
         did=number('document_id',1)
         if not c.execute("SELECT id FROM documents WHERE id=%s AND product_id=%s AND kind='TEST' AND verified_at IS NOT NULL AND content IS NOT NULL AND (issued_on IS NULL OR issued_on<=current_date) AND (expires_on IS NULL OR expires_on>=current_date)",(did,pid)).fetchone():abort(409)
-        t=c.execute("INSERT INTO application_tests(product_id,application,method,result,evidence_document_id,approved_at) VALUES(%s,%s,%s,%s,%s,now()) RETURNING id",(pid,field('application',100),field('method',2000),field('result',2000),did)).fetchone()
+        outcome=field('outcome',20)
+        if outcome not in ('passed','failed','inconclusive'):
+            abort(400)
+        substrate=field('substrate',200)
+        t=c.execute("""INSERT INTO application_tests(product_id,application,method,result,
+            evidence_document_id,approved_at,outcome,substrate)
+            VALUES(%s,%s,%s,%s,%s,now(),%s,%s) RETURNING id""",
+            (pid,field('application',100),field('method',2000),field('result',2000),did,outcome,substrate)).fetchone()
         audit(c,'approve','application_test',t['id'])
     return redirect(url_for('ops.admin'))
 @bp.post('/staff/product/<int:pid>/details/')

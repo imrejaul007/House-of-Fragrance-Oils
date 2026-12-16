@@ -1,0 +1,22 @@
+<div class="trial-intro">
+<p class="overline">PRIVATE SOURCING REVIEW</p>
+<p>These are proposed comparisons for evaluation. The references identify trial briefs. House grades, pack sizes, prices, stock, ingredients and suitability are awaiting verification.</p>
+<p>Wholesale samples are paid and normally start at 100 ml per fragrance. Standard wholesale oil orders start at USD 300. Ask for a separate written offer for a discovery set. Confirm the net amount, minimum order and freight before accepting. No substitution without review.</p>
+<a href="/learn/fragrance-sample-evaluation-scorecard/">Open the evaluation sheet</a> · <a href="/learn/sds-ifra-and-allergen-documents/">Check supplier files</a>
+</div>
+{% for group in pilot_groups %}
+<section class="trial-section">
+<p class="overline">PROPOSED DISCOVERY SET · {{group.oils|length}} CANDIDATES</p>
+<h2><a href="/pilot/{{group.key}}/">{{group.title}}</a></h2>
+<p>{{group.intro}}</p><p>{{group.protocol}}</p>
+<p><a class="store-btn" href="/contact/?trial={{group.key}}">Prepare set enquiry</a> <a href="/learn/{{group.guide}}/">Read the method guide</a></p>
+<div class="trial-grid">
+{% for oil in group.oils %}
+<article class="trial-card" id="{{oil.ref}}">
+<p class="overline">{{oil.family}} · {{oil.ref}}</p><h3>{{oil.name}}</h3>
+<p><strong>{{oil.question}}</strong></p><p>{{oil.comparison}}</p>
+<a href="/contact/?trial={{oil.ref}}">Request this sample and its documents</a>
+</article>
+{% endfor %}
+</div></section>
+{% endfor %}

@@ -39,3 +39,25 @@
 .sourcing-form textarea{min-height:126px}
 .sourcing-form button{justify-self:start}
 @media(max-width:660px){.hfo-store .sourcing-form{grid-template-columns:1fr;padding:16px}}
+
+/* Sourcing comparisons and printable evaluation worksheets */
+.trial-intro,.trial-sheet,.trial-card{padding:clamp(16px,3vw,32px);background:#f6f5ee;color:#183c39;border:1px solid #d6e0d9;border-radius:14px}
+.trial-section,.trial-sheet{margin:32px 0;max-width:100%;min-width:0}
+.trial-section>p,.trial-intro p{max-width:72ch;line-height:1.6}
+.trial-section .store-btn{margin:0 16px 10px 0}
+.trial-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:18px}
+.trial-card{display:flex;flex-direction:column;padding:22px;background:#fff}
+.trial-card h3{font-size:1.5rem;margin:0}
+.trial-card p{line-height:1.55}
+.trial-card a{margin-top:auto}
+.trial-sheet table{table-layout:fixed;border-collapse:collapse;width:100%;font-size:.95rem}
+.trial-sheet th,.trial-sheet td{padding:12px 8px;vertical-align:top;text-align:left;overflow-wrap:anywhere;border-bottom:1px solid #b8ccc1}
+.trial-sheet thead{background:#18413b;color:white}
+.trial-sheet fieldset{margin:20px 0;min-width:0;padding:1em;border:1px solid #a5b9af}
+.trial-sheet label,.trial-sheet textarea{display:block;width:100%;box-sizing:border-box}
+.trial-sheet textarea{font:inherit;margin:5px 0 16px;background:white;border:1px solid #728f88}
+.trial-faq{padding:12px 0;border-bottom:1px solid #d6e0d9}
+.trial-faq summary{cursor:pointer;font-weight:600}
+.trial-next{display:inline-block;margin:12px 18px 0 0}
+@media(max-width:520px){.trial-sheet{padding:9px}.trial-sheet th,.trial-sheet td{padding:8px 4px;font-size:.84rem;line-height:1.45}}
+@media print{.trial-card,.trial-sheet tr,.trial-sheet label{break-inside:avoid}.trial-sheet textarea{min-height:6em;field-sizing:content}.trial-grid{display:block}.trial-card{margin-bottom:10px}}

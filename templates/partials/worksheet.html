@@ -1,0 +1,10 @@
+<section class="trial-sheet">
+<h2>{{sheet.title}}</h2>
+<p>{{sheet.intro}}</p>
+<table><thead><tr>{% for label in sheet.headers %}<th scope="col">{{label}}</th>{% endfor %}</tr></thead>
+<tbody>{% for row in sheet.rows %}<tr><th scope="row">{{row[0]}}</th>{% for cell in row[1:] %}<td>{{cell}}</td>{% endfor %}</tr>{% endfor %}</tbody></table>
+{% if sheet.fields %}<fieldset><legend>Trial notes</legend>
+<p>Print a blank sheet before recording detailed results. Entries stay in this tab and are not submitted.</p>
+{% for field in sheet.fields %}<label>{{field}}<textarea rows="2" autocomplete="off"></textarea></label>{% endfor %}</fieldset>{% endif %}
+{% for label,href in sheet.links if approved_link(href) %}<a class="trial-next" href="{{href}}">{{label}} →</a>{% endfor %}
+</section>

@@ -38,52 +38,352 @@
   },
   "collections": {
     "All fragrance oils": {
-      "intro": "Explore concentrated aromatic compositions by scent family and intended application. A fragrance oil may contain natural and synthetic ingredients; its name is not a formula or a safety classification.",
+      "intro": "Compare candidates by their intended use before narrowing the scent family. Keep an exact reference for each grade you want quoted. Two oils with the same name can have different evidence and commercial terms.",
       "buy": "Request the exact grade, pack weight, supplier documents and suitability for the finished product.",
       "q": "Can one oil serve every application?",
-      "a": "Not automatically. Evaluate the exact concentrate and finished use separately."
+      "a": "Not automatically. Evaluate the exact concentrate and finished use separately.",
+      "guide": "/learn/fragrance-oil-fundamentals/",
+      "worksheet": {
+        "title": "Choose by the finished product",
+        "intro": "What will you make?",
+        "headers": [
+          "Project",
+          "Specify",
+          "Evidence to review"
+        ],
+        "rows": [
+          [
+            "Candle or melt",
+            "Wax grade and test format",
+            "A record for the intended system, with the outcome visible."
+          ],
+          [
+            "Diffuser or spray",
+            "Carrier and dispensing method",
+            "Evidence for that carrier and delivery system."
+          ],
+          [
+            "Perfume or body care",
+            "Product format and use",
+            "Current documentation for the precise intended use."
+          ],
+          [
+            "Laundry",
+            "Base and wash conditions",
+            "A comparison after washing and drying."
+          ]
+        ],
+        "links": [
+          [
+            "Find oils by family and test",
+            "/finder/"
+          ]
+        ]
+      },
+      "questions": [
+        [
+          "Can I order by name alone?",
+          "A name can start an enquiry. Ask for the grade, supplier code, net pack size and current documents before approving a sample."
+        ],
+        [
+          "How should I choose between similar profiles?",
+          "Give each sample a code, use the same observation schedule and ask reviewers to describe the differences before revealing names."
+        ]
+      ]
     },
     "Candle and wax melt oils": {
-      "intro": "Compare oils using your actual wax. Candle evaluation needs a documented wick and vessel combination; melts need their own warmer and scent-release evaluation.",
+      "intro": "Choose a candle oil by the application record that most closely matches your wax, vessel and wick. If you make melts, ask about the actual warmer and melt formulation. Keep a separate result for each finished format.",
       "buy": "Record wax grade, fragrance mass basis, cure conditions and observations for each trial.",
       "q": "Does a strong bottle scent prove strong hot throw?",
       "a": "No. The finished wax system determines performance.",
-      "guide": "/learn/choosing-fragrance-for-candles/"
+      "guide": "/learn/choosing-fragrance-for-candles/",
+      "worksheet": {
+        "title": "Match the trial to your wax",
+        "intro": "Which result should I ask for?",
+        "headers": [
+          "Project",
+          "Specify",
+          "Evidence to review"
+        ],
+        "rows": [
+          [
+            "Container candle",
+            "Wax, jar, wick and grade",
+            "Review the completed burn record and scent observations."
+          ],
+          [
+            "Wax melt",
+            "Wax, mold and warmer",
+            "Compare release and character across the documented cycles."
+          ],
+          [
+            "Color-sensitive design",
+            "Wax color and storage interval",
+            "Ask for dated photos beside an untreated control."
+          ]
+        ],
+        "links": [
+          [
+            "Calculate the load basis",
+            "/tools/base-load/"
+          ]
+        ]
+      },
+      "questions": [
+        [
+          "Does a blank test result mean that an oil failed?",
+          "No. Missing data leave the outcome open. A recorded failure applies to the conditions described in that trial."
+        ],
+        [
+          "What should I send for a repeat order?",
+          "Include the previous sample code, lot reference, exact wax and production pack required. Ask whether the formula changed."
+        ]
+      ]
     },
     "Soap and body oils": {
-      "intro": "A soap fragrance can alter color, trace or texture. Leave-on products introduce different exposure and compliance considerations from rinse-off products.",
+      "intro": "Select a fragrance for the exact finished product. A bar soap trial describes that soap process. A body lotion requires its own application review, including the final formula, use conditions and intended market.",
       "buy": "Request application-specific limits and run a small, controlled trial of the actual base.",
       "q": "Can a cold-process soap test establish lotion suitability?",
       "a": "No; the product types and exposure conditions differ.",
-      "guide": "/learn/soap-fragrance-compatibility/"
+      "guide": "/learn/soap-fragrance-compatibility/",
+      "worksheet": {
+        "title": "Separate rinse-off and leave-on projects",
+        "intro": "Which base will you use?",
+        "headers": [
+          "Project",
+          "Specify",
+          "Evidence to review"
+        ],
+        "rows": [
+          [
+            "Cold process soap",
+            "Base and process record",
+            "Review behavior during processing and dated color observations."
+          ],
+          [
+            "Melt and pour",
+            "Specific base reference",
+            "Ask for clarity, appearance and scent after setting."
+          ],
+          [
+            "Body care",
+            "Rinse-off or leave-on form",
+            "Obtain an appropriate formulation and disclosure review."
+          ]
+        ],
+        "links": [
+          [
+            "Read the document guide",
+            "/learn/sds-ifra-and-allergen-documents/"
+          ]
+        ]
+      },
+      "questions": [
+        [
+          "Can a soap result support a lotion claim?",
+          "A soap observation alone does not cover a lotion. Ask the assessor to review the intended finished product."
+        ],
+        [
+          "How do I compare discoloration?",
+          "Ask for dated images of the same base with and without the oil, recorded under comparable lighting and storage conditions."
+        ]
+      ]
     },
     "Reed diffuser oils": {
-      "intro": "Select oils that mix with a documented diffuser base and remain compatible with the bottle and reeds. Initial scent impact alone does not establish useful lifetime.",
+      "intro": "Start with the oil and the proposed diffuser base. Compare bottle geometry, reeds and observation conditions before accepting a performance claim. A room scenting device with a different mechanism needs separate evidence.",
       "buy": "Compare clarity, mass loss, reed saturation and scent observations under fixed conditions.",
       "q": "Will any perfume concentrate work in a diffuser?",
       "a": "No. The base, viscosity, reeds and composition need testing.",
-      "guide": "/learn/reed-diffuser-formulation/"
+      "guide": "/learn/reed-diffuser-formulation/",
+      "worksheet": {
+        "title": "Compare the complete reed system",
+        "intro": "Which variable changed?",
+        "headers": [
+          "Project",
+          "Specify",
+          "Evidence to review"
+        ],
+        "rows": [
+          [
+            "Liquid appearance",
+            "Oil and carrier grade",
+            "Ask when the sample was observed and whether changes were recorded."
+          ],
+          [
+            "Reed set",
+            "Material, count and exposed length",
+            "Record any replacement or change during evaluation."
+          ],
+          [
+            "Room effect",
+            "Position, airflow and elapsed time",
+            "Compare scent impressions beside the mass record."
+          ]
+        ],
+        "links": [
+          [
+            "Review diffuser bases",
+            "/collections/home-fragrance/diffuser-bases/"
+          ]
+        ]
+      },
+      "questions": [
+        [
+          "Is a longer life always better?",
+          "A slow change in mass can coincide with weak scent. Decide how long the intended character must remain recognizable, then assess both outcomes."
+        ],
+        [
+          "Can I replace the bottle after testing?",
+          "Record any change in opening, height or closure and reassess the assembled system before repeating a performance claim."
+        ]
+      ]
     },
     "Room and linen spray oils": {
-      "intro": "Spray development requires attention to the intended surface, solvent system, spray pattern and exposure. Water-based systems may need validated preservation.",
+      "intro": "Choose an oil alongside its exact base and dispenser. A room fragrance project and a linen application have different evidence needs. Describe the target surface, packaging and expected appearance before requesting a trial.",
       "buy": "Test on representative materials for staining and residue; review packaging and safety before sale.",
       "q": "Can fragrance oil simply be mixed with water?",
       "a": "Not reliably; solubility, stability and microbial risks need a suitable system.",
-      "guide": "/learn/fabric-spray-stain-and-residue-evaluation/"
+      "guide": "/learn/room-and-linen-spray-formulation/",
+      "worksheet": {
+        "title": "Check the liquid, pump and surface",
+        "intro": "Where will the spray land?",
+        "headers": [
+          "Project",
+          "Specify",
+          "Evidence to review"
+        ],
+        "rows": [
+          [
+            "Room application",
+            "Base and dispenser model",
+            "Review liquid appearance and spray pattern with the proposed pack."
+          ],
+          [
+            "Linen evaluation",
+            "Fabric, color and finish",
+            "Request documented residue and staining observations."
+          ],
+          [
+            "Stored sample",
+            "Closure and storage conditions",
+            "Check for separation, changes in color or leakage."
+          ]
+        ],
+        "links": [
+          [
+            "Plan trial quantities",
+            "/tools/spray/"
+          ]
+        ]
+      },
+      "questions": [
+        [
+          "Does a clear liquid guarantee a clean textile result?",
+          "No. Ask for observations on representative fabrics and finishes with an untreated comparison."
+        ],
+        [
+          "What if the supplied pump changes?",
+          "Record the new pump and closure references. Review delivery behavior and package fit before accepting the substitution."
+        ]
+      ]
     },
     "Fine fragrance oils": {
-      "intro": "Concentrates for personal fragrance require evidence for the intended skin exposure and compatibility with the chosen carrier. A scent match is not a guarantee of composition or longevity.",
+      "intro": "Start by identifying whether you need a concentrate, a perfume base or a finished fragrance. Request evaluation samples by grade and compare each on the same schedule. Keep a separate record for the finished formula and its intended use.",
       "buy": "Define alcohol-based or oil-based format, destination market, target concentration and stability tests.",
       "q": "Is undiluted concentrate ready to wear?",
       "a": "Do not assume it is; use only a finished product assessed for its intended use.",
-      "guide": "/learn/fine-fragrance-formulation/"
+      "guide": "/learn/fine-fragrance-formulation/",
+      "worksheet": {
+        "title": "Choose a concentrate for development",
+        "intro": "What are you buying?",
+        "headers": [
+          "Project",
+          "Specify",
+          "Evidence to review"
+        ],
+        "rows": [
+          [
+            "Scent brief",
+            "Opening, heart and late impression",
+            "Compare coded samples against one written target."
+          ],
+          [
+            "Intended base",
+            "Carrier reference and product format",
+            "Review compatibility and appearance for the actual pairing."
+          ],
+          [
+            "Commercial pack",
+            "Grade, sample code and net amount",
+            "Confirm that bulk supply matches the retained trial."
+          ]
+        ],
+        "links": [
+          [
+            "Open the sample scorecard",
+            "/learn/fragrance-sample-evaluation-scorecard/"
+          ]
+        ]
+      },
+      "questions": [
+        [
+          "Can I infer concentration from a perfume name?",
+          "A marketing name cannot establish the mixture composition. Request a product specification and review the proposed formulation separately."
+        ],
+        [
+          "How should I evaluate longevity?",
+          "Record the medium, conditions and actual observation times. Report only what was measured in the documented evaluation."
+        ]
+      ]
     },
     "Laundry and home care oils": {
-      "intro": "Evaluate fragrance inside the actual detergent or household formulation. Alkalinity, surfactants, storage and the wash cycle can alter perceived scent.",
+      "intro": "Specify detergent powder, liquid detergent, conditioner or another home care format. Compare fragrance after the same wash and drying process. A strong impression from the original pack can conceal weak retention in the finished textile.",
       "buy": "Specify powder, liquid or fabric spray; compare stability and retention with a control.",
       "q": "Does a strong neat oil guarantee scent after washing?",
       "a": "No. Test the complete product and realistic wash conditions.",
-      "guide": "/learn/laundry-fragrance-retention/"
+      "guide": "/learn/laundry-fragrance-retention/",
+      "worksheet": {
+        "title": "Follow the scent through the wash",
+        "intro": "Which stage matters most?",
+        "headers": [
+          "Project",
+          "Specify",
+          "Evidence to review"
+        ],
+        "rows": [
+          [
+            "Powder",
+            "Base, storage and packaging",
+            "Review appearance, flow and scent over a recorded interval."
+          ],
+          [
+            "Liquid",
+            "Base identity and test method",
+            "Compare separation, clarity and changes in character."
+          ],
+          [
+            "Washed textile",
+            "Fabric, cycle and drying method",
+            "Score blind at matched times against an untreated control."
+          ]
+        ],
+        "links": [
+          [
+            "Build a test record",
+            "/learn/batch-records-for-fragrance-makers/"
+          ]
+        ]
+      },
+      "questions": [
+        [
+          "How can I compare two retention claims?",
+          "Request the textile, wash process, drying conditions, assessment time and scoring method. Mark incompatible trials separately."
+        ],
+        [
+          "Does a fragrance name establish encapsulation?",
+          "No. Ask for an explicit delivery-system specification and evidence for the proposed process."
+        ]
+      ]
     },
     "Floral": {
       "intro": "Floral profiles range from transparent petal effects to dense, powdery bouquets. Compare the opening and drydown rather than relying on the flower name.",
@@ -156,11 +456,53 @@
       "guide": "/learn/fragrance-families-and-notes/"
     },
     "Discovery sets": {
-      "intro": "Sampling helps compare profiles before committing to bulk. Assess samples at equal mass and dilution in the same application, rather than comparing unequal bottles.",
+      "intro": "A discovery enquiry should answer one buying question. Choose related profiles, specify the intended application and ask for each component’s grade, net contents and documents. Confirm availability, minimums and price before committing to a set.",
       "buy": "List target families, intended application and evaluation criteria.",
       "q": "Does a sample guarantee future batch equivalence?",
       "a": "Ask for specification tolerances and lot traceability before repeat purchase.",
-      "guide": "/learn/fragrance-sample-evaluation-scorecard/"
+      "guide": "/learn/fragrance-sample-evaluation-scorecard/",
+      "worksheet": {
+        "title": "Build a useful sample shortlist",
+        "intro": "Which comparison will guide your order?",
+        "headers": [
+          "Project",
+          "Specify",
+          "Evidence to review"
+        ],
+        "rows": [
+          [
+            "Candle project",
+            "One documented wax system",
+            "Compare related fruit or gourmand profiles under matched conditions."
+          ],
+          [
+            "Fine fragrance project",
+            "Coded blotters and a written brief",
+            "Compare the opening and late character before a base trial."
+          ],
+          [
+            "Repeat purchase",
+            "Retained label and chosen grade",
+            "Ask for a quote tied to the successful sample."
+          ]
+        ],
+        "links": [
+          [
+            "Request sample terms",
+            "/samples/"
+          ]
+        ]
+      },
+      "questions": [
+        [
+          "Are samples free or automatically included?",
+          "Ask for written sample pricing, minimums and freight before approving the enquiry. A proposed assortment does not reserve stock."
+        ],
+        [
+          "Can I replace a component?",
+          "Specify the profile and intended project. Request the alternative’s reference and documents before agreeing to a change."
+        ]
+      ]
     },
     "Blending accords": {
       "intro": "Accords are useful building blocks for designing an aromatic direction. Document ratios by mass and compare the mixture with each component.",

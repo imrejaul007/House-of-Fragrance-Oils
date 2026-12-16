@@ -13,3 +13,4 @@
 <p>{{row.collection}} · {{row.gaps|join(' · ')}}</p>
 <a href="{{url_for('ops.catalog_records',pid=row.id)}}">Open product record</a></section>
 {% else %}<p>No matching flagged products.</p>{% endfor %}
+<p><a href="/staff/readiness/phase-one.json">View pilot counts, missing approvals and weekly quote outcomes</a></p>

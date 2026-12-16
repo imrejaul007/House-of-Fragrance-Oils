@@ -2,62 +2,176 @@
   "fragrance-oil-fundamentals": {
     "title": "Fragrance oil fundamentals",
     "cluster": "Foundations",
-    "intro": "A fragrance oil is an aromatic mixture designed to contribute scent to another material. The name does not establish composition, purity, performance or a permitted use rate.",
+    "intro": "A fragrance oil is an aromatic mixture purchased for a particular effect. To choose one, start with the product you are making and the evidence you need for that use. A familiar scent name helps you describe a preference. It cannot identify the formula in a supplier’s drum.",
     "sections": [
       [
-        "Start with the finished product",
-        "Specify the intended product and how people use it. A room diffuser and a roll-on perfume have different exposure conditions. Obtain the exact product code, grade and documentation rather than treating a scent name as a technical specification."
+        "Write a usable brief",
+        "Imagine two buyers asking for a rose oil. One wants a soft floral opening in a fine fragrance. The other wants a recognizable rose after a wash and dry cycle. Even if they prefer the same scent on a strip, they need different evidence. State the finished product, the base or substrate, how it will be used, the market and the effect you want at a particular point. Add any appearance constraint such as a clear liquid or pale wax. This gives the supplier a decision to address."
       ],
       [
-        "Compare candidates systematically",
-        "Use coded blotters for an initial odor comparison, then assess each candidate in the actual substrate at a documented test concentration. Record opening, drydown, color, clarity and storage changes as appropriate. A neat sample is a screening tool, not a finished performance test."
+        "Read a label in layers",
+        "Start with the manufacturer’s reference and grade. Add the supplier’s own code if it differs, and ask for a written mapping between them. Then record the lot, pack size, unit and date received. Keep these identifiers with the sample through testing. A photograph of the label beside the coded sample helps resolve a later packing error. Never use a name shared by several grades as the only identifier in a reorder."
       ],
       [
-        "Purchasing decision",
-        "Ask whether the supplier can maintain the same grade and provide lot traceability. A smaller trial followed by a controlled repeat order is more informative than selecting by marketing terms alone."
+        "Separate the smell from the specification",
+        "A top note describes an early impression. Heart and base describe aspects that may become clearer as the scent develops. These descriptions are useful when comparing profiles, but they cannot establish which ingredients are present. For example, a sandalwood impression does not identify a botanical species or prove that natural sandalwood oil is in the mixture. Use the supplier’s technical and disclosure records for factual claims and record their revision dates."
+      ],
+      [
+        "Check the intended product",
+        "Ask for handling information, the applicable supplier conformity document, an allergen disclosure and any relevant application report. Read the report for the actual base, concentration basis, method and observed result. A report on a wax melt answers a different question from a test on a wick and vessel combination. If your system differs, describe that difference in your decision record. A missing report leaves a question open."
+      ],
+      [
+        "A worked purchasing decision",
+        "Suppose Sample A has a legible grade code and a current data sheet, but its only application observation concerns soap. Sample B has the requested wax trial report, yet the report identifies a different grade. For a candle project, ask for a wax record for A and identity clarification for B. Neither observation supports immediately purchasing a bulk quantity. Record who will resolve each gap so a second buyer does not restart the same enquiry."
+      ],
+      [
+        "From trial to reorder",
+        "Compare coded samples against a short written brief. Retain the selected reference and the results from the actual finished product. Request a written quote that carries the same grade, net pack size, minimum quantity, delivery destination and document revisions. Agree what happens when composition, supplier or pack changes. A new grade deserves a fresh decision, even when the front label looks familiar."
       ]
     ],
     "sources": [
       [
-        "IFRA — Standards and conformity",
-        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards"
+        "IFRA · conformity statements for fragrance mixtures",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards/certification-of-ifra-standards"
       ],
       [
-        "OSHA — SDS requirements, Appendix D",
+        "US OSHA · safety data sheet information",
         "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1200AppD"
+      ],
+      [
+        "CandleScience · fragrance evaluation on blotters",
+        "https://www.candlescience.com/how-to-evaluate-fragrance-oils/"
       ]
     ],
-    "related": "/collections/fragrance-oils/all-fragrance-oils/"
+    "related": "/collections/fragrance-oils/all-fragrance-oils/",
+    "related_label": "Browse fragrance oils",
+    "worksheet": {
+      "title": "What to check before a trial",
+      "intro": "Read a sample label alongside the supplier record and the intended use.",
+      "headers": [
+        "Stage",
+        "Record",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "Identity",
+          "Label, grade, lot and supplier mapping",
+          "Pause when two codes conflict."
+        ],
+        [
+          "Description",
+          "Coded impressions and timing",
+          "Keep sensory language separate from ingredient disclosure."
+        ],
+        [
+          "Use",
+          "Named base and result with source",
+          "Ask for the missing condition before relying on a test."
+        ],
+        [
+          "Purchase",
+          "Confirmed pack, minimum and terms",
+          "Carry the approved reference into the quote."
+        ]
+      ],
+      "fields": [
+        "Sample code and supplier reference",
+        "Proposed use and evidence still missing",
+        "Next decision and responsible reviewer"
+      ],
+      "links": [
+        [
+          "Prepare a sourcing enquiry",
+          "/contact/"
+        ]
+      ]
+    }
   },
   "choosing-fragrance-for-candles": {
     "title": "Choosing fragrance for candles",
     "cluster": "Candles",
-    "intro": "Choose a fragrance for the actual wax, vessel and wick system rather than judging cold bottle strength.",
+    "intro": "Choose a candle fragrance by comparing documented trials in the wax and vessel you intend to sell. Record scent character, appearance and burn observations separately. A stronger first impression from the bottle is a poor basis for choosing a production oil.",
     "sections": [
       [
-        "Screen the material",
-        "Obtain the fragrance identity and applicable documentation. Record wax grade, vessel dimensions, wick family, fragrance concentration basis and processing conditions. Keep a fragrance-free control for comparison where useful."
+        "Choose one comparison question",
+        "A useful question might be whether a roasted coffee profile stays distinct from a sweeter chocolate direction after cooling. Decide what would count as a useful distinction. For instance, reviewers could independently identify the intended direction and describe the late impression without seeing the fragrance name. Keep preference separate from recognition. One assessor can recognize coffee accurately and still prefer chocolate."
       ],
       [
-        "Evaluate the finished system",
-        "Compare otherwise identical test candles. Record scent before use, scent during appropriate controlled burn evaluation and observable changes. A qualified testing procedure should assess flame behavior, vessel condition and end-of-life performance as well as fragrance."
+        "Define the candle system",
+        "Record the supplier and grade of the wax, the fragrance identity and lot, the exact wick, the vessel dimensions and any colorant. Record the preparation and rest conditions under the maker’s approved process. Select the material and test conditions with an appropriately qualified reviewer and current supplier documentation. Keep those conditions stable when comparing oils. If you change the wick between two candidates, you are comparing two finished systems and should describe them that way."
       ],
       [
-        "Change control",
-        "If the supplier changes fragrance composition, wax grade, vessel or wick, repeat relevant qualification. Never treat a supplier's application note as proof that your own complete candle is compliant."
+        "Check the percentage basis",
+        "An illustrative mass balance shows why a worksheet must name its denominator. Suppose the record says 40 g of fragrance and 800 g of wax with no other additions. Dividing 40 by 800 gives 5% relative to wax. Dividing 40 by the 840 g finished mass gives about 4.76%. These are two descriptions of one batch. Neither value is a recommended use level. Compare a written limit only with a figure on its stated basis."
+      ],
+      [
+        "Observe at separate points",
+        "Use coded samples and a comparable unscented control where appropriate. Review the unlit candle after the same rest interval. Record whether the target is recognizable, whether the color changed and whether there is any visible separation. Use a documented, supervised burn evaluation across the candle’s life for the burning system. Keep the observation environment consistent and capture deviations. Never leave a burning trial unattended. Stop and refer concerning behavior to the responsible tester."
+      ],
+      [
+        "Interpret an incomplete result",
+        "Imagine that A meets the cold scent brief but has only an initial burn record, while B has a completed burn record for a different vessel. Mark A incomplete and B outside the intended configuration. Comparing their scores as if both finished the same test would hide the main uncertainty. Ask for the missing evidence and schedule a matched comparison. Separate fragrance preference from the release decision for the assembled candle."
+      ],
+      [
+        "Prepare the next order",
+        "Keep the chosen sample code, supplier lot and signed trial record together. Request price by net weight and the smallest repeatable production pack. Confirm whether a different lot or a revised blend will be supplied. Link the accepted quotation to the retained reference so receiving staff know exactly what to compare when stock arrives."
       ]
     ],
     "sources": [
       [
-        "National Candle Association — Safety standards overview",
-        "https://candles.org/understanding-safety-standards/"
+        "CandleScience · recording a candle burn test",
+        "https://www.candlescience.com/learning/how-to-conduct-a-burn-test/"
       ],
       [
-        "IFRA — Standards and conformity",
-        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards"
+        "IFRA · conformity statements for fragrance mixtures",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards/certification-of-ifra-standards"
       ]
     ],
-    "related": "/tools/base-load/"
+    "related": "/tools/base-load/",
+    "related_label": "Compare wax-relative and finished mass",
+    "worksheet": {
+      "title": "Candle comparison record",
+      "intro": "Duplicate the sheet for each candidate. The entries below are prompts for an evaluation, not test results.",
+      "headers": [
+        "Stage",
+        "Record",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "Before testing",
+          "Grade and intended wax system",
+          "Record missing evidence and the responsible reviewer."
+        ],
+        [
+          "Unlit",
+          "Character, timing and color",
+          "Use consistent lighting and coded labels."
+        ],
+        [
+          "Burn record",
+          "Report ID and tested configuration",
+          "Flag changed wick, jar or formula."
+        ],
+        [
+          "Repeat order",
+          "Retained sample and current lot",
+          "Recheck changes before release."
+        ]
+      ],
+      "fields": [
+        "Wax, vessel, wick and sample code",
+        "Cold impression, observed performance and deviations",
+        "Decision, date and evidence link"
+      ],
+      "links": [
+        [
+          "Prepare a sourcing enquiry",
+          "/contact/"
+        ]
+      ]
+    }
   },
   "fragrance-families-and-notes": {
     "title": "Fragrance families and notes",
@@ -170,32 +284,87 @@
   "reed-diffuser-formulation": {
     "title": "Reed diffuser formulation",
     "cluster": "Home fragrance",
-    "intro": "A reed diffuser is a coupled liquid, porous reed and container system. Assess compatibility before judging scent lifetime.",
+    "intro": "A reed diffuser is a system of oil, carrier, reeds, vessel and surroundings. To compare fragrance candidates, document the entire assembly and follow its change over time. A clear mixture on the first day answers only one part of the buying question.",
     "sections": [
       [
-        "Plan a comparison",
-        "Choose a base documented for diffuser use, select candidate fragrance and reed combinations, and record bottle neck dimensions. Follow supplier instructions rather than assuming a universal concentrate percentage."
+        "Start with compatibility evidence",
+        "Ask the supplier for the exact diffuser base reference, the intended fragrance application, the relevant handling documents and any observations for the specific pairing. Check whether the evidence relates to a passive reed system. A room spray or powered scenting device operates differently. Keep a record of the oil grade, base batch and the conditions used in the source trial. If they differ from the planned product, write down the gap."
       ],
       [
-        "Measure the whole system",
-        "Compare appearance, phase stability, reed wetting, mass change and odor observations over consistent intervals and environmental conditions. Include a base control if relevant. Record reed configuration and whether any changes were made during the trial."
+        "Control the hardware",
+        "Use a consistent bottle shape and opening, and record reed material, length, diameter, number and exposed length. Record the fill by mass, the position of the assembly and the observation schedule. Compare one design decision at a time. Changing the bottle neck and the reeds together makes it difficult to explain why two designs lose mass at different rates. Treat any handling change as a new entry in the log."
       ],
       [
-        "Packaging and sale",
-        "Test the closure in the intended storage and transport configuration. Review hazard classification, exposure and labeling for the finished product. Do not advertise a fixed number of weeks without relevant evidence."
+        "Build a simple mass record",
+        "For illustration, a complete assembly weighs 310.0 g at the start, 305.8 g on day seven and 303.0 g on day fourteen. The first week lost 4.2 g, or 0.6 g per day. The second week lost 2.8 g, or 0.4 g per day. Record the actual day count and total mass at both ends of an interval. A missing reed, spilled liquid or a changed weighing setup makes that interval unreliable."
+      ],
+      [
+        "What the numbers leave out",
+        "The example shows why a single week should not become a promised lifetime. Loss can change as the system ages. Total mass change also does not tell you whether a particular scent is recognizable in a room. Pair the measurement with coded assessments from consistent positions, note ventilation and temperature changes, and record clarity, separation and any visible interactions with packaging. Review abnormal changes with the supplier."
+      ],
+      [
+        "Compare two options fairly",
+        "Suppose two assemblies lose a similar mass. Reviewers can recognize the target in A but only describe general sweetness in B. If your brief calls for a distinct citrus character, the measured loss alone gives no reason to select B. Repeat the observation with independent coded assemblies. A defensible recommendation includes the conditions and any disagreement among reviewers."
+      ],
+      [
+        "Order a matched trial",
+        "Request sample quantities for the named components, plus closure fit information and separate transport packaging details. Ask the seller to identify any proposed substitute before shipping. Keep a short list of everything that would require a repeat comparison, including a new base revision, different reed specification or bottle opening. Link the approved assembly record to the component reorder codes."
       ]
     ],
     "sources": [
       [
-        "IFRA — Standards and conformity",
-        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards"
+        "CandleScience · example of a specific reed diffuser base",
+        "https://www.candlescience.com/reed-diffusers/reed-diffuser-base/"
       ],
       [
-        "OSHA — Hazard communication",
-        "https://www.osha.gov/hazcom/"
+        "CandleScience · solubility evaluation",
+        "https://www.candlescience.com/learning/how-to-test-and-fix-fragrance-solubility-in-your-products/"
       ]
     ],
-    "related": "/collections/home-fragrance/diffuser-bases/"
+    "related": "/collections/home-fragrance/diffuser-bases/",
+    "related_label": "Explore diffuser bases",
+    "worksheet": {
+      "title": "Reed diffuser observation log",
+      "intro": "Keep the same assembly on the scale and use a consistent observation interval.",
+      "headers": [
+        "Stage",
+        "Record",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "Assembly",
+          "Oil, base, bottle and reeds",
+          "Identify each by grade or part number."
+        ],
+        [
+          "Interval",
+          "Start and end mass, elapsed days",
+          "Mark disturbed or incomplete intervals."
+        ],
+        [
+          "Room review",
+          "Intensity, character and air movement",
+          "Keep sensory findings separate from mass loss."
+        ],
+        [
+          "Decision",
+          "Observed changes and trial scope",
+          "State exactly which assembly was reviewed."
+        ]
+      ],
+      "fields": [
+        "Bottle, closure, base, reed and oil references",
+        "Date, total mass, room conditions and observation",
+        "Deviation, evidence and follow-up"
+      ],
+      "links": [
+        [
+          "Prepare a sourcing enquiry",
+          "/contact/"
+        ]
+      ]
+    }
   },
   "room-and-linen-spray-formulation": {
     "title": "Room and linen spray formulation",
@@ -290,58 +459,172 @@
   "sds-ifra-and-allergen-documents": {
     "title": "SDS, IFRA and allergen documents",
     "cluster": "Safety and evidence",
-    "intro": "These documents answer different questions. They should be linked to the exact product and revision, not treated as interchangeable certificates.",
+    "intro": "A safety data sheet addresses hazards and handling. An IFRA conformity statement addresses specified fragrance uses. An allergen disclosure supports a separate ingredient and labeling review. Check all three against the same material identity. A batch certificate answers a fourth question about a particular lot.",
     "sections": [
       [
-        "Read the SDS",
-        "Start by matching the identifier and supplier. Review hazard, handling, exposure, physical property and transport information relevant to the intended work. For US workplace requirements, consult OSHA's current hazard communication rules."
+        "Begin with a document register",
+        "Put the sample label and the supplier’s files side by side. Write down the seller’s reference, manufacturer’s mixture code, grade, issue date and revision from each file. If the seller repacks the mixture under its own name, ask for the mapping in writing. Retain the dated files used for the decision. A later download under the same filename may refer to a different revision."
       ],
       [
-        "Review conformity and allergens separately",
-        "A fragrance conformity certificate addresses specified intended uses under IFRA Standards. It is not a safety assessment or a certificate issued by IFRA itself. Allergen data supports the finished formulation and applicable labeling assessment."
+        "Find the relevant SDS information",
+        "For a US-format safety data sheet, start with Section 1 for identification and supplier information and Section 2 for hazards. Review Section 7 for handling and storage and Section 8 for exposure controls. Section 9 describes physical and chemical properties. Check revision information in Section 16. Ask the supplier to clarify ambiguous units or an identifier mismatch. Do not treat an SDS as a complete formula, a fragrance description or permission for a particular cosmetic use."
       ],
       [
-        "Control document versions",
-        "Keep originals, dates, issuer, revision, exact product code and verification status. If a formulation changes, check which records need replacement before using the new lot."
+        "Read the intended use on the IFRA record",
+        "Identify who issued the statement and which mixture and Standards version it covers. Locate the intended finished product category with a competent reviewer. Preserve the wording, restrictions and calculation basis. A figure for one product type cannot simply be transferred to another. A supplier statement is one input into evaluating the finished formulation. It does not provide a performance test or replace a product safety assessment."
+      ],
+      [
+        "Check the disclosure separately",
+        "Ask which substances, reporting basis and revision the disclosure covers. Establish whether the figures describe the supplied concentrate or another mixture. Give the responsible assessor the intended market, product type and actual formulation. A floral descriptor does not prove the presence of a particular allergen, and the absence of a name from a marketing page cannot support a free-from claim."
+      ],
+      [
+        "Follow a mismatch through to resolution",
+        "In a hypothetical file review the sample reads R17-B, the SDS reads R17-B and the conformity statement says R17-A. Log the exact conflict. Ask whether the suffix identifies a reformulation, a different grade or an administrative change. Obtain a corrected document or an authoritative mapping that explains applicability. Keep the original discrepancy with the response. Until it is resolved, leave the intended use unconfirmed."
+      ],
+      [
+        "Close the loop at receiving",
+        "When the order arrives, compare its label with the approved reference and check the lot against the certificate of analysis where required. Review the measured values and units against the stated specification. A certificate from another lot can illustrate the format but cannot speak for the delivered lot. Assign someone to handle revised records and reopen the affected decisions when evidence changes."
       ]
     ],
     "sources": [
       [
-        "OSHA — SDS requirements, Appendix D",
-        "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1200AppD"
+        "IFRA · conformity statements for fragrance mixtures",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards/certification-of-ifra-standards"
       ],
       [
-        "IFRA — Standards and conformity",
-        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards"
+        "US OSHA · safety data sheet information",
+        "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1200AppD"
       ]
     ],
-    "related": "/quality/"
+    "related": "/quality/",
+    "related_label": "Visit the quality center",
+    "worksheet": {
+      "title": "Document reconciliation sheet",
+      "intro": "Match the reference on the actual sample before relying on any of these records.",
+      "headers": [
+        "Stage",
+        "Record",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "SDS",
+          "Identifier, hazards, handling and revision",
+          "Resolve missing or conflicting identity."
+        ],
+        [
+          "IFRA",
+          "Mixture, intended category and basis",
+          "Refer unclear application scope for review."
+        ],
+        [
+          "Allergen disclosure",
+          "Material, basis and stated scope",
+          "Confirm market and finished product context."
+        ],
+        [
+          "COA",
+          "Lot, specification and measured values",
+          "Reconcile to the received batch."
+        ]
+      ],
+      "fields": [
+        "Supplier code, grade, lot and intended market",
+        "Document issuer, date, revision and scope",
+        "Unresolved difference and follow-up contact"
+      ],
+      "links": [
+        [
+          "Prepare a sourcing enquiry",
+          "/contact/"
+        ]
+      ]
+    }
   },
   "wholesale-fragrance-sourcing": {
     "title": "Wholesale fragrance sourcing",
     "cluster": "Business",
-    "intro": "A wholesale request should identify the exact material, application, quantity, destination and evidence requirements before price is compared.",
+    "intro": "Ask every supplier to quote the same material, grade, quantity, unit and destination. A lower headline price can be offset by pack minimums, freight or exclusions. Preserve the sample identity throughout the negotiation so the production order is comparable with the material you evaluated.",
     "sections": [
       [
-        "Create the specification",
-        "Define the sensory target, finished application, trial quantity, expected recurring demand and required technical documents. State whether prices should be quoted by net mass or volume. Ask for a suitable product code rather than only a fragrance name."
+        "Define the request before asking for a price",
+        "State the finished product and its market, the approved sample reference if one exists, the number of packs and net quantity per pack. Include the destination city and postal code, preferred currency, target delivery date and any required document revisions. Ask for the smallest evaluation size separately from the production order. Clarify whether minimums apply to each grade, the total shipment or both."
       ],
       [
-        "Compare total cost",
-        "Request the same pack size, currency and quote validity for each supplier. Compare freight, duties, handling, quality rejection and lead-time risk. Lower unit price does not necessarily mean lower delivered cost."
+        "Compare on one basis",
+        "Consider an illustrative requirement for 2 kg. Offer A contains four 500 g packs at 44 currency units each plus 24 for freight. The quoted subtotal is 200, or 100 per kg. Offer B contains two 1 kg packs at 94 each plus 8 for freight. Its subtotal is 196, or 98 per kg. B has a higher material price but the lower quoted subtotal. This comparison assumes identical grades, currencies and delivery scope. It excludes any unquoted fees."
       ],
       [
-        "Approve before bulk purchase",
-        "Trial the intended formulation and check consistency on a representative lot. Agree change notification, lot identification and written commercial terms. Request a fresh quotation when the material or destination changes."
+        "Recognize the hidden differences",
+        "A cheaper pack may force more stock into storage than you expect to use. Consider how much material will actually be consumed before the next review, the cost of extra packaging and whether an opened pack fits the operation. For a quote in liters and a specification in kilograms, request the grade-specific density and measurement conditions or ask for a quote in the original unit. Do not assume that equal numbers of liters and kilograms describe the same quantity."
+      ],
+      [
+        "Separate commercial and shipping terms",
+        "Ask which charges are included, where responsibility transfers and who arranges import clearance. Record the dispatched goods’ actual origin separately from the location they ship from. Ask what freight assumptions could invalidate the quote when the quantity or address changes. A pro forma invoice can capture the proposed terms. Keep it distinct from proof of payment and final dispatch records."
+      ],
+      [
+        "An enquiry you can adapt",
+        "“Please identify the production grade matching our retained sample and quote the requested net amount in your available pack sizes. Show material price, currency, minimum order, dispatch point, processing time, freight, exclusions and validity separately. Please include current technical records for our application, identify the lot documents available at dispatch and request approval before substituting any grade.” Add your actual destination and application before sending."
+      ],
+      [
+        "Complete the receiving check",
+        "Save the approved offer and its reference. On arrival compare grade, pack count, condition and lot identity before accepting the material into production. Keep evidence of any difference and contact the seller through the agreed support route. Reconfirm availability and price for every repeat order, especially after a delayed project or formulation change."
       ]
     ],
     "sources": [
       [
-        "International Trade Administration · Preparing a pro forma invoice",
+        "US International Trade Administration · pro forma invoice",
         "https://www.trade.gov/pro-forma-invoice"
+      ],
+      [
+        "US OSHA · safety data sheet information",
+        "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1200AppD"
       ]
     ],
-    "related": "/wholesale/"
+    "related": "/wholesale/",
+    "related_label": "Prepare a wholesale enquiry",
+    "worksheet": {
+      "title": "Compare the written offers",
+      "intro": "Use the illustrative arithmetic to structure a quote. Replace all figures with current written offers.",
+      "headers": [
+        "Stage",
+        "Record",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "Offer A",
+          "4 × 500 g at 44 plus 24 freight",
+          "200 for 2 kg, or 100 per kg."
+        ],
+        [
+          "Offer B",
+          "2 × 1 kg at 94 plus 8 freight",
+          "196 for 2 kg, or 98 per kg."
+        ],
+        [
+          "Unknown charges",
+          "Taxes, handling and excluded fees",
+          "Request an itemized written scope."
+        ],
+        [
+          "Decision",
+          "Sample match and delivery conditions",
+          "Record both before authorizing a purchase."
+        ]
+      ],
+      "fields": [
+        "Exact grade, evaluation code and net pack requirement",
+        "Destination, currency, freight scope and requested records",
+        "Validity, exclusions and responsible buyer"
+      ],
+      "links": [
+        [
+          "Prepare a sourcing enquiry",
+          "/contact/"
+        ]
+      ]
+    }
   },
   "product-costing-and-margins": {
     "title": "Product costing and margins",
@@ -856,36 +1139,87 @@
   "fragrance-sample-evaluation-scorecard": {
     "title": "Fragrance sample evaluation scorecard",
     "cluster": "Foundations",
-    "intro": "A structured scorecard makes fragrance selection less dependent on the first impression.",
+    "intro": "Start a sample review with a written target, blind codes and a consistent observation schedule. Score how closely an oil fits the brief separately from how strong it seems. Keep the result of the intended application test in a separate field so a favorite smell cannot override a technical concern.",
     "sections": [
       [
-        "Define criteria first",
-        "Set the desired profile, application, intensity range and acceptance criteria. Decide which observations are subjective and which can be measured. Use consistent test conditions and coded samples."
+        "Write the brief in one sentence",
+        "For example, a buyer wants an identifiable rose impression with a quiet late woody character. Decide what would make a candidate unsuitable for that particular brief. Excessive sweetness might matter more than intensity. Keep this sentence visible to the panel, while hiding product names, prices and supplier packaging. Use a separate confidential key to connect blind codes to the original supplier code, grade and lot."
       ],
       [
-        "Record a useful score",
-        "For each sample note identity, version, substrate, test date, sensory profile, appearance and any unresolved issue. A numeric sensory rating is an evaluator's observation, not a laboratory certificate."
+        "Set up a repeatable comparison",
+        "Use the supplier’s handling guidance and a consistent evaluation medium appropriate to the material. Use separate coded blotters when appropriate and record the start time. Work with a short list per session. If everything starts smelling alike, pause and resume later with fresh records. An initial strip assessment describes one medium. It cannot predict the result in a candle, diffuser or finished perfume."
       ],
       [
-        "Make a selection",
-        "Compare candidates against the brief, not only against one another. Require technical review and a commercial quote before changing from sample to production order."
+        "Collect independent impressions",
+        "At the beginning, an intermediate point and a later point, write down what you actually notice before choosing a score. Record the elapsed time. Ask each reviewer to describe the dominant character, any off-note and the most noticeable change. Keep identical observation intervals across the comparison. Do not discuss a favorite until independent notes have been saved. Change the presentation order in a repeat session to check whether the first sample has an advantage."
       ],
       [
-        "Example acceptance decision",
-        "A sample with an attractive scent but unresolved compatibility or documentation remains conditional. Record the missing evidence and next test instead of averaging an important safety gap into an overall positive score."
+        "Use anchored scores",
+        "For fit, define 1 as missing the target, 3 as recognizable with a clear mismatch and 5 as closely matching the brief. For intensity, use a separate scale from 1 for faint to 5 for dominant. Provide an unassessed option. A missing observation should stay blank. A numerical average that silently treats missing information as a poor score can penalize the wrong sample."
       ],
       [
-        "Scope of the reference",
-        "Use the sensory reference for vocabulary and panel planning. The suggested evaluation is a working method for comparing samples. It does not establish a product lifetime or a guaranteed performance score."
+        "Read a worked decision",
+        "Suppose code K receives a fit score of 5 and an intensity score of 2. Code M receives a fit score of 3 and an intensity score of 5. The target is a quiet floral, so K merits a closer look. If its grade cannot be matched to supplier records, keep it on hold. A purchasing table should show that open question alongside the sensory scores instead of declaring a winner."
+      ],
+      [
+        "Preserve the route to reorder",
+        "After the blind review, reconnect each code to the supplier record. Select the next step from decline, repeat, request missing evidence or proceed to a reviewed application trial. Retain a reference sample under documented storage conditions. When requesting a production quote, include the original reference, grade, sample date, required pack size and any conditions that must remain unchanged."
       ]
     ],
     "sources": [
       [
-        "ISO 13299 · General guidance for developing sensory profiles",
-        "https://www.iso.org/standard/58042.html"
+        "CandleScience · fragrance evaluation on blotters",
+        "https://www.candlescience.com/how-to-evaluate-fragrance-oils/"
+      ],
+      [
+        "IFRA · conformity statements for fragrance mixtures",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards/certification-of-ifra-standards"
       ]
     ],
-    "related": "/collections/fragrance-oils/discovery-sets/"
+    "related": "/collections/fragrance-oils/discovery-sets/",
+    "related_label": "Browse discovery sets",
+    "worksheet": {
+      "title": "Printable comparison scorecard",
+      "intro": "Use one form per coded sample. Rate preference separately from the technical decision.",
+      "headers": [
+        "Stage",
+        "Record",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "Fit",
+          "1 misses, 3 partly fits, 5 closely fits",
+          "Explain the largest mismatch in words."
+        ],
+        [
+          "Intensity",
+          "1 faint, 3 moderate, 5 dominant",
+          "A higher number need not be better."
+        ],
+        [
+          "Evidence",
+          "Matched, incomplete or conflicting",
+          "Name the missing record."
+        ],
+        [
+          "Action",
+          "Repeat, hold, decline or trial",
+          "Assign the decision and a review date."
+        ]
+      ],
+      "fields": [
+        "Blind code, assessor, date and comparison reference",
+        "Opening, intermediate and late observations with actual times",
+        "Fit score, intensity score, evidence gaps and next decision"
+      ],
+      "links": [
+        [
+          "Prepare a sourcing enquiry",
+          "/contact/"
+        ]
+      ]
+    }
   },
   "cost-of-importing-fragrance-materials": {
     "title": "Cost of importing fragrance materials",
