@@ -141,30 +141,30 @@ class Storefront(unittest.TestCase):
         from urllib.parse import parse_qs, urlsplit
         key='benchmark-'+uuid.uuid4().hex[:10]
         keys=[key+'-'+str(i) for i in range(101)]
-        try:
-            with db() as c:
+        from contextlib import nullcontext
+        from unittest.mock import patch
+        # Keep the stock ledger and its products inside one disposable transaction.
+        with db() as c, patch('app.db',return_value=nullcontext(c)):
+            try:
                 c.execute("""WITH items AS (
                     INSERT INTO products(slug,name,collection_id,state,description)
                     SELECT k,k,(SELECT id FROM collections WHERE slug='floral' LIMIT 1),'approved','CI benchmark'
                     FROM unnest(%s::text[]) k RETURNING id,slug)
                     INSERT INTO variants(product_id,sku,pack_label,active,available_qty)
                     SELECT id,slug,'100 ml',true,1 FROM items""",(keys,))
-            client=app.test_client()
-            path='/collections/fragrance-oils/floral/'
-            start=perf_counter()
-            r=client.get(path+'?q='+key+'&pack=100ml&available=1&sort=new&department=wax')
-            self.assertEqual(r.status_code,200)
-            self.assertEqual(r.data.count(b'class="shop-product-card"'),100)
-            print('CI 100-card response',round((perf_counter()-start)*1000),'ms',len(r.data),'HTML bytes')
-            link=unescape(re.search(r'href="([^"]+)">Next results',r.get_data(as_text=True))[1])
-            self.assertEqual(urlsplit(link).path,path)
-            self.assertEqual(parse_qs(urlsplit(link).query),dict(q=[key],pack=['100ml'],available=['1'],sort=['new'],offset=['100']))
-            second=client.get(link)
-            self.assertEqual(second.data.count(b'class="shop-product-card"'),1)
-            self.assertIn(b'Previous results',second.data)
-            self.assertIn(b'noindex',second.data)
-        finally:
-            with db() as c:
-                c.execute("DELETE FROM variants WHERE sku=ANY(%s)",(keys,))
-                c.execute("DELETE FROM product_collections WHERE product_id IN (SELECT id FROM products WHERE slug=ANY(%s))",(keys,))
-                c.execute("DELETE FROM products WHERE slug=ANY(%s)",(keys,))
+                client=app.test_client()
+                path='/collections/fragrance-oils/floral/'
+                start=perf_counter()
+                r=client.get(path+'?q='+key+'&pack=100ml&available=1&sort=new&department=wax')
+                self.assertEqual(r.status_code,200)
+                self.assertEqual(r.data.count(b'class="shop-product-card"'),100)
+                print('CI 100-card response',round((perf_counter()-start)*1000),'ms',len(r.data),'HTML bytes')
+                link=unescape(re.search(r'href="([^"]+)">Next results',r.get_data(as_text=True))[1])
+                self.assertEqual(urlsplit(link).path,path)
+                self.assertEqual(parse_qs(urlsplit(link).query),dict(q=[key],pack=['100ml'],available=['1'],sort=['new'],offset=['100']))
+                second=client.get(link)
+                self.assertEqual(second.data.count(b'class="shop-product-card"'),1)
+                self.assertIn(b'Previous results',second.data)
+                self.assertIn(b'noindex',second.data)
+            finally:
+                c.rollback()
