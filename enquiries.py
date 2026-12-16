@@ -55,12 +55,20 @@ def register(app,page,db):
                 if brief is None:
                     abort(404)
                 data.update(brief)
+            collection=fields.get('collection','')
+            if collection in release.COLLECTIONS:
+                from taxonomy import GROUPS, slug
+                label=next(name for group,children in GROUPS.items() for name in [group,*children]
+                           if slug(name)==collection.rstrip('/').split('/')[-1])
+                data['request']=f'Please confirm sample options, pack sizes and availability for {label}.'
             project=PROJECTS.get(fields.get('project'))
             if project:data['application']=project[0]
             code=fields.get('country','')
             country=pycountry.countries.get(alpha_2=code.upper()) if len(code)==2 else None
             data['country']=country.name if country else ''
         product=fields.get('product','').strip()[:120]
+        if not posted and product and fields.get('files')=='1':
+            data['request']='Please send the current technical documents and confirm which batches they cover.'
         sku=fields.get('sku','').strip()[:100]
         lang=fields.get('lang','en')
         if lang not in LOCALES:lang='en'

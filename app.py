@@ -38,7 +38,26 @@ app.register_blueprint(bp)
 release.configure(app)
 app.before_request(measurement.landing)
 app.jinja_env.filters["price"]=commerce.price
-app.jinja_env.globals.update(store_groups=GROUPS,store_slug=slug)
+SCENTS = {"floral":"Floral", "woody":"Woody", "amber-and-resin":"Amber",
+          "citrus":"Citrus", "gourmand":"Gourmand", "fresh-and-marine":"Fresh",
+          "fruity":"Fruity", "spicy":"Spicy", "herbal":"Herbal"}
+
+# Only exact sensory terms get art. No match is used as ingredient evidence.
+NOTE_ART={oil['name'].casefold():ref.lower() for ref,oil in pilot.OILS.items()}
+
+def note_art(text):
+    if not text:return []
+    names=[part.strip().casefold() for part in text.split(',')]
+    return list(dict.fromkeys(NOTE_ART[name] for name in names if name in NOTE_ART))[:3]
+
+def material_art(family, department):
+    key = slug(family or '')
+    return key if key in SCENTS else next(
+        (slug(name) for name in GROUPS if slug(name)==department), 'fragrance-oils')
+
+app.jinja_env.globals.update(store_groups=GROUPS,store_slug=slug, scent_families=SCENTS,
+                            material_art=material_art, note_art=note_art, maker_projects=projects.PROJECTS,
+                            buying_markets=MARKET_GUIDES)
 
 @app.after_request
 def headers(r):
@@ -101,20 +120,34 @@ def page(title,**kw):
     product=kw.get('product')
     description=(product['description'] if product else kw.get('summary') or kw.get('body') or (kw.get('editorial') or {}).get('intro') or title+' — House of Fragrance Oils sourcing and learning studio')
     structured=materials.schema(product,kw,request.path) if product else None
+    if kw.get('department_name'):
+        name=kw['department_name']
+        if not kw.get('editorial'):
+            description=f'Explore {title.lower()} in the {name.lower()} catalog. Compare pack options, review supporting documents and request a sourcing quote.' if kw.get('collection_name') else f'Browse {len(kw["links"])} {name.lower()} collections and request samples, packs and supporting documentation for your project.'
+    if canonical and release.indexable() and request.endpoint in ('category','shop','home'):
+        if kw.get('home'):
+            structured={'@context':'https://schema.org','@type':'WebSite','name':release.SELLER['name'],
+                        '@id':canonical+'#website','url':canonical,'publisher':{'@id':canonical+'#organization'}}
+        else:
+            entries=kw.get('links') or [(row['name'],'/products/'+row['slug']+'/') for row in kw.get('products',[])]
+            if entries:
+                structured={'@context':'https://schema.org','@type':'CollectionPage','url':canonical,
+                    'name':title,'description':release.summary(description),
+                    'mainEntity':{'@type':'ItemList','itemListElement':[
+                        {'@type':'ListItem','position':pos,'name':name,'url':release.absolute(path)}
+                        for pos,(name,path) in enumerate(entries,1)]}}
     if request.endpoint=='projects' and canonical:
         listed=[(name,path) for name,path in kw['links'] if path.startswith(('/projects/','/collections/')) and path!='/projects/']
         structured={'@context':'https://schema.org','@type':'ItemList','name':title,'url':canonical,
                     'itemListElement':[dict({'@type':'ListItem'},position=pos,name=name,url=release.absolute(path))
                                       for pos,(name,path) in enumerate(listed,1)]}
-    if kw.get('products') and canonical and release.indexable():
-        structured={'@context':'https://schema.org','@type':'CollectionPage','name':title,'url':canonical,
-            'mainEntity':{'@type':'ItemList','itemListElement':[
-                {'@type':'ListItem','position':i,'name':item['name'],'url':release.absolute('/products/'+item['slug']+'/')}
-                for i,item in enumerate(kw['products'],1)]}}
     record=release.review(request.path)
-    if record and canonical and kw.get('guide_content'):
+    if record and canonical and kw.get('guide_content') and request.endpoint in ('learn','market_guides'):
         structured={'@context':'https://schema.org','@type':'Article','headline':title,
-                    'url':canonical,'dateModified':record['date'],'author':{'@type':'Organization','name':'House of Fragrance Oils'}}
+                    'url':canonical,'dateModified':record['date'],'description':release.summary(description),
+                    'author':{'@type':'Organization','name':'House of Fragrance Oils','@id':release.absolute('/#organization')}}
+        references=[href for _,href in kw['guide_content'].get('sources',[]) if href.startswith('https://')]
+        if references:structured['citation']=references
     return render_template('page.html',title=title,groups=GROUPS,slug=slug,ops_csrf=csrf() if product else None,canonical=canonical,description=description,structured=structured,**kw)
 
 projects.register(app,page)
@@ -195,6 +228,8 @@ def browse(title,department='',collection='',**context):
             filtered or offset or filters['sort']=='new') else []
     g.eligible=bool(products) and request.path!='/finder/'
     if not products and not offset and filtered:measurement.record('empty_results')
+    if not collection:
+        context['summary']='Search fragrance oils and maker supplies by scent, pack code or tested application. Compare documents, test outcomes and available packs for a quotation.'
     return page(title,products=products[:100],alternates=alternates,search=True,filtered=filtered,
                 **release.paging(products,offset,**filters),**filters,**facets,**context)
 
@@ -260,7 +295,7 @@ def learn(guide=None):
 @app.get('/tools/<tool>/')
 def tools(tool=None):
     names={'batch':'Batch calculator','blend':'Blend calculator','spray':'Spray planner','cost':'Cost and margin','base-load':'Base-relative fragrance load','yield':'Batch yield','dilution':'Concentration dilution','scale':'Formula scaling'}
-    if tool is None: return page('Maker calculators',links=[(v,url_for('tools',tool=k)) for k,v in names.items() if release.available('/tools/'+k+'/')]+[('IFRA documented limit comparison','/tools/ifra-check/'),('Documented wick and wax finder','/tools/wick-selector/'),('My private formulation notebook','/account/formulas/')])
+    if tool is None: return page('Maker calculators',summary='Plan a trial batch, scale your formula, estimate yield or compare material costs. Find calculators and reviewed wax, wick and fragrance records.',links=[(v,url_for('tools',tool=k)) for k,v in names.items() if release.available('/tools/'+k+'/')]+[('IFRA documented limit comparison','/tools/ifra-check/'),('Documented wick and wax finder','/tools/wick-selector/'),('My private formulation notebook','/account/formulas/')])
     if tool not in names: abort(404)
     return page(names[tool],tool=tool,tool_copy=TOOL_CONTENT[tool],body=TOOL_CONTENT[tool]['intro'])
 

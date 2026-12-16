@@ -1,5 +1,8 @@
 <meta name="robots" content="{{ 'index,follow' if can_index() else 'noindex,nofollow' }}">
+<link rel="icon" type="image/svg+xml" href="/static/atelier/mark.svg">
+<meta name="theme-color" content="#fdfaf4">
 {% set url = seo_canonical() %}
+{% if can_index() %}<meta name="googlebot" content="max-image-preview:large, max-snippet:-1">{% endif %}
 {% if url %}<link rel="canonical" href="{{url}}">{% endif %}
 {% for lang,href in alternates %}<link rel="alternate" hreflang="{{lang}}" href="{{href}}">{% endfor %}
 {% set fallback = {'ops.knowledge':'Explore reviewed sourcing research, methods and evidence for fragrance and maker materials.', 'ops.markets':'Browse verified market profiles, customs information and shipping enquiry options.', 'ops.languages':'Choose your catalog language and explore sourcing guides for fragrance materials.', 'quick_order':'Find active pack codes and add multiple materials to a quotation request.', 'ops.ifra_check':'Compare a proposed percentage with one reviewed product document for the specified category.', 'ops.wick_selector':'Look up reviewed combinations for a specific wax and vessel diameter.'} %}
@@ -11,19 +14,21 @@
 <meta property="og:title" content="{{title}}">
 <meta property="og:description" content="{{page_summary}}">
 <meta property="og:url" content="{{url}}">
-{% if home %}
-<meta property="og:image" content="{{absolute('/static/atelier-1536.webp')}}">
-<meta property="og:image:alt" content="Illustrative still life of amber bottles and a candle with figs and rose petals">
-<meta name="twitter:card" content="summary_large_image">
-{% elif product and images %}
+{% if product and images %}
 <meta property="og:image" content="{{absolute('/media/'~images[0].id~'.jpg')}}">
 <meta property="og:image:alt" content="{{images[0].alt_text}}">
+<meta name="twitter:card" content="summary_large_image">
+{% elif not product %}
+<meta property="og:image" content="{{absolute('/static/atelier/share.jpg')}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="House of Fragrance Oils · perfume bottles and orange blossom">
 <meta name="twitter:card" content="summary_large_image">
 {% endif %}
 {% endif %}
 {% if structured %}<script type="application/ld+json">{{structured|tojson}}</script>{% endif %}
 {% if public_site() and request.path=='/' %}
-<script type="application/ld+json">{{{'@context':'https://schema.org','@type':'Organization','@id':url+'#organization','name':seller.name,'email':seller.email,'url':url}|tojson}}</script>
+<script type="application/ld+json">{{{'@context':'https://schema.org','@type':'Organization','@id':url+'#organization','name':seller.name,'email':seller.email,'url':url,'logo':absolute('/static/atelier/mark.svg')}|tojson}}</script>
 {% endif %}
 {% if trail and url %}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{% for name,link in trail %}{{{'@type':'ListItem','position':loop.index,'name':name,'item':absolute(link)}|tojson}}{% if not loop.last %},{% endif %}{% endfor %}]}</script>

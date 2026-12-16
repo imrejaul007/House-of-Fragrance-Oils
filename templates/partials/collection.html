@@ -1,0 +1,30 @@
+{% set art=material_art(collection_name,department_key) %}
+<section class="folio">
+ <div>
+  <p class="overline">{{department_name if collection_name else 'Material collections'}}</p>
+  <h1>{{title}}</h1>
+  {% if editorial %}<p>{{editorial.intro}}</p>{% endif %}
+  {% if collection_name %}<a class="store-btn" href="{{url_for('contact',collection=request.path)}}">Enquire about {{title|lower}}{% if department_key=='fragrance-oils' and store_slug(title) in scent_families %} oils{% endif %} →</a>
+  {% else %}<a class="text-link" href="#collections">Browse {{links|length}} collections ↓</a>{% endif %}
+ </div>
+ <img src="/static/atelier/{{art}}.webp" width="306" height="306" alt="" fetchpriority="high">
+</section>
+{% if collection_name %}
+<nav class="sibling-nav" aria-label="Other collections">
+ <a href="/collections/{{department_key}}/">{{department_name}} overview</a>
+ {% for name in store_groups[department_name] %}
+ <a href="/collections/{{department_key}}/{{store_slug(name)}}/" {% if name==collection_name %}aria-current="page"{% endif %}>{{name}}</a>
+ {% endfor %}
+</nav>
+{% else %}
+<section class="directory" id="collections">
+ {% for heading,start,end in ([('By application',0,7), ('By scent family',7,16), ('Special collections',16,19)] if department_key=='fragrance-oils' else [('Collections',0,links|length)]) %}
+ <h2>{{heading}}</h2><div>
+ {% for name,href in links[start:end] %}
+ <a href="{{href}}">
+ {% if store_slug(name) in scent_families %}<img src="/static/atelier/{{store_slug(name)}}.webp" width="48" height="48" alt="" loading="lazy">{% else %}<small>{{'%02d'|format(start+loop.index)}}</small>{% endif %}
+ {{name}} <span aria-hidden="true">→</span></a>
+ {% endfor %}</div>
+ {% endfor %}
+</section>
+{% endif %}

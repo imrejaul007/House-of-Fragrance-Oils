@@ -34,12 +34,12 @@ try:
             assert page.locator('.department-tile').count()==7
             assert page.locator('.store-hero img').evaluate('(img)=>img.complete && img.naturalWidth > 0')
             assert page.evaluate('''() => {
-                const logo = document.querySelector('.shop-header .brand-wordmark').getBoundingClientRect();
+                const logo = document.querySelector('.shop-header .house-name').getBoundingClientRect();
                 const search = document.querySelector('.global-search').getBoundingClientRect();
                 return logo.right <= search.left || logo.bottom <= search.top;
             }'''),(width,'search obscures wordmark')
             source=page.locator('.store-hero img').evaluate('img => img.currentSrc')
-            assert source.startswith(root+'/static/atelier-')
+            assert source.startswith(root+'/static/atelier/citrus-studio-')
             response=page.request.get(source)
             assert response.ok and response.headers['content-type'].startswith('image/webp')
             size=len(response.body())
@@ -70,6 +70,8 @@ try:
             assert page.locator('.empty-catalog').is_visible()
             panel.get_by_text('Clear filters',exact=True).click()
             page.wait_for_url(root+scope)
+            page.locator('.folio .store-btn').click()
+            assert 'Floral' in page.locator('textarea[name=request]').input_value()
             page.goto(root+'/tools/batch/')
             page.locator('input[name=mass]').fill('1000')
             page.locator('input[name=load]').fill('5')

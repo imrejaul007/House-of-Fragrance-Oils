@@ -85,7 +85,7 @@ def generate(c,name=None,number=None):
             # Bound the XML size even for long host names and extensive galleries.
             rows=c.execute("""SELECT selected.path,ARRAY(
                 SELECT i.id FROM product_images i WHERE i.product_id=selected.id
-                AND i.approved_at IS NOT NULL ORDER BY i.sort_order,i.id LIMIT 8
+                AND i.approved_at IS NOT NULL AND trim(i.alt_text)<>'' ORDER BY i.sort_order,i.id LIMIT 8
                 ) AS photos FROM ("""+query+""" ORDER BY path LIMIT %s OFFSET %s) selected
                 ORDER BY selected.path""",(*args,LIMIT,idx*LIMIT))
             return [(r['path'],r.get('photos',())) for r in rows]

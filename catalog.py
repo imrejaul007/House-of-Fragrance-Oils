@@ -70,9 +70,9 @@ def search(c,q='',family='',department='',application='',available=False,evidenc
         WHERE t.product_id=p.id))) AS haystack OFFSET 0) texts""" if q else ''
     ordering='p.created_at DESC,p.id DESC' if sort=='new' else 'p.name,p.id'
     # With a pack filter, a different pack must never supply the card's stock signal.
-    sql="""SELECT p.slug,p.name,p.description,p.fragrance_family,p.origin_country,
+    sql="""SELECT d.slug AS dept,p.slug,p.name,p.description,p.fragrance_family,p.origin_country,
         ARRAY(SELECT code.sku FROM variants code WHERE code.product_id=p.id AND code.active ORDER BY code.sku LIMIT 100) AS skus,
-        (SELECT json_build_object('id',id,'alt',alt_text) FROM product_images WHERE product_id=p.id AND approved_at IS NOT NULL ORDER BY sort_order,id LIMIT 1) AS cover,
+        (SELECT json_build_object('id',id,'alt',alt_text) FROM product_images WHERE product_id=p.id AND approved_at IS NOT NULL AND trim(alt_text)<>'' ORDER BY sort_order,id LIMIT 1) AS cover,
         EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active AND v.available_qty>0"""+pack_clause+""") AS has_stock,
         EXISTS(SELECT 1 FROM documents x WHERE x.product_id=p.id AND """+CURRENT+""") AS has_docs
         FROM products p JOIN collections co ON co.id=p.collection_id JOIN departments d ON d.id=co.department_id"""+corpus+"""
@@ -105,7 +105,7 @@ def details(c,p,offset=0):
         tests=c.execute("SELECT t.application,t.method,t.result,t.outcome,t.substrate,t.approved_at AS reviewed,d.revision,t.evidence_document_id FROM application_tests t JOIN documents d ON d.id=t.evidence_document_id AND d.product_id=t.product_id AND d.kind='TEST' WHERE t.product_id=%s AND t.approved_at IS NOT NULL AND d.verified_at IS NOT NULL AND d.content IS NOT NULL AND (d.issued_on IS NULL OR d.issued_on<=current_date) AND (d.expires_on IS NULL OR d.expires_on>=current_date)",(p['id'],))
         reviews=c.execute("SELECT r.rating,r.body,count(*) OVER() AS total,round(avg(r.rating) OVER(),2) AS average FROM reviews r JOIN order_items i ON i.id=r.order_item_id JOIN variants v ON v.id=i.variant_id WHERE v.product_id=%s AND r.published_at IS NOT NULL ORDER BY r.published_at DESC,r.id DESC LIMIT 51 OFFSET %s",(p['id'],offset))
         batches=c.execute("SELECT b.batch_code,b.coa_document_id FROM batches b JOIN documents d ON d.id=b.coa_document_id AND d.product_id=b.product_id AND d.kind='COA' WHERE b.product_id=%s AND d.verified_at IS NOT NULL AND d.content IS NOT NULL AND (d.issued_on IS NULL OR d.issued_on<=current_date) AND (d.expires_on IS NULL OR d.expires_on>=current_date)",(p['id'],))
-        images=c.execute("SELECT id,alt_text FROM product_images WHERE product_id=%s AND approved_at IS NOT NULL ORDER BY sort_order,id",(p['id'],))
+        images=c.execute("SELECT id,alt_text FROM product_images WHERE product_id=%s AND approved_at IS NOT NULL AND trim(alt_text)<>'' ORDER BY sort_order,id",(p['id'],))
         specs=c.execute("SELECT s.label,s.value,s.document_id FROM product_specs s JOIN documents d ON d.id=s.document_id AND d.product_id=s.product_id WHERE s.product_id=%s AND d.verified_at IS NOT NULL AND d.content IS NOT NULL AND (d.issued_on IS NULL OR d.issued_on<=current_date) AND (d.expires_on IS NULL OR d.expires_on>=current_date) ORDER BY s.label",(p['id'],))
 
     rows=reviews.fetchall()
@@ -119,6 +119,11 @@ def schema(p,data,path):
     if not release.origin():return None
     item={'@context':'https://schema.org','@type':'Product','@id':release.absolute('/products/'+p['slug']+'/')+'#product',
           'name':p['name'],'description':p['description'],'url':url}
+    if p.get('category'):item['category']=p['category']
+    properties=[{'@type':'PropertyValue','name':label,'value':p[key]}
+                for key,label in [('fragrance_family','Scent family'),('notes_top','Top notes'),
+                                  ('notes_middle','Middle notes'),('notes_base','Base notes')] if p.get(key)]
+    if properties:item['additionalProperty']=properties
     if data['images']:item['image']=[release.absolute('/media/'+str(i['id'])+'.jpg') for i in data['images']]
     if len(data['variants'])==1:item['sku']=data['variants'][0]['sku']
     if data['total']:item['aggregateRating']={'@type':'AggregateRating','ratingValue':data['average'],'reviewCount':data['total']}

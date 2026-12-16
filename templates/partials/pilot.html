@@ -1,6 +1,6 @@
 <div class="trial-intro">
 <p class="overline">PRIVATE SOURCING REVIEW</p>
-<p>These are proposed comparisons for evaluation. The references identify trial briefs. House grades, pack sizes, prices, stock, ingredients and suitability are awaiting verification.</p>
+<p>Images illustrate scent impressions only. These are proposed comparisons for evaluation. The references identify trial briefs. House grades, pack sizes, prices, stock, ingredients and suitability are awaiting verification.</p>
 <p>Wholesale samples are paid and normally start at 100 ml per fragrance. Standard wholesale oil orders start at USD 300. Ask for a separate written offer for a discovery set. Confirm the net amount, minimum order and freight before accepting. No substitution without review.</p>
 <a href="/learn/fragrance-sample-evaluation-scorecard/">Open the evaluation sheet</a> · <a href="/learn/sds-ifra-and-allergen-documents/">Check supplier files</a>
 </div>
@@ -17,6 +17,7 @@
 <div class="trial-grid">
 {% for oil in group.oils %}
 <article class="trial-card" id="{{oil.ref}}">
+<img src="/static/atelier/{{oil.ref|lower}}.webp" width="242" height="242" loading="lazy" alt="{{oil.name}} scent illustration">
 <p class="overline">{{oil.family}} · {{oil.ref}}</p><h3>{{oil.name}}</h3>
 <p><strong>{{oil.question}}</strong></p><p>{{oil.comparison}}</p>
 <a href="/contact/?trial={{oil.ref}}">Request this sample and its documents</a>

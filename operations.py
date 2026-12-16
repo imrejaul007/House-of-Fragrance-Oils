@@ -218,7 +218,7 @@ def remove():
 def basket_rows(c):
     b=session.get('basket',{})
     if not b:return []
-    rows=c.execute("""SELECT v.id,v.sku,v.pack_label,v.price_minor,v.currency,v.available_qty,p.name,p.slug,(SELECT id FROM product_images WHERE product_id=p.id AND approved_at IS NOT NULL ORDER BY sort_order,id LIMIT 1) AS image_id FROM variants v JOIN products p ON p.id=v.product_id
+    rows=c.execute("""SELECT v.id,v.sku,v.pack_label,v.price_minor,v.currency,v.available_qty,p.name,p.slug,(SELECT id FROM product_images WHERE product_id=p.id AND approved_at IS NOT NULL AND trim(alt_text)<>'' ORDER BY sort_order,id LIMIT 1) AS image_id FROM variants v JOIN products p ON p.id=v.product_id
     WHERE v.id=ANY(%s) AND v.active AND """+release.product_condition()+" ORDER BY v.id",([int(k) for k in b],)).fetchall()
     for row in rows:row['quantity']=b[str(row['id'])]
     return rows
