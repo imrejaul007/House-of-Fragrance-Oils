@@ -1,12 +1,41 @@
 {% if compare_error %}<p role="alert">{{compare_error}}</p>{% endif %}
 <p><a href="/finder/">Choose up to four materials in the finder</a> · <a href="/contact/">Request sourcing help</a></p>
-<div class="grid">{% for r in compare_rows %}<section class="card">
-<h2>{{r.name}}</h2>
-<dl>{% for label,key in [('Family','fragrance_family'),('Origin','origin_country'),('Top','notes_top'),('Middle','notes_middle'),('Base','notes_base')] %}<dt>{{label}}</dt><dd>{{r[key] or 'Not published'}}</dd>{% endfor %}</dl>
-<h3>Pack options</h3>
-{% for v in r.variants %}<p>{{v.sku}} · {{v.pack_label}} · {{'Recorded stock' if v.available_qty>0 else 'Confirm availability'}}<br><a href="{{url_for('contact',product=r.slug,sku=v.sku)}}">Request a quote for {{v.pack_label}}</a></p>{% else %}<p>Ask about available packs.</p>{% endfor %}
-<h3>Current documents</h3>
-{% for d in r.docs %}<p><a href="/documents/{{d.id}}/">{{d.kind}} · {{d.issuer}} · {{d.revision}}</a></p>{% else %}<p>No reviewed documents published.</p>{% endfor %}
-<h3>Application tests</h3>
-{% for t in r.tests %}<p><a href="/documents/{{t.evidence_document_id}}/">{{t.application}}</a> · {{t.method}} · {{t.result}}</p>{% else %}<p>No reviewed tests published.</p>{% endfor %}
-<a href="/products/{{r.slug}}/">Product details</a></section>{% endfor %}</div>
+{% if compare_rows %}
+<p>Select one pack per material you want to quote. Leave the others on “Skip”. Quantities are pack counts. Stock and prices require written confirmation.</p>
+<form class="pack-comparison" method="post" action="/basket/compare/">
+{{token()}}
+<div class="comparison-grid">
+{% for r in compare_rows %}
+<section class="card">
+  <p class="overline">{{r.fragrance_family or 'Material'}} · {{r.origin_country or 'Origin pending'}}</p>
+  <h2><a href="/products/{{r.slug}}/">{{r.name}}</a></h2>
+  <input type="hidden" name="product" value="{{r.slug}}">
+  <label>Pack for {{r.name}}
+    <select name="variant_id"><option value="">Skip</option>
+      {% for v in r.variants %}<option value="{{v.id}}">{{v.pack_label}} · {{v.sku}} · {{'Recorded stock' if v.available_qty>0 else 'Confirm availability'}}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Quantity for {{r.name}}<input type="number" name="quantity" min="1" max="10000" value="1" required></label>
+  {% for v in r.variants %}
+    <p><strong>{{v.pack_label}}</strong> · {{v.sku}}{% if v.weight_g %} · {{v.weight_g}} g{% endif %}<br>
+    {{'Recorded stock' if v.available_qty>0 else 'Confirm availability'}} · <a href="{{url_for('contact',product=r.slug,sku=v.sku)}}">Request a quote for {{v.pack_label}}</a></p>
+  {% else %}<p>Ask about available packs.</p>{% endfor %}
+  {% if r.dept=='fragrance-oils' %}
+    <details><summary>Paid sample terms</summary><p>{{seller.samples}}</p></details>
+    <a href="{{url_for('contact',product=r.slug,purpose='samples')}}">Ask for a sample</a>
+  {% endif %}
+  <h3>Scent impressions</h3>
+  <dl>{% for label,key in [('Top','notes_top'),('Middle','notes_middle'),('Base','notes_base')] %}<dt>{{label}}</dt><dd>{{r[key] or 'Not published'}}</dd>{% endfor %}</dl>
+  <h3>Current documents</h3>
+  {% for d in r.docs %}<p><a href="/documents/{{d.id}}/">{{d.kind}} · {{d.issuer}} · {{d.revision}}</a></p>{% else %}<p>No reviewed documents published.</p>{% endfor %}
+  <h3>Application tests</h3>
+  {% for t in r.tests %}<p><strong>{{t.application}} · {{t.outcome|capitalize}}</strong><br>{{t.substrate or 'Base unspecified'}} · {{t.method}}<br>{{t.result}}<br>
+  <a href="/documents/{{t.evidence_document_id}}/">Report {{t.revision}}</a></p>
+  {% else %}<p>No reviewed tests published. <a href="{{url_for('contact',product=r.slug,purpose='tests')}}">Request evidence</a></p>{% endfor %}
+</section>
+{% endfor %}
+</div>
+<p>Results apply only to the documented test conditions. Scent impressions do not establish ingredients or allergens.</p>
+<button>Add chosen packs to quote basket</button>
+</form>
+{% endif %}

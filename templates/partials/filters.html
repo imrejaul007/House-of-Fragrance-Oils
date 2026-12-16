@@ -1,0 +1,17 @@
+<form method="get" class="filter-panel"><div class="filter-fields"><label>Search name, SKU or scent notes<input name="q" value="{{q}}" maxlength="120" placeholder="e.g. rose, woody, candle"></label>
+<label>Fragrance family<select name="family"><option value="">All families</option>{% if family and family not in families %}<option selected>{{family}}</option>{% endif %}{% for f in families %}<option {% if f==family %}selected{% endif %}>{{f}}</option>{% endfor %}</select></label>
+{% if not collection_name %}<label>Department<select name="department"><option value="">All departments</option>{% for g in groups %}<option value="{{slug(g)}}" {% if slug(g)==department %}selected{% endif %}>{{g}}</option>{% endfor %}</select></label>
+{% endif %}<label>Documented application test<select name="application"><option value="">Any application</option>{% if application and application not in applications %}<option selected>{{application}}</option>{% endif %}{% for a in applications %}<option {% if a==application %}selected{% endif %}>{{a}}</option>{% endfor %}</select></label>
+<label>Recorded test outcome<select name="outcome"><option value="">All outcomes</option>{% for value in ['passed','failed','inconclusive','unclassified'] %}<option value="{{value}}" {% if outcome==value %}selected{% endif %}>{{value|capitalize}}</option>{% endfor %}</select></label>
+<label>Pack size<select name="pack"><option value="">Any pack</option>
+{% if pack and pack not in packs %}<option selected>{{pack}}</option>{% endif %}
+{% for size in packs %}<option {% if size==pack %}selected{% endif %}>{{size}}</option>{% endfor %}</select></label>
+
+<label>Document type<select name="document"><option value="">Any type</option>
+{% if document and document not in kinds %}<option selected>{{document}}</option>{% endif %}
+{% for kind in kinds %}<option {% if kind==document %}selected{% endif %}>{{kind}}</option>{% endfor %}</select></label>
+
+<label>Sort<select name="sort"><option value="name" {% if sort=='name' %}selected{% endif %}>Name A–Z</option><option value="new" {% if sort=='new' %}selected{% endif %}>Recently added</option></select></label>
+</div><div class="filter-actions"><label><input type="checkbox" name="available" value="1" {% if available=='1' %}checked{% endif %}> Recorded stock available</label>
+<label><input type="checkbox" name="evidence" value="1" {% if evidence=='1' %}checked{% endif %}> Reviewed documents</label>
+<button>Apply filters</button><a href="{{request.path}}">Clear filters</a></div></form><p class="quiet">Filters match individual test records. A pass applies only to its documented conditions. Other tests of the same oil may have different outcomes.</p>

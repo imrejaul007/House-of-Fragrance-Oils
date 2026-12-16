@@ -40,13 +40,14 @@ def catalog_page(db,args):
     n,limit=bounds(args)
     def clean(key):
         value=args.get(key,'')
-        if not isinstance(value,str) or len(value)>120:raise ValueError
+        if not isinstance(value,str) or len(value)>120 or '\x00' in value:raise ValueError
         return value.strip()
     q=clean('query') or clean('q')
     with db() as c:
         rows=catalog.search(c,q,clean('family'),clean('department'),clean('application'),
                     args.get('available') in ('1',True),args.get('evidence') in ('1',True),
-                    offset=n,limit=limit,outcome=clean('outcome'))
+                    offset=n,limit=limit,outcome=clean('outcome'),pack=clean('pack'),
+                    document=clean('document'),collection=clean('collection'))
     for row in rows:
         row['pack_details']=release.absolute('/products/'+row['slug']+'/')
         cover=row.pop('cover',None)

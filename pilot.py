@@ -11,9 +11,15 @@ def groups(key=None):
             for group in GROUPS.values() if key is None or group['key'] == key]
 
 
-def request_brief(key):
+def request_brief(key,selected=None):
+    if selected is not None:
+        if key not in GROUPS or not selected or len(set(selected))!=len(selected):
+            return None
+        if not set(selected).issubset(GROUPS[key]['members']):
+            return None
     for group in groups():
-        oils = [oil for oil in group['oils'] if key in (oil['ref'], group['key'])]
+        oils = [oil for oil in group['oils'] if key in (oil['ref'], group['key'])
+                and (selected is None or oil['ref'] in selected)]
         if not oils:
             continue
         names = ', '.join(f"{o['name']} ({o['ref']})" for o in oils)
@@ -23,7 +29,7 @@ def request_brief(key):
             request=(
                 'Please check these sourcing references and identify matching House grades. '
                 'The references are not pack SKUs.\n' + names +
-                '\nQuote the smallest available evaluation pack of each separately. '
+                '\nQuote one evaluation pack per selected fragrance separately at the smallest available size. '
                 'Confirm net contents, minimums, lead time, dispatch point and freight. '
                 'Please ask before substituting any material. Include bulk reorder codes.'
             ))

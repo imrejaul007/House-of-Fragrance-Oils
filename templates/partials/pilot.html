@@ -10,13 +10,18 @@
 <h2><a href="/pilot/{{group.key}}/">{{group.title}}</a></h2>
 <p>{{group.intro}}</p><p>{{group.protocol}}</p>
 <p><a class="store-btn" href="/contact/?trial={{group.key}}">Prepare set enquiry</a> <a href="/learn/{{group.guide}}/">Read the method guide</a></p>
+{% if trial_error|default('') %}<p role="alert">{{trial_error}}</p>{% endif %}
+<form class="choose-trials" action="/contact/" method="get">
+<input type="hidden" name="trial" value="{{group.key}}"><input type="hidden" name="choose" value="1">
+<p>Or select individual candidates below. Request one evaluation pack per selection, with final sizes confirmed by quotation.</p>
 <div class="trial-grid">
 {% for oil in group.oils %}
 <article class="trial-card" id="{{oil.ref}}">
 <p class="overline">{{oil.family}} · {{oil.ref}}</p><h3>{{oil.name}}</h3>
 <p><strong>{{oil.question}}</strong></p><p>{{oil.comparison}}</p>
 <a href="/contact/?trial={{oil.ref}}">Request this sample and its documents</a>
+<label><input type="checkbox" name="member" value="{{oil.ref}}"> Include {{oil.name}}</label>
 </article>
 {% endfor %}
-</div></section>
+</div><div class="trial-submit"><span role="status"></span><button>Prepare selected sample enquiry</button></div></form></section>
 {% endfor %}

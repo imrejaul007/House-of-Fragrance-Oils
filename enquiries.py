@@ -37,9 +37,21 @@ def register(app,page,db):
         data={k:fields.get(k,'').strip() if posted else '' for k in ('name','email','country','request')}
         for key in DETAILS:data[key]=fields.get(key,'').strip() if posted else ''
         if not posted:
+            purpose=fields.get('purpose')
+            if purpose=='samples':
+                data.update(request='Please quote paid evaluation samples. Confirm the exact grade, sample size, minimum order, availability and delivery cost before dispatch.',
+                            documents='Current SDS, IFRA statement for the intended use and allergen disclosure')
+            elif purpose=='wholesale':
+                data['request']='Please quote wholesale quantities and confirm pack codes, volume breaks, minimums, lead time and freight to my destination.'
+            elif purpose=='tests':
+                data['request']='Please confirm whether a reviewed test is available for my application and base. Include the method, result and relevant report.'
             if not release.live() and fields.get('trial'):
                 import pilot
-                brief=pilot.request_brief(fields['trial'])
+                selected=fields.getlist('member') if 'choose' in fields or 'member' in fields else None
+                brief=pilot.request_brief(fields['trial'],selected)
+                if brief is None and selected is not None and fields['trial'] in pilot.GROUPS:
+                    return page('Select trial samples',pilot_groups=pilot.groups(fields['trial']),
+                                trial_error='Choose at least one candidate from this set. Select each reference only once.'),422
                 if brief is None:
                     abort(404)
                 data.update(brief)

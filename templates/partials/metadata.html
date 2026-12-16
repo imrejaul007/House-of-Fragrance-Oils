@@ -11,7 +11,11 @@
 <meta property="og:title" content="{{title}}">
 <meta property="og:description" content="{{page_summary}}">
 <meta property="og:url" content="{{url}}">
-{% if product and images %}
+{% if home %}
+<meta property="og:image" content="{{absolute('/static/atelier-1536.webp')}}">
+<meta property="og:image:alt" content="Illustrative still life of amber bottles and a candle with figs and rose petals">
+<meta name="twitter:card" content="summary_large_image">
+{% elif product and images %}
 <meta property="og:image" content="{{absolute('/media/'~images[0].id~'.jpg')}}">
 <meta property="og:image:alt" content="{{images[0].alt_text}}">
 <meta name="twitter:card" content="summary_large_image">

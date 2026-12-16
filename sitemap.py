@@ -40,7 +40,6 @@ def fixed(c):
     paths.extend(reviewed)
     for hub in ('/learn/','/market-guides/'):
         if any(p.startswith(hub) for p in reviewed):paths.append(hub)
-    paths.extend('/collections/'+slug(name)+'/' for name in GROUPS)
     active=set()
     for row in c.execute("""SELECT DISTINCT d.slug AS department, co.slug AS collection
             FROM collections co JOIN departments d ON d.id=co.department_id
@@ -48,6 +47,8 @@ def fixed(c):
                   SELECT product_id,collection_id FROM product_collections) m ON m.collection_id=co.id
             JOIN products p ON p.id=m.product_id WHERE """+release.product_condition()):
         root='/collections/'+row['department']+'/'
+        if root+row['collection']+'/' not in release.COLLECTIONS:continue
+        active.add(root)
         active.add(root+row['collection']+'/')
         if row['department']=='fragrance-oils':active.add(root+'all-fragrance-oils/')
     paths.extend(sorted(active))

@@ -14,12 +14,12 @@ try:
     else:raise RuntimeError('Server not ready')
     with sync_playwright() as p:
         browser=p.chromium.launch()
-        for width,height in [(1440,900),(390,844)]:
+        for width,height in [(1440,900),(390,844),(768,1024),(360,800)]:
             page=browser.new_page(viewport={'width':width,'height':height})
             errors=[]
             page.on('pageerror',lambda error:errors.append(str(error)))
-            for path in ('/','/projects/','/projects/candles/','/cookies/','/privacy/','/compare/','/finder/','/learn/','/tools/batch/','/tools/ifra-check/','/tools/wick-selector/','/l/ar/buying-guide/','/basket/','/account/','/quick-order/','/languages/','/l/fr/shop/','/market-guides/','/contact/','/collections/fragrance-oils/floral/','/market-guides/ae/'):
-                r=page.goto(root+path,wait_until='networkidle')
+            for path in ('/','/pilot/','/samples/','/wholesale/','/projects/','/projects/candles/','/cookies/','/privacy/','/compare/','/finder/','/learn/','/tools/batch/','/tools/ifra-check/','/tools/wick-selector/','/l/ar/buying-guide/','/basket/','/account/','/quick-order/','/languages/','/l/fr/shop/','/market-guides/','/contact/','/collections/fragrance-oils/floral/','/market-guides/ae/'):
+                r=page.goto(root+path,wait_until='load')
                 assert r and r.status==200,(width,path,r.status if r else None)
                 assert page.locator('h1').is_visible(),(width,path,'missing heading')
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 2'),(width,path,'horizontal overflow')
@@ -33,6 +33,34 @@ try:
             assert not menu.locator('.mega-panel').is_visible()
             assert page.locator('.department-tile').count()==7
             assert page.locator('.store-hero img').evaluate('(img)=>img.complete && img.naturalWidth > 0')
+            size=page.locator('.store-hero img').evaluate('img => performance.getEntriesByName(img.currentSrc)[0]?.decodedBodySize')
+            print('Hero bytes',width,size)
+            assert size is not None and size<245760
+            for purpose,phrase in [('samples','paid evaluation'),('wholesale','quote wholesale')]:
+                page.goto(root+'/'+purpose+'/')
+                page.locator(f'main a[href="/contact/?purpose={purpose}"]').first.click()
+                assert phrase in page.locator('textarea[name=request]').input_value()
+            page.goto(root+'/pilot/candle/')
+            members=page.locator('.choose-trials input[name=member]')
+            assert members.count()==12
+            members.first.focus()
+            page.keyboard.press('Space')
+            members.nth(2).check()
+            page.locator('.choose-trials button').click()
+            message=page.locator('textarea[name=request]').input_value()
+            assert 'TRIAL-01' in message and 'TRIAL-03' in message and 'TRIAL-02' not in message
+            assert not page.locator('input[name=sku]').input_value()
+            scope='/collections/fragrance-oils/floral/'
+            page.goto(root+scope)
+            panel=page.locator('.filter-panel')
+            assert panel.locator('select[name=pack],select[name=document]').count()==2
+            assert not panel.locator('select[name=department]').count()
+            panel.locator('input[name=q]').fill('missing-test-scent')
+            panel.locator('button').click()
+            page.wait_for_url('**/floral/?**')
+            assert page.locator('.empty-catalog').is_visible()
+            panel.get_by_text('Clear filters',exact=True).click()
+            page.wait_for_url(root+scope)
             page.goto(root+'/tools/batch/')
             page.locator('input[name=mass]').fill('1000')
             page.locator('input[name=load]').fill('5')
@@ -56,12 +84,23 @@ try:
             assert card.count(), 'Expected the isolated test catalog fixtures'
             if page.locator('.compare-form').count():
                 page.locator('.compare-form input[name=p]').first.check()
+                selected=page.locator('.compare-form input[name=p]:checked').first.input_value()
+                page.goto(root+'/finder/?q=no-such-scent')
+                page.goto(root+'/shop/')
+                assert page.locator('.compare-form input[name=p]:checked').first.input_value()==selected
                 page.get_by_role('button',name='Compare selected materials').click()
                 assert page.locator('main .card').count()
+                assert page.locator('.pack-comparison select[name=variant_id]').count()==1
+                assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 2'),(width,'compare overflow')
+                if os.environ.get('CI'):
+                    Path('ui-screenshots').mkdir(exist_ok=True)
+                    page.screenshot(path=f'ui-screenshots/comparison-{width}.png',full_page=True)
                 page.go_back()
             card.click()
             assert page.locator('.product-buy h1').is_visible()
             assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 2'),(width,'product overflow')
+            if os.environ.get('CI'):
+                page.screenshot(path=f'ui-screenshots/product-{width}.png',full_page=True)
             if page.locator('.pack-question').count():
                 page.locator('.variant-row input[name=quantity]').first.fill('7')
                 page.locator('.pack-question').first.click()
@@ -75,7 +114,7 @@ try:
                 Path('ui-screenshots').mkdir(exist_ok=True)
                 page.goto(root+'/')
                 page.screenshot(path=f'ui-screenshots/home-{width}.png',full_page=True)
-                for route in ('basket','account','quick-order'):
+                for route in ('basket','account','quick-order','finder','pilot'):
                     page.goto(root+'/'+route+'/')
                     page.screenshot(path=f'ui-screenshots/{route}-{width}.png',full_page=True)
                 page.goto(root+'/collections/fragrance-oils/')

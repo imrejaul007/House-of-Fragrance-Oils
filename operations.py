@@ -295,6 +295,39 @@ def basket_clear_unavailable():
     session['basket']={str(r['id']):r['quantity'] for r in rows}
     return redirect(url_for('ops.basket'))
 
+@bp.post('/basket/compare/')
+def basket_compare():
+    guard()
+    products=request.form.getlist('product')
+    ids=request.form.getlist('variant_id')
+    quantities=request.form.getlist('quantity')
+    if not (1<=len(products)<=4 and len(products)==len(ids)==len(quantities)
+            and len(set(products))==len(products)):abort(400)
+    wanted={}
+    for product,key,n in zip(products,ids,quantities):
+        if not key:continue
+        if not (re.fullmatch('[1-9][0-9]{0,18}',key) and int(key)<=9223372036854775807
+                and re.fullmatch('[0-9]{1,5}',n) and 1<=int(n)<=10000
+                and key not in wanted):abort(400)
+        wanted[key]=(product,int(n))
+    if not wanted:
+        return view('Choose a pack',message='Use Back and choose at least one pack to add to your quote basket.'),422
+    with db() as c:
+        rows=c.execute("""SELECT v.id,p.slug FROM variants v JOIN products p ON p.id=v.product_id
+            WHERE v.id=ANY(%s) AND v.active AND """+release.product_condition(),
+            ([int(key) for key in wanted],)).fetchall()
+    if {str(r['id']):r['slug'] for r in rows}!={k:v[0] for k,v in wanted.items()}:
+        return view('Review your comparison',message='A selected pack changed or is unavailable. No packs were added. Refresh the comparison and check your choices.'),409
+    basket=dict(session.get('basket',{}))
+    for key,(_,qty) in wanted.items():
+        basket[key]=basket.get(key,0)+qty
+        if basket[key]>10000:return limit_error()
+    if len(basket)>30:return limit_error()
+    session['basket']=basket
+    measurement.record('basket_bulk_add')
+    return redirect(url_for('ops.basket'),303)
+
+
 @bp.post('/basket/bulk/')
 def basket_bulk():
     guard()

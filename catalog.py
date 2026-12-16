@@ -2,27 +2,105 @@
 import release
 from urllib.parse import urlencode
 
-def search(c,q='',family='',department='',application='',available=False,evidence=False,sort='name',offset=0,limit=100,outcome=''):
-    ordering={'name':'p.name,p.id','new':'p.created_at DESC,p.id DESC'}.get(sort,'p.name,p.id')
-    params=['%'+q+'%','%'+q+'%','%'+q+'%','%'+q+'%','%'+q+'%','%'+q+'%',family,family,department,department,department,application,outcome,application,application,outcome,outcome,available,evidence,q,limit+1,offset]
-    return c.execute("""SELECT p.slug,p.name,p.description,p.fragrance_family,p.origin_country,
+CURRENT = """x.verified_at IS NOT NULL AND x.content IS NOT NULL
+    AND (x.issued_on IS NULL OR x.issued_on<=current_date)
+    AND (x.expires_on IS NULL OR x.expires_on>=current_date)"""
+REPORT = """application_tests t JOIN documents x ON x.id=t.evidence_document_id
+    AND x.product_id=t.product_id AND x.kind='TEST' AND t.approved_at IS NOT NULL AND """ + CURRENT
+MEMBERSHIP = """ FROM products p JOIN collections co ON co.id=p.collection_id
+    JOIN departments d ON d.id=co.department_id WHERE """
+ALIASES = (('oudh','oud','agarwood'), ('vanila','vanilla'), ('lavendar','lavender'),
+           ('sandlewood','sandalwood'), ('bergamont','bergamot'), ('candles','candle'),
+           ('diffusers','diffuser'), ('soaps','soap'), ('jasmine','jasmin'))
+
+
+def scope(department, collection=''):
+    if not department:
+        return ('FALSE' if collection else 'TRUE'), []
+    if department=='fragrance-oils' and collection=='all-fragrance-oils':
+        collection=''
+    return """((d.slug=%s AND (%s='' OR co.slug=%s)) OR EXISTS(
+        SELECT 1 FROM product_collections pc JOIN collections cc ON cc.id=pc.collection_id
+        JOIN departments dd ON dd.id=cc.department_id WHERE pc.product_id=p.id
+        AND dd.slug=%s AND (%s='' OR cc.slug=%s)))""", [department,collection,collection]*2
+
+
+def facets(c,department='',collection=''):
+    where,params=scope(department,collection)
+    return c.execute("""WITH scoped AS MATERIALIZED (SELECT p.id,p.fragrance_family """
+        +MEMBERSHIP+release.product_condition()+' AND '+where+""")
+        SELECT ARRAY(SELECT DISTINCT fragrance_family FROM scoped WHERE btrim(fragrance_family)<>'' ORDER BY 1) families,
+        ARRAY(SELECT DISTINCT v.pack_label FROM scoped s JOIN variants v ON v.product_id=s.id AND v.active ORDER BY 1) packs,
+        ARRAY(SELECT DISTINCT x.kind FROM scoped s JOIN documents x ON x.product_id=s.id WHERE """+CURRENT+""" ORDER BY 1) kinds,
+        ARRAY(SELECT DISTINCT t.application FROM """+REPORT+""" JOIN scoped s ON t.product_id=s.id ORDER BY 1) applications""",params).fetchone()
+
+
+def search(c,q='',family='',department='',application='',available=False,evidence=False,sort='name',
+           offset=0,limit=100,outcome='',pack='',document='',collection=''):
+    where,params=scope(department,collection)
+    checks=[release.product_condition(),where]
+    if family:
+        checks.append('p.fragrance_family=%s')
+        params.append(family)
+    if q:
+        # Treat wildcard characters literally. Exact pack codes always bypass token expansion.
+        words=[]
+        params.append(q)
+        for token in dict.fromkeys(q.lower().split()):
+            synonyms=next((group for group in ALIASES if token in group),(token,))
+            words.append('('+' OR '.join('strpos(texts.haystack,%s)>0' for _ in synonyms)+')')
+            params.extend(synonyms)
+        checks.append("""(EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active
+            AND strpos(lower(v.sku),lower(%s))>0) OR ("""+' AND '.join(words or ['FALSE'])+'))')
+    if application or outcome:
+        checks.append('EXISTS(SELECT 1 FROM '+REPORT+""" WHERE t.product_id=p.id
+            AND (%s='' OR t.application=%s) AND (%s='' OR t.outcome=%s))""")
+        params.extend([application,application,outcome,outcome])
+    pack_clause=" AND replace(lower(v.pack_label),' ','')=replace(lower(%s),' ','')" if pack else ''
+    if available or pack:
+        checks.append('EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active'
+                      +pack_clause+(' AND v.available_qty>0' if available else '')+')')
+        if pack:params.append(pack)
+    if evidence or document:
+        checks.append('EXISTS(SELECT 1 FROM documents x WHERE x.product_id=p.id AND '+CURRENT+
+                      (' AND x.kind=%s' if document else '')+')')
+        if document:params.append(document.upper())
+    corpus=""" CROSS JOIN LATERAL (SELECT lower(concat_ws(' ',p.name,p.description,p.fragrance_family,
+        p.notes_top,p.notes_middle,p.notes_base,(SELECT string_agg(t.application,' ') FROM """+REPORT+"""
+        WHERE t.product_id=p.id))) AS haystack OFFSET 0) texts""" if q else ''
+    ordering='p.created_at DESC,p.id DESC' if sort=='new' else 'p.name,p.id'
+    # With a pack filter, a different pack must never supply the card's stock signal.
+    sql="""SELECT p.slug,p.name,p.description,p.fragrance_family,p.origin_country,
         ARRAY(SELECT code.sku FROM variants code WHERE code.product_id=p.id AND code.active ORDER BY code.sku LIMIT 100) AS skus,
         (SELECT json_build_object('id',id,'alt',alt_text) FROM product_images WHERE product_id=p.id AND approved_at IS NOT NULL ORDER BY sort_order,id LIMIT 1) AS cover,
-        EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active AND v.available_qty>0) AS has_stock,
-        EXISTS(SELECT 1 FROM documents x WHERE x.product_id=p.id AND x.verified_at IS NOT NULL AND x.content IS NOT NULL AND (x.issued_on IS NULL OR x.issued_on<=current_date) AND (x.expires_on IS NULL OR x.expires_on>=current_date)) AS has_docs
-        FROM products p JOIN collections co ON co.id=p.collection_id JOIN departments d ON d.id=co.department_id
-        WHERE """+release.product_condition()+""" AND (p.name ILIKE %s OR p.description ILIKE %s OR p.notes_top ILIKE %s OR p.notes_middle ILIKE %s OR p.notes_base ILIKE %s OR EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active AND v.sku ILIKE %s))
-        AND (%s='' OR p.fragrance_family=%s)
-        AND (%s='' OR d.slug=%s OR EXISTS(SELECT 1 FROM product_collections pc JOIN collections cc ON cc.id=pc.collection_id JOIN departments dd ON dd.id=cc.department_id WHERE pc.product_id=p.id AND dd.slug=%s))
-        AND ((%s='' AND %s='') OR EXISTS(SELECT 1 FROM application_tests t JOIN documents x ON x.id=t.evidence_document_id AND x.product_id=t.product_id AND x.kind='TEST' WHERE t.product_id=p.id AND (%s='' OR t.application=%s) AND (%s='' OR t.outcome=%s) AND t.approved_at IS NOT NULL AND x.verified_at IS NOT NULL AND x.content IS NOT NULL AND (x.issued_on IS NULL OR x.issued_on<=current_date) AND (x.expires_on IS NULL OR x.expires_on>=current_date)))
-        AND (NOT %s OR EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active AND v.available_qty>0))
-        AND (NOT %s OR EXISTS(SELECT 1 FROM documents x WHERE x.product_id=p.id AND x.verified_at IS NOT NULL AND x.content IS NOT NULL AND (x.issued_on IS NULL OR x.issued_on<=current_date) AND (x.expires_on IS NULL OR x.expires_on>=current_date)))
-        ORDER BY EXISTS(SELECT 1 FROM variants exact WHERE exact.sku=%s AND exact.active AND exact.product_id=p.id) DESC, """+ordering+" LIMIT %s OFFSET %s",params).fetchall()
+        EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active AND v.available_qty>0"""+pack_clause+""") AS has_stock,
+        EXISTS(SELECT 1 FROM documents x WHERE x.product_id=p.id AND """+CURRENT+""") AS has_docs
+        FROM products p JOIN collections co ON co.id=p.collection_id JOIN departments d ON d.id=co.department_id"""+corpus+"""
+        WHERE """+' AND '.join(checks)+"""
+        ORDER BY EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active AND v.sku=%s) DESC,
+        EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active AND lower(v.sku)=lower(%s)) DESC, """+ordering+" LIMIT %s OFFSET %s"
+    return c.execute(sql,([pack] if pack else [])+params+[q,q,limit+1,offset]).fetchall()
+
+
+def card_facts(c,products,pack='',available=False):
+    if not products:return
+    rows=c.execute("""SELECT p.slug,p.notes_top,p.notes_middle,p.notes_base,
+        ARRAY(SELECT DISTINCT x.kind FROM documents x WHERE x.product_id=p.id AND """+CURRENT+""" ORDER BY 1) kinds,
+        (SELECT v.pack_label FROM variants v WHERE v.product_id=p.id AND v.active
+          AND (%s='' OR replace(lower(v.pack_label),' ','')=replace(lower(%s),' ',''))
+          AND (NOT %s OR v.available_qty>0) ORDER BY weight_g NULLS LAST,v.id LIMIT 1) pack
+        FROM products p WHERE p.slug=ANY(%s)""",(pack,pack,available,[p['slug'] for p in products]))
+    by_slug={p['slug']:p for p in products}
+    for row in rows:
+        notes=[n.strip() for key in ('notes_top','notes_middle','notes_base')
+               for n in (row[key] or '').split(',') if n.strip()]
+        by_slug[row['slug']].update(notes=list(dict.fromkeys(notes))[:2],kinds=row['kinds'],pack=row['pack'])
+
 
 def details(c,p,offset=0):
     # Pipeline independent reads on the same connection in one network exchange.
     with c.pipeline():
-        variants=c.execute("SELECT id,sku,pack_label,available_qty FROM variants WHERE product_id=%s AND active ORDER BY weight_g NULLS LAST,id",(p['id'],))
+        variants=c.execute("SELECT id,sku,pack_label,weight_g,available_qty FROM variants WHERE product_id=%s AND active ORDER BY weight_g NULLS LAST,id",(p['id'],))
         docs=c.execute("SELECT id,kind,issuer,revision,issued_on,expires_on FROM documents WHERE product_id=%s AND verified_at IS NOT NULL AND content IS NOT NULL AND (issued_on IS NULL OR issued_on<=current_date) AND (expires_on IS NULL OR expires_on>=current_date)",(p['id'],))
         tests=c.execute("SELECT t.application,t.method,t.result,t.outcome,t.substrate,t.approved_at AS reviewed,d.revision,t.evidence_document_id FROM application_tests t JOIN documents d ON d.id=t.evidence_document_id AND d.product_id=t.product_id AND d.kind='TEST' WHERE t.product_id=%s AND t.approved_at IS NOT NULL AND d.verified_at IS NOT NULL AND d.content IS NOT NULL AND (d.issued_on IS NULL OR d.issued_on<=current_date) AND (d.expires_on IS NULL OR d.expires_on>=current_date)",(p['id'],))
         reviews=c.execute("SELECT r.rating,r.body,count(*) OVER() AS total,round(avg(r.rating) OVER(),2) AS average FROM reviews r JOIN order_items i ON i.id=r.order_item_id JOIN variants v ON v.id=i.variant_id WHERE v.product_id=%s AND r.published_at IS NOT NULL ORDER BY r.published_at DESC,r.id DESC LIMIT 51 OFFSET %s",(p['id'],offset))

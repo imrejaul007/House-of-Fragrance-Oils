@@ -1,3 +1,4 @@
+from datetime import datetime, timezone
 import os, secrets, uuid, hmac
 from pathlib import Path
 from flask import Flask, render_template, request, abort, jsonify, session, redirect, url_for
@@ -105,6 +106,11 @@ def page(title,**kw):
         structured={'@context':'https://schema.org','@type':'ItemList','name':title,'url':canonical,
                     'itemListElement':[dict({'@type':'ListItem'},position=pos,name=name,url=release.absolute(path))
                                       for pos,(name,path) in enumerate(listed,1)]}
+    if kw.get('products') and canonical and release.indexable():
+        structured={'@context':'https://schema.org','@type':'CollectionPage','name':title,'url':canonical,
+            'mainEntity':{'@type':'ItemList','itemListElement':[
+                {'@type':'ListItem','position':i,'name':item['name'],'url':release.absolute('/products/'+item['slug']+'/')}
+                for i,item in enumerate(kw['products'],1)]}}
     record=release.review(request.path)
     if record and canonical and kw.get('guide_content'):
         structured={'@context':'https://schema.org','@type':'Article','headline':title,
@@ -139,6 +145,7 @@ def home():
             AND (d.issued_on IS NULL OR d.issued_on<=current_date)
             AND (d.expires_on IS NULL OR d.expires_on>=current_date))
         ORDER BY p.created_at DESC,p.id DESC LIMIT 8""").fetchall()
+        materials.card_facts(c,featured)
     return page('Fragrance oils, candle supplies and perfumery materials',home=True,summary='Compare fragrance oils, waxes, packs and product documentation for candles, perfumery and home care. Plan a trial batch and request a written quote.',featured=featured)
 
 from global_discovery import register as register_discovery
@@ -158,45 +165,63 @@ def sample_pilot(key=None):
 @app.get('/shop/')
 @app.get('/finder/')
 def shop():
-    q=request.args.get('q','').strip()[:120]
-    family=request.args.get('family','').strip()[:100]
-    department=request.args.get('department','').strip()[:100]
-    application=request.args.get('application','').strip()[:100]
-    outcome=request.args.get('outcome','')
-    if outcome not in ('','passed','failed','inconclusive','unclassified'):
-        abort(400)
-    available=request.args.get('available','')=='1'
-    evidence=request.args.get('evidence','')=='1'
-    sort=request.args.get('sort','name')
+    return browse('Fragrance and material finder' if request.path=='/finder/' else 'Explore materials')
+
+
+def browse(title,department='',collection='',**context):
     offset=release.offset_arg()
+    def arg(key):
+        value=request.args.get(key,'').strip()
+        if len(value)>120 or '\x00' in value:abort(400)
+        return value
+    filters={k:arg(k) for k in ('q','family','application','outcome','pack','document')}
+    if filters['outcome'] not in ('','passed','failed','inconclusive','unclassified'):
+        abort(400)
+    if not collection:
+        department=filters['department']=arg('department')
+    filters['document']=filters['document'].upper()
+    filtered=any(filters.values())
+    filters['sort']='new' if arg('sort')=='new' else 'name'
+    for flag in ('available','evidence'):
+        filters[flag]='1' if arg(flag)=='1' else ''
+        filtered=filtered or bool(filters[flag])
+    args=dict(filters,department=department,collection=collection,available=bool(filters['available']),
+              evidence=bool(filters['evidence']))
     with db() as c:
-        products=materials.search(c,q,family,department,application,available,evidence,sort,offset,outcome=outcome)
-        alternates=localization.catalog_alternates(c) if request.path=='/shop/' and not (q or offset or family or department or application or evidence or available or outcome or sort!='name') else []
-        families=c.execute("SELECT DISTINCT fragrance_family FROM products p WHERE "+release.product_condition()+" AND fragrance_family IS NOT NULL ORDER BY fragrance_family").fetchall()
-        applications=c.execute("""SELECT DISTINCT t.application FROM application_tests t JOIN products p ON p.id=t.product_id JOIN documents x ON x.id=t.evidence_document_id AND x.product_id=t.product_id AND x.kind='TEST' WHERE """+release.product_condition()+""" AND t.approved_at IS NOT NULL AND x.verified_at IS NOT NULL AND x.content IS NOT NULL AND (x.issued_on IS NULL OR x.issued_on<=current_date) AND (x.expires_on IS NULL OR x.expires_on>=current_date) ORDER BY t.application""").fetchall()
-    filters=dict(q=q,family=family,department=department,outcome=outcome,application=application,available='1' if available else '',evidence='1' if evidence else '',sort=sort)
-    g.eligible=request.path=='/shop/' and bool(products)
-    if not products and not offset and any((q,family,department,application,available,evidence,outcome)):measurement.record('empty_results')
-    return page('Fragrance and material finder' if request.path=='/finder/' else 'Explore materials',products=products[:100],alternates=alternates,search=True,families=families,applications=applications,**release.paging(products,offset,**filters),**filters)
+        products=materials.search(c,offset=offset,**args)
+        materials.card_facts(c,products[:100],args['pack'],args['available'])
+        facets=materials.facets(c,department,collection)
+        alternates=localization.catalog_alternates(c) if request.path=='/shop/' and not (
+            filtered or offset or filters['sort']=='new') else []
+    g.eligible=bool(products) and request.path!='/finder/'
+    if not products and not offset and filtered:measurement.record('empty_results')
+    return page(title,products=products[:100],alternates=alternates,search=True,filtered=filtered,
+                **release.paging(products,offset,**filters),**filters,**facets,**context)
+
 
 @app.get('/collections/<department>/')
 @app.get('/collections/<department>/<collection>/')
 def category(department,collection=None):
-    name=next((g for g in GROUPS if slug(g)==department),None)
-    if name is None: abort(404)
+    name=next((group for group in GROUPS if slug(group)==department),None)
+    if name is None:abort(404)
+    root='/collections/'+department+'/'
+    trail=[('Home','/'),(name,root)]
+    show_copy=not release.live() or release.review(request.path)
     if collection is None:
-        return page(name,department_name=name,department_key=department,editorial=collection_copy(name) if not release.live() or release.review(request.path) else None,links=[(n,url_for('category',department=department,collection=slug(n))) for n in GROUPS[name]])
+        if release.live():
+            with db() as c:
+                where,params=materials.scope(department)
+                g.eligible=bool(c.execute('SELECT 1'+materials.MEMBERSHIP+release.product_condition()+
+                    ' AND '+where+' LIMIT 1',params).fetchone())
+        return page(name,department_name=name,department_key=department,trail=trail,
+                    editorial=collection_copy(name) if show_copy else None,
+                    links=[(n,url_for('category',department=department,collection=slug(n))) for n in GROUPS[name]])
     label=next((n for n in GROUPS[name] if slug(n)==collection),None)
-    if label is None: abort(404)
-    offset=release.offset_arg()
-    with db() as c:
-        products=c.execute("""SELECT p.slug,p.name,p.description,p.fragrance_family,(SELECT json_build_object('id',id,'alt',alt_text) FROM product_images WHERE product_id=p.id AND approved_at IS NOT NULL ORDER BY sort_order,id LIMIT 1) AS cover,
-        EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active AND v.available_qty>0) AS has_stock,
-        EXISTS(SELECT 1 FROM documents x WHERE x.product_id=p.id AND x.verified_at IS NOT NULL AND x.content IS NOT NULL AND (x.issued_on IS NULL OR x.issued_on<=current_date) AND (x.expires_on IS NULL OR x.expires_on>=current_date)) AS has_docs
-        FROM products p JOIN collections co ON co.id=p.collection_id JOIN departments d ON d.id=co.department_id WHERE """+release.product_condition()+""" AND
-        ((d.slug=%s AND (co.slug=%s OR %s='all-fragrance-oils')) OR EXISTS(SELECT 1 FROM product_collections pc JOIN collections cc ON cc.id=pc.collection_id JOIN departments dd ON dd.id=cc.department_id WHERE pc.product_id=p.id AND dd.slug=%s AND (cc.slug=%s OR %s='all-fragrance-oils'))) ORDER BY p.name,p.id LIMIT 101 OFFSET %s""",(department,collection,collection,department,collection,collection,offset)).fetchall()
-    g.eligible=bool(products)
-    return page(label,department_name=name,department_key=department,collection_name=label,editorial=collection_copy(name,label) if offset==0 and (not release.live() or release.review(request.path)) else None,products=products[:100],**release.paging(products,offset))
+    if label is None:abort(404)
+    trail.append((label,request.path))
+    return browse(label,department,collection,department_name=name,department_key=department,
+                  collection_name=label,trail=trail,
+                  editorial=collection_copy(name,label) if show_copy and not release.offset_arg() else None)
 
 @app.get('/products/<product>/')
 def detail(product):
@@ -205,6 +230,7 @@ def detail(product):
         if not p: abort(404)
         offset=release.offset_arg(50)
         data=materials.details(c,p,offset)
+        data['checked_at']=datetime.now(timezone.utc).strftime('%d %b %Y · %H:%M UTC')
         if offset and not data['reviews']:abort(404)
         alternates=localization.alternate_products(c,p['id'],product)
         related=c.execute("SELECT slug,name FROM products p WHERE "+release.product_condition()+" AND id<>%s AND fragrance_family=%s ORDER BY name LIMIT 6",(p['id'],p['fragrance_family'])).fetchall()

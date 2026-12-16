@@ -19,6 +19,7 @@ TEXT={'type':'string','maxLength':120}
 PAGE={'offset':{'type':'integer','minimum':0},'limit':{'type':'integer','minimum':1,'maximum':100}}
 TOOLS[2]['inputSchema']['properties'].update(language=TEXT,**PAGE)
 TOOLS[3]['inputSchema']['properties'].update(family=TEXT,application=TEXT,department=TEXT,
+    pack=TEXT,document=TEXT,outcome=TEXT,collection=TEXT,
     available={'type':'boolean'},evidence={'type':'boolean'},**PAGE)
 TOOLS.append({'name':'lookup_product','description':'Return approved packs and current reviewed document links for an exact SKU.',
     'inputSchema':{'type':'object','properties':{'sku':{'type':'string','minLength':1,'maxLength':100}},

@@ -88,7 +88,9 @@ def compare():
         return view('Compare fragrances',compare_rows=[],compare_error='Choose at most four materials.'),422
     with db() as c:
         rows=c.execute("""SELECT p.id,p.slug,p.name,p.fragrance_family,p.notes_top,p.notes_middle,
-            p.notes_base,p.origin_country FROM products p WHERE p.slug=ANY(%s) AND """
+            p.notes_base,p.origin_country,d.slug AS dept FROM products p
+            JOIN collections co ON co.id=p.collection_id JOIN departments d ON d.id=co.department_id
+            WHERE p.slug=ANY(%s) AND """
             +release.product_condition()+" ORDER BY p.name",(keys,)).fetchall()
         for row in rows:
             row.update(catalog.details(c,row))

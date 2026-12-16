@@ -61,3 +61,54 @@
 .trial-next{display:inline-block;margin:12px 18px 0 0}
 @media(max-width:520px){.trial-sheet{padding:9px}.trial-sheet th,.trial-sheet td{padding:8px 4px;font-size:.84rem;line-height:1.45}}
 @media print{.trial-card,.trial-sheet tr,.trial-sheet label{break-inside:avoid}.trial-sheet textarea{min-height:6em;field-sizing:content}.trial-grid{display:block}.trial-card{margin-bottom:10px}}
+
+/* Editorial storefront and sample selection */
+.atelier.store-hero{background:#f4efdf;grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr)}
+.atelier .store-hero-copy{padding:clamp(28px,4.25vw,70px)}
+.atelier .overline{color:#8d482e;letter-spacing:.17em}
+.atelier h1{color:#163e33;max-width:14ch;text-wrap:balance}
+.atelier .hero-visual img{position:absolute;inset:0}
+.atelier .illustration-note{background:#fffdf4ea;font-size:11px;color:#35483c}
+.project-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:38px}
+.project-pair article{background:#ebf0e7;padding:clamp(22px,4vw,54px);border-radius:8px}
+.project-pair article+article{background:#f6eae2}
+.project-pair h2{font:400 clamp(28px,3.1vw,48px)/1.06 Georgia,serif;letter-spacing:-.03em;margin:10px 0;color:#1c4137}
+.project-pair p:not(.overline){max-width:53ch;line-height:1.55}
+.project-pair a{display:inline-block;font-weight:600;font-size:14px;padding:10px 18px 6px 0;text-underline-offset:4px}
+.hfo-store :is(.choose-trials,.pack-comparison){display:block;max-width:none;padding:0;border:0;background:none;min-width:0}
+.trial-card label{display:flex;align-items:center;gap:10px;padding:14px 0 0;margin-top:16px;border-top:1px solid #ccd9d4;cursor:pointer}
+.hfo-store :is(.trial-card,.compare-label) input[type=checkbox]{flex:none;width:20px;height:20px;accent-color:#204c3a}
+.trial-card:has(input:checked){box-shadow:inset 0 0 0 2px #235441;background:#f4faf4}
+.compare-tray,.trial-submit{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;margin-block:12px;border-top:1px solid #bccdc6}
+.hfo-store .clear-compare{background:transparent;color:#234439;border:1px solid #234439}
+.hfo-store [hidden]{display:none!important}
+.hfo-store :focus-visible{outline:3px solid #a04020;outline-offset:3px}
+.hfo-store .filter-fields label,.hfo-store .filter-fields select,.hfo-store .filter-fields input{min-width:0;max-width:100%}
+.hfo-store .pack-fact{font-size:14px;font-weight:600;margin:0 0 10px}
+.product-evidence-tag{max-width:92%;white-space:normal}
+.buy-brief{background:#f4f5ef;padding:14px 16px;line-height:1.55;font-size:14px;border-left:3px solid #4a705f}
+.buy-brief p{margin:0 0 10px}
+.buy-brief details,.comparison-grid details{margin-bottom:10px}
+.buy-brief summary,.comparison-grid summary{cursor:pointer;font-weight:600}
+.hfo-store .variant-row a{font-size:14px;grid-column:1/-1;justify-self:start}
+.comparison-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,256px),1fr));align-items:stretch}
+.hfo-store .comparison-grid .card{display:block;min-width:0;padding:20px;overflow-wrap:anywhere;border:1px solid #c5d6cb;background:#fff;border-radius:8px}
+.comparison-grid h2{font:400 26px/1.18 Georgia,serif}
+.comparison-grid h3{border-top:1px solid #c5d6cb;padding-top:16px;font-size:17px}
+.comparison-grid :is(select,input,label){display:block;width:100%;min-width:0;max-width:100%;margin:6px 0 12px}
+.comparison-grid dt{font-weight:600}
+.comparison-grid dd{margin:0 0 6px}
+.comparison-grid p,.comparison-grid dl{font-size:14px;line-height:1.5}
+@media(max-width:940px){
+  .hfo-store .variant-row{grid-template-columns:minmax(0,1fr) 65px}
+  .hfo-store .variant-row button{grid-column:1/-1}
+}
+@media(max-width:760px){
+  .atelier.store-hero,.project-pair{grid-template-columns:minmax(0,1fr)}
+  .atelier .store-hero-copy{padding:26px 18px}
+  .atelier h1{font-size:clamp(36px,9.8vw,48px)}
+  .atelier .hero-visual{aspect-ratio:1.6}
+  .hero-actions,.compare-tray,.trial-submit{width:100%}
+  .atelier .hero-actions a{flex:1;padding:10px 6px;text-align:center}
+  .hfo-store :is(.compare-tray,.trial-submit,.pack-comparison)>button{max-width:100%;white-space:normal}
+}
