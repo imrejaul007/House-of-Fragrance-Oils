@@ -33,9 +33,18 @@ try:
             assert not menu.locator('.mega-panel').is_visible()
             assert page.locator('.department-tile').count()==7
             assert page.locator('.store-hero img').evaluate('(img)=>img.complete && img.naturalWidth > 0')
-            size=page.locator('.store-hero img').evaluate('img => performance.getEntriesByName(img.currentSrc)[0]?.decodedBodySize')
-            print('Hero bytes',width,size)
-            assert size is not None and size<245760
+            assert page.evaluate('''() => {
+                const logo = document.querySelector('.shop-header .brand-wordmark').getBoundingClientRect();
+                const search = document.querySelector('.global-search').getBoundingClientRect();
+                return logo.right <= search.left || logo.bottom <= search.top;
+            }'''),(width,'search obscures wordmark')
+            source=page.locator('.store-hero img').evaluate('img => img.currentSrc')
+            assert source.startswith(root+'/static/atelier-')
+            response=page.request.get(source)
+            assert response.ok and response.headers['content-type'].startswith('image/webp')
+            size=len(response.body())
+            print('Selected WebP bytes',width,size)
+            assert 0<size<245760
             for purpose,phrase in [('samples','paid evaluation'),('wholesale','quote wholesale')]:
                 page.goto(root+'/'+purpose+'/')
                 page.locator(f'main a[href="/contact/?purpose={purpose}"]').first.click()
@@ -88,14 +97,26 @@ try:
                 page.goto(root+'/finder/?q=no-such-scent')
                 page.goto(root+'/shop/')
                 assert page.locator('.compare-form input[name=p]:checked').first.input_value()==selected
+                choices=page.locator('.compare-form input[type=checkbox][name=p]')
+                count=min(4,choices.count())
+                assert count>=2
+                for i in range(1,count):choices.nth(i).check()
                 page.get_by_role('button',name='Compare selected materials').click()
                 assert page.locator('main .card').count()
-                assert page.locator('.pack-comparison select[name=variant_id]').count()==1
+                packs=page.locator('.pack-comparison select[name=variant_id]')
+                assert packs.count()==count
+                with_options=page.locator('.pack-comparison select:has(option[value]:not([value=""]))')
+                assert with_options.count()
+                with_options.first.select_option(index=1)
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 2'),(width,'compare overflow')
                 if os.environ.get('CI'):
                     Path('ui-screenshots').mkdir(exist_ok=True)
                     page.screenshot(path=f'ui-screenshots/comparison-{width}.png',full_page=True)
-                page.go_back()
+                page.locator('.pack-comparison button').click()
+                page.wait_for_url(root+'/basket/')
+                page.goto(root+'/shop/')
+                page.locator('.clear-compare').click()
+                assert not page.locator('.compare-form input[name=p]:checked').count()
             card.click()
             assert page.locator('.product-buy h1').is_visible()
             assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 2'),(width,'product overflow')

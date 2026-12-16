@@ -112,3 +112,19 @@
   .atelier .hero-actions a{flex:1;padding:10px 6px;text-align:center}
   .hfo-store :is(.compare-tray,.trial-submit,.pack-comparison)>button{max-width:100%;white-space:normal}
 }
+@media(min-width:761px){
+  .shop-header-main{grid-template-columns:max-content minmax(0,1fr) auto}
+}
+@media(min-width:761px) and (max-width:950px){
+  .shop-header-main{gap:12px}
+  .global-search input{font-size:14px;padding-inline:10px}
+  .shop-header .brand-wordmark small{display:none}
+  .shop-header .brand-wordmark strong{font-size:12px}
+  .shop-header .shop-brand{gap:8px}
+}
+@media(min-width:1024px){
+  .hfo-store .filter-fields{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .hfo-store .filter-fields:not(:has([name=department])) label:first-child{grid-column:span 2}
+}
+.hfo-store.customer-store .store-main>form.pack-comparison{max-width:100%;padding:0;background:transparent;border:0}
+.comparison-grid:has(>section:only-child){max-width:640px}
