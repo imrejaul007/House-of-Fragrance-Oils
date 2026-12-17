@@ -413,6 +413,8 @@ class OperationsTest(unittest.TestCase):
         self.assertEqual(export.status_code,200)
         self.assertEqual(len(export.json['versions']),2)
         self.assertIn('no-store',export.headers['Cache-Control'])
+        get(outsider,"/account/formulas/")
+        get(buyer,f"/account/formula/{formula}/")
         self.assertEqual(post(outsider,f"/account/formula/{formula}/delete/",{"confirm":"yes"}).status_code,404)
         self.assertEqual(post(buyer,f"/account/formula/{formula}/delete/",{"confirm":"no"}).status_code,400)
         self.assertEqual(post(buyer,f"/account/formula/{formula}/",{"action":"archive"}).status_code,302)

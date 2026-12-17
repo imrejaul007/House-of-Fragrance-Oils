@@ -87,7 +87,7 @@ class Resources(unittest.TestCase):
         def get(path):
             result=self.client.get(path)
             return result.status_code,result.headers.get('X-Robots-Tag',''),result.data
-        self.assertEqual(verify(get),8)
+        self.assertEqual(verify(get),10)
         with self.assertRaises(RuntimeError):
             verify(lambda path: (200,'index',b'{}'))
         with self.assertRaises(RuntimeError):

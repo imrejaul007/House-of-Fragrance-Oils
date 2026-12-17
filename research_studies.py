@@ -127,3 +127,26 @@ def staff_study(sid):
         row=c.execute("SELECT * FROM research_studies WHERE id=%s",(sid,)).fetchone()
     if not row:abort(404)
     return view("Review research study",study_record=row,staff_study=True)
+
+def api_page(db,args):
+    from answers import bounds
+    n,size=bounds(args)
+    q=args.get("query",args.get("q",""))
+    topic=args.get("topic","")
+    if not isinstance(q,str) or len(q)>120 or "\x00" in q or not isinstance(topic,str) or (topic and topic not in TOPICS):
+        raise ValueError
+    with db() as c:
+        rows=c.execute("""SELECT slug,title,abstract,topic,author_name,conducted_on,reviewed_at
+            FROM research_studies WHERE status='published' AND (%s='' OR topic=%s)
+            AND (%s='' OR strpos(lower(title||' '||abstract),lower(%s))>0)
+            ORDER BY slug LIMIT %s OFFSET %s""",(topic,topic,q.strip(),q.strip(),size+1,n)).fetchall()
+    return dict(items=[dict(title=r["title"],summary=r["abstract"],topic=r["topic"],author=r["author_name"],
+        conducted_on=r["conducted_on"].isoformat(),reviewed_on=r["reviewed_at"].date().isoformat(),
+        url=release.absolute("/research/studies/"+r["slug"]+"/"),
+        observations=release.absolute("/research/studies/"+r["slug"]+"/data.json"))
+        for r in rows[:size]],next_offset=n+size if len(rows)>size else None)
+
+@bp.get("/api/discovery/v1/studies")
+def studies_api():
+    try:return jsonify(api_page(db,request.args))
+    except ValueError:abort(400)

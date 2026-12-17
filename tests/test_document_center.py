@@ -31,6 +31,11 @@ class DocumentFinder(unittest.TestCase):
                     VALUES(%s,'COA','1','Fixture','fixture.pdf',%s,%s,now()) RETURNING id""",(pid,"a"*64,b"%PDF-1.4 test")).fetchone()["id"]
                 c.execute("INSERT INTO batches(product_id,batch_code,coa_document_id) VALUES(%s,%s,%s)",(pid,key,did))
                 self.assertEqual([r["id"] for r in search(c,key+"-SKU","COA",key)],[did])
+                from document_center import api_page
+                from contextlib import nullcontext
+                result=api_page(lambda:nullcontext(c),{"query":key,"kind":"COA","batch":key})
+                self.assertEqual(len(result["items"]),1)
+                self.assertTrue(result["items"][0]["url"].endswith("/documents/"+str(did)+"/"))
                 self.assertEqual(search(c,key,"SDS"),[])
                 c.execute("UPDATE documents SET expires_on=current_date-1 WHERE id=%s",(did,))
                 self.assertEqual(search(c,key),[])

@@ -13,6 +13,8 @@ def verify(load):
         '/healthz': b'"ready"',
         '/': b'House of Fragrance Oils',
         '/research/': b'Fragrance research centre',
+        '/research/studies/': b'Reviewed research studies',
+        '/documents/': b'Technical document finder',
         '/faq/': b'Frequently asked sourcing questions',
         '/international/?q=SG': b'/contact/?country=sg',
         '/market-guides/sg/': b'Singapore Customs',

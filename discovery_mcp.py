@@ -32,6 +32,10 @@ TOOLS.append({'name':'search_faq','description':'Find individual buyer answers a
     'inputSchema':{'type':'object','properties':{'query':TEXT,'topic':{'type':'string','maxLength':80},**PAGE},
                    'required':['query'],'additionalProperties':False}})
 
+TOOLS.append({'name':'search_documents','description':'Find current reviewed product documents by material, SKU, type or exact batch.',
+    'inputSchema':{'type':'object','properties':{'query':TEXT,'kind':TEXT,'batch':TEXT,**PAGE},'required':['query'],'additionalProperties':False}})
+TOOLS.append({'name':'search_studies','description':'Find separately reviewed completed studies, not proposed protocols.',
+    'inputSchema':{'type':'object','properties':{'query':TEXT,'topic':TEXT,**PAGE},'required':['query'],'additionalProperties':False}})
 
 def valid(schema,args):
     if not isinstance(args,dict) or set(args)-set(schema['properties']) or set(schema.get('required',[]))-set(args):return False
@@ -89,6 +93,13 @@ def register_mcp(app,db):
             data=dict(items=hits[n:n+size],next_offset=n+size if len(hits)>n+size else None)
         elif name=='search_catalog':
             data=answers.catalog_page(db,args)
+        elif name in ('search_documents','search_studies'):
+            if name=='search_documents':
+                from document_center import api_page
+            else:
+                from research_studies import api_page
+            try:data=api_page(db,args)
+            except ValueError:return err(-32602,'Invalid arguments')
         elif name=='lookup_product':
             with db() as c:data=catalog.lookup(c,args['sku'].strip())
             if not data:data={'status':'unknown','availability':'confirm by enquiry'}

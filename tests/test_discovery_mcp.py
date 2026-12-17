@@ -8,7 +8,7 @@ class MCPTests(unittest.TestCase):
         self.assertEqual(rpc('initialize').json['result']['protocolVersion'],'2025-03-26')
         self.assertEqual({t['name'] for t in rpc('tools/list').json['result']['tools']},
                          {'list_departments','country_enquiry','project_checklist','lookup_product',
-                          'search_catalog','search_guides','search_faq'})
+                          'search_catalog','search_guides','search_faq','search_documents','search_studies'})
         projects=c.get('/api/discovery/v1/projects').json['items']
         self.assertEqual(len(projects),6)
         for item in projects:

@@ -110,7 +110,7 @@ def canonical():
 INDEX={'research_center','faq_center','home','projects','support_policy','shop','category','detail','learn','tools','glossary','info','service_hub',
        'market_guides','contact','international','ops.languages','ops.localized_shop',
        'ops.localized_product','ops.buying_guide','ops.knowledge','ops.markets',
-       'ops.ifra_check','ops.wick_selector','ops.study_hub','ops.study_detail'}
+       'ops.ifra_check','ops.wick_selector','ops.study_hub','ops.study_detail','document_center'}
 
 def indexable():
     if getattr(g,'rendering_error',False):return False

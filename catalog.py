@@ -101,10 +101,27 @@ def card_facts(c,products,pack='',available=False):
                                     pack_price_minor=row['pack_price_minor'],pack_currency=row['pack_currency'])
 
 
+def application_matrix(tests):
+    """Group only identical recorded application/base labels. Never generalize a pass."""
+    groups={}
+    for t in tests:
+        key=(t['application'],t.get('substrate') or '')
+        groups.setdefault(key,[]).append(t)
+    return [dict(application=application,substrate=substrate or None,
+                 outcomes=sorted(set(t['outcome'] for t in items)),
+                 records=len(items),
+                 sources=sorted(set(t['evidence_document_id'] for t in items)))
+            for (application,substrate),items in sorted(groups.items())]
+
+
 def details(c,p,offset=0):
     # Pipeline independent reads on the same connection in one network exchange.
     with c.pipeline():
         variants=c.execute("SELECT id,sku,pack_label,weight_g,available_qty,price_minor,currency FROM variants WHERE product_id=%s AND active ORDER BY weight_g NULLS LAST,id",(p['id'],))
+        tiers=c.execute("""SELECT t.variant_id,t.minimum_qty,t.unit_price_minor,v.currency FROM wholesale_tiers t
+            JOIN variants v ON v.id=t.variant_id WHERE v.product_id=%s AND v.active
+            AND v.currency IS NOT NULL AND v.price_minor IS NOT NULL AND t.retired_at IS NULL
+            ORDER BY t.variant_id,t.minimum_qty""",(p['id'],))
         docs=c.execute("SELECT id,kind,issuer,revision,issued_on,expires_on FROM documents WHERE product_id=%s AND verified_at IS NOT NULL AND content IS NOT NULL AND (issued_on IS NULL OR issued_on<=current_date) AND (expires_on IS NULL OR expires_on>=current_date)",(p['id'],))
         tests=c.execute("SELECT t.application,t.method,t.result,t.outcome,t.substrate,t.approved_at AS reviewed,d.revision,t.evidence_document_id FROM application_tests t JOIN documents d ON d.id=t.evidence_document_id AND d.product_id=t.product_id AND d.kind='TEST' WHERE t.product_id=%s AND t.approved_at IS NOT NULL AND d.verified_at IS NOT NULL AND d.content IS NOT NULL AND (d.issued_on IS NULL OR d.issued_on<=current_date) AND (d.expires_on IS NULL OR d.expires_on>=current_date)",(p['id'],))
         reviews=c.execute("SELECT r.rating,r.body,count(*) OVER() AS total,round(avg(r.rating) OVER(),2) AS average FROM reviews r JOIN order_items i ON i.id=r.order_item_id JOIN variants v ON v.id=i.variant_id WHERE v.product_id=%s AND r.published_at IS NOT NULL ORDER BY r.published_at DESC,r.id DESC LIMIT 51 OFFSET %s",(p['id'],offset))
@@ -113,7 +130,14 @@ def details(c,p,offset=0):
         specs=c.execute("SELECT s.label,s.value,s.document_id FROM product_specs s JOIN documents d ON d.id=s.document_id AND d.product_id=s.product_id WHERE s.product_id=%s AND d.verified_at IS NOT NULL AND d.content IS NOT NULL AND (d.issued_on IS NULL OR d.issued_on<=current_date) AND (d.expires_on IS NULL OR d.expires_on>=current_date) ORDER BY s.label",(p['id'],))
 
     rows=reviews.fetchall()
-    return dict(variants=variants.fetchall(),docs=docs.fetchall(),tests=tests.fetchall(),
+    packs=variants.fetchall()
+    by_pack={}
+    for tier in tiers.fetchall():
+        by_pack.setdefault(tier['variant_id'],[]).append(tier)
+    for pack in packs:
+        pack['tiers']=by_pack.get(pack['id'],[])
+    evidence=tests.fetchall()
+    return dict(variants=packs,docs=docs.fetchall(),tests=evidence,application_matrix=application_matrix(evidence),
                 reviews=rows[:50],total=rows[0]['total'] if rows else 0,
                 average=float(rows[0]['average']) if rows else None,more=len(rows)>50,
                 batches=batches.fetchall(),images=images.fetchall(),specs=specs.fetchall())
@@ -144,6 +168,8 @@ def lookup(c,sku):
                quote=release.absolute('/contact/?'+urlencode(dict(product=row['slug'],sku=sku))),
                images=[dict(url=release.absolute('/media/'+str(i['id'])+'.jpg'),alt=i['alt_text']) for i in data['images']],
                packs=[dict(sku=v['sku'],pack=v['pack_label']) for v in data['variants']],
+               specifications=[dict(label=s['label'],value=s['value'],source=release.absolute('/documents/'+str(s['document_id'])+'/')) for s in data['specs']],
+               application_matrix=[dict(application=m['application'],substrate=m['substrate'],outcomes=m['outcomes'],records=m['records'],sources=[release.absolute('/documents/'+str(i)+'/') for i in m['sources']]) for m in data['application_matrix']],
                documents=[dict(kind=d['kind'],issuer=d['issuer'],revision=d['revision'],
                     issued_on=str(d['issued_on']) if d['issued_on'] else None,
                     expires_on=str(d['expires_on']) if d['expires_on'] else None,

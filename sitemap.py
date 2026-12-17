@@ -41,6 +41,9 @@ def fixed(c):
     for hub in ('/learn/','/market-guides/'):
         if any(p.startswith(hub) for p in reviewed):paths.append(hub)
     if any(p.startswith(('/learn/','/market-guides/')) for p in reviewed):paths.append('/research/')
+    from catalog import CURRENT
+    if list(c.execute('SELECT 1 FROM documents x JOIN products p ON p.id=x.product_id WHERE '+release.product_condition()+' AND '+CURRENT+' LIMIT 1')):
+        paths.append('/documents/')
     active=set()
     for row in c.execute("""SELECT DISTINCT d.slug AS department, co.slug AS collection
             FROM collections co JOIN departments d ON d.id=co.department_id

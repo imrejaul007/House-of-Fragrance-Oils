@@ -7,16 +7,16 @@ Baseline main ed31cc2a39ed4ea8ed5c70c5a310177cb0865f15; its GitHub Actions run 5
 | 0 | Actual DNS/TLS, VPS, database, backup restore, deployed revision, production crawl | CI baseline checked; external acceptance pending |
 | 1 | Original commerce design, contrast and keyboard checks | Shared forest/ivory design and compact typography |
 | 2 | Home, navigation, collection, search, mobile browser checks | Shopping-first home and catalogue hierarchy; further UI QA pending |
-| 3 | Verified attributes, variant identity, application data | Existing schema; expansion pending |
+| 3 | Verified attributes, variant identity, application data | Added exact application/base evidence matrix and source-backed specification discovery |
 | 4 | Approved catalogue, stock, prices, product photos | Supplier/business evidence required |
 | 5 | Commercial product detail and pack buying controls | Added optional visible pack reference prices, document finder link, existing quote controls; direct checkout pending |
 | 6 | Cart, payment, tax, fulfillment, reconciliation and refunds | Added disabled-by-default live hosted checkout for staff-authorized confirmed quotations; true direct cart, provider acceptance and automated tax/fulfillment remain pending |
-| 7 | Volume prices, quick order and wholesale | Existing quote workflows; operational acceptance pending |
+| 7 | Volume prices, quick order and wholesale | Existing quote workflows and opt-in volume reference price display; operational acceptance pending |
 | 8 | Searchable document centre, batch and version checks | Added bounded document finder by product, SKU, type and exact batch; evidence and acceptance pending |
 | 9 | Methods, study records, raw data and reviewed results | Eight proposed protocols; separate study submission, observations JSON, independent staff publication, withdrawal, public data and sitemap implemented; actual lab results pending |
 | 10 | Academy, original guides and source review | 50 learning guides, including eight new practical buying and technical articles; all new material requires approval |
 | 11 | Maker tools, formulas, privacy, calculations | 12 arithmetic tools; owner-scoped formula export, archive/restore and confirmed deletion implemented; production backup retention approval pending |
-| 12 | SEO/AEO/GEO/AXO, product offers and feeds | Existing release-aware schema/discovery; production validation pending |
+| 12 | SEO/AEO/GEO/AXO, product offers and feeds | Reviewed document/study API and MCP search, conditional document hub indexing and reviewed study sitemaps; production validation pending |
 | 13 | Native review, country-specific commerce, local shipping | 24 market guides, including source-checked Qatar, Kuwait, Oman and Bahrain; verified shipping and native review pending |
 | 14 | Security, accessibility, payment and load tests | Add regression checks; full acceptance pending |
 | 15 | Verified production deploy and growth monitoring | Not deployed by this change |

@@ -45,6 +45,12 @@ class StudyWorkflow(unittest.TestCase):
             self.assertNotIn("X-Robots-Tag",response.headers)
             self.assertEqual(client.get(public+"data.json",base_url="https://localhost").json["observations"][0]["value"],"1.2")
             self.assertIn(public.encode(),client.get("/sitemaps/studies-1.xml",base_url="https://localhost").data)
+            from discovery_mcp import TOOLS
+            api=client.get("/api/discovery/v1/studies?q=CI",base_url="https://localhost").json
+            self.assertTrue(any(i["url"].endswith(public) for i in api["items"]))
+            self.assertNotIn("PRIVATE-FIXTURE",json.dumps(api))
+            rpc=client.post("/api/mcp",json={"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search_studies","arguments":{"query":"CI"}}},base_url="https://localhost").json
+            self.assertEqual(json.loads(rpc["result"]["content"][0]["text"]),api)
         self.assertEqual(client.post(path,data=dict(csrf="fixture-token",action="withdraw",reason="Fixture cleanup"),base_url="https://localhost").status_code,303)
         self.assertEqual(client.get(public).status_code,404)
         self.assertEqual(client.get(public+"data.json").status_code,404)

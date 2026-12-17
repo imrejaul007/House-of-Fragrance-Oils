@@ -1,12 +1,12 @@
 """Read-only document finder; same product and document visibility as downloads."""
-from flask import abort, request
+from flask import abort, request, g, jsonify
 import release
 from catalog import CURRENT
 
 KINDS=("SDS","IFRA","COA","ALLERGEN","SPEC","ORIGIN","TEST")
 PAGE=30
 
-def search(c,q="",kind="",batch="",offset=0):
+def search(c,q="",kind="",batch="",offset=0,limit=PAGE):
     conditions=[release.product_condition(),CURRENT]
     args=[]
     if kind:
@@ -24,9 +24,33 @@ def search(c,q="",kind="",batch="",offset=0):
     return c.execute("""SELECT x.id,x.kind,x.issuer,x.revision,x.issued_on,x.expires_on,
         p.name,p.slug FROM documents x JOIN products p ON p.id=x.product_id WHERE """
         +" AND ".join(conditions)+" ORDER BY lower(p.name),p.id,x.kind,x.id LIMIT %s OFFSET %s",
-        (*args,PAGE+1,offset)).fetchall()
+        (*args,limit+1,offset)).fetchall()
+
+def api_page(db,args):
+    from answers import bounds
+    n,size=bounds(args)
+    def clean(key):
+        v=args.get(key,"")
+        if not isinstance(v,str) or len(v)>120 or "\x00" in v:raise ValueError
+        return v.strip()
+    q,kind,batch=clean("query") or clean("q"),clean("kind").upper(),clean("batch")
+    if kind and kind not in KINDS:raise ValueError
+    with db() as c:
+        rows=search(c,q,kind,batch,n,size)
+    return dict(items=[dict(product=r["name"],product_url=release.absolute("/products/"+r["slug"]+"/"),
+        kind=r["kind"],issuer=r["issuer"],revision=r["revision"],
+        issued_on=str(r["issued_on"]) if r["issued_on"] else None,
+        expires_on=str(r["expires_on"]) if r["expires_on"] else None,
+        url=release.absolute("/documents/"+str(r["id"])+"/")) for r in rows[:size]],
+        next_offset=n+size if len(rows)>size else None,
+        note="Current reviewed records only; confirm applicability for the exact material.")
 
 def register(app,page,db):
+    @app.get("/api/discovery/v1/documents")
+    def documents_api():
+        try:return jsonify(api_page(db,request.args))
+        except ValueError:abort(400)
+
     @app.get("/documents/")
     def document_center():
         q=request.args.get("q","").strip()
@@ -43,6 +67,7 @@ def register(app,page,db):
             rows=search(c,q,kind,batch,n)
         if n and not rows:
             abort(404)
+        g.eligible=bool(rows)
         return page("Technical document finder",
             summary="Find current reviewed documents by material, active pack code, document type or exact batch reference.",
             document_finder=True,document_rows=rows[:PAGE],document_kinds=KINDS,

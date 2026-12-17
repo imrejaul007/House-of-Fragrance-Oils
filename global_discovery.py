@@ -54,7 +54,7 @@ def register(app, page, db):
 
     @app.get('/api/discovery/v1')
     def discovery():
-        return jsonify(version='1', research=absolute('/research/'), faq=absolute('/api/discovery/v1/faq') if release.available('/faq/') else None, projects=absolute('/api/discovery/v1/projects'),mcp=absolute('/api/mcp'), status='public' if release.live() else 'staging', shipping_confirmed=False, catalog=absolute('/api/discovery/v1/catalog'), guides=absolute('/api/discovery/v1/guides'), countries=absolute('/api/discovery/v1/countries'), quote=absolute('/contact/'), product_lookup=absolute('/api/discovery/v1/product?sku={sku}'), departments=[{'name':g,'url':absolute('/collections/'+slug(g)+'/'), 'collections':[{'name':x,'url':absolute('/collections/'+slug(g)+'/'+slug(x)+'/')} for x in cs]} for g,cs in GROUPS.items()])
+        return jsonify(version='1', research=absolute('/research/'), documents=absolute('/api/discovery/v1/documents'), studies=absolute('/api/discovery/v1/studies'), faq=absolute('/api/discovery/v1/faq') if release.available('/faq/') else None, projects=absolute('/api/discovery/v1/projects'),mcp=absolute('/api/mcp'), status='public' if release.live() else 'staging', shipping_confirmed=False, catalog=absolute('/api/discovery/v1/catalog'), guides=absolute('/api/discovery/v1/guides'), countries=absolute('/api/discovery/v1/countries'), quote=absolute('/contact/'), product_lookup=absolute('/api/discovery/v1/product?sku={sku}'), departments=[{'name':g,'url':absolute('/collections/'+slug(g)+'/'), 'collections':[{'name':x,'url':absolute('/collections/'+slug(g)+'/'+slug(x)+'/')} for x in cs]} for g,cs in GROUPS.items()])
 
     @app.get('/api/discovery/v1/countries')
     def discovery_countries():
@@ -81,6 +81,7 @@ def register(app, page, db):
     @app.get('/llms.txt')
     def llms():
         body=('# House of Fragrance Oils\n\nStaging material sourcing and maker education platform. No confirmed shipping, stock or pricing implied.\n\n- [Shop by project](/projects/)\n- [Project checklists](/api/discovery/v1/projects)\n- [Catalog](/shop/)\n- [Editorial guides](/learn/)\n- [Country buying guides](/market-guides/)\n- [Destination enquiry directory](/international/)\n- [Read-only discovery API](/api/discovery/v1)\n- [Request a quotation](/contact/)\n')
+        body+='- [Technical document finder](/documents/)\n- [Reviewed study discovery](/api/discovery/v1/studies)\n'
         if release.available('/faq/'):
             body+='- [Buyer FAQ](/faq/)\n- [Search buyer questions](/api/discovery/v1/faq)\n'
         if not release.live() or any(release.review(p) for p in release.COPY if p.startswith(('/learn/','/market-guides/'))):
