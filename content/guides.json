@@ -1340,5 +1340,557 @@
       ]
     ],
     "related": "/learn/wholesale-fragrance-sourcing/"
+  },
+  "candle-wax-comparative-study-protocol": {
+    "title": "Candle wax comparative study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Compare a single identified oil across two waxes without treating a scent rating as a universal property.",
+    "sections": [
+      [
+        "Research question and design",
+        "Hold vessel geometry, fragrance lot, mass basis, storage and evaluation windows constant; record the supplier-recommended processing instructions for each wax. Use fragrance-free controls and independent replicate batches. Separate wax effects from changes in wick or processing."
+      ],
+      [
+        "Measurement and controls",
+        "Use coded samples and a defined sensory scale; record cold observations separately from hot observations under a qualified burn-test procedure. Record defects, batch variation and conditions. Do not use unsupervised burning or infer safety from a sensory score."
+      ],
+      [
+        "Analysis, limitations and reporting",
+        "Report individual observations, missing readings, sample numbers and spread. Limit conclusions to the actual wax and oil combinations. Any burn-safety claim requires separate standards-based verification."
+      ],
+      [
+        "Publication gate",
+        "A technical reviewer must approve the protocol before any experiment. Preserve sample identifiers, instrument calibration, replicates, exclusions, raw observations and deviations. Report the actual study date and reviewer, and release a results paper only after the evidence and applicable publication rights have been reviewed. This page describes a plan, not completed research."
+      ]
+    ],
+    "sources": [
+      [
+        "National Candle Association — Safety standards overview",
+        "https://candles.org/understanding-safety-standards/"
+      ]
+    ],
+    "related": "/learn/cold-throw-and-hot-throw/",
+    "related_label": "Read the background method",
+    "worksheet": {
+      "title": "Study planning record",
+      "intro": "Complete before starting; leave result fields blank until observations exist.",
+      "headers": [
+        "Field",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Materials",
+          "Exact grade, lot, base and pack",
+          "Identity matched"
+        ],
+        [
+          "Design",
+          "Controls, replicates, conditions and method",
+          "Protocol approved"
+        ],
+        [
+          "Results",
+          "Raw readings, exclusions and deviations",
+          "Review after completion"
+        ]
+      ],
+      "fields": [
+        "Study identifier and responsible reviewer",
+        "Test conditions and controls",
+        "Raw data location and release decision"
+      ],
+      "links": [
+        [
+          "Research centre",
+          "/research/"
+        ]
+      ]
+    }
+  },
+  "wick-and-vessel-screening-protocol": {
+    "title": "Wick and vessel screening protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Screen candidate wick and vessel combinations using documented materials and a qualified test environment.",
+    "sections": [
+      [
+        "Research question and design",
+        "Select exact wick series and sizes using supplier guidance, document vessel dimensions and wax lot, and hold formulation constant. Create independently prepared replicates and define stop criteria with a competent safety reviewer before testing."
+      ],
+      [
+        "Measurement and controls",
+        "Record observed flame behaviour, soot, container condition and mass change at pre-defined observation windows. Conduct controlled testing under supervision and applicable standards; stop on abnormal conditions rather than attempting to continue a failed sample."
+      ],
+      [
+        "Analysis, limitations and reporting",
+        "Retain failed and interrupted records alongside completed tests. Publish the specific formulation, vessel and wick identifiers; do not recommend a wick for an untested combination."
+      ],
+      [
+        "Publication gate",
+        "A technical reviewer must approve the protocol before any experiment. Preserve sample identifiers, instrument calibration, replicates, exclusions, raw observations and deviations. Report the actual study date and reviewer, and release a results paper only after the evidence and applicable publication rights have been reviewed. This page describes a plan, not completed research."
+      ]
+    ],
+    "sources": [
+      [
+        "National Candle Association — Safety standards overview",
+        "https://candles.org/understanding-safety-standards/"
+      ]
+    ],
+    "related": "/learn/wick-selection-and-burn-testing/",
+    "related_label": "Read the background method",
+    "worksheet": {
+      "title": "Study planning record",
+      "intro": "Complete before starting; leave result fields blank until observations exist.",
+      "headers": [
+        "Field",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Materials",
+          "Exact grade, lot, base and pack",
+          "Identity matched"
+        ],
+        [
+          "Design",
+          "Controls, replicates, conditions and method",
+          "Protocol approved"
+        ],
+        [
+          "Results",
+          "Raw readings, exclusions and deviations",
+          "Review after completion"
+        ]
+      ],
+      "fields": [
+        "Study identifier and responsible reviewer",
+        "Test conditions and controls",
+        "Raw data location and release decision"
+      ],
+      "links": [
+        [
+          "Research centre",
+          "/research/"
+        ]
+      ]
+    }
+  },
+  "reed-diffuser-evaporation-study-protocol": {
+    "title": "Reed diffuser evaporation study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Measure mass loss and sensory observations for a documented base and reed combination.",
+    "sections": [
+      [
+        "Research question and design",
+        "Use identical vessels, fill mass, reed count and location; include a base-only control and independent replicates. Record room temperature, airflow and relative humidity at each observation window. Identify base and oil lots and confirm compatible handling requirements."
+      ],
+      [
+        "Measurement and controls",
+        "Weigh each unit at consistent intervals with the same calibrated scale; record spills, reed changes and missing observations. Use blinded coded sensory observations separately from weight. Report evaporation per day with the time interval and measurement resolution."
+      ],
+      [
+        "Analysis, limitations and reporting",
+        "Compare results only under the documented conditions. Mass loss does not establish scent strength or lifetime in a different room. Keep raw readings and deviations with the study."
+      ],
+      [
+        "Publication gate",
+        "A technical reviewer must approve the protocol before any experiment. Preserve sample identifiers, instrument calibration, replicates, exclusions, raw observations and deviations. Report the actual study date and reviewer, and release a results paper only after the evidence and applicable publication rights have been reviewed. This page describes a plan, not completed research."
+      ]
+    ],
+    "sources": [
+      [
+        "ISO 13299 · General guidance for developing sensory profiles",
+        "https://www.iso.org/standard/58042.html"
+      ]
+    ],
+    "related": "/learn/diffuser-lifetime-measurement/",
+    "related_label": "Read the background method",
+    "worksheet": {
+      "title": "Study planning record",
+      "intro": "Complete before starting; leave result fields blank until observations exist.",
+      "headers": [
+        "Field",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Materials",
+          "Exact grade, lot, base and pack",
+          "Identity matched"
+        ],
+        [
+          "Design",
+          "Controls, replicates, conditions and method",
+          "Protocol approved"
+        ],
+        [
+          "Results",
+          "Raw readings, exclusions and deviations",
+          "Review after completion"
+        ]
+      ],
+      "fields": [
+        "Study identifier and responsible reviewer",
+        "Test conditions and controls",
+        "Raw data location and release decision"
+      ],
+      "links": [
+        [
+          "Research centre",
+          "/research/"
+        ]
+      ]
+    }
+  },
+  "perfume-clarity-and-stability-study-protocol": {
+    "title": "Perfume clarity and stability study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Assess changes in appearance and sensory profile of an identified fragrance and carrier without claiming a shelf life.",
+    "sections": [
+      [
+        "Research question and design",
+        "Record exact oil and carrier grade, lot, mass-based formulation, packaging and starting conditions. Use a carrier-only control, independently prepared replicate samples and storage conditions selected by a qualified reviewer."
+      ],
+      [
+        "Measurement and controls",
+        "Record clarity, precipitation, colour, separation and coded sensory observations at defined times. Preserve photographs with controlled lighting and reference labels. Follow the relevant handling and storage restrictions; accelerated exposure requires an appropriate laboratory procedure."
+      ],
+      [
+        "Analysis, limitations and reporting",
+        "Report observed changes, sample counts, actual conditions and any deviations. Do not extrapolate accelerated observations into an expiry date without a validated method."
+      ],
+      [
+        "Publication gate",
+        "A technical reviewer must approve the protocol before any experiment. Preserve sample identifiers, instrument calibration, replicates, exclusions, raw observations and deviations. Report the actual study date and reviewer, and release a results paper only after the evidence and applicable publication rights have been reviewed. This page describes a plan, not completed research."
+      ]
+    ],
+    "sources": [
+      [
+        "IFRA — Standards and conformity",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards"
+      ],
+      [
+        "FDA — Cosmetics labeling guide",
+        "https://www.fda.gov/cosmetics/cosmetics-labeling-regulations/cosmetics-labeling-guide"
+      ]
+    ],
+    "related": "/learn/fine-fragrance-formulation/",
+    "related_label": "Read the background method",
+    "worksheet": {
+      "title": "Study planning record",
+      "intro": "Complete before starting; leave result fields blank until observations exist.",
+      "headers": [
+        "Field",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Materials",
+          "Exact grade, lot, base and pack",
+          "Identity matched"
+        ],
+        [
+          "Design",
+          "Controls, replicates, conditions and method",
+          "Protocol approved"
+        ],
+        [
+          "Results",
+          "Raw readings, exclusions and deviations",
+          "Review after completion"
+        ]
+      ],
+      "fields": [
+        "Study identifier and responsible reviewer",
+        "Test conditions and controls",
+        "Raw data location and release decision"
+      ],
+      "links": [
+        [
+          "Research centre",
+          "/research/"
+        ]
+      ]
+    }
+  },
+  "fabric-spray-residue-study-protocol": {
+    "title": "Fabric spray residue study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Compare visible residue and appearance changes on specified textile substrates.",
+    "sections": [
+      [
+        "Research question and design",
+        "Choose identified fabric composition, colour and finish; use untreated and base-only controls. Define spray delivery mass, application distance and drying environment as study variables. Randomize coded swatches and prepare independent replicates."
+      ],
+      [
+        "Measurement and controls",
+        "Record baseline and post-drying photographs under fixed lighting, visible marks, tactile residue and observations after an agreed laundering procedure where appropriate. Document actual delivery mass and environmental conditions."
+      ],
+      [
+        "Analysis, limitations and reporting",
+        "Report substrate-specific findings and ambiguous observations, not a universal non-staining claim. A different dye, finish or garment care requirement can change the outcome."
+      ],
+      [
+        "Publication gate",
+        "A technical reviewer must approve the protocol before any experiment. Preserve sample identifiers, instrument calibration, replicates, exclusions, raw observations and deviations. Report the actual study date and reviewer, and release a results paper only after the evidence and applicable publication rights have been reviewed. This page describes a plan, not completed research."
+      ]
+    ],
+    "sources": [
+      [
+        "ISO 6330 · Reference washing and drying procedures for textile tests",
+        "https://www.iso.org/standard/75934.html"
+      ]
+    ],
+    "related": "/learn/fabric-spray-stain-and-residue-evaluation/",
+    "related_label": "Read the background method",
+    "worksheet": {
+      "title": "Study planning record",
+      "intro": "Complete before starting; leave result fields blank until observations exist.",
+      "headers": [
+        "Field",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Materials",
+          "Exact grade, lot, base and pack",
+          "Identity matched"
+        ],
+        [
+          "Design",
+          "Controls, replicates, conditions and method",
+          "Protocol approved"
+        ],
+        [
+          "Results",
+          "Raw readings, exclusions and deviations",
+          "Review after completion"
+        ]
+      ],
+      "fields": [
+        "Study identifier and responsible reviewer",
+        "Test conditions and controls",
+        "Raw data location and release decision"
+      ],
+      "links": [
+        [
+          "Research centre",
+          "/research/"
+        ]
+      ]
+    }
+  },
+  "laundry-fragrance-retention-study-protocol": {
+    "title": "Laundry fragrance retention study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Compare sensory retention across documented wash and dry conditions.",
+    "sections": [
+      [
+        "Research question and design",
+        "Fix fabric type, detergent formulation, load mass, water conditions and wash/dry procedure; include unscented and base-only controls. Keep fragrance identity and applied mass traceable and randomize coded loads where possible."
+      ],
+      [
+        "Measurement and controls",
+        "Record sensory observations at defined post-drying windows, using a consistent scale and independent assessors where feasible. Record actual temperature, cycle, detergent dose and deviations. If chemical quantification is needed, commission an appropriate validated analytical method."
+      ],
+      [
+        "Analysis, limitations and reporting",
+        "Report panel size, distribution of scores and missing observations. Sensory scores are not equivalent to chemical concentration or a claim of retention for every wash system."
+      ],
+      [
+        "Publication gate",
+        "A technical reviewer must approve the protocol before any experiment. Preserve sample identifiers, instrument calibration, replicates, exclusions, raw observations and deviations. Report the actual study date and reviewer, and release a results paper only after the evidence and applicable publication rights have been reviewed. This page describes a plan, not completed research."
+      ]
+    ],
+    "sources": [
+      [
+        "ISO 6330 · Reference washing and drying procedures for textile tests",
+        "https://www.iso.org/standard/75934.html"
+      ]
+    ],
+    "related": "/learn/laundry-fragrance-retention/",
+    "related_label": "Read the background method",
+    "worksheet": {
+      "title": "Study planning record",
+      "intro": "Complete before starting; leave result fields blank until observations exist.",
+      "headers": [
+        "Field",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Materials",
+          "Exact grade, lot, base and pack",
+          "Identity matched"
+        ],
+        [
+          "Design",
+          "Controls, replicates, conditions and method",
+          "Protocol approved"
+        ],
+        [
+          "Results",
+          "Raw readings, exclusions and deviations",
+          "Review after completion"
+        ]
+      ],
+      "fields": [
+        "Study identifier and responsible reviewer",
+        "Test conditions and controls",
+        "Raw data location and release decision"
+      ],
+      "links": [
+        [
+          "Research centre",
+          "/research/"
+        ]
+      ]
+    }
+  },
+  "soap-appearance-and-processing-study-protocol": {
+    "title": "Soap appearance and processing study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Compare observed processing and appearance differences for one exact soap base and fragrance.",
+    "sections": [
+      [
+        "Research question and design",
+        "Document soap base, fragrance lot, batch mass, permitted concentration, mixing conditions and preparation method. Use a fragrance-free control and independent replicates. Qualified personnel should handle any caustic materials under approved procedures."
+      ],
+      [
+        "Measurement and controls",
+        "Record time-defined appearance changes, colour using controlled photographs, separation and processing observations; distinguish melt-and-pour from cold-process observations. Record deviations and any samples removed from evaluation."
+      ],
+      [
+        "Analysis, limitations and reporting",
+        "Report which samples and conditions were observed and which remain untested. Appearance and processing observations do not demonstrate finished-product skin safety or compliance."
+      ],
+      [
+        "Publication gate",
+        "A technical reviewer must approve the protocol before any experiment. Preserve sample identifiers, instrument calibration, replicates, exclusions, raw observations and deviations. Report the actual study date and reviewer, and release a results paper only after the evidence and applicable publication rights have been reviewed. This page describes a plan, not completed research."
+      ]
+    ],
+    "sources": [
+      [
+        "IFRA — Standards and conformity",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards"
+      ],
+      [
+        "FDA — Cosmetics labeling guide",
+        "https://www.fda.gov/cosmetics/cosmetics-labeling-regulations/cosmetics-labeling-guide"
+      ]
+    ],
+    "related": "/learn/soap-fragrance-compatibility/",
+    "related_label": "Read the background method",
+    "worksheet": {
+      "title": "Study planning record",
+      "intro": "Complete before starting; leave result fields blank until observations exist.",
+      "headers": [
+        "Field",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Materials",
+          "Exact grade, lot, base and pack",
+          "Identity matched"
+        ],
+        [
+          "Design",
+          "Controls, replicates, conditions and method",
+          "Protocol approved"
+        ],
+        [
+          "Results",
+          "Raw readings, exclusions and deviations",
+          "Review after completion"
+        ]
+      ],
+      "fields": [
+        "Study identifier and responsible reviewer",
+        "Test conditions and controls",
+        "Raw data location and release decision"
+      ],
+      "links": [
+        [
+          "Research centre",
+          "/research/"
+        ]
+      ]
+    }
+  },
+  "supplier-evidence-consistency-study-protocol": {
+    "title": "Supplier evidence consistency study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Evaluate whether purchasing records, technical documents and actual lot identifiers can be reconciled.",
+    "sections": [
+      [
+        "Research question and design",
+        "Define the supplier, manufacturer reference, grade and purchase order for each material. Obtain current documents from authorized sources, including the stated issuer, date and applicable product identifier. Keep supplier communications and private records restricted."
+      ],
+      [
+        "Measurement and controls",
+        "Cross-check pack label, invoice, SDS, IFRA statement where applicable, specifications and lot COA. Mark missing, expired, mismatched or unverifiable records individually. Have another reviewer check a sample of classifications."
+      ],
+      [
+        "Analysis, limitations and reporting",
+        "Publish aggregate completeness and error categories only when appropriate; do not publish private supplier data or imply third-party certification. Maintain an issue register with resolution dates and evidence."
+      ],
+      [
+        "Publication gate",
+        "A technical reviewer must approve the protocol before any experiment. Preserve sample identifiers, instrument calibration, replicates, exclusions, raw observations and deviations. Report the actual study date and reviewer, and release a results paper only after the evidence and applicable publication rights have been reviewed. This page describes a plan, not completed research."
+      ]
+    ],
+    "sources": [
+      [
+        "ISO · Quality management systems overview",
+        "https://www.iso.org/standard/9001"
+      ]
+    ],
+    "related": "/learn/supplier-qualification-for-fragrance-oils/",
+    "related_label": "Read the background method",
+    "worksheet": {
+      "title": "Study planning record",
+      "intro": "Complete before starting; leave result fields blank until observations exist.",
+      "headers": [
+        "Field",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Materials",
+          "Exact grade, lot, base and pack",
+          "Identity matched"
+        ],
+        [
+          "Design",
+          "Controls, replicates, conditions and method",
+          "Protocol approved"
+        ],
+        [
+          "Results",
+          "Raw readings, exclusions and deviations",
+          "Review after completion"
+        ]
+      ],
+      "fields": [
+        "Study identifier and responsible reviewer",
+        "Test conditions and controls",
+        "Raw data location and release decision"
+      ],
+      "links": [
+        [
+          "Research centre",
+          "/research/"
+        ]
+      ]
+    }
   }
 }

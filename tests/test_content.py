@@ -19,7 +19,7 @@ from content_library import GUIDE_CONTENT
 class GuideContent(unittest.TestCase):
     def test_legacy_and_depth(self):
         self.assertTrue({slug(g) for g in GUIDES}.issubset(GUIDE_CONTENT))
-        self.assertEqual(len(GUIDE_CONTENT),34)
+        self.assertEqual(len(GUIDE_CONTENT),42)
         for key,g in GUIDE_CONTENT.items():
             self.assertEqual(slug(g['title']),key)
             self.assertGreaterEqual(len(g['sections']),3)

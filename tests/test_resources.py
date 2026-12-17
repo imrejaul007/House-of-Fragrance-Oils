@@ -23,7 +23,7 @@ class Resources(unittest.TestCase):
         for r in rows:
             self.assertIn('id="'+r['key']+'"',html)
             self.assertIn(r['source'],set(release.COPY)|set(release.COLLECTIONS))
-        self.assertEqual(len(list(research())),54)
+        self.assertEqual(len(list(research())),62)
 
     def test_country_codes_and_handoff(self):
         from resource_center import select

@@ -1,0 +1,24 @@
+# CandleScience parity development programme
+
+Baseline main ed31cc2a39ed4ea8ed5c70c5a310177cb0865f15; its GitHub Actions run 50069552495 passed. This is evidence of disposable CI only, not production. Existing source includes 24 migrations, 62 collections, 34 learning guides and 20 market guides. Keep Flask/PostgreSQL, publication digests, quote safeguards and verified-document rules. Do not copy competitor assets or infer their private backend.
+
+| Phase | Deliverable and acceptance | Current increment |
+|---|---|---|
+| 0 | Actual DNS/TLS, VPS, database, backup restore, deployed revision, production crawl | CI baseline checked; external acceptance pending |
+| 1 | Original commerce design, contrast and keyboard checks | Shared forest/ivory design and compact typography |
+| 2 | Home, navigation, collection, search, mobile browser checks | Shopping-first home and catalogue hierarchy; further UI QA pending |
+| 3 | Verified attributes, variant identity, application data | Existing schema; expansion pending |
+| 4 | Approved catalogue, stock, prices, product photos | Supplier/business evidence required |
+| 5 | Commercial product detail and pack buying controls | Existing quote PDP; direct checkout pending |
+| 6 | Cart, payment, tax, fulfillment, reconciliation and refunds | Stripe sandbox only; live provider acceptance required |
+| 7 | Volume prices, quick order and wholesale | Existing quote workflows; operational acceptance pending |
+| 8 | Searchable document centre, batch and version checks | Existing document ingestion; centre and evidence pending |
+| 9 | Methods, study records, raw data and reviewed results | Eight proposed study protocols and printable worksheets; no fabricated results |
+| 10 | Academy, original guides and source review | 42 learning guides after this change; all new protocols require approval |
+| 11 | Maker tools, formulas, privacy, calculations | Existing tools; export/deletion and further tools pending |
+| 12 | SEO/AEO/GEO/AXO, product offers and feeds | Existing release-aware schema/discovery; production validation pending |
+| 13 | Native review, country-specific commerce, local shipping | 20 existing market guides; verified shipping and native review pending |
+| 14 | Security, accessibility, payment and load tests | Add regression checks; full acceptance pending |
+| 15 | Verified production deploy and growth monitoring | Not deployed by this change |
+
+Targets (not inventory): 850 verified products, 300 useful guides, 40 research projects, 25 tools. The proposed protocols are drafts, not research findings; obtain specialist review and actual observations. Release only after verified seller identity, documents, pack data and operational provider checks. Maintain staging noindex until those checks are complete. Do not mark a phase complete merely because a template or database table exists.

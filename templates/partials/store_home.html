@@ -2,13 +2,13 @@
 <section class="store-hero">
   <div class="store-hero-copy">
     <p class="overline">House of Fragrance Oils</p>
-    <h1>Fragrance oils<br><em>for makers.</em></h1>
-    <p>Choose a scent for your perfume, candle or body care line. Compare packs and documents before you request a sample.</p>
+    <h1>Fragrance oils &amp;<br>maker supplies.</h1>
+    <p>Find oils, waxes, containers and tools for your next batch. Compare documented applications, packs and sourcing options.</p>
     <div class="hero-actions">
-      <a class="store-btn" href="/samples/">Request samples →</a>
+      <a class="store-btn" href="/shop/">Shop the catalog →</a>
       <a class="text-link" href="/wholesale/">Wholesale quotes</a>
     </div>
-    <a class="hero-text-link" href="/collections/fragrance-oils/">Browse fragrance oils →</a>
+    <a class="hero-text-link" href="/samples/">Request samples →</a>
     {% if public_site() and seller.response %}<small>{{seller.response}}</small>{% endif %}
   </div>
   <div class="hero-visual">
@@ -16,6 +16,17 @@
     <a href="/collections/fragrance-oils/citrus/">Explore citrus &nbsp; →</a>
   </div>
 </section>
+<section class="shop-section">
+ <div class="section-heading"><h2>Shop by department</h2><a href="/shop/" class="text-link">Full catalog →</a></div>
+ <div class="material-index">{% for g,children in store_groups.items() %}
+ <a class="department-tile" href="/collections/{{store_slug(g)}}/"><img src="/static/atelier/{{store_slug(g)}}.webp" alt="" width="306" height="306" loading="lazy"><span>{{g}}</span><small>{{children|length}} collections</small></a>
+ {% endfor %}</div>
+</section>
+{% if featured %}<section class="shop-section">
+ <div class="section-heading"><h2>Recently added materials</h2><a href="/shop/?sort=new" class="text-link">View more →</a></div>
+ <div class="store-product-grid">{% for p in featured %}{{product_card(p)}}{% endfor %}</div>
+</section>{% endif %}
+<nav class="store-service-strip" aria-label="Sourcing services"><a href="/quick-order/"><strong>Quick order</strong><span>Search by pack code</span></a><a href="/samples/"><strong>Sample requests</strong><span>Evaluate before bulk buying</span></a><a href="/research/"><strong>Research &amp; methods</strong><span>Read technical resources</span></a><a href="/wholesale/"><strong>Wholesale</strong><span>Request a written offer</span></a></nav>
 <section class="shop-section">
  <div class="section-heading"><h2>Find your scent family</h2><a class="text-link" href="/collections/fragrance-oils/all-fragrance-oils/">All oils →</a></div>
  <div class="palette">
@@ -29,16 +40,6 @@
  <div class="project-list">
  {% for key,item in maker_projects.items() %}<a href="/projects/{{key}}/"><small>0{{loop.index}}</small>{{item[0]}}<span aria-hidden="true">→</span></a>{% endfor %}
  </div>
-</section>
-{% if featured %}<section class="shop-section">
- <div class="section-heading"><h2>New in the catalog</h2><a href="/shop/?sort=new" class="text-link">View more →</a></div>
- <div class="store-product-grid">{% for p in featured %}{{product_card(p)}}{% endfor %}</div>
-</section>{% endif %}
-<section class="shop-section">
- <div class="section-heading"><h2>Materials &amp; supplies</h2><a href="/shop/" class="text-link">Full catalog →</a></div>
- <div class="material-index">{% for g,children in store_groups.items() %}
- <a class="department-tile" href="/collections/{{store_slug(g)}}/"><img src="/static/atelier/{{store_slug(g)}}.webp" alt="" width="306" height="306" loading="lazy"><span>{{g}}</span><small>{{children|length}} collections</small></a>
- {% endfor %}</div>
 </section>
 <section class="project-pair" aria-label="Featured trials">
   <article>
