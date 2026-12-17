@@ -33,7 +33,7 @@
       ],
       [
         "How do I request bulk pricing?",
-        "Use Quick order for a list of known SKUs. Add the pack counts and submit the quote basket from your account. For an unlisted grade, send a sourcing enquiry. A formal account quotation requires a verified email and priced pack options."
+        "Use Quick order for a list of known SKUs. Check the pack counts and send the basket as a guest or from your account. For an unlisted grade, send a sourcing enquiry. A formal account quotation requires a verified email and priced pack options."
       ],
       [
         "Prepare your request",
@@ -264,6 +264,14 @@
       [
         "Can I get documents and a freight quotation?",
         "Request exact-product documents and an actual shipment quote. Current technical records and carrier acceptance depend on the specific material."
+      ],
+      [
+        "Can I request a quote for several products without an account?",
+        "Yes. Add the packs you want, check the quantities in your quote basket and choose the guest request. Review the product codes, enter your email and destination, and send the request. Save the reference to follow up. No payment is taken and stock stays unreserved."
+      ],
+      [
+        "Can I share my pack list before sending a request?",
+        "Download the basket as a CSV file for a spreadsheet or as JSON for your purchasing system. Both include product names, pack codes, sizes and counts. A download leaves the basket unchanged and sends no enquiry. For a price and freight offer, submit the reviewed list separately."
       ],
       [
         "How do I follow up on a request?",

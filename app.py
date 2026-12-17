@@ -12,6 +12,7 @@ import catalog as materials
 import release
 import answers
 import resource_center
+import basket_support
 import measurement, enquiries
 import buyer_support
 import readiness
@@ -56,7 +57,7 @@ def material_art(family, department):
     return key if key in SCENTS else next(
         (slug(name) for name in GROUPS if slug(name)==department), 'fragrance-oils')
 
-app.jinja_env.globals.update(store_groups=GROUPS,store_slug=slug, scent_families=SCENTS,
+app.jinja_env.globals.update(store_groups=GROUPS,basket_words=basket_support.LABELS,store_slug=slug, scent_families=SCENTS,
                             material_art=material_art, note_art=note_art, maker_projects=projects.PROJECTS,
                             buying_markets=MARKET_GUIDES)
 

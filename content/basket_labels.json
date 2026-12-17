@@ -1,0 +1,156 @@
+{
+  "en": {
+    "title": "Quote basket",
+    "update": "Update",
+    "remove": "Remove",
+    "unavailable": "Remove unavailable packs",
+    "empty": "Your basket is empty.",
+    "download": "Download pack list",
+    "review": "Review and request a quote",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "fr": {
+    "title": "Panier de devis",
+    "update": "Modifier",
+    "remove": "Retirer",
+    "unavailable": "Retirer les formats indisponibles",
+    "empty": "Votre panier est vide.",
+    "download": "Télécharger la liste des formats",
+    "review": "Vérifier et demander un devis",
+    "previous": "Précédent",
+    "next": "Suivant"
+  },
+  "de": {
+    "title": "Angebotsanfrage",
+    "update": "Aktualisieren",
+    "remove": "Entfernen",
+    "unavailable": "Nicht verfügbare Packungen entfernen",
+    "empty": "Ihre Liste ist leer.",
+    "download": "Packliste herunterladen",
+    "review": "Prüfen und Angebot anfordern",
+    "previous": "Zurück",
+    "next": "Weiter"
+  },
+  "es": {
+    "title": "Cesta de presupuesto",
+    "update": "Actualizar",
+    "remove": "Quitar",
+    "unavailable": "Quitar los formatos no disponibles",
+    "empty": "La cesta está vacía.",
+    "download": "Descargar lista de formatos",
+    "review": "Revisar y solicitar presupuesto",
+    "previous": "Anterior",
+    "next": "Siguiente"
+  },
+  "it": {
+    "title": "Carrello preventivo",
+    "update": "Aggiorna",
+    "remove": "Rimuovi",
+    "unavailable": "Rimuovi i formati non disponibili",
+    "empty": "Il carrello è vuoto.",
+    "download": "Scarica elenco dei formati",
+    "review": "Verifica e richiedi un preventivo",
+    "previous": "Precedente",
+    "next": "Successivo"
+  },
+  "pt": {
+    "title": "Cesto de orçamento",
+    "update": "Atualizar",
+    "remove": "Remover",
+    "unavailable": "Remover embalagens indisponíveis",
+    "empty": "O cesto está vazio.",
+    "download": "Transferir lista de embalagens",
+    "review": "Rever e pedir orçamento",
+    "previous": "Anterior",
+    "next": "Seguinte"
+  },
+  "pl": {
+    "title": "Koszyk zapytania ofertowego",
+    "update": "Aktualizuj",
+    "remove": "Usuń",
+    "unavailable": "Usuń niedostępne opakowania",
+    "empty": "Koszyk jest pusty.",
+    "download": "Pobierz listę opakowań",
+    "review": "Sprawdź i poproś o wycenę",
+    "previous": "Poprzednia",
+    "next": "Następna"
+  },
+  "ar": {
+    "title": "سلة طلب عرض السعر",
+    "update": "تحديث",
+    "remove": "إزالة",
+    "unavailable": "إزالة العبوات غير المتاحة",
+    "empty": "السلة فارغة.",
+    "download": "تنزيل قائمة العبوات",
+    "review": "مراجعة الطلب وطلب عرض السعر",
+    "previous": "السابق",
+    "next": "التالي"
+  },
+  "ru": {
+    "title": "Запрос цены",
+    "update": "Обновить",
+    "remove": "Удалить",
+    "unavailable": "Убрать недоступные упаковки",
+    "empty": "Корзина пуста.",
+    "download": "Скачать список упаковок",
+    "review": "Проверить и запросить цену",
+    "previous": "Назад",
+    "next": "Далее"
+  },
+  "ja": {
+    "title": "見積もりかご",
+    "update": "更新",
+    "remove": "削除",
+    "unavailable": "選択できない商品を削除",
+    "empty": "かごは空です。",
+    "download": "商品リストをダウンロード",
+    "review": "内容を確認して見積もりを依頼",
+    "previous": "前へ",
+    "next": "次へ"
+  },
+  "zh": {
+    "title": "询价单",
+    "update": "更新",
+    "remove": "移除",
+    "unavailable": "移除不可用的包装规格",
+    "empty": "询价单为空。",
+    "download": "下载包装清单",
+    "review": "核对并申请报价",
+    "previous": "上一页",
+    "next": "下一页"
+  },
+  "ha": {
+    "title": "Kwandon neman farashi",
+    "update": "Sabunta",
+    "remove": "Cire",
+    "unavailable": "Cire marufan da ba a samu ba",
+    "empty": "Babu komai a kwandon.",
+    "download": "Sauke jerin marufi",
+    "review": "Duba sannan a nemi farashi",
+    "previous": "Na baya",
+    "next": "Na gaba"
+  },
+  "sw": {
+    "title": "Kikapu cha ombi la bei",
+    "update": "Sasisha",
+    "remove": "Ondoa",
+    "unavailable": "Ondoa vifurushi visivyopatikana",
+    "empty": "Kikapu kiko tupu.",
+    "download": "Pakua orodha ya vifurushi",
+    "review": "Kagua na uombe bei",
+    "previous": "Iliyotangulia",
+    "next": "Inayofuata"
+  },
+  "hi": {
+    "title": "कोटेशन की सूची",
+    "update": "अपडेट करें",
+    "remove": "हटाएँ",
+    "unavailable": "अनुपलब्ध पैक हटाएँ",
+    "empty": "सूची खाली है।",
+    "download": "पैक की सूची डाउनलोड करें",
+    "review": "जाँचें और कोटेशन माँगें",
+    "previous": "पिछला",
+    "next": "अगला"
+  }
+}

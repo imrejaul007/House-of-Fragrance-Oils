@@ -1,4 +1,5 @@
 import measurement
+import basket_support
 import release
 import hashlib, hmac, os, re, secrets, uuid
 from functools import wraps
@@ -210,35 +211,71 @@ def add():
     basket[str(vid)]=total
     session['basket']=basket
     measurement.record('basket_add')
-    return redirect(url_for('ops.basket'))
+    return return_to_basket()
 @bp.post('/basket/remove/')
 def remove():
     guard();b=session.get('basket',{});b.pop(str(number('variant_id',1)),None);session['basket']=b
-    return redirect(url_for('ops.basket'))
-def basket_rows(c):
+    return return_to_basket()
+def basket_rows(c, lang='en', lock=False):
     b=session.get('basket',{})
     if not b:return []
-    rows=c.execute("""SELECT v.id,v.sku,v.pack_label,v.price_minor,v.currency,v.available_qty,p.name,p.slug,(SELECT id FROM product_images WHERE product_id=p.id AND approved_at IS NOT NULL AND trim(alt_text)<>'' ORDER BY sort_order,id LIMIT 1) AS image_id FROM variants v JOIN products p ON p.id=v.product_id
-    WHERE v.id=ANY(%s) AND v.active AND """+release.product_condition()+" ORDER BY v.id",([int(k) for k in b],)).fetchall()
-    for row in rows:row['quantity']=b[str(row['id'])]
+    query="""SELECT v.id,v.sku,v.pack_label,v.price_minor,v.currency,v.available_qty,
+        p.id AS product_id,coalesce(t.name,p.name) AS name,p.slug,t.locale,
+        (SELECT id FROM product_images WHERE product_id=p.id AND approved_at IS NOT NULL
+         AND trim(alt_text)<>'' ORDER BY sort_order,id LIMIT 1) AS image_id
+      FROM variants v JOIN products p ON p.id=v.product_id
+      LEFT JOIN product_translations t ON t.product_id=p.id AND t.locale=%s AND t.approved_at IS NOT NULL
+      WHERE v.id=ANY(%s) AND v.active AND """+release.product_condition()+" ORDER BY v.id"
+    if lock:query+=" FOR SHARE OF p,v"
+    rows=c.execute(query,(lang,[int(k) for k in b])).fetchall()
+    for row in rows:
+        row['quantity']=b[str(row['id'])]
+        prefix='/l/'+lang if row['locale'] else ''
+        row['product_url']=prefix+'/products/'+row['slug']+'/'
     return rows
+
+
+def return_to_basket():
+    return redirect(basket_support.basket_url(basket_support.language(request.form.get('lang'))))
+
+
+@bp.get('/basket/export.<kind>')
+def basket_export(kind):
+    if kind not in ('csv','json'):abort(404)
+    with db() as c:
+        rows=basket_rows(c,basket_support.language(request.args.get('lang')))
+    return basket_support.download(rows,kind)
+
+
 @bp.get('/basket/')
 def basket():
+    from localization import LOCALES, LABELS
+    from enquiries import LABELS as ENQUIRY
+    lang=basket_support.language(request.args.get('lang'))
     session.setdefault('basket_nonce',secrets.token_urlsafe(24))
-    with db() as c:rows=basket_rows(c)
+    with db() as c:rows=basket_rows(c,lang)
     missing=sorted(set(session.get('basket',{}))-{str(r['id']) for r in rows})
-    return view('Quote basket',basket=True,rows=rows,missing=missing,total_packs=sum(r['quantity'] for r in rows),signed_in=valid_customer())
+    context=dict(missing=missing,total_packs=sum(r['quantity'] for r in rows),
+                 locale=lang,basket_ui=basket_support.LABELS[lang])
+    if lang!='en':
+        return render_template('localized.html',title=context['basket_ui']['title'],
+            ui=LOCALES[lang],labels=LABELS[lang],packs=rows,csrf=csrf(),
+            notice=ENQUIRY[lang]['flow_disclaimer'],**context)
+    return view('Quote basket',basket=True,rows=rows,signed_in=valid_customer(),
+                snapshot=basket_support.signature(rows,session['basket_nonce'],lang),**context)
+
+
 @bp.post('/basket/request/')
 @customer_required
 def basket_request():
     guard();destination=field('destination',200);notes=field('notes',2000,False)
     with db() as c:
-        rows=basket_rows(c)
+        rows=basket_rows(c,lock=True)
         if not rows or len(rows)!=len(session.get('basket',{})): abort(409)
         customer=c.execute('SELECT name,email FROM customers WHERE id=%s',(session['customer'],)).fetchone()
         if not customer: abort(403)
         nonce=session.get('basket_nonce')
-        if not nonce:abort(409)
+        basket_support.check_snapshot(rows,nonce,'en',request.form.get('snapshot',''))
         key=hashlib.sha256(('basket:'+str(session['customer'])+':'+nonce).encode()).hexdigest()
         created=c.execute("""INSERT INTO enquiries(id,name,email,country,request,channel,landing,market,submission_key)
             VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT(submission_key) DO NOTHING RETURNING id""",
@@ -286,14 +323,14 @@ def basket_update():
     with db() as c:
         if not c.execute("SELECT v.id FROM variants v JOIN products p ON p.id=v.product_id WHERE v.id=%s AND v.active AND "+release.product_condition(),(vid,)).fetchone():abort(409)
     b[str(vid)]=qty;session['basket']=b
-    return redirect(url_for('ops.basket'))
+    return return_to_basket()
 
 @bp.post('/basket/clear-unavailable/')
 def basket_clear_unavailable():
     guard()
     with db() as c:rows=basket_rows(c)
     session['basket']={str(r['id']):r['quantity'] for r in rows}
-    return redirect(url_for('ops.basket'))
+    return return_to_basket()
 
 @bp.post('/basket/compare/')
 def basket_compare():

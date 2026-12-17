@@ -6,7 +6,7 @@ The commerce and discovery changes are staged in source. The production hostname
 
 | Work area | Available for verification | External acceptance |
 | --- | --- | --- |
-| Discovery | Search 34 learning guides and 20 sourcing guides at /research/. The staging FAQ has 144 linked answers. Each follows its original page approval. | Review the originals, seller profile and required pages. Check /staff/readiness/editorial.csv after sign-in. |
+| Discovery | Search 34 learning guides and 20 sourcing guides at /research/. The staging FAQ has 146 linked answers. Each follows its original page approval. | Review the originals, seller profile and required pages. Check /staff/readiness/editorial.csv after sign-in. |
 | Destinations | Search 249 locations by name or code. Six additional guides cover Singapore, New Zealand, Kenya, Philippines, Malaysia and Ireland. | Check import sources before approval and verify freight per pack and destination. |
 | Products | Staff review flags current evidence gaps, unavailable stock and failed tests. /staff/readiness/packs.json lists 100 packs per page. | Reconcile real packs, prices, photo rights, lots and applications. The 24 sourcing candidates remain private. |
 | Operations | The staging upgrade checks for public settings before downtime and tests recovery before applying outstanding migrations. See [VPS procedures](VPS.md). | Verify the dedicated deployment, backup, HTTPS and notifications on the actual host. |

@@ -1,0 +1,41 @@
+{% macro form_fields(row=None) %}
+<input type="hidden" name="csrf" value="{{csrf}}">
+<input type="hidden" name="lang" value="{{locale}}">
+{% if row %}<input type="hidden" name="variant_id" value="{{row.id}}">{% endif %}
+{% endmacro %}
+<p>{{notice}}</p>
+<div class="basket-layout">
+ <div>
+ {% if missing %}
+  <form method="post" action="/basket/clear-unavailable/" class="customer-alert">{{form_fields()}}
+   <button>{{basket_ui.unavailable}} ({{missing|length}})</button>
+  </form>
+ {% endif %}
+ {% for row in packs %}
+  <section class="basket-line">
+   <a class="basket-image" href="{{row.product_url}}">
+   {% if row.image_id %}<img src="/media/{{row.image_id}}/96.jpg" alt="{{row.name}}" width="96" height="96">
+   {% else %}<span>{{loop.index}}</span>{% endif %}</a>
+   <div>
+    <h2><a href="{{row.product_url}}"><bdi>{{row.name}}</bdi></a></h2>
+    <p><bdi>{{row.pack_label}}</bdi> · <bdi>{{row.sku}}</bdi></p>
+    <div class="basket-controls">
+     <form method="post" action="/basket/update/">{{form_fields(row)}}
+      <label>{{labels[1]}}<input type="number" name="quantity" required min="1" max="10000" value="{{row.quantity}}"></label>
+      <button class="store-btn outline">{{basket_ui['update']}}</button>
+     </form>
+     <form method="post" action="/basket/remove/">{{form_fields(row)}}<button class="remove-link">{{basket_ui.remove}}</button></form>
+    </div>
+   </div>
+  </section>
+ {% else %}{% if not missing %}<p>{{basket_ui.empty}}</p>{% endif %}{% endfor %}
+ <p><a href="/l/{{locale}}/shop/">{{ui[1]}}</a></p>
+ </div>
+ {% if packs and not missing %}
+ <aside class="basket-summary">
+ <h2>{{labels[1]}} · {{total_packs}}</h2>
+ <a class="store-btn" href="{{url_for('contact',basket=1,lang=locale)}}">{{basket_ui.review}}</a>
+ {% include 'partials/quote_downloads.html' %}
+ </aside>
+ {% endif %}
+</div>

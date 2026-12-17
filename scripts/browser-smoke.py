@@ -127,6 +127,15 @@ try:
                     page.screenshot(path=f'ui-screenshots/comparison-{width}.png',full_page=True)
                 page.locator('.pack-comparison button').click()
                 page.wait_for_url(root+'/basket/')
+                with page.expect_download() as pending:
+                    page.locator('a[download]').first.click()
+                assert pending.value.suggested_filename=='house-quote-request.csv'
+                page.goto(root+'/basket/?lang=ar')
+                assert page.locator('.basket-controls button').first.inner_text()=='تحديث'
+                assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 2')
+                page.locator('.basket-summary .store-btn').click()
+                assert page.locator('.sourcing-form').get_attribute('dir')=='rtl'
+                assert page.locator('input[name=snapshot]').count()==1
                 page.goto(root+'/shop/')
                 page.locator('.clear-compare').click()
                 assert not page.locator('.compare-form input[name=p]:checked').count()

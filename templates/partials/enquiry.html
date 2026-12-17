@@ -6,9 +6,18 @@
 <label>{{labels.name}}<input name="name" autocomplete="name" required maxlength="120" value="{{fields.name}}"></label>
 <label>{{labels.email}}<input dir="ltr" name="email" autocomplete="email" type="email" required maxlength="254" value="{{fields.email}}"></label>
 <label>{{labels.destination}}<input name="country" required maxlength="100" value="{{fields.country}}"></label>
+{% if basket_packs %}
+<input type="hidden" name="snapshot" value="{{snapshot}}">
+<fieldset><legend><a href="{{basket_url}}">{{basket_words[lang].title}}</a></legend>
+{% for pack in basket_packs %}
+<p><bdi>{{pack.name}}</bdi> · <bdi>{{pack.sku}}</bdi><br><bdi>{{pack.pack_label}}</bdi> × {{pack.quantity}}</p>
+{% endfor %}
+</fieldset>
+{% else %}
 <label>{{labels.product}}<input name="product" maxlength="120" value="{{selected}}"></label>
 <label>{{labels.pack}}<input dir="ltr" name="sku" maxlength="100" value="{{selected_sku}}"></label>
 <label>{{labels.quantity}}<input type="number" name="quantity" min="1" max="10000" value="{{qty}}"></label>
+{% endif %}
 <fieldset><legend>{{labels.extra}}</legend>
 <label>{{labels.application}}<input name="application" maxlength="120" value="{{fields.application}}"></label>
 <label>{{labels.city}}<input name="city" maxlength="100" value="{{fields.city}}" autocomplete="address-level2"></label>

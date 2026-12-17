@@ -1,4 +1,4 @@
 {% if prev_link or next_link %}<nav class="pagination" aria-label="Pagination">
-{% if prev_link %}<a rel="prev" href="{{prev_link}}">← {{ui[1] if ui else 'Previous'}}</a>{% endif %}
-{% if next_link %}<a rel="next" href="{{next_link}}">{{ui[1] if ui else 'Next'}} →</a>{% endif %}
+{% if prev_link %}<a rel="prev" href="{{prev_link}}">← {{basket_words[locale].previous if ui and locale else 'Previous'}}</a>{% endif %}
+{% if next_link %}<a rel="next" href="{{next_link}}">{{basket_words[locale].next if ui and locale else 'Next'}} →</a>{% endif %}
 </nav>{% endif %}

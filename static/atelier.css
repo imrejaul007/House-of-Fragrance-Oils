@@ -197,3 +197,6 @@
 .hfo-store .project-pair article+article{background:#f7dfd2}
 .hfo-store .project-pair h2{color:var(--ink)}
 .hfo-store .comparison-grid .card{border-radius:0;border-color:var(--line)}
+
+.hfo-store .sourcing-form fieldset{min-width:0;overflow-wrap:anywhere}
+.hfo-store .sourcing-form fieldset legend{max-width:100%}

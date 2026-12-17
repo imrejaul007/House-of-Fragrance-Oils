@@ -43,12 +43,16 @@ class OperationsTest(unittest.TestCase):
         self.assertEqual(post(buyer,"/basket/add/",{"variant_id":variant,"quantity":2}).status_code,302)
         self.assertEqual(get(buyer,"/account/").status_code,200)
         self.assertEqual(post(buyer,"/account/",{"name":"Fixture Buyer","email":email,"password":password,"mode":"register"}).status_code,302)
-        self.assertEqual(get(buyer,"/basket/").status_code,200)
+        import re
+        review=get(buyer,"/basket/")
+        self.assertEqual(review.status_code,200)
+        snapshot=re.search(r'name="snapshot" value="([a-f0-9]+)"',review.get_data(as_text=True))[1]
+        self.assertEqual(post(buyer,"/basket/request/",{"destination":"CI","snapshot":"wrong"}).status_code,409)
         with buyer.session_transaction() as s:before=dict(s)
         for attempt in range(2):
             if attempt:
                 with buyer.session_transaction() as s:s.update(before)
-            r=post(buyer,"/basket/request/",{"destination":"CI destination","notes":"CI test"})
+            r=post(buyer,"/basket/request/",{"destination":"CI destination","notes":"CI test","snapshot":snapshot})
             self.assertEqual(r.status_code,303)
             self.assertIn(b'Enquiry recorded',get(buyer,r.location).data)
         with psycopg.connect() as c:

@@ -2,7 +2,8 @@
 import hashlib, re, secrets, uuid
 from flask import abort, redirect, request, session, url_for
 import pycountry
-import measurement, release
+import measurement, release, basket_support
+from operations import basket_rows
 from localization import LOCALES
 from content_library import read
 from projects import PROJECTS
@@ -32,7 +33,7 @@ def register(app,page,db):
             token=fields.get('csrf','')
             if not token or token not in pending:abort(400)
         else:
-            token=secrets.token_urlsafe(24)
+            token=('basket.' if fields.get('basket')=='1' else '')+secrets.token_urlsafe(24)
             session['enquiry_tokens']=(pending+[token])[-8:]
         data={k:fields.get(k,'').strip() if posted else '' for k in ('name','email','country','request')}
         for key in DETAILS:data[key]=fields.get(key,'').strip() if posted else ''
@@ -73,9 +74,22 @@ def register(app,page,db):
         lang=fields.get('lang','en')
         if lang not in LOCALES:lang='en'
         qty=fields.get('quantity','1')
+        is_basket=token.startswith('basket.')
+        rows=[]
+        snapshot=''
+        if is_basket:
+            if product or sku or 'quantity' in fields:abort(400)
+            with db() as c:rows=basket_rows(c,lang)
+            if not rows or len(rows)!=len(session.get('basket',{})):
+                if posted:abort(409)
+                return redirect(basket_support.basket_url(lang))
+            snapshot=basket_support.signature(rows,token,lang)
+            if posted:basket_support.check_snapshot(rows,token,lang,fields.get('snapshot',''))
+        elif 'snapshot' in fields:abort(400)
         def form(error='',status=200):
             return page(LABELS[lang]['heading'],labels=LABELS[lang],contact=True,csrf=token,fields=data,selected=product,
-                selected_sku=sku,qty=qty,lang=lang,error=error),status
+                selected_sku=sku,qty=qty,lang=lang,error=error,
+                basket_packs=rows,snapshot=snapshot,basket_url=basket_support.basket_url(lang)),status
         if not posted:return form()
         if any(not data[k] or len(data[k])>n or '\x00' in data[k] for k,n in
                [('name',120),('email',254),('country',100),('request',4000)]):
@@ -96,6 +110,10 @@ def register(app,page,db):
         key=hashlib.sha256(token.encode()).hexdigest()
         with db() as c:
             pid=vid=None
+            if is_basket:
+                # Re-read under row locks before inserting any part of the request.
+                rows=basket_rows(c,lang,lock=True)
+                basket_support.check_snapshot(rows,token,lang,fields.get('snapshot',''))
             if product or sku:
                 row=c.execute("""SELECT p.id,v.id AS variant FROM products p
                     LEFT JOIN variants v ON v.product_id=p.id AND v.active AND v.sku=%s
@@ -106,10 +124,16 @@ def register(app,page,db):
             result=c.execute("""INSERT INTO enquiries(id,name,email,country,request,product_id,language_code,submission_key,channel,landing,market)
                 VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT(submission_key) DO NOTHING RETURNING id""",
                 (uuid.uuid4(),data['name'],data['email'].lower(),data['country'],brief,pid,lang,key,*measurement.attribution())).fetchone()
+            if result and is_basket:
+                c.cursor().executemany('INSERT INTO enquiry_items(enquiry_id,variant_id,quantity) VALUES(%s,%s,%s)',
+                    [(result['id'],r['id'],r['quantity']) for r in rows])
             if result and vid:
                 c.execute('INSERT INTO enquiry_items(enquiry_id,variant_id,quantity) VALUES(%s,%s,%s)',(result['id'],vid,int(qty)))
             eid=result['id'] if result else c.execute('SELECT id FROM enquiries WHERE submission_key=%s',(key,)).fetchone()['id']
-        if result:measurement.record('enquiry')
+        if result:measurement.record('basket_quote' if is_basket else 'enquiry')
+        if is_basket:
+            session.pop('basket',None)
+            session.pop('basket_nonce',None)
         session['enquiry_tokens']=[k for k in pending if k!=token]
         session['last_enquiry']=str(eid)
         session['enquiry_lang']=lang
