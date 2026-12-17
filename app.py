@@ -68,7 +68,7 @@ def headers(r):
     r.headers["X-Content-Type-Options"]="nosniff"
     r.headers["Referrer-Policy"]="no-referrer"
     r.headers["Content-Security-Policy"]="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
-    if r.status_code>=400 or session.get('last_enquiry') or session.get('basket') or session.get('customer') or session.get('staff') or request.endpoint=='ops.localized_product' or request.path.startswith(('/contact','/cookies','/quote-status','/compare','/api','/staff','/account','/basket','/logout','/quick-order','/products/','/webhooks/')):
+    if request.endpoint=='health' or r.status_code>=400 or session.get('last_enquiry') or session.get('basket') or session.get('customer') or session.get('staff') or request.endpoint=='ops.localized_product' or request.path.startswith(('/contact','/cookies','/quote-status','/compare','/api','/staff','/account','/basket','/logout','/quick-order','/products/','/webhooks/')):
         r.headers['Cache-Control']='no-store'
     if request.method=='GET' and r.status_code==200 and request.endpoint in measurement.EVENTS:
         measurement.record(measurement.EVENTS[request.endpoint])
@@ -108,7 +108,15 @@ def health():
     with db() as c:
         expected=sorted(int(p.name.split('_',1)[0]) for p in (Path(__file__).resolve().parent/'db').glob('*.sql'))
         actual=[r['version'] for r in c.execute("SELECT version FROM schema_migrations ORDER BY version")]
-        ready=bool(expected) and actual==expected
+        ready=bool(expected) and actual==expected==list(range(1,len(expected)+1))
+        if ready:
+            ready=c.execute("""SELECT
+                (SELECT count(*) FROM departments)=7 AND
+                (SELECT count(*) FROM collections)=62 AND
+                (SELECT count(*) FROM country_registry)=249 AND
+                EXISTS (SELECT 1 FROM pg_trigger WHERE tgrelid='products'::regclass
+                    AND tgname='product_translation_source_change' AND tgenabled IN ('O','A'))
+                AS ok""").fetchone()['ok']
     return jsonify(ready=ready),200 if ready else 503
 
 @app.get('/robots.txt')

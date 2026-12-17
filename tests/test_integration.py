@@ -22,6 +22,19 @@ class StoreTest(unittest.TestCase):
         self.assertTrue(r.json["ready"])
         self.assertEqual(r.headers["X-Robots-Tag"],"noindex, nofollow")
 
+    def test_health_detects_disabled_translation_checks(self):
+        with psycopg.connect(autocommit=True) as c:
+            try:
+                c.execute("ALTER TABLE products DISABLE TRIGGER product_translation_source_change")
+                response=self.client.get('/healthz')
+                self.assertEqual(response.status_code,503)
+                self.assertEqual(response.json,{'ready':False})
+            finally:
+                c.execute("ALTER TABLE products ENABLE TRIGGER product_translation_source_change")
+        recovered=self.client.get('/healthz')
+        self.assertEqual(recovered.status_code,200)
+        self.assertEqual(recovered.headers['Cache-Control'],'no-store')
+
     def test_routes(self):
         for path in ["/","/shop/","/finder/","/quick-order/","/collections/fragrance-oils/","/collections/fragrance-oils/floral/","/learn/","/learn/fragrance-oil-fundamentals/","/tools/","/tools/batch/","/tools/spray/","/tools/blend/","/tools/cost/","/quality/","/shipping/","/policies/","/rewards/","/wholesale/","/contact/"]:
             with self.subTest(path=path):

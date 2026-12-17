@@ -11,7 +11,11 @@ fail(){ printf 'ERROR: %s\n' "$*" >&2; exit 1; }
 for cmd in docker openssl flock git; do command -v "$cmd" >/dev/null || fail "$cmd is required; no host packages were installed."; done
 docker info >/dev/null 2>&1 || fail 'Docker daemon unavailable or permission denied.'
 docker compose version >/dev/null 2>&1 || fail 'Docker Compose v2 is required.'
-exec 9>.database-provision.lock
+if [[ "${1:-}" == --locked ]]; then
+  [[ /proc/$$/fd/9 -ef .database-provision.lock ]] || fail 'Missing inherited deployment lock.'
+else
+  exec 9>.database-provision.lock
+fi
 flock -n 9 || fail 'Another database provisioning process is running.'
 # Refuse to adopt a project belonging to another checkout.
 while IFS= read -r id; do
@@ -62,6 +66,7 @@ if [[ "$existing" == 1 ]]; then
     rm -f -- "$backup"; fail 'Backup failed; no migrations run.'
   fi
   [[ -s "$backup" ]] || fail 'Backup is empty; no migrations run.'
+  (cd backups && sha256sum -- "$(basename "$backup")" > "$(basename "$backup").sha256")
   printf 'Pre-migration backup created at %s (secure it off-host).\n' "$backup"
   if [[ "${GITHUB_ACTIONS:-false}" == true || "${VERIFY_RESTORE:-0}" == 1 ]]; then
     bash scripts/verify-backup.sh "$backup" || fail 'Isolated restore failed; no migrations run.'

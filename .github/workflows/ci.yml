@@ -68,6 +68,18 @@ jobs:
           test -n "$(find backups -type f -name 'pre-migration-*.dump' -print -quit)"
       - name: Deploy staging app and verify loopback health
         run: bash scripts/deploy-staging.sh
+      - name: Verify rejected upgrades preserve the running app
+        run: |
+          current="$(docker compose ps -q app)"
+          test -n "$current"
+          (cd backups && sha256sum --check ./*.dump.sha256)
+          if flock .database-provision.lock bash scripts/deploy-staging.sh > /tmp/locked.log 2>&1; then exit 1; fi
+          grep -F 'database operation is already running' /tmp/locked.log
+          probe="$(docker run -d --rm --network none --label com.docker.compose.project=house-fragrance-oils --label com.docker.compose.service=app --label "com.docker.compose.project.working_dir=$PWD" -e PUBLIC_SITE=1 postgres:16 sleep 120)"
+          trap 'docker rm -f "$probe" >/dev/null' EXIT
+          if bash scripts/deploy-staging.sh > /tmp/public.log 2>&1; then exit 1; fi
+          grep -F 'Existing app is public' /tmp/public.log
+          test "$(docker inspect -f '{{.State.Running}}' "$current")" = true
       - name: Verify repeatable backup and checksum on the disposable database
         run: |
           dest="$(mktemp -d)"

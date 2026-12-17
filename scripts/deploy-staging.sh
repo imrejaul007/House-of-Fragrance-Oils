@@ -11,16 +11,28 @@ docker info >/dev/null 2>&1 || fail 'Docker unavailable.'
 docker compose version >/dev/null || fail 'Docker Compose v2 required.'
 exec 8>.staging-deploy.lock
 flock -n 8 || fail 'Another staging deployment is running.'
+# Keep the same open file description through backup, migration and health checks.
+exec 9>.database-provision.lock
+flock -n 9 || fail 'A database operation is already running.'
 git diff --quiet && git diff --cached --quiet || fail 'Tracked files have uncommitted changes; review before deploying.'
 # Check all project containers before any stop or mutation.
 while IFS= read -r id; do
   [[ -z "$id" ]] && continue
   location="$(docker inspect --format '{{index .Config.Labels "com.docker.compose.project.working_dir"}}' "$id")"
   [[ "$location" == "$root" ]] || fail 'Existing Compose project belongs to another checkout.'
+  service="$(docker inspect --format '{{index .Config.Labels "com.docker.compose.service"}}' "$id")"
+  if [[ "$service" == app ]]; then
+    docker inspect --format '{{json .Config.Env}}' "$id" | python3 -c '
+import json,sys
+flags=[v for v in json.load(sys.stdin) if v.startswith("PUBLIC_SITE=")]
+if flags!=["PUBLIC_SITE=0"]:
+    raise SystemExit("Existing app is public or has unknown release mode")
+' || fail 'Refusing staging upgrade of an unverified app.'
+  fi
 done < <(docker ps -aq --filter "label=com.docker.compose.project=$project")
 # Keep this command staging-only even if run from a shell with exported variables.
 [[ "${PUBLIC_SITE:-0}" == 0 ]] || fail 'Public mode requested. Staging upgrade refused.'
-unset COMPOSE_PROJECT_NAME COMPOSE_FILE POSTGRES_PASSWORD RUNTIME_DB_PASSWORD SECRET_KEY APP_PORT PUBLIC_ORIGIN
+unset PUBLIC_SITE COMPOSE_PROJECT_NAME COMPOSE_FILE POSTGRES_PASSWORD RUNTIME_DB_PASSWORD SECRET_KEY APP_PORT PUBLIC_ORIGIN
 compose=(docker compose -p "$project" --env-file .env -f compose.yaml)
 # Existing app is stopped before migrations: old code must not process new schema.
 if [[ -e .env ]]; then
@@ -41,8 +53,8 @@ elif [[ -n "$(docker ps -aq --filter "label=com.docker.compose.project=$project"
   fail 'Existing containers but .env missing; recover original configuration.'
 fi
 printf 'Preparing database and runtime role. Existing data will not be deleted.\n'
-VERIFY_RESTORE=1 bash scripts/provision-database.sh
-"${compose[@]}" up -d --no-deps app
+VERIFY_RESTORE=1 bash scripts/provision-database.sh --locked
+"${compose[@]}" up -d --force-recreate --no-deps app
 ready=0
 for _ in $(seq 1 45); do
   if "${compose[@]}" exec -T app python -c 'import json,urllib.request; r=urllib.request.urlopen("http://127.0.0.1:8000/healthz",timeout=3); assert json.load(r)["ready"] is True' >/dev/null 2>&1; then ready=1;break;fi
