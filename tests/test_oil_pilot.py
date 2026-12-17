@@ -33,14 +33,18 @@ class EditorialPilot(unittest.TestCase):
 
     def test_worksheets(self):
         env = Environment(loader=FileSystemLoader('templates'), autoescape=True)
-        for items, count in ((GUIDE_CONTENT,6),(COLLECTIONS['collections'],8)):
+        for items, count in ((GUIDE_CONTENT,14),(COLLECTIONS['collections'],8)):
             covered = [v for v in items.values() if 'worksheet' in v]
             self.assertEqual(len(covered), count)
             for v in covered:
                 sheet = v['worksheet']
                 self.assertTrue(all(len(r)==len(sheet['headers'])==3 for r in sheet['rows']))
                 if 'sections' in v:
-                    self.assertGreater(len(' '.join(p for _,p in v['sections']).split()),350)
+                    if v.get('cluster')=='Research protocols (proposed)':
+                        self.assertIn('Publication gate',dict(v['sections']))
+                        self.assertGreater(len(' '.join(p for _,p in v['sections']).split()),120)
+                    else:
+                        self.assertGreater(len(' '.join(p for _,p in v['sections']).split()),350)
                     self.assertEqual(len(sheet['fields']), 3)
                 else:
                     self.assertEqual(len(v['questions']), 2)

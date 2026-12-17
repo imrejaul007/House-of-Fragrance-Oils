@@ -1,24 +1,25 @@
 import os
 import unittest
 import uuid
-from unittest.mock import patch,MagicMock
+
 from app import app
 from document_center import search
 
 class DocumentFinder(unittest.TestCase):
     def test_route_and_invalid_filters(self):
-        with patch("document_center.search",return_value=[]),patch("app.db"):
-            # The registered route holds the original db function; test validation
-            # before accessing it, then exercise the template with a mock context.
-            client=app.test_client()
-            for suffix in ("?kind=BAD","?offset=1","?offset=-30","?q="+"x"*121):
-                self.assertEqual(client.get("/documents/"+suffix).status_code,400)
+        client=app.test_client()
+        for suffix in ("?kind=BAD","?offset=1","?offset=-30","?q="+"x"*121):
+            self.assertEqual(client.get("/documents/"+suffix).status_code,400)
 
     @unittest.skipUnless(os.environ.get("RUN_DB_TESTS")=="1" and os.environ.get("PGDATABASE","").endswith("_test"),"disposable database only")
     def test_approved_current_document_filter(self):
         from manage import migrate
         from database import db
         migrate()
+        response=app.test_client().get('/documents/?q=not-a-real-material')
+        self.assertEqual(response.status_code,200)
+        self.assertIn(b'No current reviewed documents match',response.data)
+        self.assertIn('noindex',response.headers['X-Robots-Tag'])
         key=uuid.uuid4().hex
         with db() as c:
             try:
