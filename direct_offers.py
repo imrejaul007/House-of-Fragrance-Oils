@@ -94,7 +94,12 @@ def staff_direct_offers():
     with db() as c:
         rows=c.execute("""SELECT o.*, (o.unit_price_minor*o.quantity+o.shipping_minor+o.tax_minor) AS total
             FROM direct_offers o ORDER BY approved_at DESC,id LIMIT 101 OFFSET %s""",(n,)).fetchall()
-    return view("Approved direct order offers",staff_direct_offers=True,direct_offer_rows=rows[:100],direct_active=enabled(),**release.paging(rows,n))
+        unpaid=c.execute("""SELECT a.order_id,o.quote_expires_at,l.status AS payment_status
+            FROM direct_offer_claims a JOIN orders o ON o.id=a.order_id
+            JOIN live_quote_checkouts l ON l.order_id=o.id
+            WHERE o.status='confirmed' AND o.quote_expires_at<=now()
+            ORDER BY o.quote_expires_at LIMIT 100""").fetchall()
+    return view("Approved direct order offers",staff_direct_offers=True,direct_offer_rows=rows[:100],direct_active=enabled(),expired_direct_orders=unpaid,**release.paging(rows,n))
 
 @bp.post("/staff/direct-offers/<uuid:oid>/retire/")
 @staff_required
