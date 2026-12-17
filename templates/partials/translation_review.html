@@ -1,0 +1,26 @@
+<section class="card">
+<h2>{{source.name}}</h2>
+<p>{{source.description}}</p>
+<p><a href="{{url_for('ops.catalog_records',pid=source.id)}}">Return to product review</a></p>
+<p>{{approved_count}} of {{languages|length}} translations reviewed. The product and its packs must also qualify for publication.</p>
+</section>
+<nav aria-label="Product translations">
+{% for code,label in languages.items() %}
+<a href="{{url_for('ops.translation_review',pid=source.id,lang=code)}}" {% if code==editing %}aria-current="page"{% endif %}>
+<bdi lang="{{code}}">{{label[0]}}</bdi> · {{'Reviewed' if translations[code] and translations[code].approved_at else 'Draft' if translations[code] else 'Missing'}}
+</a>{% if not loop.last %} | {% endif %}
+{% endfor %}
+</nav>
+<h2><bdi lang="{{editing}}">{{languages[editing][0]}}</bdi></h2>
+{% if current.approved_at %}<p>Reviewed by {{current.reviewer}} · {{current.approved_at.date()}}</p>{% endif %}
+<form action="{{url_for('ops.translation_save',pid=source.id)}}" method="post">
+{{token()}}
+<input type="hidden" name="locale" value="{{editing}}">
+<input type="hidden" name="revision" value="{{revision}}">
+<label>Translated name<input lang="{{editing}}" dir="auto" name="name" maxlength="200" value="{{current.name or ''}}" required></label>
+<label>Translated description<textarea lang="{{editing}}" dir="auto" name="description" maxlength="4000" rows="8" required>{{current.description or ''}}</textarea></label>
+<label>Reviewer for approval<input name="reviewer" maxlength="100"></label>
+<p>Saving a draft removes this translation from the public catalog. A change to the original name or description returns all translations to draft.</p>
+<button type="submit">Save as draft</button>
+<button type="submit" name="confirm" value="yes">Approve reviewed translation</button>
+</form>

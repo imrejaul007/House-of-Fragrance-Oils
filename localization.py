@@ -53,16 +53,44 @@ def localized_product(locale,slug):
     return render_template('localized.html',locale=locale,ui=LOCALES[locale],title=p['name'],product=p,
         alternates=alternates,labels=LABELS[locale],csrf=csrf(),structured=catalog.schema(p,data,request.path),**data)
 
+def translation_version(source, translation):
+    return release.digest([source['id'], source['version'], translation.get('version')])
+
+
+@bp.get('/staff/product/<int:pid>/translations/')
+@staff_required
+def translation_review(pid):
+    lang=request.args.get('lang','fr')
+    if lang not in LOCALES:abort(404)
+    with db() as c:
+        source=c.execute("""SELECT id,name,description,xmin::text AS version
+                            FROM products WHERE id=%s""",(pid,)).fetchone()
+        if not source:abort(404)
+        translations={r['locale']:r for r in c.execute("""SELECT locale,name,description,
+            reviewer,approved_at,xmin::text AS version FROM product_translations WHERE product_id=%s""",(pid,))
+            if r['locale'] in LOCALES}
+    current=translations.get(lang,{})
+    return view('Product translations',source=source,languages=LOCALES,editing=lang,
+                translations=translations,current=current,revision=translation_version(source,current),
+                approved_count=sum(bool(r['approved_at']) for r in translations.values()))
+
+
 @bp.post('/staff/product/<int:pid>/translation/')
 @staff_required
 def translation_save(pid):
     guard();locale=field('locale',10);reviewer=field('reviewer',100,False);approved=request.form.get('confirm')=='yes'
     if locale not in LOCALES or (approved and not reviewer):abort(400)
+    revision=field('revision',64)
     with db() as c:
+        source=c.execute('SELECT id,xmin::text AS version FROM products WHERE id=%s FOR UPDATE',(pid,)).fetchone()
+        if not source:abort(404)
+        current=c.execute('SELECT xmin::text AS version FROM product_translations WHERE product_id=%s AND locale=%s FOR UPDATE',
+                          (pid,locale)).fetchone() or {}
+        if revision!=translation_version(source,current):abort(409)
         c.execute("""INSERT INTO product_translations(product_id,locale,name,description,reviewer,approved_at) VALUES(%s,%s,%s,%s,%s,CASE WHEN %s THEN now() ELSE NULL END)
           ON CONFLICT(product_id,locale) DO UPDATE SET name=excluded.name,description=excluded.description,reviewer=excluded.reviewer,approved_at=excluded.approved_at""",(pid,locale,field('name',200),field('description',4000),reviewer or None,approved))
         audit(c,'publish' if approved else 'draft','product_translation',str(pid)+':'+locale)
-    return redirect(url_for('ops.admin'))
+    return redirect(url_for('ops.translation_review',pid=pid,lang=locale))
 @bp.get('/staff/markets/registry/')
 @staff_required
 def country_registry():

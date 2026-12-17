@@ -18,6 +18,7 @@ FORMATS = {
     'variants': ('product_slug sku pack_label price_minor currency available_qty', ''),
     'collections': ('product_slug department collection', ''),
     'images': ('product_slug filename alt_text', 'sort_order sha256'),
+    'translations': ('product_slug locale name description', ''),
     'documents': ('product_slug filename kind revision issuer', 'issued_on expires_on sha256'),
 }
 
@@ -193,6 +194,24 @@ class Batch:
             iid = self.c.execute("""INSERT INTO product_images(product_id,sha256,content,alt_text,sort_order)
                 VALUES(%s,%s,%s,%s,%s) RETURNING id""",(pid,digest,data,*attrs)).fetchone()[0]
             images.generate(self.c,iid,data)
+        return 'new'
+
+    def translations_row(self,r,slug):
+        from content_library import LOCALIZED_BUYING
+        pid,_,_ = self.product(slug)
+        lang = r['locale'].lower()
+        if lang not in LOCALIZED_BUYING:
+            raise ValueError('Unknown catalog language')
+        self.unique('translations',slug,lang)
+        old = self.c.execute("""SELECT name,description FROM product_translations
+                                WHERE product_id=%s AND locale=%s"""
+                             + (' FOR UPDATE' if self.apply else ''),(pid,lang)).fetchone()
+        text = (r['name'],r['description'])
+        if old:
+            return self.same(old,text)
+        if self.apply:
+            self.c.execute("""INSERT INTO product_translations(product_id,locale,name,description)
+                              VALUES(%s,%s,%s,%s)""",(pid,lang,*text))
         return 'new'
 
     def documents_row(self,r,slug):

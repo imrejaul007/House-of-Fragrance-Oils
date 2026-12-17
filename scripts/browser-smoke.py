@@ -13,16 +13,24 @@ try:
         except OSError:time.sleep(.5)
     else:raise RuntimeError('Server not ready')
     with sync_playwright() as p:
-        browser=p.chromium.launch()
         for width,height in [(1440,900),(390,844),(768,1024),(360,800)]:
-            page=browser.new_page(viewport={'width':width,'height':height})
+            browser=p.chromium.launch()
             errors=[]
-            page.on('pageerror',lambda error:errors.append(str(error)))
-            for path in ('/','/research/','/faq/','/international/','/market-guides/sg/','/pilot/','/samples/','/wholesale/','/projects/','/projects/candles/','/cookies/','/privacy/','/compare/','/finder/','/learn/','/tools/batch/','/tools/ifra-check/','/tools/wick-selector/','/l/ar/buying-guide/','/basket/','/account/','/quick-order/','/languages/','/l/fr/shop/','/market-guides/','/contact/','/collections/fragrance-oils/floral/','/market-guides/ae/'):
+            def fresh_page():
+                page=browser.new_page(viewport={'width':width,'height':height})
+                page.on('pageerror',lambda error:errors.append(str(error)))
+                return page
+            page=fresh_page()
+            for index,path in enumerate(('/','/research/','/faq/','/international/','/market-guides/sg/','/pilot/','/samples/','/wholesale/','/projects/','/projects/candles/','/cookies/','/privacy/','/compare/','/finder/','/learn/','/tools/batch/','/tools/ifra-check/','/tools/wick-selector/','/l/ar/buying-guide/','/basket/','/account/','/quick-order/','/languages/','/l/fr/shop/','/market-guides/','/contact/','/collections/fragrance-oils/floral/','/market-guides/ae/')):
+                if index and index%7==0:
+                    page.close()
+                    page=fresh_page()
                 r=page.goto(root+path,wait_until='load')
                 assert r and r.status==200,(width,path,r.status if r else None)
                 assert page.locator('h1').is_visible(),(width,path,'missing heading')
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 2'),(width,path,'horizontal overflow')
+            page.close()
+            page=fresh_page()
             page.goto(root+'/international/')
             page.locator('.resources input[name=q]').fill('SG')
             page.locator('.resource-search button').click()
@@ -60,6 +68,8 @@ try:
                 page.goto(root+'/'+purpose+'/')
                 page.locator(f'main a[href="/contact/?purpose={purpose}"]').first.click()
                 assert phrase in page.locator('textarea[name=request]').input_value()
+            page.close()
+            page=fresh_page()
             page.goto(root+'/pilot/candle/')
             members=page.locator('.choose-trials input[name=member]')
             assert members.count()==12
@@ -83,6 +93,8 @@ try:
             page.wait_for_url(root+scope)
             page.locator('.folio .store-btn').click()
             assert 'Floral' in page.locator('textarea[name=request]').input_value()
+            page.close()
+            page=fresh_page()
             page.goto(root+'/tools/batch/')
             page.locator('input[name=mass]').fill('1000')
             page.locator('input[name=load]').fill('5')
@@ -97,6 +109,8 @@ try:
             page.goto(root+'/market-guides/ae/')
             page.locator('main a[href="/contact/?country=ae"]').first.click()
             assert page.locator('input[name="country"]').input_value()=='United Arab Emirates'
+            page.close()
+            page=fresh_page()
             page.goto(root+'/shop/')
             page.goto(root+'/contact/?lang=ar')
             assert page.locator('.sourcing-form').get_attribute('dir') == 'rtl'
@@ -163,7 +177,7 @@ try:
                 page.goto(root+'/collections/fragrance-oils/')
                 page.screenshot(path=f'ui-screenshots/collection-{width}.png',full_page=True)
             page.close()
-        browser.close()
+            browser.close()
     print('Desktop and mobile browser smoke checks passed')
 finally:
     server.terminate()

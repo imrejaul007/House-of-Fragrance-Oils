@@ -22,10 +22,12 @@ Any subset of the following files can be included. Omit optional headers or leav
 | variants.csv | product_slug, sku, pack_label, price_minor, currency, available_qty | |
 | collections.csv | product_slug, department, collection | |
 | images.csv | product_slug, filename, alt_text | sort_order, sha256 |
+| translations.csv | product_slug, locale, name, description | |
 | documents.csv | product_slug, filename, kind, revision, issuer | issued_on, expires_on, sha256 |
 
 - Products enter as drafts. Use a two-letter origin code only when documented. Slugs use lowercase letters, digits and internal hyphens.
 - New pack and secondary collection assignments require a draft. Packs start inactive. Use whole counts and integer minor currency units with a three-letter currency code. SKU matching is case-sensitive. Keep quick-order separators out of SKUs.
+- Translation rows accept the 13 catalog language codes. Each new translation starts as a draft. An identical repeat leaves the current approval intact. Conflicting text, unsupported languages or duplicate product and language pairs reject the entire batch. Open the staff product review and select Review product translations to compare the draft with the source.
 - Asset filenames are relative to the import directory. Absolute paths, parent traversal and links outside it are rejected. Optional SHA-256 values refer to the original file. Keep the inputs mounted read-only while processing.
 - Use still images up to 15 MiB and 25 million pixels. The importer corrects orientation, flattens transparent areas on white, writes a JPEG without source metadata and generates four display sizes. Supply a descriptive caption. A lower sort order appears earlier.
 - PDF files up to 8 MiB are accepted for SDS, IFRA, COA, ALLERGEN, SPEC, ORIGIN and TEST records. Use YYYY-MM-DD for dates. File checks cannot authenticate the issuer, content or applicability. All new documents start unverified.

@@ -4,6 +4,7 @@
 <p>{{focus.slug}} · {{focus.state}} · <a href="{{url_for('ops.admin',q=focus.slug)}}">Edit listing and publication status</a></p>
 <p>{{focus.description or 'Missing description'}}</p>
 <p>{{focus.active}} active packs · {{focus.visible}} approved photos · {{focus.verified}} current documents</p>
+<p><a href="{{url_for('ops.translation_review',pid=focus.id)}}">Review product translations</a></p>
 <h3>Primary collection</h3><p>{{focus.primary_label}}</p>
 <h3>Additional collections</h3>
 {% for m in memberships if m.version %}

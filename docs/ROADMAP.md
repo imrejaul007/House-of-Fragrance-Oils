@@ -12,6 +12,8 @@ The commerce and discovery changes are staged in source. The production hostname
 | Operations | The staging upgrade checks for public settings before downtime and tests recovery before applying outstanding migrations. See [VPS procedures](VPS.md). | Verify the dedicated deployment, backup, HTTPS and notifications on the actual host. |
 | Commerce | Basket, quote, reservation, messaging and reconciliation tests use disposable records. | Verify payment, shipping, tax, invoicing, return processing and authorized customer communications with the intended providers. |
 
+The guest quotation path, private basket downloads, translation import and staff review are in source. See [commerce](COMMERCE.md) and [localization](LOCALIZATION.md). Apply migration 024 before starting this revision.
+
 The [original prototype](../legacy-static/README.md) is isolated from the running store. Generated pages and fictional products remain excluded.
 
 ## Earlier milestones and backlog

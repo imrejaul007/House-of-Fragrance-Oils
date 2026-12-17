@@ -84,6 +84,30 @@ class CatalogueBatch(unittest.TestCase):
                 LEFT JOIN product_images i ON p.id=i.product_id
                 LEFT JOIN documents d ON p.id=d.product_id WHERE p.slug=%s""",(self.slug,)).fetchall()
 
+    def test_translations_require_separate_review(self):
+        entry=f'{self.slug},fr,Essai,Description originale'
+        self.write('translations',entry+'\n'+entry)
+        self.assertFalse(batch.run(self.root,True)['applied'])
+        self.assertEqual(self.state(),[])
+        self.write('translations',entry.replace(',fr,',',xx,'))
+        self.assertTrue(batch.run(self.root)['errors'])
+        self.write('translations',entry)
+        self.assertEqual(batch.run(self.root)['counts']['translations']['new'],1)
+        self.assertTrue(batch.run(self.root,True)['applied'])
+        with psycopg.connect() as c:
+            pid=c.execute("SELECT id FROM products WHERE slug=%s",(self.slug,)).fetchone()[0]
+            self.assertIsNone(c.execute("SELECT approved_at FROM product_translations WHERE product_id=%s",(pid,)).fetchone()[0])
+            c.execute("UPDATE product_translations SET approved_at=now(),reviewer='fixture' WHERE product_id=%s",(pid,))
+        self.assertEqual(batch.run(self.root,True)['counts']['translations']['unchanged'],1)
+        self.write('translations',entry+' updated')
+        self.assertFalse(batch.run(self.root,True)['applied'])
+        with psycopg.connect() as c:
+            c.execute("UPDATE products SET name=name WHERE id=%s",(pid,))
+            self.assertIsNotNone(c.execute("SELECT approved_at FROM product_translations WHERE product_id=%s",(pid,)).fetchone()[0])
+            c.execute("UPDATE products SET description='Updated source' WHERE id=%s",(pid,))
+            self.assertEqual(c.execute("SELECT name,approved_at,reviewer FROM product_translations WHERE product_id=%s",
+                                       (pid,)).fetchone(),('Essai',None,None))
+
     def test_preview_apply_and_repeat(self):
         report=batch.run(self.root)
         self.assertFalse(report['applied'])

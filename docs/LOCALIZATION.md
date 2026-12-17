@@ -2,3 +2,10 @@
 The migration seeds the 249 ISO-based country/territory registry entries from pycountry 24.6.1. This is a reference list, not a count of sovereign countries or destinations served. Country market profiles remain separate and require actual shipping, customs, sourcing and business review.
 13 non-English starter catalog interfaces: French, German, Spanish, Italian, Portuguese, Polish, Arabic, Russian, Japanese, Chinese, Hausa, Swahili, Hindi. English remains the main application. Staff manually enters and approves translated product names and descriptions. No automatic translation or duplicate pages are published. Localized pages use language-specific URLs and bidirectional alternate tags when PUBLIC_ORIGIN is configured. The 13 catalog languages include basket actions, pack downloads, guest request forms, validation, receipts and pagination. Technical attachments stay in the supplied language. Account and staff screens remain in English. More full application translations and country-specific catalog stock/pricing remain pending.
 Google reference: https://developers.google.com/search/docs/specialty/international/localized-versions. Geographic standard: https://www.iso.org/standard/72482.html.
+
+
+## Product review
+
+Migration 024 withdraws a translation approval when the original product name or description changes. Existing text is retained. The trigger takes effect for subsequent edits. It does not certify previously approved translations.
+
+Import translation drafts with the catalogue batch command using one row per product and locale. Supported values are fr, de, es, it, pt, pl, ar, ru, ja, zh, ha, sw and hi. Open the product in staff catalog review and choose a language. The editor shows missing, draft and reviewed states for that product. Approval requires a reviewer. If another editor changed the record or the product, reload before saving. Drafts do not appear in the translated catalog, alternate links or sitemap. The primary product still needs to be eligible for publication.

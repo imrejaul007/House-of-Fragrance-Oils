@@ -177,9 +177,22 @@ class OperationsTest(unittest.TestCase):
             self.assertTrue(pic.data.startswith(b'\xff\xd8'))
             self.assertEqual(guest.get(target,headers={'If-None-Match':pic.headers['ETag']}).status_code,304)
         self.assertEqual(get(guest,f"/media/{image_id}/888.jpg").status_code,404)
-        self.assertEqual(post(admin,f"/staff/product/{product}/translation/",{"locale":"fr","name":"Parfum test","description":"Description de test"}).status_code,302)
+        translation_url=f"/staff/product/{product}/translation/"
+        editor=f"/staff/product/{product}/translations/?lang=fr"
+        self.assertEqual(get(guest,editor).status_code,302)
+        def translation_form():
+            result=get(admin,editor)
+            self.assertEqual(result.status_code,200)
+            return re.search(r'name="revision" value="([^"]+)"',result.get_data(as_text=True))[1]
+        data=dict(locale="fr",name="Parfum test",description="Description de test",revision=translation_form())
+        self.assertEqual(post(admin,translation_url,data).status_code,302)
         self.assertEqual(get(guest,f"/l/fr/products/{key}/").status_code,404)
-        self.assertEqual(post(admin,f"/staff/product/{product}/translation/",{"locale":"fr","name":"Parfum test","description":"Description de test","reviewer":"CI fixture","confirm":"yes"}).status_code,302)
+        self.assertEqual(post(admin,translation_url,data).status_code,409)
+        data.update(revision=translation_form(),confirm='yes')
+        self.assertEqual(post(admin,translation_url,data).status_code,400)
+        data['reviewer']='CI fixture'
+        self.assertEqual(post(admin,translation_url,data).status_code,302)
+        self.assertIn(b'1 of 13 translations reviewed',get(admin,editor).data)
         self.assertIn(b"Parfum test",get(guest,"/l/fr/shop/").data)
         self.assertEqual(get(guest,f"/l/fr/products/{key}/").status_code,200)
         self.assertEqual(post(buyer,"/account/favorite/",{"product_id":product}).status_code,302)
