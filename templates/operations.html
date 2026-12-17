@@ -10,7 +10,8 @@
 {% if readiness %}{% include 'partials/readiness.html' %}{% endif %}
 {% if records is defined %}{% include 'partials/catalog_records.html' %}{% endif %}
 {% if study_hub or study_record or staff_studies %}{% include 'partials/studies.html' %}{% endif %}
-{% if admin %}<p><a class="button" href="/staff/catalog/">Manage packs, documents and images</a> · <a class="button" href="/staff/readiness/">Publication review</a> · <a href="/staff/reconciliation/">Payment and invoice reconciliation</a> · <a class="button" href="/staff/procurement/">Procurement and inventory</a> · <a href="/staff/studies/">Research studies</a> · <a href="/staff/ifra/">IFRA records</a> · <a href="/staff/candle-combinations/">Candle compatibility evidence</a></p><h2>Enquiry outcomes over 30 days</h2>
+{% if staff_direct_offers or direct_product %}{% include 'partials/direct_offers.html' %}{% endif %}
+{% if admin %}<p><a class="button" href="/staff/catalog/">Manage packs, documents and images</a> · <a class="button" href="/staff/readiness/">Publication review</a> · <a href="/staff/reconciliation/">Payment and invoice reconciliation</a> · <a class="button" href="/staff/procurement/">Procurement and inventory</a> · <a href="/staff/direct-offers/">Fixed order offers</a> · <a href="/staff/studies/">Research studies</a> · <a href="/staff/ifra/">IFRA records</a> · <a href="/staff/candle-combinations/">Candle compatibility evidence</a></p><h2>Enquiry outcomes over 30 days</h2>
 {% for f in funnel %}<p>{{f.channel}} · {{f.landing}} · {{f.market}} — {{f.leads}} enquiries, {{f.quotes}} quotations, {{f.accepted}} accepted, {{f.confirmed}} confirmed, {{f.fulfilled}} fulfilled</p>{% else %}<p>No attributed enquiries.</p>{% endfor %}
 <h2>Weekly sourcing requests</h2>
 <p>Requests grouped by the week they arrived in UTC. Counts exclude cancelled offers. First response measures time to the first staff message or quotation. Replies sent outside the portal are excluded.</p>

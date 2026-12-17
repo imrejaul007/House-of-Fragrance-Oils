@@ -25,6 +25,7 @@ import identity
 import catalog_ops
 import payments
 import live_checkout
+import direct_offers
 import localization
 import services
 import procurement
@@ -282,6 +283,7 @@ def detail(product):
         if not p: abort(404)
         offset=release.offset_arg(50)
         data=materials.details(c,p,offset)
+        data['direct_order_available']=direct_offers.enabled() and bool(direct_offers.offers(c,slug=product))
         data['checked_at']=datetime.now(timezone.utc).strftime('%d %b %Y · %H:%M UTC')
         if offset and not data['reviews']:abort(404)
         alternates=localization.alternate_products(c,p['id'],product)
