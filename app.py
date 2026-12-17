@@ -11,6 +11,7 @@ import publishing
 import catalog as materials
 import release
 import answers
+import resource_center
 import measurement, enquiries
 import buyer_support
 import readiness
@@ -124,12 +125,12 @@ def page(title,**kw):
         name=kw['department_name']
         if not kw.get('editorial'):
             description=f'Explore {title.lower()} in the {name.lower()} catalog. Compare pack options, review supporting documents and request a sourcing quote.' if kw.get('collection_name') else f'Browse {len(kw["links"])} {name.lower()} collections and request samples, packs and supporting documentation for your project.'
-    if canonical and release.indexable() and request.endpoint in ('category','shop','home'):
+    if canonical and release.indexable() and request.endpoint in ('category','shop','home','research_center'):
         if kw.get('home'):
             structured={'@context':'https://schema.org','@type':'WebSite','name':release.SELLER['name'],
                         '@id':canonical+'#website','url':canonical,'publisher':{'@id':canonical+'#organization'}}
         else:
-            entries=kw.get('links') or [(row['name'],'/products/'+row['slug']+'/') for row in kw.get('products',[])]
+            entries=[(r['title'],r['url']) for r in kw.get('results',[])] or kw.get('links') or [(row['name'],'/products/'+row['slug']+'/') for row in kw.get('products',[])]
             if entries:
                 structured={'@context':'https://schema.org','@type':'CollectionPage','url':canonical,
                     'name':title,'description':release.summary(description),
@@ -151,6 +152,7 @@ def page(title,**kw):
     return render_template('page.html',title=title,groups=GROUPS,slug=slug,ops_csrf=csrf() if product else None,canonical=canonical,description=description,structured=structured,**kw)
 
 projects.register(app,page)
+resource_center.register(app,page)
 
 @app.route('/cookies/',methods=['GET','POST'])
 def cookies():

@@ -25,7 +25,10 @@ def guides(query='',language=''):
             if terms and not score:continue
             results.append((score,dict(title=guide['title'],type=kind,language=lang,
                 status='reviewed' if release.review(path) else 'editorial_draft',
-                url=release.absolute(path),excerpt=passage[:650])))
+                url=release.absolute(path),excerpt=passage[:650],
+                reviewed_on=(release.review(path) or {}).get('date'),
+                sources=[{'name':name,'url':url} for name,url in guide.get('sources',[])
+                         if url.startswith('https://')])))
     return [r for _,r in sorted(results,key=lambda pair:(-pair[0],pair[1]['url']))]
 
 def bounds(args):

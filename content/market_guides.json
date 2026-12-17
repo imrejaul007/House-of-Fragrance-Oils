@@ -980,5 +980,419 @@
         "/contact/"
       ]
     ]
+  },
+  "sg": {
+    "name": "Singapore",
+    "currency": "SGD",
+    "title": "Singapore fragrance oil imports for reed diffuser brands",
+    "intro": "A diffuser studio importing oil and buying its base in Singapore needs two records for each trial. Keep the supplier code for the concentrate beside the exact local base, reed and bottle used.",
+    "sections": [
+      [
+        "Importer checks",
+        "Singapore Customs describes registration with a Unique Entity Number, activation of a Customs Account and the TradeNet import permit process. Confirm the declaring agent and any product controls before arranging collection."
+      ],
+      [
+        "Prepare a sourcing enquiry",
+        "Send the supplier the delivery postcode, receiving contact, intended base and vessel size. Request separate pricing for a trial pack and a repeat carton."
+      ],
+      [
+        "Comparing quotations",
+        "Reference currency: SGD. Record the exchange date and keep the supplier’s original quotation currency alongside your estimate. Confirm stock, freight and delivery in writing."
+      ],
+      [
+        "Should I combine a diffuser bottle and oil order?",
+        "Compare the freight for glass with local collection. Ask for the packed dimensions and separate lines for liquid, closures and empty glass before combining them."
+      ],
+      [
+        "What does my declaring agent need from the supplier?",
+        "Ask the agent to check a draft invoice and packing list against the exact grade, product description, net amount, origin and shipping documents."
+      ],
+      [
+        "How can I compare two diffuser samples?",
+        "Keep the base, reed count and fill mass constant. Record mass change and scent observations at the same intervals in comparable rooms."
+      ],
+      [
+        "Request a product-specific quote",
+        "Include the pack code, intended use, requested documents and delivery address in Singapore. Ask for the offer expiry date and any excluded costs before ordering."
+      ]
+    ],
+    "sources": [
+      [
+        "Singapore Customs permit procedure",
+        "https://www.customs.gov.sg/doing-business/import-operations/import-procedures/obtain-a-customs-import-permit/"
+      ],
+      [
+        "Singapore Customs registration",
+        "https://www.customs.gov.sg/doing-business/getting-started/customs-registration-overview/"
+      ]
+    ],
+    "related": "/collections/fragrance-oils/reed-diffuser-oils/",
+    "buying_links": [
+      [
+        "Explore the collection",
+        "/collections/fragrance-oils/reed-diffuser-oils/"
+      ],
+      [
+        "Wholesale enquiries",
+        "/wholesale/"
+      ],
+      [
+        "Sample requests",
+        "/samples/"
+      ],
+      [
+        "Destination checklist",
+        "/international/sg/"
+      ],
+      [
+        "Request sourcing",
+        "/contact/"
+      ]
+    ]
+  },
+  "nz": {
+    "name": "New Zealand",
+    "currency": "NZD",
+    "title": "Sourcing candle fragrance oils for New Zealand workshops",
+    "intro": "A workshop in Auckland can compare an imported fragrance with a local alternative by pricing the same batch of saleable candles. Include the cost of a second trial if the wax or wick changes.",
+    "sections": [
+      [
+        "Importer checks",
+        "New Zealand Customs explains how client and supplier codes identify the parties on commercial entries. Check which codes your shipment requires with your broker, including the treatment of repeat orders."
+      ],
+      [
+        "Prepare a sourcing enquiry",
+        "Give the workshop postcode and wax reference. Ask for a written pack weight, supplier identity, shipment origin and courier terms for a sample and a production order."
+      ],
+      [
+        "Comparing quotations",
+        "Reference currency: NZD. Record the exchange date and keep the supplier’s original quotation currency alongside your estimate. Confirm stock, freight and delivery in writing."
+      ],
+      [
+        "Does a supplier code identify my fragrance?",
+        "It identifies a trading party for customs purposes. Keep the supplier’s material code and lot in your own trial record to distinguish grades."
+      ],
+      [
+        "Can an Auckland quote be used for Christchurch?",
+        "Ask for the destination to be repriced. Record any domestic leg or delivery surcharge separately when comparing the quotes."
+      ],
+      [
+        "How should I cost a wax trial?",
+        "Divide the delivered cost of the amount used, plus wax, wicks, vessels and test losses, by the number of usable candles. Keep development costs separate from repeat production."
+      ],
+      [
+        "Request a product-specific quote",
+        "Include the pack code, intended use, requested documents and delivery address in New Zealand. Ask for the offer expiry date and any excluded costs before ordering."
+      ]
+    ],
+    "sources": [
+      [
+        "New Zealand Customs commercial imports",
+        "https://www.customs.govt.nz/business/import/start-importing/register-as-a-commercial-importer"
+      ],
+      [
+        "New Zealand Customs supplier codes",
+        "https://www.customs.govt.nz/business/import/lodge-your-import-entry/supplier-codes-and-names"
+      ]
+    ],
+    "related": "/collections/fragrance-oils/candle-and-wax-melt-oils/",
+    "buying_links": [
+      [
+        "Explore the collection",
+        "/collections/fragrance-oils/candle-and-wax-melt-oils/"
+      ],
+      [
+        "Wholesale enquiries",
+        "/wholesale/"
+      ],
+      [
+        "Sample requests",
+        "/samples/"
+      ],
+      [
+        "Destination checklist",
+        "/international/nz/"
+      ],
+      [
+        "Request sourcing",
+        "/contact/"
+      ]
+    ]
+  },
+  "ke": {
+    "name": "Kenya",
+    "currency": "KES",
+    "title": "Comparing fragrance oil quotes for soap makers in Kenya",
+    "intro": "For soap production in Kenya, compare fragrance samples in the base you use. A quote for a litre of oil and a quote for a kilogram need a documented conversion before the prices can be compared.",
+    "sections": [
+      [
+        "Importer checks",
+        "The Kenya Revenue Authority describes a clearing agent’s role and the Import Declaration Form. Ask the agent to check the current requirements for the specific material and route before a supplier dispatches it."
+      ],
+      [
+        "Prepare a sourcing enquiry",
+        "Include the receiving town, soap process, target colour, sample amount and monthly usage. Ask for application records and written identification of the grade."
+      ],
+      [
+        "Comparing quotations",
+        "Reference currency: KES. Record the exchange date and keep the supplier’s original quotation currency alongside your estimate. Confirm stock, freight and delivery in writing."
+      ],
+      [
+        "How do I compare delivery to Mombasa and Nairobi?",
+        "Ask for separate totals to each destination with the same shipment size. Identify the point where responsibility for transport changes and the inland charges still payable."
+      ],
+      [
+        "What should I record for a soap fragrance trial?",
+        "Keep an unscented control. Record the base, supplier reference, lot, colour and scent observations at the same age for every trial."
+      ],
+      [
+        "Can I compare a litre price with a kilogram price?",
+        "Request net mass or documented density at a stated temperature for the exact grade. Until then, keep volume and mass prices in separate columns."
+      ],
+      [
+        "Request a product-specific quote",
+        "Include the pack code, intended use, requested documents and delivery address in Kenya. Ask for the offer expiry date and any excluded costs before ordering."
+      ]
+    ],
+    "sources": [
+      [
+        "Kenya Revenue Authority import guidance",
+        "https://www.kra.go.ke/individual/importing/learn-about-importation/how-to-import"
+      ],
+      [
+        "KRA cargo clearance overview",
+        "https://www.kra.go.ke/images/publications/Customs-brochure---Import-and-Export-Processes-v3.pdf#page=5"
+      ]
+    ],
+    "related": "/collections/fragrance-oils/soap-and-body-oils/",
+    "buying_links": [
+      [
+        "Explore the collection",
+        "/collections/fragrance-oils/soap-and-body-oils/"
+      ],
+      [
+        "Wholesale enquiries",
+        "/wholesale/"
+      ],
+      [
+        "Sample requests",
+        "/samples/"
+      ],
+      [
+        "Destination checklist",
+        "/international/ke/"
+      ],
+      [
+        "Request sourcing",
+        "/contact/"
+      ]
+    ]
+  },
+  "ph": {
+    "name": "Philippines",
+    "currency": "PHP",
+    "title": "Planning repeat perfume oil orders in the Philippines",
+    "intro": "A perfume maker testing a concentrate in Metro Manila may later need regular supplies in Cebu. Plan for that repeat route before treating the first sample freight quote as the production cost.",
+    "sections": [
+      [
+        "Importer checks",
+        "The Bureau of Customs distinguishes between regular and non-regular importers. Ask your broker to check the current accreditation order against your actual shipment schedule and importer identity."
+      ],
+      [
+        "Prepare a sourcing enquiry",
+        "Specify the intended perfume format, base, evaluation volume and final delivery city. Ask for separate freight estimates for the first trial and the expected repeat quantity."
+      ],
+      [
+        "Comparing quotations",
+        "Reference currency: PHP. Record the exchange date and keep the supplier’s original quotation currency alongside your estimate. Confirm stock, freight and delivery in writing."
+      ],
+      [
+        "What changes between a one-off trial and regular purchases?",
+        "Review the importer arrangement with your broker before committing to a reorder cycle. Keep the supplier identity, product revision and expected frequency together."
+      ],
+      [
+        "Can I use the same delivery charge for Cebu?",
+        "Request the complete route, including any onward transfer and delivery to your exact postcode. Check who pays for each leg."
+      ],
+      [
+        "How do I link a production drum to the sample?",
+        "Quote the original material reference and revision. Request the new lot number and matching analysis record, then compare the incoming material with the retained trial."
+      ],
+      [
+        "Request a product-specific quote",
+        "Include the pack code, intended use, requested documents and delivery address in Philippines. Ask for the offer expiry date and any excluded costs before ordering."
+      ]
+    ],
+    "sources": [
+      [
+        "Philippine Bureau of Customs importer guidance",
+        "https://customs.gov.ph/are-you-planning-to-import-goods-into-the-philippines/"
+      ],
+      [
+        "Bureau of Customs accreditation order",
+        "https://customs.gov.ph/wp-content/uploads/2026/04/2026CAO-01-2026-FOR-ONAR.pdf#page=1"
+      ]
+    ],
+    "related": "/collections/fragrance-oils/fine-fragrance-oils/",
+    "buying_links": [
+      [
+        "Explore the collection",
+        "/collections/fragrance-oils/fine-fragrance-oils/"
+      ],
+      [
+        "Wholesale enquiries",
+        "/wholesale/"
+      ],
+      [
+        "Sample requests",
+        "/samples/"
+      ],
+      [
+        "Destination checklist",
+        "/international/ph/"
+      ],
+      [
+        "Request sourcing",
+        "/contact/"
+      ]
+    ]
+  },
+  "my": {
+    "name": "Malaysia",
+    "currency": "MYR",
+    "title": "Buying fragrance oils and spray bases for Malaysia",
+    "intro": "A room spray project in Malaysia may source a concentrate abroad and a base locally. Identify each component separately so that a freight quote for one does not become the assumed cost of both.",
+    "sections": [
+      [
+        "Importer checks",
+        "Royal Malaysian Customs publishes import restriction guidance and a procedure for import declarations. Ask the broker to check the current order, classification and any approval requirements for each item."
+      ],
+      [
+        "Prepare a sourcing enquiry",
+        "List the oil reference, spray base, bottle and pump. State whether each component will be imported, supplied locally or provided for compatibility testing."
+      ],
+      [
+        "Comparing quotations",
+        "Reference currency: MYR. Record the exchange date and keep the supplier’s original quotation currency alongside your estimate. Confirm stock, freight and delivery in writing."
+      ],
+      [
+        "How should I request a quote for Sabah or Sarawak?",
+        "Give the exact receiving address and ask whether the proposed service covers the onward route. Compare with a separate quote for a Peninsular Malaysia address only if both are realistic options."
+      ],
+      [
+        "What should I check before ordering pumps?",
+        "Ask for the neck finish and the materials in contact with the liquid. Record spray pattern, leakage and compatibility observations for the complete pack."
+      ],
+      [
+        "What if the supplier changes the base?",
+        "Request the revised reference and specification. Retain the earlier trial as a comparison and evaluate the updated combination before placing a bulk order."
+      ],
+      [
+        "Request a product-specific quote",
+        "Include the pack code, intended use, requested documents and delivery address in Malaysia. Ask for the offer expiry date and any excluded costs before ordering."
+      ]
+    ],
+    "sources": [
+      [
+        "Royal Malaysian Customs import controls",
+        "https://www.customs.gov.my/en/individu/pengembara/prohibition-of-import-and-export"
+      ],
+      [
+        "Royal Malaysian Customs importer guide in Malay",
+        "https://www.customs.gov.my/images/03-import/import/panduan_ringkas_prosedur_import_2023.pdf#page=1"
+      ]
+    ],
+    "related": "/collections/fragrance-oils/room-and-linen-spray-oils/",
+    "buying_links": [
+      [
+        "Explore the collection",
+        "/collections/fragrance-oils/room-and-linen-spray-oils/"
+      ],
+      [
+        "Wholesale enquiries",
+        "/wholesale/"
+      ],
+      [
+        "Sample requests",
+        "/samples/"
+      ],
+      [
+        "Destination checklist",
+        "/international/my/"
+      ],
+      [
+        "Request sourcing",
+        "/contact/"
+      ]
+    ]
+  },
+  "ie": {
+    "name": "Ireland",
+    "currency": "EUR",
+    "title": "Sourcing fragrance oils for candle production in Ireland",
+    "intro": "When comparing two offers to an Irish candle studio, record where each consignment will ship from and its customs status. The currency on the quotation alone cannot answer either question.",
+    "sections": [
+      [
+        "Importer checks",
+        "Irish Revenue describes EORI registration for traders moving goods across the EU customs boundary and the Automated Import System for declarations. Check who will act as importer for a consignment arriving from outside the EU."
+      ],
+      [
+        "Prepare a sourcing enquiry",
+        "Request pricing to the delivery Eircode, itemised freight and a named handover point. Identify who handles the declaration, any brokerage charges and final delivery."
+      ],
+      [
+        "Comparing quotations",
+        "Reference currency: EUR. Record the exchange date and keep the supplier’s original quotation currency alongside your estimate. Confirm stock, freight and delivery in writing."
+      ],
+      [
+        "Can I compare two euro prices directly?",
+        "First align the pack mass and delivery terms. Add the charges still payable by your business and compare cost per usable kilogram on the same basis."
+      ],
+      [
+        "What should I give the broker before dispatch?",
+        "Provide a draft commercial invoice, a packing breakdown, material descriptions, origin and the parties involved. Ask which identifiers and supporting records apply."
+      ],
+      [
+        "What if a fragrance changes between seasonal runs?",
+        "Keep a retained reference, the old specification and the original wax and wick records. Ask for the revision history and assess the updated material before repeating production."
+      ],
+      [
+        "Request a product-specific quote",
+        "Include the pack code, intended use, requested documents and delivery address in Ireland. Ask for the offer expiry date and any excluded costs before ordering."
+      ]
+    ],
+    "sources": [
+      [
+        "Revenue EORI registration",
+        "https://www.revenue.ie/en/customs/businesses/electronic-systems/eori-system.aspx"
+      ],
+      [
+        "Revenue Automated Import System",
+        "https://www.revenue.ie/en/customs/businesses/electronic-systems/ais/what-is-ais/index.aspx"
+      ]
+    ],
+    "related": "/collections/fragrance-oils/candle-and-wax-melt-oils/",
+    "buying_links": [
+      [
+        "Explore the collection",
+        "/collections/fragrance-oils/candle-and-wax-melt-oils/"
+      ],
+      [
+        "Wholesale enquiries",
+        "/wholesale/"
+      ],
+      [
+        "Sample requests",
+        "/samples/"
+      ],
+      [
+        "Destination checklist",
+        "/international/ie/"
+      ],
+      [
+        "Request sourcing",
+        "/contact/"
+      ]
+    ]
   }
 }

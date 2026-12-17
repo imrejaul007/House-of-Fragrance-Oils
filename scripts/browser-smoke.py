@@ -18,11 +18,22 @@ try:
             page=browser.new_page(viewport={'width':width,'height':height})
             errors=[]
             page.on('pageerror',lambda error:errors.append(str(error)))
-            for path in ('/','/pilot/','/samples/','/wholesale/','/projects/','/projects/candles/','/cookies/','/privacy/','/compare/','/finder/','/learn/','/tools/batch/','/tools/ifra-check/','/tools/wick-selector/','/l/ar/buying-guide/','/basket/','/account/','/quick-order/','/languages/','/l/fr/shop/','/market-guides/','/contact/','/collections/fragrance-oils/floral/','/market-guides/ae/'):
+            for path in ('/','/research/','/faq/','/international/','/market-guides/sg/','/pilot/','/samples/','/wholesale/','/projects/','/projects/candles/','/cookies/','/privacy/','/compare/','/finder/','/learn/','/tools/batch/','/tools/ifra-check/','/tools/wick-selector/','/l/ar/buying-guide/','/basket/','/account/','/quick-order/','/languages/','/l/fr/shop/','/market-guides/','/contact/','/collections/fragrance-oils/floral/','/market-guides/ae/'):
                 r=page.goto(root+path,wait_until='load')
                 assert r and r.status==200,(width,path,r.status if r else None)
                 assert page.locator('h1').is_visible(),(width,path,'missing heading')
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 2'),(width,path,'horizontal overflow')
+            page.goto(root+'/international/')
+            page.locator('.resources input[name=q]').fill('SG')
+            page.locator('.resource-search button').click()
+            assert page.locator('.place-grid article').count()==1
+            page.locator('.place-grid a[href="/market-guides/sg/"]').click()
+            page.locator('main a[href="/contact/?country=sg"]').first.click()
+            assert page.locator('input[name=country]').input_value()=='Singapore'
+            page.goto(root+'/faq/?topic=Wax')
+            assert page.locator('.answer-row').count()==7
+            page.locator('.answer-row a').first.click()
+            assert page.locator('.answer-row:target').count()==1
             page.goto(root+'/')
             if width<=760:page.locator('.mobile-nav-toggle').click()
             menu=page.locator('.department-menu').first

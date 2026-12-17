@@ -43,10 +43,15 @@ def snapshot(c):
     return dict(**checks(), inventory_and_inbox=dict(counts),weekly=weekly(c))
 
 
-def pack_records(c):
+def pack_records(c, offset=0, limit=None):
+    from catalog import REPORT
     # Each row describes a pack. Multiple collection memberships never multiply packs.
-    return c.execute("""
-        SELECT p.slug,p.name,p.state,v.sku,v.pack_label,v.active,v.available_qty,
+    return c.execute(f"""
+        SELECT p.slug,p.name,p.state,v.sku,v.pack_label,v.active,v.available_qty,v.price_minor,v.currency,
+               ARRAY(SELECT DISTINCT t.application FROM {REPORT}
+                     WHERE t.product_id=p.id AND t.outcome='passed' ORDER BY t.application) AS passed_applications,
+               ARRAY(SELECT DISTINCT t.application FROM {REPORT}
+                     WHERE t.product_id=p.id AND t.outcome='failed' ORDER BY t.application) AS failed_applications,
                (v.price_minor IS NOT NULL AND nullif(trim(v.currency),'') IS NOT NULL) AS priced,
                EXISTS(SELECT 1 FROM product_images i WHERE i.product_id=p.id
                       AND i.approved_at IS NOT NULL AND trim(i.alt_text)<>'') AS has_photo_with_alt,
@@ -56,8 +61,8 @@ def pack_records(c):
                      AND (d.expires_on IS NULL OR d.expires_on>=current_date)
                      ORDER BY d.kind) AS document_kinds
         FROM products p LEFT JOIN variants v ON v.product_id=p.id
-        WHERE p.state IN ('approved','draft') ORDER BY p.slug,v.sku
-    """)
+        WHERE p.state IN ('approved','draft') ORDER BY p.slug,v.sku LIMIT %s OFFSET %s
+    """, (limit,offset))
 
 
 if __name__=='__main__':

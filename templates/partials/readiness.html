@@ -4,7 +4,10 @@
 <p>Missing or changed approvals · {{readiness.missing|join(', ') or 'None'}}</p>
 <p>Editorial reviews · {{readiness.approved}} of {{readiness.total}}. Department and collection reviews · {{readiness.reviewed_collections}} of {{readiness.collection_total}}.</p>
 <p>Mail configuration · {{'Settings present. Check delivery and worker logs.' if readiness.mail else 'Check SMTP, sourcing inbox and notification start time.'}}</p>
+<p><a href="/staff/readiness/editorial.csv" download>Download the editorial review register</a> · <a href="/staff/readiness/packs.json">Inspect pack prices, stock and application results</a></p>
 <h2>Product review</h2>
+{% if not stats.products %}<p>No active or draft products are recorded. Import the approved supplier records before making stock claims.</p>{% endif %}
+<p>For fragrance oils, check current SDS, IFRA, allergen and specification records. Review any failed test in its original application. These checks flag records for staff and do not change publication status.</p>
 <p>{{stats.products}} active or draft records · {{stats.approved}} approved · {{stats.flagged}} need review, including {{stats.published_flags}} approved.</p>
 <p>Check the relevance of the files and commercial terms separately. A complete record alone cannot establish suitability, stock or permission to publish.</p>
 <form method="get"><label>Find a product, collection or missing field<input name="q" value="{{q}}" maxlength="120"></label><button>Search</button><a href="/staff/readiness/">Clear</a></form>

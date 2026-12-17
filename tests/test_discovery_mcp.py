@@ -6,7 +6,9 @@ class MCPTests(unittest.TestCase):
         def rpc(method,params=None):
             return c.post('/api/mcp',json={'jsonrpc':'2.0','id':1,'method':method,'params':params or {}})
         self.assertEqual(rpc('initialize').json['result']['protocolVersion'],'2025-03-26')
-        self.assertEqual(len(rpc('tools/list').json['result']['tools']),6)
+        self.assertEqual({t['name'] for t in rpc('tools/list').json['result']['tools']},
+                         {'list_departments','country_enquiry','project_checklist','lookup_product',
+                          'search_catalog','search_guides','search_faq'})
         projects=c.get('/api/discovery/v1/projects').json['items']
         self.assertEqual(len(projects),6)
         for item in projects:

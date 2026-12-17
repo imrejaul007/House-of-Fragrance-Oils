@@ -1,0 +1,50 @@
+<section class="resources">
+<p class="standfirst">{{summary}}</p>
+<nav class="resource-nav" aria-label="Buyer resources">
+{% for path,name in [('/research/','Research centre'),('/faq/','Buyer FAQ'),('/international/','Destinations'),('/projects/','Project checklists'),('/knowledge/','Published articles')] if approved_link(path) %}
+<a href="{{path}}" {% if path==request.path %}aria-current="page"{% endif %}>{{name}}</a>
+{% endfor %}
+</nav>
+<form method="get" class="resource-search" role="search">
+<label>Search {{'by country or code' if center=='destinations' else 'questions' if center=='faq' else 'guides'}}
+<input name="q" type="search" maxlength="120" value="{{q}}" placeholder="{{'Singapore or SG' if center=='destinations' else 'Try wax, samples or freight'}}"></label>
+<label>Filter by {{'coverage' if center=='destinations' else 'topic'}}
+<select name="topic"><option value="">All</option>{% for option in topics %}<option {% if option==topic %}selected{% endif %}>{{option}}</option>{% endfor %}</select></label>
+<button class="store-btn">Search</button><a href="{{request.path}}">Clear</a>
+</form>
+<p role="status">{{results|length}} {{'results' if results|length!=1 else 'result'}}{% if not public_site() %} · Private preview includes editorial drafts{% endif %}</p>
+{% if not results %}<h2>No matches</h2><p>Try a shorter search or clear the filters. <a href="/contact/">Ask the sourcing team</a></p>{% endif %}
+{% if center=='faq' %}
+{% for r in results %}
+<article id="{{r.key}}" class="answer-row">
+<div><small>{{r.label}}</small><h2>{{r.question}}</h2><p>{{r.answer}}</p></div>
+<div><a href="/faq/#{{r.key}}">Link to answer</a>
+{% if r.source!='/faq/' %}<a href="{{r.source}}">Explore {{r.label}} →</a>{% endif %}
+{% if r.review %}<small>Reviewed {{r.review.date}}</small>{% endif %}</div>
+</article>
+{% endfor %}
+{% set faq=review('/faq/') %}{% if faq %}<p>Ordering questions reviewed by {{faq.reviewer}} · {{faq.date}}</p>{% endif %}
+<h2>Reference reading</h2>{% for name,href in faq_sources %}<p><a href="{{href}}">{{name}}</a></p>{% endfor %}
+{% elif center=='research' %}
+<div class="research-grid">
+{% for r in results %}
+<article>
+<small>{{r.topic}}{% if r.worksheet %} · Printable worksheet{% endif %}</small>
+<h2><a href="{{r.url}}">{{r.title}}</a></h2>
+<p>{{r.summary}}</p>
+{% if r.review %}<p>Reviewed by {{r.review.reviewer}} · {{r.review.date}}</p>{% endif %}
+{% if r.sources %}<details><summary>{{r.sources|length}} references</summary><ul>{% for label,url in r.sources %}<li><a href="{{url}}" rel="noopener">{{label}}</a></li>{% endfor %}</ul></details>{% endif %}
+</article>
+{% endfor %}
+</div>
+{% else %}
+<div class="place-grid">
+{% for r in results %}
+<article><small>{{r.code|upper}}</small><h2><a href="{{r.url}}">{{r.label}}</a></h2>
+{% if r.guide %}<a href="{{r.guide}}">Buying guide</a>{% endif %}
+{% if r.market %}<a href="{{r.market.url}}">Market profile</a>{% endif %}
+<a href="/contact/?country={{r.code}}">Request a quote →</a></article>
+{% endfor %}
+</div>
+{% endif %}
+</section>

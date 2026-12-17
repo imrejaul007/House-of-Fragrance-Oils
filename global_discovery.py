@@ -40,7 +40,8 @@ def approved_markets(db,code=None):
 def register(app, page, db):
     @app.get('/international/')
     def international():
-        return page('International fragrance and maker supply enquiries', body='Choose a destination to prepare a sourcing request. This ISO country and territory directory does not confirm shipping, stock or local presence.', links=[(c['name'], '/international/'+c['code']+'/') for c in countries()])
+        from resource_center import destinations
+        return destinations(page,countries(),approved_markets(db))
 
     @app.get('/international/<code>/')
     def international_country(code):
@@ -53,7 +54,7 @@ def register(app, page, db):
 
     @app.get('/api/discovery/v1')
     def discovery():
-        return jsonify(version='1', projects=absolute('/api/discovery/v1/projects'),mcp=absolute('/api/mcp'), status='public' if release.live() else 'staging', shipping_confirmed=False, catalog=absolute('/api/discovery/v1/catalog'), guides=absolute('/api/discovery/v1/guides'), countries=absolute('/api/discovery/v1/countries'), quote=absolute('/contact/'), product_lookup=absolute('/api/discovery/v1/product?sku={sku}'), departments=[{'name':g,'url':absolute('/collections/'+slug(g)+'/'), 'collections':[{'name':x,'url':absolute('/collections/'+slug(g)+'/'+slug(x)+'/')} for x in cs]} for g,cs in GROUPS.items()])
+        return jsonify(version='1', research=absolute('/research/'), faq=absolute('/api/discovery/v1/faq') if release.available('/faq/') else None, projects=absolute('/api/discovery/v1/projects'),mcp=absolute('/api/mcp'), status='public' if release.live() else 'staging', shipping_confirmed=False, catalog=absolute('/api/discovery/v1/catalog'), guides=absolute('/api/discovery/v1/guides'), countries=absolute('/api/discovery/v1/countries'), quote=absolute('/contact/'), product_lookup=absolute('/api/discovery/v1/product?sku={sku}'), departments=[{'name':g,'url':absolute('/collections/'+slug(g)+'/'), 'collections':[{'name':x,'url':absolute('/collections/'+slug(g)+'/'+slug(x)+'/')} for x in cs]} for g,cs in GROUPS.items()])
 
     @app.get('/api/discovery/v1/countries')
     def discovery_countries():
@@ -80,6 +81,10 @@ def register(app, page, db):
     @app.get('/llms.txt')
     def llms():
         body=('# House of Fragrance Oils\n\nStaging material sourcing and maker education platform. No confirmed shipping, stock or pricing implied.\n\n- [Shop by project](/projects/)\n- [Project checklists](/api/discovery/v1/projects)\n- [Catalog](/shop/)\n- [Editorial guides](/learn/)\n- [Country buying guides](/market-guides/)\n- [Destination enquiry directory](/international/)\n- [Read-only discovery API](/api/discovery/v1)\n- [Request a quotation](/contact/)\n')
+        if release.available('/faq/'):
+            body+='- [Buyer FAQ](/faq/)\n- [Search buyer questions](/api/discovery/v1/faq)\n'
+        if not release.live() or any(release.review(p) for p in release.COPY if p.startswith(('/learn/','/market-guides/'))):
+            body+='- [Research centre](/research/)\n'
         if release.live():
             body=body.replace('Staging material','Material')
             for prefix,label in [('/learn/','Editorial guides'),('/market-guides/','Country buying guides')]:

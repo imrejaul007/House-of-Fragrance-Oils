@@ -437,6 +437,19 @@ class OperationsTest(unittest.TestCase):
         self.assertEqual(get(guest,"/staff/readiness/").status_code,302)
         self.assertIn(b"Product review",get(admin,"/staff/readiness/").data)
         self.assertIn(key.encode(),get(admin,"/staff/readiness/?q="+key).data)
+        for export in ("packs.json","editorial.csv"):
+            url="/staff/readiness/"+export
+            self.assertEqual(get(guest,url).status_code,302)
+            result=get(admin,url)
+            self.assertEqual(result.status_code,200)
+            self.assertIn("no-store",result.headers["Cache-Control"])
+            if export=="packs.json":
+                self.assertLessEqual(len(result.json["items"]),100)
+                self.assertIn("failed_applications",result.json["items"][0])
+                self.assertEqual(get(admin,url+"?offset=2").status_code,404)
+            else:
+                self.assertIn(b"/market-guides/sg/",result.data)
+                self.assertIn(b"sha256",result.data)
         # A verified buyer can follow guest and basket enquiries without a public lookup.
         self.assertIn(str(eid2).encode(),get(buyer,"/account/requests/").data)
         self.assertEqual(get(outsider,"/account/requests/").status_code,403)

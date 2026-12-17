@@ -40,6 +40,7 @@ def fixed(c):
     paths.extend(reviewed)
     for hub in ('/learn/','/market-guides/'):
         if any(p.startswith(hub) for p in reviewed):paths.append(hub)
+    if any(p.startswith(('/learn/','/market-guides/')) for p in reviewed):paths.append('/research/')
     active=set()
     for row in c.execute("""SELECT DISTINCT d.slug AS department, co.slug AS collection
             FROM collections co JOIN departments d ON d.id=co.department_id

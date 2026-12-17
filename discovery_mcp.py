@@ -28,6 +28,11 @@ TOOLS.append({'name':'lookup_product','description':'Return approved packs and c
 TOOLS.append({'name':'project_checklist','description':'List project sourcing checklists or retrieve one by project key. Materials are categories, with availability by enquiry.',
     'inputSchema':{'type':'object','properties':{'key':{'type':'string','enum':list(PROJECTS)}},'additionalProperties':False}})
 
+TOOLS.append({'name':'search_faq','description':'Find individual buyer answers and their original pages. Check the review status before citing.',
+    'inputSchema':{'type':'object','properties':{'query':TEXT,'topic':{'type':'string','maxLength':80},**PAGE},
+                   'required':['query'],'additionalProperties':False}})
+
+
 def valid(schema,args):
     if not isinstance(args,dict) or set(args)-set(schema['properties']) or set(schema.get('required',[]))-set(args):return False
     for key,value in args.items():
@@ -75,6 +80,9 @@ def register_mcp(app,db):
             data=dict(c,market=approved_markets(db,code).get(code),enquiry_url=release.absolute('/contact/?country='+code),shipping_confirmed=False,url=release.absolute('/international/'+code+'/'),editorial_guide=release.absolute('/market-guides/'+code+'/') if code in MARKET_GUIDES and release.available('/market-guides/'+code+'/') else None)
         elif name=='project_checklist':
             data=checklist(args['key']) if 'key' in args else dict(items=[checklist(k) for k in PROJECTS])
+        elif name=='search_faq':
+            from resource_center import question_page
+            data=question_page(args['query'].strip(),args.get('topic','').strip(),*answers.bounds(args))
         elif name=='search_guides':
             n,size=answers.bounds(args)
             hits=answers.guides(args['query'],args.get('language',''))
