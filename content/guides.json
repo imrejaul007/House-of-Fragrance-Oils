@@ -2128,5 +2128,245 @@
     ],
     "related": "/learn/packaging-and-labeling-checklist/",
     "related_label": "Related technical method"
+  },
+  "how-to-design-a-controlled-fragrance-comparison": {
+    "title": "How to design a controlled fragrance comparison",
+    "cluster": "Foundations",
+    "intro": "A meaningful comparison uses identifiable samples, matching conditions and a decision rule defined before observations are recorded.",
+    "sections": [
+      [
+        "Define the comparison",
+        "Write the specific question first. For example, compare how two concentrate grades behave in one identified wax, rather than asking which is universally better. Keep the source grade and lot private or coded as needed, but traceable in the research register."
+      ],
+      [
+        "Choose controls and observations",
+        "Include an appropriate base-only control and independent preparation replicates. Record environmental and processing conditions, observation times and the assessment method. Avoid changing multiple variables if the study is intended to isolate one effect."
+      ],
+      [
+        "Review the evidence",
+        "Keep all observations including failures and deviations. Separate sensory judgement from measured quantities and from regulatory assessments. Restrict the conclusion to the actual tested materials and report any uncertainty."
+      ]
+    ],
+    "sources": [
+      [
+        "CandleScience · fragrance evaluation on blotters",
+        "https://www.candlescience.com/how-to-evaluate-fragrance-oils/"
+      ],
+      [
+        "IFRA · conformity statements for fragrance mixtures",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards/certification-of-ifra-standards"
+      ]
+    ],
+    "related": "/learn/fragrance-sample-evaluation-scorecard/",
+    "related_label": "Read the related method"
+  },
+  "how-to-manage-fragrance-oil-lot-changes": {
+    "title": "How to manage fragrance oil lot changes",
+    "cluster": "Documentation and quality",
+    "intro": "A new lot may require a receiving and comparison decision even when a supplier maintains the same grade code.",
+    "sections": [
+      [
+        "Record the receiving identity",
+        "Compare the supplier's lot number, grade, invoice, seal and pack with the purchase record. Retrieve the actual batch certificate where applicable. If a document refers to a different grade or lot, ask for clarification before release."
+      ],
+      [
+        "Compare to the approved reference",
+        "Use documented receiving specifications and appropriate methods. A sensory reference may help identify a change, but it does not replace chemical, regulatory or application evidence. Retain the sample and records according to the business's quality procedure."
+      ],
+      [
+        "Handle a discrepancy",
+        "Place questionable material under the applicable hold procedure and identify who must review it. Record the decision and evidence before the batch is released. Notify the relevant customer or production team if the verified change affects their documented specification."
+      ]
+    ],
+    "sources": [
+      [
+        "ISO · Quality management systems overview",
+        "https://www.iso.org/standard/9001"
+      ]
+    ],
+    "related": "/learn/supplier-qualification-for-fragrance-oils/",
+    "related_label": "Read the related method"
+  },
+  "how-to-plan-a-fragrance-sample-budget": {
+    "title": "How to plan a fragrance sample budget",
+    "cluster": "Wholesale and purchasing",
+    "intro": "A useful sample budget accounts for materials, evaluation and logistics, not just the price of the fragrance packs.",
+    "sections": [
+      [
+        "Plan the decision",
+        "Identify the candidate materials, the target application and the amount required for each documented trial. Ask whether the same lot and grade can be supplied for a later order and which minimums apply to samples."
+      ],
+      [
+        "Account for the whole evaluation",
+        "Include the concentrate, test base, containers, handling materials, freight, eligible taxes and any specialist testing costs. Keep per-sample and shared costs separate so the cost of adding another candidate can be estimated."
+      ],
+      [
+        "Set an evidence threshold",
+        "Decide what result justifies moving to a larger order. Retain the approved sample identity and quotation. If the supplier changes grade or availability, revisit the decision rather than treating a familiar scent name as equivalent."
+      ]
+    ],
+    "sources": [
+      [
+        "CandleScience · fragrance evaluation on blotters",
+        "https://www.candlescience.com/how-to-evaluate-fragrance-oils/"
+      ],
+      [
+        "IFRA · conformity statements for fragrance mixtures",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards/certification-of-ifra-standards"
+      ]
+    ],
+    "related": "/learn/how-to-prepare-a-fragrance-oil-sample-request/",
+    "related_label": "Read the related method"
+  },
+  "how-to-evaluate-fragrance-oil-appearance-changes": {
+    "title": "How to evaluate fragrance oil appearance changes",
+    "cluster": "Documentation and quality",
+    "intro": "Appearance observations are most useful when the product, lighting, sample history and actual conditions are recorded.",
+    "sections": [
+      [
+        "Establish the baseline",
+        "Identify the concentrate grade, lot, packaging and date received. Record the initial appearance using controlled lighting and suitable reference images. Use the supplier's actual specification when deciding whether an observation is outside its stated range."
+      ],
+      [
+        "Separate observations from causes",
+        "Record colour, haze, precipitation or separation as observations without assuming a cause. Review changes in carrier, packaging, temperature or time. A photograph can document appearance but does not establish chemical composition or safety."
+      ],
+      [
+        "Decide through quality review",
+        "Follow the applicable hold and investigation process if observations are unexpected. Ask a qualified reviewer to assess the material and supporting evidence before use. Avoid inventing a shelf life from a short observation period."
+      ]
+    ],
+    "sources": [
+      [
+        "IFRA — Standards and conformity",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards"
+      ],
+      [
+        "FDA — Cosmetics labeling guide",
+        "https://www.fda.gov/cosmetics/cosmetics-labeling-regulations/cosmetics-labeling-guide"
+      ]
+    ],
+    "related": "/learn/perfume-clarity-and-stability-study-protocol/",
+    "related_label": "Read the related method"
+  },
+  "how-to-review-fragrance-packaging-supplier-offers": {
+    "title": "How to review fragrance packaging supplier offers",
+    "cluster": "Perfumery and packaging",
+    "intro": "A pack supplier offer should identify the components and fit as well as the quoted unit price.",
+    "sections": [
+      [
+        "Compare the complete assembly",
+        "Identify the container, closure, gasket or pump and each relevant supplier code. Request dimensions and material specifications where needed. The same nominal volume does not guarantee the same neck fit or closure behaviour."
+      ],
+      [
+        "Include logistics and quality",
+        "Compare cartons, packed dimensions, expected defect-handling terms and delivery basis. Empty packaging and fragrance liquids may require different transport arrangements. Do not infer carrier acceptance from a packaging quote."
+      ],
+      [
+        "Approve the actual combination",
+        "Use a documented filled-pack trial with a qualified review of compatibility and function. Retain the exact component identities in the approved purchasing record. Reassess changes to the assembly before production."
+      ]
+    ],
+    "sources": [
+      [
+        "FDA — Cosmetics labeling guide",
+        "https://www.fda.gov/cosmetics/cosmetics-labeling-regulations/cosmetics-labeling-guide"
+      ],
+      [
+        "National Candle Association — Safety standards overview",
+        "https://candles.org/understanding-safety-standards/"
+      ],
+      [
+        "OSHA — Hazard communication",
+        "https://www.osha.gov/hazcom/"
+      ]
+    ],
+    "related": "/learn/how-to-qualify-perfume-packaging-compatibility/",
+    "related_label": "Read the related method"
+  },
+  "how-to-read-a-fragrance-test-report": {
+    "title": "How to read a fragrance test report",
+    "cluster": "Documentation and quality",
+    "intro": "A useful technical report identifies what was tested, under which conditions and what the results can actually establish.",
+    "sections": [
+      [
+        "Check report identity",
+        "Find the issuer, date, revision, product grade and relevant lot or sample reference. Read the named test method and substrate. An observation on one fragrance in one wax cannot establish the same result for a different grade or system."
+      ],
+      [
+        "Read the measurement context",
+        "Check units, concentration basis, environmental conditions, replicates and reference controls when relevant. Identify any missing observations or deviations. Separate pass/fail against a stated criterion from a general positive sensory description."
+      ],
+      [
+        "Apply only the supported conclusion",
+        "Carry the exact test conditions into the next development decision. A performance report does not replace safety documentation or a finished-product assessment. Ask for clarification when the reported outcome and method do not support the intended use."
+      ]
+    ],
+    "sources": [
+      [
+        "IFRA — Standards and conformity",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards"
+      ],
+      [
+        "IFRA — Using the standards",
+        "https://ifrafragrance.org/using-the-standards"
+      ]
+    ],
+    "related": "/learn/how-to-verify-an-ifra-certificate/",
+    "related_label": "Read the related method"
+  },
+  "how-to-separate-fragrance-concentrate-and-carrier-costs": {
+    "title": "How to separate fragrance concentrate and carrier costs",
+    "cluster": "Wholesale and purchasing",
+    "intro": "Cost a formula by its actual mass proportions and purchase units rather than assuming all liquids have equal density.",
+    "sections": [
+      [
+        "Set the costing basis",
+        "List the identified concentrate and each carrier by mass and unit purchase price. Convert a volume-based purchase price using the documented density for that material when necessary. Keep currency and units visible in the calculation."
+      ],
+      [
+        "Allocate shared costs",
+        "Add packaging, wastage, freight, processing and overhead on a consistent batch or unit basis. Avoid double-counting charges already included in an accepted supplier quote. Distinguish material cost from final selling price."
+      ],
+      [
+        "Review before setting prices",
+        "Calculate the expected cost per saleable unit, then consider the target gross margin and other business expenses separately. Recalculate when supplier price, fill size or actual production yield changes."
+      ]
+    ],
+    "sources": [
+      [
+        "Small Business Administration · Break-even calculator",
+        "https://www.sba.gov/counseling/plan-your-business/break-even-point-calculator/"
+      ]
+    ],
+    "related": "/learn/product-costing-and-margins/",
+    "related_label": "Read the related method"
+  },
+  "how-to-write-a-fragrance-research-results-summary": {
+    "title": "How to write a fragrance research results summary",
+    "cluster": "Research methods",
+    "intro": "A results summary should state what was actually observed and avoid expanding a limited study into a commercial performance claim.",
+    "sections": [
+      [
+        "Describe the question and materials",
+        "Start with the exact research question, identified materials and intended application. Record the tested conditions, control and replicate count. State when a method or sample has changed during the experiment."
+      ],
+      [
+        "Report the evidence",
+        "Present measured values with their units and time points. Include inconsistent and failed observations as appropriate. Keep the raw data traceable to the study record and describe any exclusion or missing measurement."
+      ],
+      [
+        "Explain the limits",
+        "Distinguish the observation from the interpretation and note which situations remain untested. Have another qualified reviewer inspect evidence, authorship and permissions before publication. Do not represent internal review as journal peer review."
+      ]
+    ],
+    "sources": [
+      [
+        "ISO · Quality management systems overview",
+        "https://www.iso.org/standard/9001"
+      ]
+    ],
+    "related": "/learn/supplier-evidence-consistency-study-protocol/",
+    "related_label": "Read the related method"
   }
 }
