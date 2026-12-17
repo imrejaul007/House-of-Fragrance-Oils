@@ -40,6 +40,8 @@ app.register_blueprint(bp)
 release.configure(app)
 app.before_request(measurement.landing)
 app.jinja_env.filters["price"]=commerce.price
+# Published pack reference prices are opt-in, and never represent an instant purchase offer.
+app.jinja_env.globals["show_reference_prices"]=lambda: os.getenv("SHOW_REFERENCE_PRICES")=="1"
 SCENTS = {"floral":"Floral", "woody":"Woody", "amber-and-resin":"Amber",
           "citrus":"Citrus", "gourmand":"Gourmand", "fresh-and-marine":"Fresh",
           "fruity":"Fruity", "spicy":"Spicy", "herbal":"Herbal"}
@@ -307,7 +309,7 @@ def learn(guide=None):
 @app.get('/tools/')
 @app.get('/tools/<tool>/')
 def tools(tool=None):
-    names={'batch':'Batch calculator','blend':'Blend calculator','spray':'Spray planner','cost':'Cost and margin','base-load':'Base-relative fragrance load','yield':'Batch yield','dilution':'Concentration dilution','scale':'Formula scaling'}
+    names={'batch':'Batch calculator','blend':'Blend calculator','spray':'Spray planner','cost':'Cost and margin','base-load':'Base-relative fragrance load','yield':'Batch yield','dilution':'Concentration dilution','scale':'Formula scaling','density':'Mass and volume converter','pack-planner':'Pack requirement planner','retail-margin':'Selling price and margin','evaporation':'Diffuser mass loss tracker'}
     if tool is None: return page('Maker calculators',summary='Plan a trial batch, scale your formula, estimate yield or compare material costs. Find calculators and reviewed wax, wick and fragrance records.',links=[(v,url_for('tools',tool=k)) for k,v in names.items() if release.available('/tools/'+k+'/')]+[('IFRA documented limit comparison','/tools/ifra-check/'),('Documented wick and wax finder','/tools/wick-selector/'),('My private formulation notebook','/account/formulas/')])
     if tool not in names: abort(404)
     return page(names[tool],tool=tool,tool_copy=TOOL_CONTENT[tool],body=TOOL_CONTENT[tool]['intro'])

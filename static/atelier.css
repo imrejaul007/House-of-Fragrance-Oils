@@ -234,3 +234,5 @@
 .document-result div{min-width:0;overflow-wrap:anywhere}
 .document-result p{font-size:14px;margin:5px 0;color:var(--muted)}
 @media(max-width:760px){.document-finder .document-search{grid-template-columns:1fr}.document-result{align-items:flex-start;flex-direction:column}}
+
+.hfo-store .reference-price{display:block;color:var(--ink);font-size:16px;line-height:1.4;margin-block:6px}.reference-price small{display:block;font-size:10px;font-weight:400}

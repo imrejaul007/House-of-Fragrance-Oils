@@ -86,21 +86,25 @@ def card_facts(c,products,pack='',available=False):
     if not products:return
     rows=c.execute("""SELECT p.slug,p.notes_top,p.notes_middle,p.notes_base,
         ARRAY(SELECT DISTINCT x.kind FROM documents x WHERE x.product_id=p.id AND """+CURRENT+""" ORDER BY 1) kinds,
-        (SELECT v.pack_label FROM variants v WHERE v.product_id=p.id AND v.active
-          AND (%s='' OR replace(lower(v.pack_label),' ','')=replace(lower(%s),' ',''))
-          AND (NOT %s OR v.available_qty>0) ORDER BY weight_g NULLS LAST,v.id LIMIT 1) pack
-        FROM products p WHERE p.slug=ANY(%s)""",(pack,pack,available,[p['slug'] for p in products]))
+        chosen.pack_label AS pack,chosen.price_minor AS pack_price_minor,chosen.currency AS pack_currency
+        FROM products p LEFT JOIN LATERAL (
+            SELECT v.pack_label,v.price_minor,v.currency FROM variants v
+            WHERE v.product_id=p.id AND v.active
+            AND (%s='' OR replace(lower(v.pack_label),' ','')=replace(lower(%s),' ',''))
+            AND (NOT %s OR v.available_qty>0) ORDER BY weight_g NULLS LAST,v.id LIMIT 1
+        ) chosen ON true WHERE p.slug=ANY(%s)""",(pack,pack,available,[p['slug'] for p in products]))
     by_slug={p['slug']:p for p in products}
     for row in rows:
         notes=[n.strip() for key in ('notes_top','notes_middle','notes_base')
                for n in (row[key] or '').split(',') if n.strip()]
-        by_slug[row['slug']].update(notes=list(dict.fromkeys(notes))[:2],kinds=row['kinds'],pack=row['pack'])
+        by_slug[row['slug']].update(notes=list(dict.fromkeys(notes))[:2],kinds=row['kinds'],pack=row['pack'],
+                                    pack_price_minor=row['pack_price_minor'],pack_currency=row['pack_currency'])
 
 
 def details(c,p,offset=0):
     # Pipeline independent reads on the same connection in one network exchange.
     with c.pipeline():
-        variants=c.execute("SELECT id,sku,pack_label,weight_g,available_qty FROM variants WHERE product_id=%s AND active ORDER BY weight_g NULLS LAST,id",(p['id'],))
+        variants=c.execute("SELECT id,sku,pack_label,weight_g,available_qty,price_minor,currency FROM variants WHERE product_id=%s AND active ORDER BY weight_g NULLS LAST,id",(p['id'],))
         docs=c.execute("SELECT id,kind,issuer,revision,issued_on,expires_on FROM documents WHERE product_id=%s AND verified_at IS NOT NULL AND content IS NOT NULL AND (issued_on IS NULL OR issued_on<=current_date) AND (expires_on IS NULL OR expires_on>=current_date)",(p['id'],))
         tests=c.execute("SELECT t.application,t.method,t.result,t.outcome,t.substrate,t.approved_at AS reviewed,d.revision,t.evidence_document_id FROM application_tests t JOIN documents d ON d.id=t.evidence_document_id AND d.product_id=t.product_id AND d.kind='TEST' WHERE t.product_id=%s AND t.approved_at IS NOT NULL AND d.verified_at IS NOT NULL AND d.content IS NOT NULL AND (d.issued_on IS NULL OR d.issued_on<=current_date) AND (d.expires_on IS NULL OR d.expires_on>=current_date)",(p['id'],))
         reviews=c.execute("SELECT r.rating,r.body,count(*) OVER() AS total,round(avg(r.rating) OVER(),2) AS average FROM reviews r JOIN order_items i ON i.id=r.order_item_id JOIN variants v ON v.id=i.variant_id WHERE v.product_id=%s AND r.published_at IS NOT NULL ORDER BY r.published_at DESC,r.id DESC LIMIT 51 OFFSET %s",(p['id'],offset))

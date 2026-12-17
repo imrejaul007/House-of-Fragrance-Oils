@@ -44,7 +44,7 @@ class CommercialContent(unittest.TestCase):
 from content_library import TOOL_CONTENT, GLOSSARY
 class ReferenceContent(unittest.TestCase):
     def test_tool_and_glossary(self):
-        self.assertEqual(len(TOOL_CONTENT),8)
+        self.assertEqual(len(TOOL_CONTENT),12)
         self.assertEqual(len(GLOSSARY),40)
         self.assertEqual(len({term for term,_ in GLOSSARY}),40)
 

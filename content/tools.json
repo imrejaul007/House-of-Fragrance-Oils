@@ -46,5 +46,29 @@
     "intro": "Use the same units for original batch, target batch and component mass. Repeat for all ingredients and reconcile totals. Changes in production scale may require process validation.",
     "example": "Example: an original 250 g batch contains 15 g component. For a 1,000 g batch, the scaled component is 60 g.",
     "related": "/learn/batch-records-for-fragrance-makers/"
+  },
+  "density": {
+    "title": "Convert mass and volume using measured density",
+    "intro": "Use the density for the exact grade and measurement temperature. The tool does not assume fragrance oil has the density of water.",
+    "example": "At a hypothetical density of 0.90 g/ml, 90 g corresponds to 100 ml. Actual density must come from the product specification or a measurement.",
+    "related": "/learn/flashpoint-density-and-viscosity/"
+  },
+  "pack-planner": {
+    "title": "Plan whole pack requirements",
+    "intro": "Enter your required material quantity and pack size in the same unit. Round up to whole packs, allowing for the stated minimum. Confirm available packs and supplier minimums separately.",
+    "example": "A requirement of 2.3 L with 0.5 L packs requires five packs, for 2.5 L in total. This does not establish price or stock.",
+    "related": "/learn/wholesale-fragrance-sourcing/"
+  },
+  "retail-margin": {
+    "title": "Compare selling price, markup and gross margin",
+    "intro": "Enter full unit cost and an intended selling price in the same currency, excluding sales tax. The tool distinguishes gross margin relative to selling price from markup relative to cost.",
+    "example": "A unit costing 8 and selling for 12 gives a profit of 4, gross margin of 33.33% and markup of 50%. Other business expenses may reduce actual profit.",
+    "related": "/learn/product-costing-and-margins/"
+  },
+  "evaporation": {
+    "title": "Track observed diffuser mass loss",
+    "intro": "Enter measurements of the same vessel and reeds at two times. Keep the weighing configuration consistent and record any spills, reed changes or environmental variation.",
+    "example": "A measured mass decrease from 240 g to 230 g over five days is 10 g lost, or 2 g/day on average. It is not a prediction of remaining life or fragrance intensity.",
+    "related": "/learn/diffuser-lifetime-measurement/"
   }
 }

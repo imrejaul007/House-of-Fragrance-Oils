@@ -9,13 +9,13 @@ Baseline main ed31cc2a39ed4ea8ed5c70c5a310177cb0865f15; its GitHub Actions run 5
 | 2 | Home, navigation, collection, search, mobile browser checks | Shopping-first home and catalogue hierarchy; further UI QA pending |
 | 3 | Verified attributes, variant identity, application data | Existing schema; expansion pending |
 | 4 | Approved catalogue, stock, prices, product photos | Supplier/business evidence required |
-| 5 | Commercial product detail and pack buying controls | Existing quote PDP; direct checkout pending |
+| 5 | Commercial product detail and pack buying controls | Added optional visible pack reference prices, document finder link, existing quote controls; direct checkout pending |
 | 6 | Cart, payment, tax, fulfillment, reconciliation and refunds | Stripe sandbox only; live provider acceptance required |
 | 7 | Volume prices, quick order and wholesale | Existing quote workflows; operational acceptance pending |
 | 8 | Searchable document centre, batch and version checks | Added bounded document finder by product, SKU, type and exact batch; evidence and acceptance pending |
 | 9 | Methods, study records, raw data and reviewed results | Eight proposed study protocols and printable worksheets; no fabricated results |
 | 10 | Academy, original guides and source review | 42 learning guides after this change; all new protocols require approval |
-| 11 | Maker tools, formulas, privacy, calculations | Existing tools; export/deletion and further tools pending |
+| 11 | Maker tools, formulas, privacy, calculations | 12 arithmetic tools, existing private notebook and JSON version export; deletion and retention pending |
 | 12 | SEO/AEO/GEO/AXO, product offers and feeds | Existing release-aware schema/discovery; production validation pending |
 | 13 | Native review, country-specific commerce, local shipping | 20 existing market guides; verified shipping and native review pending |
 | 14 | Security, accessibility, payment and load tests | Add regression checks; full acceptance pending |

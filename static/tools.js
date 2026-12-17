@@ -9,5 +9,9 @@ else if(t==='base-load'){const b=n('base'),f=b*n('load')/100;r='Fragrance mass: 
 else if(t==='yield'){const net=n('units')*n('fill'),gross=net/(1-n('loss')/100);r='Net required: '+fmt(net)+' g; starting batch: '+fmt(gross)+' g';}
 else if(t==='dilution'){const m=n('mass'),i=n('initial'),g=n('target');r=g>i?'Target must not exceed initial concentration.':'Add '+fmt(m*i/g-m)+' g of fragrance-free compatible diluent; final mass '+fmt(m*i/g)+' g';}
 else if(t==='scale'){r=n('component')>n('original')?'Component cannot exceed original batch.':'Scaled component: '+fmt(n('component')*n('target')/n('original'))+' g';}
+else if(t==='density'){const a=n('amount'),d=n('density');r=f.get('direction')==='volume'?'Mass: '+fmt(a*d)+' g':'Volume: '+fmt(a/d)+' ml';}
+else if(t==='pack-planner'){const need=n('need'),pack=n('pack'),count=Math.max(n('minimum'),Math.ceil(need/pack));r=Number.isSafeInteger(count)?'Packs: '+count+'; total quantity: '+fmt(count*pack)+'; extra quantity: '+fmt(Math.max(0,count*pack-need)):'Quantity exceeds calculator range.';}
+else if(t==='retail-margin'){const cost=n('unitcost'),sell=n('selling');r='Unit profit: '+fmt(sell-cost)+'; gross margin: '+fmt(100*(sell-cost)/sell)+'%'+(cost>0?'; markup: '+fmt(100*(sell-cost)/cost)+'%':'; markup undefined at zero cost');}
+else if(t==='evaporation'){const a=n('initialmass'),b=n('currentmass');r=b>a?'Mass increased; check the recorded conditions and measurements.':'Observed mass loss: '+fmt(a-b)+' g; average loss: '+fmt((a-b)/n('days'))+' g/day';}
 else if(t==='cost'){const c=n('cost')/n('units');r='Unit cost: '+fmt(c)+'; target selling price: '+fmt(c/(1-n('margin')/100));}
 out.textContent=r;});}

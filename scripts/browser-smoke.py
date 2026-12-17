@@ -100,6 +100,15 @@ try:
             page.locator('input[name=load]').fill('5')
             page.locator('#calculator button').click()
             assert '50.00 g' in page.locator('#result').inner_text()
+            for key,values,expected in [
+                ('density',{'amount':'90','density':'0.9'},'100.00 ml'),
+                ('pack-planner',{'need':'2.3','pack':'0.5'},'Packs: 5'),
+                ('retail-margin',{'unitcost':'8','selling':'12'},'33.33%'),
+                ('evaporation',{'initialmass':'240','currentmass':'230','days':'5'},'2.00 g/day')]:
+                page.goto(root+'/tools/'+key+'/')
+                for name,value in values.items():page.locator('input[name='+name+']').fill(value)
+                page.locator('#calculator button').click()
+                assert expected in page.locator('#result').inner_text(),key
             page.goto(root+'/finder/')
             page.locator('.filter-panel input[name=q]').fill('fixture')
             page.locator('input[name=evidence]').check()
