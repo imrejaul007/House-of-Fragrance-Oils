@@ -21,7 +21,7 @@ try:
                 page.on('pageerror',lambda error:errors.append(str(error)))
                 return page
             page=fresh_page()
-            for index,path in enumerate(('/','/research/','/faq/','/international/','/market-guides/sg/','/pilot/','/samples/','/wholesale/','/projects/','/projects/candles/','/cookies/','/privacy/','/compare/','/finder/','/learn/','/tools/batch/','/tools/ifra-check/','/tools/wick-selector/','/l/ar/buying-guide/','/basket/','/account/','/quick-order/','/languages/','/l/fr/shop/','/market-guides/','/contact/','/collections/fragrance-oils/floral/','/market-guides/ae/')):
+            for index,path in enumerate(('/','/research/','/documents/','/faq/','/international/','/market-guides/sg/','/pilot/','/samples/','/wholesale/','/projects/','/projects/candles/','/cookies/','/privacy/','/compare/','/finder/','/learn/','/tools/batch/','/tools/ifra-check/','/tools/wick-selector/','/l/ar/buying-guide/','/basket/','/account/','/quick-order/','/languages/','/l/fr/shop/','/market-guides/','/contact/','/collections/fragrance-oils/floral/','/market-guides/ae/')):
                 if index and index%7==0:
                     page.close()
                     page=fresh_page()

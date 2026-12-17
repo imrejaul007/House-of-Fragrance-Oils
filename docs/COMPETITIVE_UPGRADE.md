@@ -12,7 +12,7 @@ Baseline main ed31cc2a39ed4ea8ed5c70c5a310177cb0865f15; its GitHub Actions run 5
 | 5 | Commercial product detail and pack buying controls | Existing quote PDP; direct checkout pending |
 | 6 | Cart, payment, tax, fulfillment, reconciliation and refunds | Stripe sandbox only; live provider acceptance required |
 | 7 | Volume prices, quick order and wholesale | Existing quote workflows; operational acceptance pending |
-| 8 | Searchable document centre, batch and version checks | Existing document ingestion; centre and evidence pending |
+| 8 | Searchable document centre, batch and version checks | Added bounded document finder by product, SKU, type and exact batch; evidence and acceptance pending |
 | 9 | Methods, study records, raw data and reviewed results | Eight proposed study protocols and printable worksheets; no fabricated results |
 | 10 | Academy, original guides and source review | 42 learning guides after this change; all new protocols require approval |
 | 11 | Maker tools, formulas, privacy, calculations | Existing tools; export/deletion and further tools pending |

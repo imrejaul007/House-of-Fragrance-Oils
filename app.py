@@ -162,6 +162,8 @@ def page(title,**kw):
 
 projects.register(app,page)
 resource_center.register(app,page)
+import document_center
+document_center.register(app,page,db)
 
 @app.route('/cookies/',methods=['GET','POST'])
 def cookies():
