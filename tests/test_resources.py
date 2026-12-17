@@ -75,3 +75,20 @@ class Resources(unittest.TestCase):
             with patch.dict(values[guide],intro='Draft change'):
                 self.assertFalse(list(research()))
                 self.assertNotIn(guide,{r['source'] for r in questions()})
+
+
+    @unittest.skipUnless(os.getenv('RUN_DB_TESTS')=='1' and os.getenv('PGDATABASE','').endswith('_test'),'isolated database')
+    def test_deployment_checks(self):
+        from pathlib import Path
+        import runpy
+        from manage import migrate
+        migrate()
+        verify=runpy.run_path(str(Path(__file__).resolve().parents[1]/'scripts/check-staging.py'))['verify']
+        def get(path):
+            result=self.client.get(path)
+            return result.status_code,result.headers.get('X-Robots-Tag',''),result.data
+        self.assertEqual(verify(get),8)
+        with self.assertRaises(RuntimeError):
+            verify(lambda path: (200,'index',b'{}'))
+        with self.assertRaises(RuntimeError):
+            verify(lambda path: (200,'noindex',b'{"ready":false}'))

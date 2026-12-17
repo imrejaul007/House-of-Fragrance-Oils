@@ -6,7 +6,7 @@ cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 root="$(pwd -P)"
 project=house-fragrance-oils
 fail(){ printf 'ERROR: %s\n' "$*" >&2; exit 1; }
-for cmd in docker flock git; do command -v "$cmd" >/dev/null || fail "$cmd is required."; done
+for cmd in docker flock git python3; do command -v "$cmd" >/dev/null || fail "$cmd is required."; done
 docker info >/dev/null 2>&1 || fail 'Docker unavailable.'
 docker compose version >/dev/null || fail 'Docker Compose v2 required.'
 exec 8>.staging-deploy.lock
@@ -18,18 +18,30 @@ while IFS= read -r id; do
   location="$(docker inspect --format '{{index .Config.Labels "com.docker.compose.project.working_dir"}}' "$id")"
   [[ "$location" == "$root" ]] || fail 'Existing Compose project belongs to another checkout.'
 done < <(docker ps -aq --filter "label=com.docker.compose.project=$project")
+# Keep this command staging-only even if run from a shell with exported variables.
+[[ "${PUBLIC_SITE:-0}" == 0 ]] || fail 'Public mode requested. Staging upgrade refused.'
 unset COMPOSE_PROJECT_NAME COMPOSE_FILE POSTGRES_PASSWORD RUNTIME_DB_PASSWORD SECRET_KEY APP_PORT PUBLIC_ORIGIN
 compose=(docker compose -p "$project" --env-file .env -f compose.yaml)
 # Existing app is stopped before migrations: old code must not process new schema.
 if [[ -e .env ]]; then
   [[ -f .env && ! -L .env ]] || fail '.env must be a regular file.'
-  "${compose[@]}" config --quiet
+  "${compose[@]}" config --format json | python3 -c '
+import json,sys
+app=json.load(sys.stdin)["services"]["app"]
+if str(app["environment"].get("PUBLIC_SITE","0"))!="0":
+    raise SystemExit("Refusing to upgrade a public deployment with the staging command")
+' || fail 'Staging configuration check failed.'
+  if [[ -n "$("${compose[@]}" --profile notifications ps -q notifications)" ]]; then
+    fail 'Notification worker is running. Confirm staging isolation before upgrading.'
+  fi
+  # Verify both images can be built before stopping the current app.
+  "${compose[@]}" build app maintenance
   "${compose[@]}" stop app
 elif [[ -n "$(docker ps -aq --filter "label=com.docker.compose.project=$project")" ]]; then
   fail 'Existing containers but .env missing; recover original configuration.'
 fi
 printf 'Preparing database and runtime role. Existing data will not be deleted.\n'
-bash scripts/provision-database.sh
+VERIFY_RESTORE=1 bash scripts/provision-database.sh
 "${compose[@]}" up -d --no-deps app
 ready=0
 for _ in $(seq 1 45); do
@@ -46,6 +58,9 @@ if ! docker inspect --format '{{json .NetworkSettings.Ports}}' "$id" | "${compos
   "${compose[@]}" stop app
   fail 'Unexpected app port exposure; app stopped.'
 fi
-"${compose[@]}" exec -T app python -c 'import urllib.request; r=urllib.request.urlopen("http://127.0.0.1:8000/",timeout=10); assert r.status==200 and "noindex" in r.headers.get("X-Robots-Tag",""); print("Staging homepage verified")'
+if ! "${compose[@]}" exec -T app python scripts/check-staging.py; then
+  "${compose[@]}" stop app
+  fail 'Staging response checks failed. Review the app logs before restarting.'
+fi
 printf 'STAGING_APP_DEPLOYED_AND_VERIFIED\nCommit: %s\n' "$(git rev-parse HEAD)"
 printf 'Loopback only. Existing reverse proxy, DNS, other databases and public indexing are unchanged.\n'

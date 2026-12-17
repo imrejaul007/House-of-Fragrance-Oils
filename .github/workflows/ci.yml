@@ -68,6 +68,12 @@ jobs:
           test -n "$(find backups -type f -name 'pre-migration-*.dump' -print -quit)"
       - name: Deploy staging app and verify loopback health
         run: bash scripts/deploy-staging.sh
+      - name: Verify repeatable backup and checksum on the disposable database
+        run: |
+          dest="$(mktemp -d)"
+          bash scripts/backup-database.sh "$dest"
+          (cd "$dest" && sha256sum --check ./*.dump.sha256)
+          test -z "$(find "$dest" -name '*.partial' -print -quit)"
       - name: Cleanup disposable runner only
         if: always()
         run: |

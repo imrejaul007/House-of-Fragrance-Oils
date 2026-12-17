@@ -1,4 +1,18 @@
-# Current staging status and production gates
+# House of Fragrance Oils release status
+
+## 17 December 2026
+
+The commerce and discovery changes are staged in source. The production hostname, deployed revision and schema, restore records, sender delivery and commercial evidence still require verification. No third-party integration, live charge or public indexing follows from a passing test suite.
+
+| Work area | Available for verification | External acceptance |
+| --- | --- | --- |
+| Discovery | Search 34 learning guides and 20 sourcing guides at /research/. The staging FAQ has 144 linked answers. Each follows its original page approval. | Review the originals, seller profile and required pages. Check /staff/readiness/editorial.csv after sign-in. |
+| Destinations | Search 249 locations by name or code. Six additional guides cover Singapore, New Zealand, Kenya, Philippines, Malaysia and Ireland. | Check import sources before approval and verify freight per pack and destination. |
+| Products | Staff review flags current evidence gaps, unavailable stock and failed tests. /staff/readiness/packs.json lists 100 packs per page. | Reconcile real packs, prices, photo rights, lots and applications. The 24 sourcing candidates remain private. |
+| Operations | The staging upgrade checks for public settings before downtime and tests recovery before applying outstanding migrations. See [VPS procedures](VPS.md). | Verify the dedicated deployment, backup, HTTPS and notifications on the actual host. |
+| Commerce | Basket, quote, reservation, messaging and reconciliation tests use disposable records. | Verify payment, shipping, tax, invoicing, return processing and authorized customer communications with the intended providers. |
+
+## Earlier milestones and backlog
 
 The following code modules exist: database migrations and Docker roles; seven departments and 62 collections, product media approval, multi-collection assignment, bulk draft variant import, verified document/specification/test/batch records, search, SKU quick ordering, favorites and comparison; staff MFA, local accounts, TLS SMTP email verification and reset; wholesale applications, quote basket, quote creation/acceptance/expiry, stock reservation, actual freight quote records, externally reconciled payment/refund and shipment records; Stripe hosted test-only checkout and signed events; fulfilled-order reviews and staff-approved rewards and redemption requests; eight arithmetic tools and 16 starter guides; approved country pages, 249 country/territory reference entries and 13 non-English catalog UIs, translation approval, reciprocal product alternate links, editorial publishing, noindex sitemap and aggregate event counts.
 
