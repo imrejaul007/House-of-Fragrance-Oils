@@ -1892,5 +1892,241 @@
         ]
       ]
     }
+  },
+  "how-to-compare-fragrance-oil-pack-prices": {
+    "title": "How to compare fragrance oil pack prices",
+    "cluster": "Wholesale and purchasing",
+    "intro": "Use a comparable net quantity, exact grade and documented currency before deciding which supplier offer is cheaper.",
+    "sections": [
+      [
+        "Identify the item",
+        "A 100 ml quotation and a 100 g quotation are not identical. Confirm whether the supplier sells by mass or volume, and use documented density only when converting the same material. Match product grade and pack identity first."
+      ],
+      [
+        "Compare cost components",
+        "Write the original pack price, minimum packs, freight, tax treatment and other charges separately. A larger pack can have a lower unit price but may exceed the amount required for a validated trial or increase storage exposure."
+      ],
+      [
+        "Record the decision",
+        "Keep the quoted currency, date, offer expiry and stock confirmation. Separate arithmetic estimates from an accepted quotation; request correction of ambiguous pack labels before placing a repeat order."
+      ]
+    ],
+    "sources": [
+      [
+        "US International Trade Administration · pro forma invoice",
+        "https://www.trade.gov/pro-forma-invoice"
+      ],
+      [
+        "US OSHA · safety data sheet information",
+        "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1200AppD"
+      ]
+    ],
+    "related": "/learn/wholesale-fragrance-sourcing/",
+    "related_label": "Related technical method"
+  },
+  "how-to-prepare-a-fragrance-oil-sample-request": {
+    "title": "How to prepare a fragrance oil sample request",
+    "cluster": "Wholesale and purchasing",
+    "intro": "A useful sample request identifies the finished application and what the trial is meant to establish.",
+    "sections": [
+      [
+        "State the decision",
+        "Specify whether the candidate will be evaluated in wax, perfume, a diffuser base or another substrate. List the exact base and what counts as an acceptable sensory, appearance or processing outcome. Avoid broad requests for all-purpose compatibility."
+      ],
+      [
+        "Choose identifiable samples",
+        "Ask for the supplier grade, lot and net pack amount. Request the documents applicable to the intended application. Label each sample in the same way on the trial record and preserve the packaging identification."
+      ],
+      [
+        "Plan the next purchase",
+        "Agree which observation would justify a repeat or bulk order. Keep a reference sample if your quality procedure permits and request the same grade, pack and current documents when quoting production quantities."
+      ]
+    ],
+    "sources": [
+      [
+        "CandleScience · fragrance evaluation on blotters",
+        "https://www.candlescience.com/how-to-evaluate-fragrance-oils/"
+      ],
+      [
+        "IFRA · conformity statements for fragrance mixtures",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards/certification-of-ifra-standards"
+      ]
+    ],
+    "related": "/learn/fragrance-sample-evaluation-scorecard/",
+    "related_label": "Related technical method"
+  },
+  "how-to-organize-a-fragrance-document-register": {
+    "title": "How to organize a fragrance document register",
+    "cluster": "Documentation and quality",
+    "intro": "A document register helps prevent outdated or mismatched reports from being used for a formulation or order.",
+    "sections": [
+      [
+        "Use a reliable identity key",
+        "Record product code, grade, issuer, document type, revision, issue date and applicable lot. Do not store only a filename: a renamed PDF can still relate to another formulation. A batch COA and a general specification answer different questions."
+      ],
+      [
+        "Review changes",
+        "Mark documents pending review, reviewed, expired, withdrawn or superseded according to your own process. If a supplier changes a formulation, compare the new evidence and update any purchasing and trial records before using the material."
+      ],
+      [
+        "Share only appropriate records",
+        "Keep approved customer-facing files separate from internal correspondence and confidential formulas. When a customer requests a document, retrieve the correct product and revision and avoid sending a certificate for a similarly named oil."
+      ]
+    ],
+    "sources": [
+      [
+        "IFRA · conformity statements for fragrance mixtures",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards/certification-of-ifra-standards"
+      ],
+      [
+        "US OSHA · safety data sheet information",
+        "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1200AppD"
+      ]
+    ],
+    "related": "/learn/sds-ifra-and-allergen-documents/",
+    "related_label": "Related technical method"
+  },
+  "how-to-calculate-fragrance-oil-reorder-quantities": {
+    "title": "How to calculate fragrance oil reorder quantities",
+    "cluster": "Wholesale and purchasing",
+    "intro": "Use measured production demand and stock records to estimate how much material needs to be purchased.",
+    "sections": [
+      [
+        "Reconcile physical stock",
+        "Count usable unopened and opened packs and exclude rejected, expired or quarantined stock. Record the grade and units for each quantity. Do not assume a pack ordered from a supplier is already available for production."
+      ],
+      [
+        "Forecast by batch",
+        "Multiply the documented material amount per finished batch by the planned number of batches. Include a separate measured loss allowance and a justified buffer, rather than increasing concentration to absorb spare stock."
+      ],
+      [
+        "Convert to purchasable packs",
+        "Divide the required quantity by the actual net pack size and round up to the next whole pack. Confirm the supplier minimum, lead time and current documents. Recalculate if the production plan changes."
+      ]
+    ],
+    "sources": [
+      [
+        "Small Business Administration · Break-even calculator",
+        "https://www.sba.gov/counseling/plan-your-business/break-even-point-calculator/"
+      ]
+    ],
+    "related": "/learn/product-costing-and-margins/",
+    "related_label": "Related technical method"
+  },
+  "how-to-record-fragrance-oil-density-measurements": {
+    "title": "How to record fragrance oil density measurements",
+    "cluster": "Documentation and quality",
+    "intro": "Density is a material-specific ratio used to convert mass and volume; its measurement conditions matter.",
+    "sections": [
+      [
+        "Define the record",
+        "Identify the product grade and lot, reference temperature and source of the density value. If a supplier provides a range rather than a single value, preserve the range and conditions instead of inventing a precise figure."
+      ],
+      [
+        "Use the correct basis",
+        "Grams divided by grams per millilitre gives millilitres; millilitres multiplied by grams per millilitre gives grams. Record which value is measured and which is calculated. A mass conversion alone cannot verify pack fill accuracy."
+      ],
+      [
+        "Review uncertainty",
+        "A qualified measurement method, calibrated instruments and temperature control are necessary when density is a release specification. If a measurement differs from the supplier data, quarantine the decision and investigate method, lot and conditions."
+      ]
+    ],
+    "sources": [
+      [
+        "OSHA — SDS requirements, Appendix D",
+        "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1200AppD"
+      ]
+    ],
+    "related": "/learn/flashpoint-density-and-viscosity/",
+    "related_label": "Related technical method"
+  },
+  "how-to-compare-candle-vessel-dimensions": {
+    "title": "How to compare candle vessel dimensions",
+    "cluster": "Candle making",
+    "intro": "A vessel's internal geometry influences wick selection and the observations needed during a candle trial.",
+    "sections": [
+      [
+        "Measure the relevant dimension",
+        "Record inside diameter at the intended fill level and whether the vessel tapers or has irregular geometry. Keep the supplier's vessel reference, material and any intended-use evidence. Decorative glass is not automatically a tested candle vessel."
+      ],
+      [
+        "Separate trial variables",
+        "Keep wax and fragrance identities and process records fixed while selecting candidate wicks from documented guidance. A change in vessel size or shape requires an assessment of how the test conditions differ."
+      ],
+      [
+        "Document safety evaluation",
+        "A qualified burn-test procedure must establish appropriate observations and stop criteria. Do not infer suitability from a previous test on a similar vessel. Record failed trials and retain the reviewed evidence for the actual combination."
+      ]
+    ],
+    "sources": [
+      [
+        "National Candle Association — Safety standards overview",
+        "https://candles.org/understanding-safety-standards/"
+      ]
+    ],
+    "related": "/learn/wick-selection-and-burn-testing/",
+    "related_label": "Related technical method"
+  },
+  "how-to-track-diffuser-mass-loss": {
+    "title": "How to track diffuser mass loss",
+    "cluster": "Home fragrance",
+    "intro": "Mass measurements can help compare the evaporation behaviour of controlled diffuser trials without predicting universal product lifetime.",
+    "sections": [
+      [
+        "Maintain a comparable setup",
+        "Record base, fragrance, vessel, reed material and count. Use the same weighing configuration at each interval, and note temperature, room conditions, reed changes and any spills. An unexplained change invalidates a simple comparison."
+      ],
+      [
+        "Calculate the observed rate",
+        "Subtract the current measured mass from the earlier measured mass and divide by elapsed days. Compare rates over equivalent observation periods. A mass increase is a reason to check observations, not a negative evaporation claim."
+      ],
+      [
+        "Interpret separately from scent",
+        "Record coded sensory observations separately from the weight measurements. Mass loss can include different components of the mixture and cannot establish scent intensity, safety or performance in another room."
+      ]
+    ],
+    "sources": [
+      [
+        "ISO 13299 · General guidance for developing sensory profiles",
+        "https://www.iso.org/standard/58042.html"
+      ]
+    ],
+    "related": "/learn/diffuser-lifetime-measurement/",
+    "related_label": "Related technical method"
+  },
+  "how-to-qualify-perfume-packaging-compatibility": {
+    "title": "How to qualify perfume packaging compatibility",
+    "cluster": "Perfumery and packaging",
+    "intro": "A packaging trial evaluates the exact fragrance formulation, container and closure rather than a bottle's appearance alone.",
+    "sections": [
+      [
+        "Match the components",
+        "Record the bottle, pump or cap, gasket and any coating references. Identify the formulation and intended use. Ask suppliers for relevant material information and recommended handling conditions."
+      ],
+      [
+        "Define a controlled test",
+        "A competent reviewer should specify storage and observation conditions. Document leaks, changes in appearance, closure function and mass change using the actual filled package. Include appropriate controls and record deviations rather than removing inconvenient observations."
+      ],
+      [
+        "Decide before production",
+        "A successful trial only supports the tested combination under its conditions. If the bottle, closure or formula changes, assess the difference. Retain lot identity, photographs and supplier references with the purchasing decision."
+      ]
+    ],
+    "sources": [
+      [
+        "FDA — Cosmetics labeling guide",
+        "https://www.fda.gov/cosmetics/cosmetics-labeling-regulations/cosmetics-labeling-guide"
+      ],
+      [
+        "National Candle Association — Safety standards overview",
+        "https://candles.org/understanding-safety-standards/"
+      ],
+      [
+        "OSHA — Hazard communication",
+        "https://www.osha.gov/hazcom/"
+      ]
+    ],
+    "related": "/learn/packaging-and-labeling-checklist/",
+    "related_label": "Related technical method"
   }
 }

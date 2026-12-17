@@ -19,7 +19,7 @@ from content_library import GUIDE_CONTENT
 class GuideContent(unittest.TestCase):
     def test_legacy_and_depth(self):
         self.assertTrue({slug(g) for g in GUIDES}.issubset(GUIDE_CONTENT))
-        self.assertEqual(len(GUIDE_CONTENT),42)
+        self.assertEqual(len(GUIDE_CONTENT),50)
         for key,g in GUIDE_CONTENT.items():
             self.assertEqual(slug(g['title']),key)
             self.assertGreaterEqual(len(g['sections']),3)
@@ -31,7 +31,7 @@ from content_library import BUSINESS_CONTENT, MARKET_GUIDES
 class CommercialContent(unittest.TestCase):
     def test_counts_and_references(self):
         self.assertEqual(len(BUSINESS_CONTENT),12)
-        self.assertEqual(len(MARKET_GUIDES),20)
+        self.assertEqual(len(MARKET_GUIDES),24)
         self.assertTrue({'au','za'}.issubset(MARKET_GUIDES))
         for code,g in MARKET_GUIDES.items():
             self.assertEqual(len(code),2)

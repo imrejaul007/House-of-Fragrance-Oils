@@ -14,10 +14,10 @@ Baseline main ed31cc2a39ed4ea8ed5c70c5a310177cb0865f15; its GitHub Actions run 5
 | 7 | Volume prices, quick order and wholesale | Existing quote workflows; operational acceptance pending |
 | 8 | Searchable document centre, batch and version checks | Added bounded document finder by product, SKU, type and exact batch; evidence and acceptance pending |
 | 9 | Methods, study records, raw data and reviewed results | Eight proposed study protocols and printable worksheets; no fabricated results |
-| 10 | Academy, original guides and source review | 42 learning guides after this change; all new protocols require approval |
+| 10 | Academy, original guides and source review | 50 learning guides, including eight new practical buying and technical articles; all new material requires approval |
 | 11 | Maker tools, formulas, privacy, calculations | 12 arithmetic tools, existing private notebook and JSON version export; deletion and retention pending |
 | 12 | SEO/AEO/GEO/AXO, product offers and feeds | Existing release-aware schema/discovery; production validation pending |
-| 13 | Native review, country-specific commerce, local shipping | 20 existing market guides; verified shipping and native review pending |
+| 13 | Native review, country-specific commerce, local shipping | 24 market guides, including source-checked Qatar, Kuwait, Oman and Bahrain; verified shipping and native review pending |
 | 14 | Security, accessibility, payment and load tests | Add regression checks; full acceptance pending |
 | 15 | Verified production deploy and growth monitoring | Not deployed by this change |
 
