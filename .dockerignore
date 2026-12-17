@@ -9,3 +9,5 @@ site
 .staging-deploy.lock
 .database-provision.lock
 ui-screenshots/
+
+legacy-static/
