@@ -13,7 +13,7 @@ Baseline main ed31cc2a39ed4ea8ed5c70c5a310177cb0865f15; its GitHub Actions run 5
 | 6 | Cart, payment, tax, fulfillment, reconciliation and refunds | Added disabled-by-default live hosted checkout for staff-authorized confirmed quotations; true direct cart, provider acceptance and automated tax/fulfillment remain pending |
 | 7 | Volume prices, quick order and wholesale | Existing quote workflows; operational acceptance pending |
 | 8 | Searchable document centre, batch and version checks | Added bounded document finder by product, SKU, type and exact batch; evidence and acceptance pending |
-| 9 | Methods, study records, raw data and reviewed results | Eight proposed study protocols and printable worksheets; no fabricated results |
+| 9 | Methods, study records, raw data and reviewed results | Eight proposed protocols; separate study submission, observations JSON, independent staff publication, withdrawal, public data and sitemap implemented; actual lab results pending |
 | 10 | Academy, original guides and source review | 50 learning guides, including eight new practical buying and technical articles; all new material requires approval |
 | 11 | Maker tools, formulas, privacy, calculations | 12 arithmetic tools; owner-scoped formula export, archive/restore and confirmed deletion implemented; production backup retention approval pending |
 | 12 | SEO/AEO/GEO/AXO, product offers and feeds | Existing release-aware schema/discovery; production validation pending |

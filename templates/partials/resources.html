@@ -1,7 +1,7 @@
 <section class="resources">
 <p class="standfirst">{{summary}}</p>
 <nav class="resource-nav" aria-label="Buyer resources">
-{% for path,name in [('/research/','Research centre'),('/faq/','Buyer FAQ'),('/international/','Destinations'),('/projects/','Project checklists'),('/knowledge/','Published articles')] if approved_link(path) %}
+{% for path,name in [('/research/','Research centre'),('/research/studies/','Reviewed studies'),('/faq/','Buyer FAQ'),('/international/','Destinations'),('/projects/','Project checklists'),('/knowledge/','Published articles')] if approved_link(path) %}
 <a href="{{path}}" {% if path==request.path %}aria-current="page"{% endif %}>{{name}}</a>
 {% endfor %}
 </nav>

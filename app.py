@@ -12,6 +12,7 @@ import catalog as materials
 import release
 import answers
 import resource_center
+import research_studies
 import basket_support
 import measurement, enquiries
 import buyer_support

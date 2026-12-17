@@ -236,3 +236,5 @@
 @media(max-width:760px){.document-finder .document-search{grid-template-columns:1fr}.document-result{align-items:flex-start;flex-direction:column}}
 
 .hfo-store .reference-price{display:block;color:var(--ink);font-size:16px;line-height:1.4;margin-block:6px}.reference-price small{display:block;font-size:10px;font-weight:400}
+
+.study-paragraph{white-space:pre-wrap;overflow-wrap:anywhere}.study-table{overflow:auto;max-width:100%}.study-table table{width:100%;border-collapse:collapse}.study-table :is(td,th){padding:9px;border-bottom:1px solid var(--line);text-align:start;overflow-wrap:anywhere}

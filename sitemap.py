@@ -63,12 +63,13 @@ def generate(c,name=None,number=None):
     queries={
       'products':("SELECT p.id,'/products/'||p.slug||'/' AS path FROM products p WHERE "+where,()),
       'articles':("SELECT '/knowledge/'||language_code||'/'||slug||'/' AS path FROM articles WHERE approved_at IS NOT NULL",()),
-      'markets':("SELECT '/markets/'||lower(country_code)||'/' AS path FROM market_profiles WHERE approved_at IS NOT NULL",())}
+      'markets':("SELECT '/markets/'||lower(country_code)||'/' AS path FROM market_profiles WHERE approved_at IS NOT NULL",()),
+      'studies':("SELECT '/research/studies/'||slug||'/' AS path FROM research_studies WHERE status='published'",())}
     trans=" FROM product_translations t JOIN products p ON p.id=t.product_id WHERE t.approved_at IS NOT NULL AND "+where
     counts={}
     for key,(query,args) in queries.items():
         counts[key]=c.execute('SELECT count(*) AS n FROM ('+query+') entries',args).fetchone()['n']
-    for group,path in [('products','/shop/'),('articles','/knowledge/'),('markets','/markets/')]:
+    for group,path in [('products','/shop/'),('articles','/knowledge/'),('markets','/markets/'),('studies','/research/studies/')]:
         if counts[group]:pages.append(path)
     for r in c.execute('SELECT t.locale,count(*) AS n'+trans+' GROUP BY t.locale ORDER BY t.locale'):
         locale=r['locale']

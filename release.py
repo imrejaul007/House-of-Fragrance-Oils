@@ -104,19 +104,19 @@ def paging(rows,n,limit=100,**filters):
 def canonical():
     if not origin():return None
     n=request.args.get('offset',type=int,default=0) if request.endpoint in (
-        'shop','category','ops.knowledge','ops.localized_shop','detail','quick_order','ops.ifra_check','ops.wick_selector') else 0
+        'shop','category','ops.knowledge','ops.localized_shop','detail','quick_order','ops.ifra_check','ops.wick_selector','ops.study_hub') else 0
     return absolute(page_url(n))
 
 INDEX={'research_center','faq_center','home','projects','support_policy','shop','category','detail','learn','tools','glossary','info','service_hub',
        'market_guides','contact','international','ops.languages','ops.localized_shop',
        'ops.localized_product','ops.buying_guide','ops.knowledge','ops.markets',
-       'ops.ifra_check','ops.wick_selector'}
+       'ops.ifra_check','ops.wick_selector','ops.study_hub','ops.study_detail'}
 
 def indexable():
     if getattr(g,'rendering_error',False):return False
     if not live() or request.method not in ('GET','HEAD') or request.endpoint not in INDEX:return False
     if request.path=='/finder/' or request.path.startswith('/international/') and request.path!='/international/':return False
-    if 'offset' in request.args and request.endpoint not in ('shop','category','detail','ops.localized_shop','ops.knowledge'):return False
+    if 'offset' in request.args and request.endpoint not in ('shop','category','detail','ops.localized_shop','ops.knowledge','ops.study_hub'):return False
     if any(k!='offset' and not k.startswith('utm_') and k not in ('gclid','fbclid','msclkid') for k in request.args):return False
     return getattr(g,'eligible',True) and available(request.path)
 
@@ -132,7 +132,7 @@ def guard_request():
     if path!=request.path:
         return redirect(path+('?' + request.query_string.decode('latin1') if request.query_string else ''),308)
     if not available(path):abort(404)
-    if request.endpoint in ('shop','category','ops.knowledge','ops.localized_shop','detail','quick_order','ops.ifra_check','ops.wick_selector') and 'offset' in request.args:
+    if request.endpoint in ('shop','category','ops.knowledge','ops.localized_shop','detail','quick_order','ops.ifra_check','ops.wick_selector','ops.study_hub') and 'offset' in request.args:
         n=offset_arg(50 if request.endpoint=='detail' else 100)
         if not n or str(n)!=request.args['offset'] or len(request.args.getlist('offset'))!=1:
             return redirect(page_url(n,**{k:v for k,v in request.args.items() if k!='offset'}),308)

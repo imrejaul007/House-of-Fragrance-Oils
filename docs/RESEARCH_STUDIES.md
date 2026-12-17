@@ -1,0 +1,9 @@
+# Research publication workflow
+
+Use /staff/studies/ to record an actual completed experiment, with a unique slug, author, study date, materials, method, results, limitations, references and a private evidence register identifier. Record publishable numeric observations as a JSON array of objects with string fields sample, metric, unit and value. Do not enter confidential recipes or customer data. There are no prefilled studies, invented results or journal claims. Actual raw evidence and permissions must be stored in the operator's controlled evidence repository; the private reference is not exposed publicly.
+
+A different active staff member must review the evidence, actual measurements, limitations, authorship and publication permissions before publishing. Content is immutable through the staff application; a mistaken study can be withdrawn and a corrected study created with a new slug. Withdrawal removes the public page and data from fresh responses and the sitemap, but previously downloaded or cached copies may persist. A staff approval is not journal peer review, lab accreditation or a product certification.
+
+Published studies appear at /research/studies/ and have a public JSON observation resource. Empty hubs and query utility routes are excluded from indexing; the public sitemap includes only published study records. Draft protocols remain separate in the learning library. Actual laboratory work and qualified review are still necessary.
+
+Deploy migration 026 and refresh runtime grants before use. Verify ownership/permissions, publication and withdrawal in the disposable CI and then using genuinely authorized records in staging.

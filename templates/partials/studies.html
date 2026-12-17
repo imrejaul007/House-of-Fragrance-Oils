@@ -1,0 +1,25 @@
+{% if study_hub or staff_studies %}
+{% if study_hub %}<p>Completed studies are listed only after a separate evidence and publication review. Proposed protocols are available in the <a href="/research/">research centre</a>.</p>{% else %}<p>Enter only actual completed experiments. Keep raw evidence, calibration records and permissions in the secure research register. The internal evidence reference is not public. Each study is immutable after entry; withdraw a mistaken record and create a corrected study with a new slug.</p>{% endif %}
+{% for s in studies %}<article class="card"><h2><a href="{{url_for('ops.staff_study',sid=s.id) if staff_studies else url_for('ops.study_detail',key=s.slug)}}">{{s.title}}</a></h2><p>{{s.conducted_on}}{% if staff_studies %} · {{s.status}}{% else %} · {{s.topic}}{% endif %}</p>{% if not staff_studies %}<p>{{s.abstract}}</p>{% endif %}</article>{% else %}<p>No {% if not staff_studies %}reviewed completed {% endif %}studies listed.</p>{% endfor %}
+{% include 'partials/paging.html' %}
+{% if staff_studies and not prev_link %}<h2>Record completed study</h2><form method="post">
+{{token()}}<label>Unique URL slug<input name="slug" maxlength="120" required></label>
+<label>Title<input name="title" maxlength="200" required></label><label>Abstract<textarea name="abstract" maxlength="600" required></textarea></label>
+<label>Topic<select name="topic">{% for t in study_topics %}<option>{{t}}</option>{% endfor %}</select></label>
+<label>Actual author name (public)<input name="author" maxlength="200" required></label><label>Date conducted<input name="conducted_on" type="date" required></label>
+{% for key,label,max in [('materials','Materials and sample identities',1800),('method','Methods, controls and conditions',3000),('results','Actual observations and analysis',3000),('limitations','Limitations and exclusions',1800),('references','Public references and acknowledgements',1800)] %}<label>{{label}}<textarea name="{{key}}" maxlength="{{max}}" required></textarea></label>{% endfor %}
+<label>Private evidence register reference<input name="evidence_reference" maxlength="300" required></label>
+<label>Publishable numeric observations (JSON array of objects; each sample, metric, unit and value must be a string)<textarea name="dataset" maxlength="10000" required></textarea></label>
+<p>Each object must use exactly the fields sample, metric, unit and value. Include only real measurements with units; use coded sample identities and omit private records.</p>
+<label><input type="checkbox" name="confirm" value="yes" required> Actual completed study, identified evidence and publication rights checked. No invented data.</label><button>Save immutable draft</button></form>{% endif %}
+{% endif %}
+{% if study_record %}<article class="editorial"><h2>{{study_record.title}}</h2>
+<p>{{study_record.topic}} · Conducted {{study_record.conducted_on}} · Author {{study_record.author_name}}</p>
+{% if staff_study %}<p>Status: {{study_record.status}} · Private evidence reference: {{study_record.evidence_reference}}</p>{% endif %}
+{% if study_record.reviewed_at %}<p>Editorial/technical reviewer: {{study_record.reviewer_name}} · {{study_record.reviewed_at.date()}}. This is not a claim of journal peer review.</p>{% endif %}
+<p>{{study_record.abstract}}</p>
+{% for heading,key in [('Materials','materials'),('Method','method'),('Results','results'),('Limitations','limitations'),('References','references_text')] %}<h2>{{heading}}</h2><p class="study-paragraph">{{study_record[key]}}</p>{% endfor %}
+<h2>Recorded observations</h2><div class="study-table"><table><thead><tr><th scope="col">Sample</th><th scope="col">Metric</th><th scope="col">Value</th><th scope="col">Unit</th></tr></thead><tbody>{% for r in study_record.dataset %}<tr><th scope="row">{{r.sample}}</th><td>{{r.metric}}</td><td>{{r.value}}</td><td>{{r.unit}}</td></tr>{% endfor %}</tbody></table></div>
+{% if not staff_study %}<p><a href="{{url_for('ops.study_dataset',key=study_record.slug)}}">Read observation data (JSON)</a> · <a href="/research/studies/">All reviewed studies</a></p>{% endif %}</article>
+{% if staff_study %}{% if study_record.status=='draft' and study_record.created_by!=session.get('staff') %}<form method="post">{{token()}}<input type="hidden" name="action" value="publish"><label>Actual reviewer name<input name="reviewer" maxlength="200" required></label><label><input type="checkbox" name="confirm" value="yes" required> Independently verified the identified evidence, observations, limitations, authorship and rights; only public-safe data included.</label><button>Publish reviewed study</button></form>{% elif study_record.status=='draft' %}<p>A different active staff reviewer must verify this draft.</p>{% endif %}
+{% if study_record.status!='withdrawn' %}<form method="post">{{token()}}<input type="hidden" name="action" value="withdraw"><label>Withdrawal reason<textarea name="reason" maxlength="500" required></textarea></label><button>Withdraw record</button></form>{% else %}<p>Withdrawal reason: {{study_record.withdrawal_reason}}</p>{% endif %}{% endif %}{% endif %}
