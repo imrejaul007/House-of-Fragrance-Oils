@@ -180,6 +180,10 @@ class OperationsTest(unittest.TestCase):
         translation_url=f"/staff/product/{product}/translation/"
         editor=f"/staff/product/{product}/translations/?lang=fr"
         self.assertEqual(get(guest,editor).status_code,302)
+        queue=f"/staff/readiness/translations/?lang=fr&q={key}"
+        self.assertEqual(get(guest,queue).status_code,302)
+        self.assertEqual(get(admin,queue.replace('lang=fr','lang=xx')).status_code,404)
+        self.assertIn(b'Translation missing',get(admin,queue).data)
         def translation_form():
             result=get(admin,editor)
             self.assertEqual(result.status_code,200)
@@ -187,11 +191,14 @@ class OperationsTest(unittest.TestCase):
         data=dict(locale="fr",name="Parfum test",description="Description de test",revision=translation_form())
         self.assertEqual(post(admin,translation_url,data).status_code,302)
         self.assertEqual(get(guest,f"/l/fr/products/{key}/").status_code,404)
+        self.assertIn(b'Translation draft',get(admin,queue).data)
         self.assertEqual(post(admin,translation_url,data).status_code,409)
         data.update(revision=translation_form(),confirm='yes')
         self.assertEqual(post(admin,translation_url,data).status_code,400)
         data['reviewer']='CI fixture'
         self.assertEqual(post(admin,translation_url,data).status_code,302)
+        self.assertIn(b'No products match',get(admin,queue).data)
+        self.assertIn(b'Translation reviewed',get(admin,queue+'&state=reviewed').data)
         self.assertIn(b'1 of 13 translations reviewed',get(admin,editor).data)
         self.assertIn(b"Parfum test",get(guest,"/l/fr/shop/").data)
         self.assertEqual(get(guest,f"/l/fr/products/{key}/").status_code,200)

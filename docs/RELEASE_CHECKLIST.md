@@ -40,3 +40,13 @@ Run `python verify_public.py` on an isolated copy of the approved release with P
 Compare /api/discovery/v1/projects with the project_checklist MCP tool. A destination can have separate editorial research and approved market information. Neither confirms delivery for a specific request. Cross-check country_enquiry, the market page and exact SKU lookup using real, approved evidence.
 
 After authorized deployment, check the external HTTPS host, alternate-host redirects, robots, sitemap, canonical headers, mobile layout, Search Console and field performance. Record genuine enquiries and check delivery to the monitored inbox. Public indexing, ranking, AI citations and provider delivery require live observation.
+
+## Applying the editorial register
+
+Export the staff CSV or run `python review_inventory.py > ../decisions.csv` in a trusted checkout. Keep the CSV outside the Docker context. Check each page and its evidence against the exported revision. Fill only the decision, reviewer and date columns for reviewed rows. Use approve or withdraw, a reviewer name suitable for publication and YYYY-MM-DD. Leave all three blank to skip a page.
+
+1. Preview with `python review_inventory.py ../decisions.csv`. Resolve invalid or repeated paths, incomplete seller data and stale hashes before proceeding.
+2. Run `python review_inventory.py ../decisions.csv --apply` on the same checkout. This replaces the local manifest as one operation. Inspect `git diff -- content/release.json` and keep the decision record privately for withdrawal history.
+3. Re-export after changes. Rebuild and test the release before deploying it. Withdrawal of a required approval prevents public startup. An already running process reads the manifest only on startup.
+
+The register records decisions by trusted reviewers. It cannot authenticate a person's identity or verify the supplied evidence. Keep write access restricted to the release team.

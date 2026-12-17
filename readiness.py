@@ -98,14 +98,11 @@ def pilot_status():
 @staff_required
 def editorial_register():
     """Read-only review checklist. All columns are fixed names, paths and hashes."""
-    import csv
     import io
     from flask import Response
-    from review_inventory import inventory
+    from review_inventory import export
     output = io.StringIO(newline='')
-    writer = csv.writer(output)
-    writer.writerow(('kind','path','status','sha256','missing_fields'))
-    writer.writerows(inventory())
+    export(output)
     return Response(output.getvalue(), mimetype='text/csv',
                     headers={'Content-Disposition':'attachment; filename=house-editorial-review.csv'})
 
@@ -120,3 +117,39 @@ def pack_register():
         records = list(pack_records(c, offset=offset, limit=101))
     return jsonify(items=records[:100],next_offset=offset+100 if len(records)>100 else None,
                    note='Pack stock is recorded inventory. Check the scope of each document and test before quoting.')
+
+
+@bp.get('/staff/readiness/translations/')
+@staff_required
+def translation_queue():
+    from flask import abort
+    from localization import LOCALES
+    lang=request.args.get('lang','fr')
+    state=request.args.get('state','pending')
+    if lang not in LOCALES or state not in ('missing','draft','reviewed','pending','all'):
+        abort(404)
+    q=request.args.get('q','').strip()[:120]
+    offset=release.offset_arg(50)
+    sql="""
+        WITH queue AS (
+            SELECT p.id,p.slug,p.name,p.state AS product_state,t.name AS translated,
+                CASE WHEN t.product_id IS NULL THEN 'missing'
+                     WHEN t.approved_at IS NULL THEN 'draft' ELSE 'reviewed' END AS status
+            FROM products p LEFT JOIN product_translations t
+                ON t.product_id=p.id AND t.locale=%s
+            WHERE p.state IN ('approved','draft')
+                AND (p.name ILIKE %s OR p.slug ILIKE %s OR t.name ILIKE %s)
+        )
+    """
+    params=(lang,)+('%'+q+'%',)*3
+    with db() as c:
+        totals=c.execute(sql+"""SELECT count(*) FILTER (WHERE status='missing') AS missing,
+            count(*) FILTER (WHERE status='draft') AS draft,
+            count(*) FILTER (WHERE status='reviewed') AS reviewed FROM queue""",params).fetchone()
+        entries=c.execute(sql+"""SELECT * FROM queue WHERE status=%s OR %s='all'
+            OR (%s='pending' AND status!='reviewed')
+            ORDER BY product_state,status,id LIMIT 51 OFFSET %s""",
+            params+(state,state,state,offset)).fetchall()
+    return view('Translation review',queue_rows=entries[:50],totals=totals,queue_lang=lang,
+                languages=LOCALES,queue_state=state,q=q,
+                **release.paging(entries,offset,50,lang=lang,state=state,q=q))

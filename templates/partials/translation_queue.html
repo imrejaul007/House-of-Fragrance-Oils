@@ -1,0 +1,21 @@
+<p><a href="/staff/readiness/">Publication review</a></p>
+<form method="get">
+<label>Language
+<select name="lang">{% for code, words in languages.items() %}
+<option value="{{code}}" lang="{{code}}" {% if queue_lang==code %}selected{% endif %}>{{words[0]}}</option>
+{% endfor %}</select></label>
+<label>Translation status
+<select name="state">{% for key, label in [('pending','Missing or draft'),('missing','Missing'),('draft','Draft'),('reviewed','Reviewed'),('all','All')] %}
+<option value="{{key}}" {% if queue_state==key %}selected{% endif %}>{{label}}</option>
+{% endfor %}</select></label>
+<label>Product name, translation or slug<input name="q" maxlength="120" value="{{q}}"></label>
+<button>Filter products</button></form>
+<p>All search matches in {{languages[queue_lang][0]}} · {{totals.missing}} missing · {{totals.draft}} draft · {{totals.reviewed}} reviewed</p>
+<p>Reviewing a translation leaves the source product’s publication status unchanged.</p>
+{% for row in queue_rows %}
+<section class="card">
+<h2><a href="{{url_for('ops.translation_review',pid=row.id,lang=queue_lang)}}">{{row.name}}</a></h2>
+<p>{{row.slug}} · Source product {{row.product_state}} · Translation {{row.status}}</p>
+{% if row.translated %}<p lang="{{queue_lang}}" dir="auto">{{row.translated}}</p>{% endif %}
+</section>
+{% else %}<p>No products match these filters.</p>{% endfor %}

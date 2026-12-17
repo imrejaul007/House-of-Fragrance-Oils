@@ -4,7 +4,9 @@
 <p>Missing or changed approvals · {{readiness.missing|join(', ') or 'None'}}</p>
 <p>Editorial reviews · {{readiness.approved}} of {{readiness.total}}. Department and collection reviews · {{readiness.reviewed_collections}} of {{readiness.collection_total}}.</p>
 <p>Mail configuration · {{'Settings present. Check delivery and worker logs.' if readiness.mail else 'Check SMTP, sourcing inbox and notification start time.'}}</p>
+<p><a href="/staff/readiness/translations/">Review missing and draft translations by language</a></p>
 <p><a href="/staff/readiness/editorial.csv" download>Download the editorial review register</a> · <a href="/staff/readiness/packs.json">Inspect pack prices, stock and application results</a></p>
+<details><summary>How to record an editorial decision</summary><p>Read each page and check its sources. Fill in decision (approve or withdraw), reviewer and date (YYYY-MM-DD) only for the pages you checked. Keep all other columns unchanged. Send the CSV to the release maintainer for preview. Download a fresh register after any release change.</p></details>
 <h2>Product review</h2>
 {% if not stats.products %}<p>No active or draft products are recorded. Import the approved supplier records before making stock claims.</p>{% endif %}
 <p>For fragrance oils, check current SDS, IFRA, allergen and specification records. Review any failed test in its original application. These checks flag records for staff and do not change publication status.</p>

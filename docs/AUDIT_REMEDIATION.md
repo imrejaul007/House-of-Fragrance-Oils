@@ -22,7 +22,7 @@ The public storefront is a request-for-quotation service. The repository default
 | H37–H38 | Events follow successful actions. The staff dashboard can aggregate saved leads, quotes and acceptances by coarse landing and channel. | Review data collection and retention, enable only approved settings and validate totals. |
 | H39–H40 | Staging regression tests and isolated public policy fixtures run in CI. Hosted payment stays in test mode. | Live payments, automatic fulfillment, tax calculations and issuing invoices require provider integration and acceptance. A staff reconciliation screen records references for external invoices. |
 
-See [the follow-up release checklist](RELEASE_CHECKLIST.md) for migrations through 022 and the public sitemap test.
+See [the follow-up release checklist](RELEASE_CHECKLIST.md) for migrations through 024 and the public sitemap test.
 
 ## Upgrade and release
 
