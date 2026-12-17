@@ -108,12 +108,15 @@ def staff_order(oid):
     return view('Order administration',order=o,order_items=items,total=total,staff_order=True,sandbox_enabled=enabled(),**details)
 
 def extra_order_data(c,oid):
+    from live_checkout import enabled as live_checkout_enabled
     from buyer_support import TRANSITIONS
     from reconciliation import invoice_rows
     returns=c.execute("SELECT id,status,reason,reply,updated_at FROM return_requests WHERE order_id=%s ORDER BY created_at DESC",(oid,)).fetchall()
     freight=c.execute("""SELECT d.carrier,d.service,d.valid_until FROM orders o JOIN delivery_quotes d
         ON d.id=o.freight_quote_id AND d.enquiry_id=o.enquiry_id WHERE o.id=%s""",(oid,)).fetchone()
-    return dict(invoices=invoice_rows(c,oid),quoted_freight=freight,return_rows=returns, transitions=TRANSITIONS, refunds=c.execute("SELECT amount_minor,reason FROM refund_records WHERE order_id=%s ORDER BY id",(oid,)).fetchall(),
+    return dict(live_checkout_enabled=live_checkout_enabled(),
+        live_checkout=c.execute('SELECT status,payment_intent,received_at FROM live_quote_checkouts WHERE order_id=%s',(oid,)).fetchone(),
+        invoices=invoice_rows(c,oid),quoted_freight=freight,return_rows=returns, transitions=TRANSITIONS, refunds=c.execute("SELECT amount_minor,reason FROM refund_records WHERE order_id=%s ORDER BY id",(oid,)).fetchall(),
         shipments=c.execute("SELECT carrier,tracking_number,service,dispatch_date FROM shipment_records WHERE order_id=%s ORDER BY id",(oid,)).fetchall(),
         sandbox=c.execute("SELECT status FROM sandbox_checkouts WHERE order_id=%s",(oid,)).fetchone())
 @bp.get('/account/order/<uuid:oid>/')
@@ -150,6 +153,8 @@ def order_state(oid):
         o=c.execute("SELECT * FROM orders WHERE id=%s FOR UPDATE",(oid,)).fetchone()
         if not o:abort(404)
         old=o['status']
+        from live_checkout import guard_transition
+        guard_transition(c,oid,old,new,request.form.get('reference','').strip())
         if new=='confirmed' and old=='draft' and o['accepted_at']:
             if not c.execute('SELECT id FROM orders WHERE id=%s AND (quote_expires_at IS NULL OR quote_expires_at>now())',(oid,)).fetchone():abort(409)
             if not matching_packs(c,oid,lock=True):abort(409)

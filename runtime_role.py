@@ -5,7 +5,7 @@ import psycopg
 
 ROLE="house_fragrance_runtime"
 READ_ONLY=("image_sizes","schema_migrations","departments","collections","staff","country_registry")
-READ_WRITE=("stock_watches","return_requests","products","variants","documents","application_tests","batches","enquiries","enquiry_items","customers","orders","order_items","reviews","loyalty_ledger","login_limits","market_profiles","metrics_daily","wholesale_tiers","customer_verification_events","delivery_quotes","articles","account_codes","product_collections","product_images","product_specs","sandbox_checkouts","product_translations","favorites","redemption_requests","wholesale_accounts","suppliers","supplier_offers","purchase_orders","purchase_items","formulas","ifra_limits","candle_combinations")
+READ_WRITE=("stock_watches","return_requests","products","variants","documents","application_tests","batches","enquiries","enquiry_items","customers","orders","order_items","reviews","loyalty_ledger","login_limits","market_profiles","metrics_daily","wholesale_tiers","customer_verification_events","delivery_quotes","articles","account_codes","product_collections","product_images","product_specs","sandbox_checkouts","live_quote_checkouts","product_translations","favorites","redemption_requests","wholesale_accounts","suppliers","supplier_offers","purchase_orders","purchase_items","formulas","ifra_limits","candle_combinations")
 def provision():
     password=os.environ.get("RUNTIME_DB_PASSWORD","")
     if len(password)<32:raise SystemExit("RUNTIME_DB_PASSWORD must have at least 32 characters")
@@ -24,7 +24,7 @@ def provision():
             c.execute(sql.SQL("GRANT SELECT ON TABLE {} TO {}").format(sql.Identifier(name),role))
         for name in READ_WRITE:
             c.execute(sql.SQL("GRANT SELECT, INSERT, UPDATE ON TABLE {} TO {}").format(sql.Identifier(name),role))
-        c.execute(sql.SQL("GRANT SELECT, INSERT ON TABLE audit_events, sourcing_messages, message_notices, payment_events, refund_records, shipment_records, purchase_receipts, inventory_movements, formula_versions TO {}").format(role))
+        c.execute(sql.SQL("GRANT SELECT, INSERT ON TABLE audit_events, sourcing_messages, message_notices, payment_events, live_quote_payment_events, refund_records, shipment_records, purchase_receipts, inventory_movements, formula_versions TO {}").format(role))
         c.execute(sql.SQL("GRANT SELECT, INSERT, UPDATE(voided_at,voided_by,void_reference) ON TABLE invoice_records TO {}").format(role))
         c.execute(sql.SQL("GRANT DELETE ON TABLE enquiry_items, product_collections TO {}").format(role))
         c.execute(sql.SQL("GRANT SELECT ON TABLE staff_mfa TO {}").format(role))

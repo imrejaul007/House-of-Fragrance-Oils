@@ -23,6 +23,7 @@ from flask import g
 import identity
 import catalog_ops
 import payments
+import live_checkout
 import localization
 import services
 import procurement
