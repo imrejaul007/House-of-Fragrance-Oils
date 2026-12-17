@@ -413,6 +413,19 @@ class OperationsTest(unittest.TestCase):
         self.assertEqual(export.status_code,200)
         self.assertEqual(len(export.json['versions']),2)
         self.assertIn('no-store',export.headers['Cache-Control'])
+        self.assertEqual(post(outsider,f"/account/formula/{formula}/delete/",{"confirm":"yes"}).status_code,404)
+        self.assertEqual(post(buyer,f"/account/formula/{formula}/delete/",{"confirm":"no"}).status_code,400)
+        self.assertEqual(post(buyer,f"/account/formula/{formula}/",{"action":"archive"}).status_code,302)
+        self.assertIn(b"CI formula",get(buyer,"/account/formulas/?archived=1").data)
+        self.assertEqual(get(buyer,f"/account/formula/{formula}/export/").status_code,200)
+        self.assertEqual(post(buyer,f"/account/formula/{formula}/",{"components":"Alpha | 50"}).status_code,409)
+        self.assertEqual(post(buyer,f"/account/formula/{formula}/",{"action":"restore"}).status_code,302)
+        self.assertEqual(post(buyer,f"/account/formula/{formula}/delete/",{"confirm":"yes"}).status_code,303)
+        self.assertEqual(get(buyer,f"/account/formula/{formula}/export/").status_code,404)
+        with psycopg.connect() as c:
+            self.assertEqual(c.execute("SELECT count(*) FROM formula_versions WHERE formula_id=%s",(formula,)).fetchone()[0],0)
+            self.assertEqual(c.execute("SELECT count(*) FROM formulas WHERE id=%s",(formula,)).fetchone()[0],0)
+
 
         # Bulk SKU ordering is atomic; invalid lines do not change existing basket.
         get(buyer,"/quick-order/")

@@ -33,20 +33,29 @@ def formulas():
             c.execute('INSERT INTO formulas(id,customer_id,title,application,notes) VALUES(%s,%s,%s,%s,%s)',(fid,session['customer'],field('title',200),field('application',200),field('notes',2000,False)))
             c.execute('INSERT INTO formula_versions(formula_id,version,components,batch_mass_g) VALUES(%s,1,%s,%s)',(fid,Jsonb(rows),total))
         return redirect(url_for('ops.formula_detail',fid=fid))
-    with db() as c:rows=c.execute('SELECT id,title,application FROM formulas WHERE customer_id=%s AND archived_at IS NULL ORDER BY created_at DESC LIMIT 200',(session['customer'],)).fetchall()
-    return view('My formulation notebook',formulas=rows)
+    archived=request.args.get('archived')=='1'
+    with db() as c:
+        rows=c.execute('SELECT id,title,application,archived_at FROM formulas WHERE customer_id=%s AND (archived_at IS NOT NULL)=%s ORDER BY created_at DESC,id LIMIT 200',(session['customer'],archived)).fetchall()
+    return view('My formulation notebook',formulas=rows,archived=archived)
 @bp.route('/account/formula/<uuid:fid>/',methods=['GET','POST'])
 @customer_required
 def formula_detail(fid):
     with db() as c:
-        f=c.execute('SELECT * FROM formulas WHERE id=%s AND customer_id=%s AND archived_at IS NULL FOR UPDATE',(fid,session['customer'])).fetchone()
+        f=c.execute('SELECT * FROM formulas WHERE id=%s AND customer_id=%s FOR UPDATE',(fid,session['customer'])).fetchone()
         if not f:abort(404)
         versions=c.execute('SELECT * FROM formula_versions WHERE formula_id=%s ORDER BY version DESC',(fid,)).fetchall()
         if request.method=='POST':
             guard()
-            if request.form.get('action')=='archive':
+            action=request.form.get('action','save')
+            if action=='restore':
+                if not f['archived_at']:abort(409)
+                c.execute('UPDATE formulas SET archived_at=NULL WHERE id=%s AND customer_id=%s',(fid,session['customer']))
+                return redirect(url_for('ops.formula_detail',fid=fid))
+            if f['archived_at']:abort(409)
+            if action=='archive':
                 c.execute('UPDATE formulas SET archived_at=now() WHERE id=%s',(fid,))
                 return redirect(url_for('ops.formulas'))
+            if action!='save':abort(400)
             rows,total=components(field('components',12000))
             c.execute('INSERT INTO formula_versions(formula_id,version,components,batch_mass_g) VALUES(%s,%s,%s,%s)',(fid,versions[0]['version']+1,Jsonb(rows),total))
             return redirect(url_for('ops.formula_detail',fid=fid))
@@ -106,9 +115,25 @@ def ifra_check():
 @customer_required
 def formula_export(fid):
     with db() as c:
-        f=c.execute("SELECT id,title,application,notes,created_at FROM formulas WHERE id=%s AND customer_id=%s AND archived_at IS NULL",(fid,session['customer'])).fetchone()
+        f=c.execute("SELECT id,title,application,notes,created_at,archived_at FROM formulas WHERE id=%s AND customer_id=%s FOR SHARE",(fid,session['customer'])).fetchone()
         if not f:abort(404)
         rows=c.execute("SELECT version,components,batch_mass_g,created_at FROM formula_versions WHERE formula_id=%s ORDER BY version",(fid,)).fetchall()
     # JSON avoids spreadsheet formula execution and preserves decimal mass strings.
     data=json.dumps({'formula':f,'versions':rows,'unit':'g','notice':'Arithmetic and personal records only; no compliance approval.'},default=str,ensure_ascii=False,indent=2)
     return Response(data,mimetype='application/json',headers={'Content-Disposition':'attachment; filename="formula-'+str(fid)+'.json"','Cache-Control':'no-store'})
+
+@bp.post('/account/formula/<uuid:fid>/delete/')
+@customer_required
+def formula_delete(fid):
+    """Remove a single owner-selected notebook and its versions in one transaction."""
+    guard()
+    if request.form.get('confirm')!='yes':abort(400)
+    with db() as c:
+        row=c.execute('SELECT id FROM formulas WHERE id=%s AND customer_id=%s FOR UPDATE',
+                      (fid,session['customer'])).fetchone()
+        if not row:abort(404)
+        c.execute('DELETE FROM formula_versions WHERE formula_id=%s',(fid,))
+        removed=c.execute('DELETE FROM formulas WHERE id=%s AND customer_id=%s RETURNING id',
+                          (fid,session['customer'])).fetchone()
+        if not removed:abort(409)
+    return redirect(url_for('ops.formulas'),303)
