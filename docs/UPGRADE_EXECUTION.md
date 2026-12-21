@@ -95,10 +95,19 @@ readiness output private.
 - [x] Add four original proposed research protocols with worksheets (12 proposed protocols total); no completed experiments or findings.
 - [x] Preserve per-page release/review digests and guide source gates; expand route, calculator edge case and desktop/mobile regressions.
 - [x] Update protocol and worksheet coverage regressions to include four additional referenced drafts; preserve original no-results, publication gate, reference and worksheet assertions.
-- [ ] Verify CI and review actual screenshots; independently review the new methods and localize them before approval. Supplier evidence, carrier/tax/payment provider acceptance, real studies and production tests remain pending.
+- [x] Verify disposable application and database CI: [50889438688](https://github.com/imrejaul007/House-of-Fragrance-Oils/actions/runs/50889438688), [PR #8 merged](https://github.com/imrejaul007/House-of-Fragrance-Oils/pull/8).
+- [ ] Review actual production screenshots; independently review the new methods and localize them before approval. Supplier evidence, carrier/tax/payment provider acceptance, real studies and production tests remain pending.
 
 
 
+
+## Phase 13A — Country buyer-intent expansion
+
+- [x] Add four original buyer guides for Mexico, Indonesia, Türkiye and Nigeria with 12 new buyer FAQs, reference currencies, source links, relevant collection links and country enquiry handoff.
+- [x] Document qualitative buyer vocabulary and source context, not search volumes or proven delivery coverage.
+- [x] Add country alias and editorial review gate regression coverage; preserve noindex and source-linked publication gates.
+- [ ] Verify CI and obtain local editorial/import review and actual shipping-provider evidence.
+- [ ] Expand substantively reviewed market content toward 196 target countries; independent native-language review remains necessary.
 
 ## Remaining phases and acceptance dependencies
 
@@ -114,10 +123,10 @@ readiness output private.
 | 07 | Quotes, procurement, accounts | Trade tiers, repeat order, warehouse and supplier workflows | Operational reconciliation |
 | 08 | Document finder and batch records | Renewal queue, revision and applicability | Genuine current supplier documents |
 | 09 | 12 draft protocols, research publication | Study worksheets, observations and reviewed reports | Real lab work; target 40 projects |
-| 10 | 76 guides, 221 FAQ entries | Original reviewed learning and project content | Target 300 guides, 100 projects, 500 answers |
+| 10 | 76 guides, 233 FAQ entries | Original reviewed learning and project content | Target 300 guides, 100 projects, 500 answers |
 | 11 | 25 arithmetic tools and selectors | Verified calculations, product-linked tools and workspace | 25 arithmetic tools implemented; production and privacy acceptance pending |
 | 12 | Canonicals, sitemaps, discovery API/MCP | External crawl, feeds, accessibility and monitoring | Approved public content, verified offers |
-| 13 | 29 market guides, locale workflow | Substantive market research and native review | Target 196 countries, proposed 19 languages |
+| 13 | 33 market guides, locale workflow | Substantive market research and native review | Target 196 countries, proposed 19 languages |
 | 14 | Disposable CI and browser smoke tests | Security, concurrency, load, accessibility, recovery | No critical defects; operational evidence |
 | 15 | Staging release procedure | Authorized public deployment, monitoring and growth | DNS/TLS, approvals, live acceptance |
 

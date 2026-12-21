@@ -14,10 +14,10 @@ Baseline main ed31cc2a39ed4ea8ed5c70c5a310177cb0865f15; its GitHub Actions run 5
 | 7 | Volume prices, quick order and wholesale | Existing quote workflows, base-pack merchandise estimate and opt-in volume reference price display; operational acceptance pending |
 | 8 | Searchable document centre, batch and version checks | Bounded document finder and private document renewal/status queue; evidence and actual renewals pending |
 | 9 | Methods, study records, raw data and reviewed results | Twelve proposed protocols with worksheets; separate study submission, observations JSON, independent staff publication, withdrawal, public data and sitemap implemented; actual lab results pending |
-| 10 | Academy, original guides and source review | 76 learning guides and 221 buyer FAQ entries, including reviewed-source-gated technical guide questions; all new material requires approval |
+| 10 | Academy, original guides and source review | 76 learning guides and 233 buyer FAQ entries, including reviewed-source-gated technical guide questions; all new material requires approval |
 | 11 | Maker tools, formulas, privacy, calculations | 25 arithmetic tools (planning target reached in source); owner-scoped formula export, archive/restore and confirmed deletion implemented; production backup retention approval pending |
 | 12 | SEO/AEO/GEO/AXO, product offers and feeds | Reviewed document/study API and MCP search, conditional document hub indexing and reviewed study sitemaps; production validation pending |
-| 13 | Native review, country-specific commerce, local shipping | 29 market guides, including source-checked Qatar, Kuwait, Oman, Bahrain, Netherlands, Switzerland, Japan, South Korea and Brazil; verified shipping and native review pending |
+| 13 | Native review, country-specific commerce, local shipping | 33 market guides, including source-checked Qatar, Kuwait, Oman, Bahrain, Netherlands, Switzerland, Japan, South Korea, Brazil, Mexico, Indonesia, Türkiye and Nigeria; verified shipping and native review pending |
 | 14 | Security, accessibility, payment and load tests | Add regression checks; full acceptance pending |
 | 15 | Verified production deploy and growth monitoring | Not deployed by this change |
 
