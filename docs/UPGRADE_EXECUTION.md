@@ -56,7 +56,14 @@ readiness output private.
 - [x] Add bounded predictive catalogue suggestions, reviewed navigation suggestions and normal-search fallback.
 - [x] Add application-led homepage links for all six existing project checklists.
 - [x] Add server and browser regressions; document [storefront discovery](STOREFRONT_DISCOVERY.md).
-- [ ] Verify CI and review actual desktop/mobile screenshots. Continue filters, merchandising and PDP work.
+- [x] Correct Phase 02A homepage ordering regression from [CI 50872097837](https://github.com/imrejaul007/House-of-Fragrance-Oils/actions/runs/50872097837); preserve existing shopping-first test.
+- [ ] Verify corrected CI and review actual desktop/mobile screenshots.
+
+## Phase 02B — Collection browsing
+
+- [x] Implement exact matching counts, search relevance, five sort options and origin/photo filters.
+- [x] Add native collapsible filter controls, applied-filter links, explicit sort pagination and regression tests.
+- [ ] Verify full CI and production performance; continue merchandising, multi-select facets and PDP work.
 
 ## Remaining phases and acceptance dependencies
 
@@ -64,7 +71,7 @@ readiness output private.
 |---|---|---|---|
 | 00 | CI, staging scripts, readiness | Validate actual environment, approvals | Host access, restore and external evidence |
 | 01 | Shared forest/ivory tokens, original mark variants, four editable proofs | Final component and artwork review, product-specific labels and assets | Approved original assets, verified photography and printer/regulatory acceptance |
-| 02 | Responsive storefront, predictive search and application navigation | Richer filters, merchandising and product cards | Browser, accessibility and production performance acceptance |
+| 02 | Predictive search, application navigation, result counts and expanded filters | Merchandising, product cards and remaining multi-select facets | Browser, accessibility and production performance acceptance |
 | 03 | 29 migrations, 7 departments, 62 collections | Structured attributes, pack identity, compatibility links | Verified supplier attributes |
 | 04 | 24 private candidates, catalogue gap register | Qualify pilot, then 100/250/500/850 verified products | Supplier records, images, stock, prices |
 | 05 | PDP gallery, notes, packs and evidence | Category-specific panels and purchase controls | Verified data per released PDP |

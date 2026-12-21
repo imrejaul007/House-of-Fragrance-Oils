@@ -16,16 +16,7 @@
     <a href="/collections/fragrance-oils/citrus/">Explore citrus &nbsp; →</a>
   </div>
 </section>
-<section class="shop-section application-discovery" aria-labelledby="application-heading">
- <div class="section-heading"><h2 id="application-heading">What are you making?</h2><a href="/projects/" class="text-link">All projects →</a></div>
- <p class="application-intro">Start with your intended application. Explore materials, tools and questions to ask before sourcing.</p>
- {% set application_art={'candles':'wax','perfumery':'fragrance-oils','diffusers':'home-fragrance','soap':'body-and-bath','sprays':'containers','laundry':'blotters'} %}
- <div class="application-discovery-grid">
- {% for key,item in maker_projects.items() %}
- <a class="application-discovery-card" href="/projects/{{key}}/"><img src="/static/atelier/{{application_art[key]}}.webp" alt="" width="306" height="306" loading="lazy"><span><strong>{{item[0]}}</strong><small>Materials &amp; checklist</small></span><span class="application-arrow" aria-hidden="true">→</span></a>
- {% endfor %}
- </div>
-</section>
+
 <section class="shop-section">
  <div class="section-heading"><h2>Shop by department</h2><a href="/shop/" class="text-link">Full catalog →</a></div>
  <div class="material-index">{% for g,children in store_groups.items() %}
@@ -36,6 +27,17 @@
  <div class="section-heading"><h2>Recently added materials</h2><a href="/shop/?sort=new" class="text-link">View more →</a></div>
  <div class="store-product-grid">{% for p in featured %}{{product_card(p)}}{% endfor %}</div>
 </section>{% endif %}
+<section class="shop-section application-discovery" aria-labelledby="application-heading">
+ <p class="overline">Project checklists</p>
+ <div class="section-heading"><h2 id="application-heading">What are you making?</h2><a href="/projects/" class="text-link">All projects →</a></div>
+ <p class="application-intro">Start with your intended application. Explore materials, tools and questions to ask before sourcing.</p>
+ {% set application_art={'candles':'wax','perfumery':'fragrance-oils','diffusers':'home-fragrance','soap':'body-and-bath','sprays':'containers','laundry':'blotters'} %}
+ <div class="application-discovery-grid">
+ {% for key,item in maker_projects.items() %}
+ <a class="application-discovery-card" href="/projects/{{key}}/"><img src="/static/atelier/{{application_art[key]}}.webp" alt="" width="306" height="306" loading="lazy"><span><strong>{{item[0]}}</strong><small>Materials &amp; checklist</small></span><span class="application-arrow" aria-hidden="true">→</span></a>
+ {% endfor %}
+ </div>
+</section>
 <nav class="store-service-strip" aria-label="Sourcing services"><a href="/quick-order/"><strong>Quick order</strong><span>Search by pack code</span></a><a href="/samples/"><strong>Sample requests</strong><span>Evaluate before bulk buying</span></a><a href="/research/"><strong>Research &amp; methods</strong><span>Read technical resources</span></a><a href="/wholesale/"><strong>Wholesale</strong><span>Request a written offer</span></a></nav>
 <section class="shop-section">
  <div class="section-heading"><h2>Find your scent family</h2><a class="text-link" href="/collections/fragrance-oils/all-fragrance-oils/">All oils →</a></div>

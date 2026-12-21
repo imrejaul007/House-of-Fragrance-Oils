@@ -115,10 +115,22 @@ try:
             panel=page.locator('.filter-panel')
             assert panel.locator('select[name=pack],select[name=document]').count()==2
             assert not panel.locator('select[name=department]').count()
+            assert panel.locator('select[name=origin]').count()==1
+            assert panel.locator('select[name=sort] option').count()==5
+            panel.locator('summary').click()
+            assert not panel.locator('input[name=q]').is_visible()
+            panel.locator('summary').click()
             panel.locator('input[name=q]').fill('missing-test-scent')
             panel.locator('button').click()
             page.wait_for_url('**/floral/?**')
             assert page.locator('.empty-catalog').is_visible()
+            assert page.locator('.result-count').get_attribute('data-total')=='0'
+            assert page.locator('.active-filters a').count()==1
+            page.get_by_role('link',name='Remove Search: missing-test-scent',exact=True).click()
+            assert not page.locator('.active-filters').count()
+            panel.locator('input[name=q]').fill('missing-test-scent')
+            panel.locator('button').click()
+            page.wait_for_url('**/floral/?**')
             panel.get_by_text('Clear filters',exact=True).click()
             page.wait_for_url(root+scope)
             page.locator('.folio .store-btn').click()

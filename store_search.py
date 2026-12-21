@@ -49,7 +49,7 @@ def suggest(c, q):
     # Keep the dropdown bounded; the normal search form supports longer queries.
     if len(q) < 2 or len(q.split()) > 8:
         return []
-    matches = catalog.search(c, q=q, limit=PRODUCT_LIMIT)
+    matches = catalog.search(c, q=q, limit=PRODUCT_LIMIT, sort='relevance')
     products = [dict(name=p["name"], url=url_for("detail", product=p["slug"]),
                      kind="Product") for p in matches[:PRODUCT_LIMIT]]
     return products + resource_matches(q)
