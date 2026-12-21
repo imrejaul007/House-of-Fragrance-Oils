@@ -26,6 +26,7 @@ import catalog_ops
 import payments
 import live_checkout
 import direct_offers
+import bundle_offers
 import launch_readiness
 import localization
 import services

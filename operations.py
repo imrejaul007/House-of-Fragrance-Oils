@@ -261,7 +261,9 @@ def basket():
         return render_template('localized.html',title=context['basket_ui']['title'],
             ui=LOCALES[lang],labels=LABELS[lang],packs=rows,csrf=csrf(),
             notice=ENQUIRY[lang]['flow_disclaimer'],**context)
+    from bundle_offers import enabled as bundle_enabled
     return view('Quote basket',basket=True,rows=rows,signed_in=valid_customer(),
+                bundle_available=bundle_enabled() and 2<=len(rows)<=15 and not missing,
                 snapshot=basket_support.signature(rows,session['basket_nonce'],lang),**context)
 
 

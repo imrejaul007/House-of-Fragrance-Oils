@@ -8,6 +8,7 @@ import release
 import catalog
 import live_checkout
 import direct_offers
+import bundle_offers
 from content_library import GUIDE_CONTENT, MARKET_GUIDES, TOOL_CONTENT, LOCALIZED_BUYING, GLOSSARY
 from taxonomy import GROUPS
 from resource_center import questions
@@ -27,7 +28,9 @@ def snapshot(c):
         (SELECT count(*) FROM product_translations t JOIN products p ON p.id=t.product_id WHERE t.approved_at IS NOT NULL AND p.state='approved') AS approved_product_translations,
         (SELECT count(*) FROM research_studies WHERE status='published') AS reviewed_completed_studies,
         (SELECT count(*) FROM direct_offers WHERE retired_at IS NULL AND valid_until>=current_date) AS recorded_current_direct_offers,
-        (SELECT count(*) FROM direct_offer_claims a JOIN orders o ON o.id=a.order_id WHERE o.status='confirmed' AND o.quote_expires_at<=now()) AS expired_unpaid_direct_orders
+        (SELECT count(*) FROM direct_offer_claims a JOIN orders o ON o.id=a.order_id WHERE o.status='confirmed' AND o.quote_expires_at<=now()) AS expired_unpaid_direct_orders,
+        (SELECT count(*) FROM bundle_offers WHERE retired_at IS NULL AND valid_until>=current_date) AS recorded_current_bundle_offers,
+        (SELECT count(*) FROM bundle_offer_claims a JOIN orders o ON o.id=a.order_id WHERE o.status='confirmed' AND o.quote_expires_at<=now()) AS expired_unpaid_bundle_orders
     """).fetchone()
     counts=dict(counts)
     # Structural evidence only: approval hashes and data counts do not prove
@@ -51,7 +54,7 @@ def snapshot(c):
     return dict(schema=dict(expected=expected,actual=actual),release=dict(public_mode=release.live(),
         https_origin_configured=bool(release.origin()),missing_seller_fields=release.seller_issues(),
         missing_required_reviews=missing,live_checkout_configured=live_checkout.enabled(),
-        direct_offers_configured=direct_offers.enabled()),
+        direct_offers_configured=direct_offers.enabled(),bundle_offers_configured=bundle_offers.enabled()),
         counts=counts,content=content,code_gate_failures=gates,
         external_acceptance_required=["Actual stock/price reconciliation","Seller policy and specialist evidence review",
         "Hosting, DNS, TLS, proxy and external health checks","Provider and freight acceptance","Native editorial review",
