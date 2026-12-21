@@ -1,4 +1,4 @@
-<form method="get" class="filter-panel"><div class="filter-fields"><label>Search name, SKU or scent notes<input name="q" value="{{q}}" maxlength="120" placeholder="Rose or SKU"></label>
+<form method="get" class="filter-panel"><details class="filter-disclosure" open><summary>Filters and sorting{% if filter_chips %} <span>({{filter_chips|length}} active)</span>{% endif %}</summary><div class="filter-fields"><label>Search name, SKU or scent notes<input name="q" value="{{q}}" maxlength="120" placeholder="Rose or SKU"></label>
 <label>Fragrance family<select name="family"><option value="">All families</option>{% if family and family not in families %}<option selected>{{family}}</option>{% endif %}{% for f in families %}<option {% if f==family %}selected{% endif %}>{{f}}</option>{% endfor %}</select></label>
 {% if not collection_name %}<label>Department<select name="department"><option value="">All departments</option>{% for g in groups %}<option value="{{slug(g)}}" {% if slug(g)==department %}selected{% endif %}>{{g}}</option>{% endfor %}</select></label>
 {% endif %}<label>Documented application test<select name="application"><option value="">Any application</option>{% if application and application not in applications %}<option selected>{{application}}</option>{% endif %}{% for a in applications %}<option {% if a==application %}selected{% endif %}>{{a}}</option>{% endfor %}</select></label>
@@ -11,7 +11,11 @@
 {% if document and document not in kinds %}<option selected>{{document}}</option>{% endif %}
 {% for kind in kinds %}<option {% if kind==document %}selected{% endif %}>{{kind}}</option>{% endfor %}</select></label>
 
-<label>Sort<select name="sort"><option value="name" {% if sort=='name' %}selected{% endif %}>Name A–Z</option><option value="new" {% if sort=='new' %}selected{% endif %}>Recently added</option></select></label>
+<label>Recorded origin<select name="origin"><option value="">Any origin</option>{% if origin and origin not in origins %}<option selected>{{origin}}</option>{% endif %}{% for code in origins %}<option {% if code==origin %}selected{% endif %}>{{code}}</option>{% endfor %}</select></label>
+<label>Sort<select name="sort">{% for value,label in [('relevance','Search relevance'),('name','Name A–Z'),('name_desc','Name Z–A'),('new','Recently added'),('stock','Recorded stock first')] %}<option value="{{value}}" {% if sort==value %}selected{% endif %}>{{label}}</option>{% endfor %}</select></label>
 </div><div class="filter-actions"><label><input type="checkbox" name="available" value="1" {% if available=='1' %}checked{% endif %}> Recorded stock available</label>
 <label><input type="checkbox" name="evidence" value="1" {% if evidence=='1' %}checked{% endif %}> Reviewed documents</label>
-<button>Apply filters</button><a href="{{request.path}}">Clear filters</a></div></form><p class="quiet">Filters match individual test records. A pass applies only to its documented conditions. Other tests of the same oil may have different outcomes.</p>
+<label><input type="checkbox" name="photo" value="1" {% if photo=='1' %}checked{% endif %}> Approved product photograph</label>
+<button>Apply filters</button><a href="{{request.path}}">Clear filters</a></div></details></form>
+{% if filter_chips %}<nav class="active-filters" aria-label="Applied filters">{% for chip in filter_chips %}<a href="{{chip.url}}" aria-label="Remove {{chip.label}}">{{chip.label}} <span aria-hidden="true">×</span></a>{% endfor %}</nav>{% endif %}
+<p class="quiet">Filters match individual test records. A pass applies only to its documented conditions. Other tests of the same oil may have different outcomes.</p>

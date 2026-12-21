@@ -71,3 +71,100 @@ document.querySelectorAll('.choose-trials').forEach(form => {
     }
   });
 });
+
+/* Native search form remains functional with JavaScript disabled. The dropdown
+   is a list of ordinary links, not a custom selection/combobox widget. */
+document.querySelectorAll('.header-search').forEach(wrapper => {
+  const form = wrapper.querySelector('form.global-search');
+  const input = form.querySelector('input[name=q]');
+  const panel = wrapper.querySelector('.search-suggestions');
+  const status = panel.querySelector('[role=status]');
+  const list = panel.querySelector('ul');
+  let timer, controller, serial = 0;
+
+  function close() {
+    serial += 1;
+    clearTimeout(timer);
+    if (controller) controller.abort();
+    controller = null;
+    panel.hidden = true;
+    list.replaceChildren();
+    status.textContent = '';
+  }
+
+  function addLink(label, href, kind) {
+    const row = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = href;
+    const name = document.createElement('span');
+    name.textContent = label;
+    link.append(name);
+    if (kind) {
+      const type = document.createElement('small');
+      type.textContent = kind;
+      link.append(type);
+    }
+    row.append(link);
+    list.append(row);
+  }
+
+  function render(items, query) {
+    list.replaceChildren();
+    let count = 0;
+    for (const item of items.slice(0, 10)) {
+      if (!item || typeof item.name !== 'string' || typeof item.url !== 'string'
+          || !/^\/(products|collections|projects|learn)\//.test(item.url)) continue;
+      const url = new URL(item.url, location.origin);
+      if (url.origin !== location.origin) continue;
+      addLink(item.name, url.pathname, item.kind);
+      count++;
+    }
+    status.textContent = count ? count + ' suggestions' : 'No quick matches. Try the full catalog search.';
+    addLink('Search the full catalog', '/shop/?' + new URLSearchParams({q: query}), '');
+    panel.hidden = false;
+  }
+
+  input.addEventListener('input', event => {
+    close();
+    if (event.isComposing) return;
+    const query = input.value.trim();
+    if (query.length < 2 || query.split(/\s+/).length > 8) return;
+    const requestSerial = serial;
+    timer = setTimeout(async () => {
+      controller = new AbortController();
+      try {
+        const response = await fetch('/api/storefront/suggestions?' + new URLSearchParams({q: query}),
+          {signal: controller.signal, headers: {Accept: 'application/json'}});
+        if (!response.ok) throw new Error('Search unavailable');
+        const data = await response.json();
+        if (requestSerial !== serial || input.value.trim() !== query ||
+            !wrapper.contains(document.activeElement)) return;
+        render(Array.isArray(data.items) ? data.items : [], query);
+      } catch (error) {
+        // Normal form submission remains the fallback; never show stale data.
+        if (requestSerial === serial) panel.hidden = true;
+      }
+    }, 220);
+  });
+  input.addEventListener('compositionend', () => input.dispatchEvent(new Event('input')));
+  input.addEventListener('keydown', event => {
+    if (event.key === 'ArrowDown' && !panel.hidden && list.querySelector('a')) {
+      event.preventDefault();
+      list.querySelector('a').focus();
+    }
+  });
+  wrapper.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && (!panel.hidden || controller)) {
+      event.preventDefault();
+      close();
+      input.focus();
+    }
+  });
+  wrapper.addEventListener('focusout', event => {
+    if (!wrapper.contains(event.relatedTarget)) close();
+  });
+  document.addEventListener('pointerdown', event => {
+    if (!wrapper.contains(event.target)) close();
+  });
+  form.addEventListener('submit', close);
+});

@@ -27,21 +27,27 @@ def scope(department, collection=''):
 
 def facets(c,department='',collection=''):
     where,params=scope(department,collection)
-    return c.execute("""WITH scoped AS MATERIALIZED (SELECT p.id,p.fragrance_family """
+    return c.execute("""WITH scoped AS MATERIALIZED (SELECT p.id,p.fragrance_family,p.origin_country """
         +MEMBERSHIP+release.product_condition()+' AND '+where+""")
         SELECT ARRAY(SELECT DISTINCT fragrance_family FROM scoped WHERE btrim(fragrance_family)<>'' ORDER BY 1) families,
+        ARRAY(SELECT DISTINCT btrim(origin_country) FROM scoped WHERE btrim(origin_country) ~ '^[A-Z]{2}$' ORDER BY 1) origins,
         ARRAY(SELECT DISTINCT v.pack_label FROM scoped s JOIN variants v ON v.product_id=s.id AND v.active ORDER BY 1) packs,
         ARRAY(SELECT DISTINCT x.kind FROM scoped s JOIN documents x ON x.product_id=s.id WHERE """+CURRENT+""" ORDER BY 1) kinds,
         ARRAY(SELECT DISTINCT t.application FROM """+REPORT+""" JOIN scoped s ON t.product_id=s.id ORDER BY 1) applications""",params).fetchone()
 
 
 def search(c,q='',family='',department='',application='',available=False,evidence=False,sort='name',
-           offset=0,limit=100,outcome='',pack='',document='',collection=''):
+           offset=0,limit=100,outcome='',pack='',document='',collection='',origin='',photo=False,with_total=False):
     where,params=scope(department,collection)
     checks=[release.product_condition(),where]
     if family:
         checks.append('p.fragrance_family=%s')
         params.append(family)
+    if origin:
+        checks.append('p.origin_country=%s')
+        params.append(origin)
+    if photo:
+        checks.append("EXISTS(SELECT 1 FROM product_images i WHERE i.product_id=p.id AND i.approved_at IS NOT NULL AND btrim(i.alt_text)<>'')")
     if q:
         # Treat wildcard characters literally. Exact pack codes always bypass token expansion.
         words=[]
@@ -68,9 +74,17 @@ def search(c,q='',family='',department='',application='',available=False,evidenc
     corpus=""" CROSS JOIN LATERAL (SELECT lower(concat_ws(' ',p.name,p.description,p.fragrance_family,
         p.notes_top,p.notes_middle,p.notes_base,(SELECT string_agg(t.application,' ') FROM """+REPORT+"""
         WHERE t.product_id=p.id))) AS haystack OFFSET 0) texts""" if q else ''
-    ordering='p.created_at DESC,p.id DESC' if sort=='new' else 'p.name,p.id'
+    ordering={'new':'p.created_at DESC,p.id DESC', 'name_desc':'p.name DESC,p.id DESC',
+              'stock':'has_stock DESC,p.name,p.id'}.get(sort,'p.name,p.id')
+    ranking_params=[]
+    if sort=='relevance' and q:
+        ordering="""CASE WHEN lower(p.name)=lower(%s) THEN 0
+            WHEN strpos(lower(p.name),lower(%s))=1 THEN 1
+            WHEN strpos(lower(p.name),lower(%s))>0 THEN 2 ELSE 3 END,p.name,p.id"""
+        ranking_params=[q,q,q]
+    total_column='count(*) OVER() AS result_total, ' if with_total else ''
     # With a pack filter, a different pack must never supply the card's stock signal.
-    sql="""SELECT d.slug AS dept,p.slug,p.name,p.description,p.fragrance_family,p.origin_country,
+    sql="SELECT "+total_column+"""d.slug AS dept,p.slug,p.name,p.description,p.fragrance_family,p.origin_country,
         ARRAY(SELECT code.sku FROM variants code WHERE code.product_id=p.id AND code.active ORDER BY code.sku LIMIT 100) AS skus,
         (SELECT json_build_object('id',id,'alt',alt_text) FROM product_images WHERE product_id=p.id AND approved_at IS NOT NULL AND trim(alt_text)<>'' ORDER BY sort_order,id LIMIT 1) AS cover,
         EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active AND v.available_qty>0"""+pack_clause+""") AS has_stock,
@@ -79,7 +93,7 @@ def search(c,q='',family='',department='',application='',available=False,evidenc
         WHERE """+' AND '.join(checks)+"""
         ORDER BY EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active AND v.sku=%s) DESC,
         EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active AND lower(v.sku)=lower(%s)) DESC, """+ordering+" LIMIT %s OFFSET %s"
-    return c.execute(sql,([pack] if pack else [])+params+[q,q,limit+1,offset]).fetchall()
+    return c.execute(sql,([pack] if pack else [])+params+[q,q]+ranking_params+[limit+1,offset]).fetchall()
 
 
 def card_facts(c,products,pack='',available=False):

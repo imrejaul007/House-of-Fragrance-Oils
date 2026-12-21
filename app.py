@@ -227,30 +227,50 @@ def browse(title,department='',collection='',**context):
         value=request.args.get(key,'').strip()
         if len(value)>120 or '\x00' in value:abort(400)
         return value
-    filters={k:arg(k) for k in ('q','family','application','outcome','pack','document')}
+    filters={k:arg(k) for k in ('q','family','application','outcome','pack','document','origin')}
+    filters['origin']=filters['origin'].upper()
+    if filters['origin'] and (len(filters['origin'])!=2 or not filters['origin'].isascii() or not filters['origin'].isalpha()):
+        abort(400)
     if filters['outcome'] not in ('','passed','failed','inconclusive','unclassified'):
         abort(400)
     if not collection:
         department=filters['department']=arg('department')
     filters['document']=filters['document'].upper()
     filtered=any(filters.values())
-    filters['sort']='new' if arg('sort')=='new' else 'name'
-    for flag in ('available','evidence'):
+    default_sort='relevance' if filters['q'] else 'name'
+    requested_sort=arg('sort')
+    filters['sort']=requested_sort if requested_sort in ('name','name_desc','new','stock','relevance') else default_sort
+    for flag in ('available','evidence','photo'):
         filters[flag]='1' if arg(flag)=='1' else ''
         filtered=filtered or bool(filters[flag])
     args=dict(filters,department=department,collection=collection,available=bool(filters['available']),
-              evidence=bool(filters['evidence']))
+              evidence=bool(filters['evidence']),photo=bool(filters['photo']))
     with db() as c:
-        products=materials.search(c,offset=offset,**args)
+        c.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY')
+        products=materials.search(c,offset=offset,with_total=True,**args)
+        result_total=products[0]['result_total'] if products else 0
         materials.card_facts(c,products[:100],args['pack'],args['available'])
         facets=materials.facets(c,department,collection)
         alternates=localization.catalog_alternates(c) if request.path=='/shop/' and not (
-            filtered or offset or filters['sort']=='new') else []
+            filtered or offset or filters['sort']!='name') else []
     g.eligible=bool(products) and request.path!='/finder/'
     if not products and not offset and filtered:measurement.record('empty_results')
     if not collection:
         context['summary']='Search fragrance oils and maker supplies by scent, pack code or tested application. Compare documents, test outcomes and available packs for a quotation.'
+    labels={'q':'Search','family':'Family','department':'Department','application':'Tested application',
+            'outcome':'Recorded outcome','pack':'Pack','document':'Document','origin':'Recorded origin',
+            'available':'Recorded stock','evidence':'Reviewed documents','photo':'Approved photo'}
+    department_names={slug(g):g for g in GROUPS}
+    chips=[]
+    for key,label in labels.items():
+        value=filters.get(key)
+        if not value:continue
+        text=label if key in ('available','evidence','photo') else label+': '+(department_names.get(value,value) if key=='department' else value)
+        remaining=dict(filters);remaining.pop(key,None)
+        chips.append(dict(label=text,url=release.page_url(0,**remaining)))
     return page(title,products=products[:100],alternates=alternates,search=True,filtered=filtered,
+                result_total=result_total,result_start=offset+1 if products else 0,
+                result_end=offset+min(100,len(products)),filter_chips=chips,
                 **release.paging(products,offset,**filters),**filters,**facets,**context)
 
 
@@ -347,6 +367,27 @@ def market_guides(code=None):
     return page(g['title'],guide_content=g,body=g['intro'],destination=code.lower(),links=[(name,('/contact/?country='+code.lower() if href=='/contact/' else href)) for name,href in g.get('buying_links', [])])
 
 enquiries.register(app,page,db)
+
+@app.get('/api/storefront/suggestions')
+def storefront_suggestions():
+    import store_search
+    if set(request.args) != {'q'} or len(request.args.getlist('q')) != 1:
+        abort(400)
+    try:
+        q=store_search.normalize_query(request.args['q'])
+    except ValueError:
+        abort(400)
+    if len(q)<2 or len(q.split())>8:
+        items=[]
+    else:
+        with db() as c:
+            c.execute("SET TRANSACTION READ ONLY")
+            c.execute("SET LOCAL statement_timeout = '1500ms'")
+            items=store_search.suggest(c,q)
+    response=jsonify(items=items)
+    response.headers['Cache-Control']='no-store'
+    return response
+
 
 @app.get('/api/catalog')
 def catalog():

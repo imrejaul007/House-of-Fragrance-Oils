@@ -92,7 +92,7 @@ def offset_arg(limit=100):
     return n
 
 def page_url(n,**filters):
-    query={k:v for k,v in filters.items() if v and not (k=='sort' and v=='name')}
+    query={k:v for k,v in filters.items() if v and not (k=='sort' and v=='name' and not filters.get('q'))}
     if n:query['offset']=n
     return request.path+('?' + urlencode(query) if query else '')
 
