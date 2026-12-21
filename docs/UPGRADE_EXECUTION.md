@@ -1,0 +1,73 @@
+# Master upgrade execution register
+
+Baseline: main 15348470ec11f5d754d00fbf858f930bf03c3172 (21 December 2026). Existing GitHub staging run
+[50851486485](https://github.com/imrejaul007/House-of-Fragrance-Oils/actions/runs/50851486485)
+passed on disposable infrastructure. No production deployment is inferred.
+
+Use [competitive upgrade](COMPETITIVE_UPGRADE.md) and [release checklist](RELEASE_CHECKLIST.md)
+as the authoritative commercial and technical acceptance references. This register tracks
+implementation without treating an existing route, table, draft, or CI run as production acceptance.
+
+## Wave 1 — Phase 00 foundation
+
+- [x] Reconcile main, migration 029 and current staging CI baseline.
+- [x] Add schema-history diagnostics that stop before reading newer tables on an outdated database.
+- [x] Classify approved-product catalogue flags as acceptance blockers or advisory review items.
+- [x] Add regression tests and document the report's limitations.
+- [ ] Run the new checks on a disposable database and confirm CI.
+- [ ] Verify dedicated Hostinger checkout, deployed revision, database, restricted runtime role and migration history.
+- [ ] Verify encrypted off-host backup, independent restoration, HTTPS/DNS and external HTTP health.
+- [ ] Obtain genuine seller details and required content review decisions.
+- [ ] Record real catalogue/stock/price/document evidence and commercial provider acceptance.
+- [ ] Verify authorized production release. No live flags or public indexing enabled by this batch.
+
+Run on the authorized isolated stack:
+
+```sh
+docker compose exec -T app python launch_readiness.py
+docker compose exec -T app python launch_readiness.py --require-code-gates
+```
+
+The second command exits nonzero for structural gate failures, including incomplete
+migration history and approved catalogue records with blocking review flags.
+When `catalogue_checked` is false, empty counts mean **not checked**, not zero.
+Blocking flags cover identity, active packs, pricing, approved photography and
+the existing fragrance-oil evidence checklist. Advisory flags (including failed
+application tests and renewal warnings) still require review; a failed test is
+not necessarily a defect for every use. Counts are flagged records per issue,
+not unique products. These diagnostics do not change publication decisions,
+prove compliance, validate supplier truth or authorize payments. Keep raw
+readiness output private.
+
+## Remaining phases and acceptance dependencies
+
+| Phase | Existing foundation | Next implementation batch | Acceptance / dependency |
+|---|---|---|---|
+| 00 | CI, staging scripts, readiness | Validate actual environment, approvals | Host access, restore and external evidence |
+| 01 | Original forest/ivory design | Brand tokens, component and packaging guidelines | Approved original assets |
+| 02 | Responsive storefront and search | Predictive search, filters, merchandising | Browser and accessibility acceptance |
+| 03 | 29 migrations, 7 departments, 62 collections | Structured attributes, pack identity, compatibility links | Verified supplier attributes |
+| 04 | 24 private candidates, catalogue gap register | Qualify pilot, then 100/250/500/850 verified products | Supplier records, images, stock, prices |
+| 05 | PDP gallery, notes, packs and evidence | Category-specific panels and purchase controls | Verified data per released PDP |
+| 06 | Quote checkout, exact single and multi-SKU offers | General cart, destination rates, refunds, invoices | Provider tests and explicit live approval |
+| 07 | Quotes, procurement, accounts | Trade tiers, repeat order, warehouse and supplier workflows | Operational reconciliation |
+| 08 | Document finder and batch records | Renewal queue, revision and applicability | Genuine current supplier documents |
+| 09 | 8 draft protocols, research publication | Study worksheets, observations and reviewed reports | Real lab work; target 40 projects |
+| 10 | 64 guides, 205 FAQ entries | Original reviewed learning and project content | Target 300 guides, 100 projects, 500 answers |
+| 11 | 17 arithmetic tools and selectors | Verified calculations, product-linked tools and workspace | Target 25 integrated tools; privacy tests |
+| 12 | Canonicals, sitemaps, discovery API/MCP | External crawl, feeds, accessibility and monitoring | Approved public content, verified offers |
+| 13 | 29 market guides, locale workflow | Substantive market research and native review | Target 196 countries, proposed 19 languages |
+| 14 | Disposable CI and browser smoke tests | Security, concurrency, load, accessibility, recovery | No critical defects; operational evidence |
+| 15 | Staging release procedure | Authorized public deployment, monitoring and growth | DNS/TLS, approvals, live acceptance |
+
+Targets are planning goals, not current inventory, scientific findings, delivery
+coverage or paid service authorization. Keep staging noindex and live payments
+disabled until the existing approval gates and external checks are satisfied.
+Do not upload private data, credentials, unlicensed assets or invented certificates.
+
+## Batch policy
+
+Before each batch: reconcile main and current open PRs; make narrowly scoped
+changes; run relevant tests on isolated infrastructure; review CI results;
+merge only the validated revision; record remaining blockers separately.
+Never increase a paid CI budget without authorization.

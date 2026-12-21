@@ -12,30 +12,36 @@ import bundle_offers
 from content_library import GUIDE_CONTENT, MARKET_GUIDES, TOOL_CONTENT, LOCALIZED_BUYING, GLOSSARY
 from taxonomy import GROUPS
 from resource_center import questions
+from release_gates import migration_status, classify_catalogue_issues
 
 def snapshot(c):
     expected=sorted(int(p.name.split("_",1)[0]) for p in (Path(__file__).resolve().parent/"db").glob("*.sql"))
-    actual=[r["version"] for r in c.execute("SELECT version FROM schema_migrations ORDER BY version")]
-    counts=c.execute("""SELECT
-        (SELECT count(*) FROM products WHERE state='draft') AS draft_products,
-        (SELECT count(*) FROM products WHERE state='approved') AS approved_products,
-        (SELECT count(*) FROM products p WHERE """+release.product_condition()+""") AS eligible_products,
-        (SELECT count(*) FROM variants v JOIN products p ON p.id=v.product_id WHERE v.active AND p.state='approved') AS approved_active_packs,
-        (SELECT count(*) FROM variants v JOIN products p ON p.id=v.product_id WHERE v.active AND v.available_qty>0 AND p.state='approved') AS recorded_stock_packs,
-        (SELECT count(*) FROM variants v JOIN products p ON p.id=v.product_id WHERE v.active AND v.price_minor IS NOT NULL AND v.currency IS NOT NULL AND p.state='approved') AS priced_packs,
-        (SELECT count(DISTINCT p.id) FROM product_images i JOIN products p ON p.id=i.product_id WHERE i.approved_at IS NOT NULL AND btrim(i.alt_text)<>'' AND p.state='approved') AS approved_products_with_photo,
-        (SELECT count(*) FROM documents x JOIN products p ON p.id=x.product_id WHERE p.state='approved' AND """+catalog.CURRENT+""") AS current_reviewed_documents,
-        (SELECT count(*) FROM product_translations t JOIN products p ON p.id=t.product_id WHERE t.approved_at IS NOT NULL AND p.state='approved') AS approved_product_translations,
-        (SELECT count(*) FROM research_studies WHERE status='published') AS reviewed_completed_studies,
-        (SELECT count(*) FROM direct_offers WHERE retired_at IS NULL AND valid_until>=current_date) AS recorded_current_direct_offers,
-        (SELECT count(*) FROM direct_offer_claims a JOIN orders o ON o.id=a.order_id WHERE o.status='confirmed' AND o.quote_expires_at<=now()) AS expired_unpaid_direct_orders,
-        (SELECT count(*) FROM bundle_offers WHERE retired_at IS NULL AND valid_until>=current_date) AS recorded_current_bundle_offers,
-        (SELECT count(*) FROM bundle_offer_claims a JOIN orders o ON o.id=a.order_id WHERE o.status='confirmed' AND o.quote_expires_at<=now()) AS expired_unpaid_bundle_orders
-    """).fetchone()
-    counts=dict(counts)
-    from readiness import catalogue_stats
-    review_totals,issue_summary=catalogue_stats(c)
-    counts['approved_products_with_review_flags']=review_totals['published_flags']
+    registry=c.execute("SELECT to_regclass(\'schema_migrations\') IS NOT NULL AS present").fetchone()["present"]
+    actual=[r["version"] for r in c.execute("SELECT version FROM schema_migrations ORDER BY version")] if registry else []
+    schema=migration_status(expected,actual,registry_present=registry)
+    counts={}
+    issue_summary=[]
+    if schema['ready']:
+        counts=c.execute("""SELECT
+            (SELECT count(*) FROM products WHERE state='draft') AS draft_products,
+            (SELECT count(*) FROM products WHERE state='approved') AS approved_products,
+            (SELECT count(*) FROM products p WHERE """+release.product_condition()+""") AS eligible_products,
+            (SELECT count(*) FROM variants v JOIN products p ON p.id=v.product_id WHERE v.active AND p.state='approved') AS approved_active_packs,
+            (SELECT count(*) FROM variants v JOIN products p ON p.id=v.product_id WHERE v.active AND v.available_qty>0 AND p.state='approved') AS recorded_stock_packs,
+            (SELECT count(*) FROM variants v JOIN products p ON p.id=v.product_id WHERE v.active AND v.price_minor IS NOT NULL AND v.currency IS NOT NULL AND p.state='approved') AS priced_packs,
+            (SELECT count(DISTINCT p.id) FROM product_images i JOIN products p ON p.id=i.product_id WHERE i.approved_at IS NOT NULL AND btrim(i.alt_text)<>'' AND p.state='approved') AS approved_products_with_photo,
+            (SELECT count(*) FROM documents x JOIN products p ON p.id=x.product_id WHERE p.state='approved' AND """+catalog.CURRENT+""") AS current_reviewed_documents,
+            (SELECT count(*) FROM product_translations t JOIN products p ON p.id=t.product_id WHERE t.approved_at IS NOT NULL AND p.state='approved') AS approved_product_translations,
+            (SELECT count(*) FROM research_studies WHERE status='published') AS reviewed_completed_studies,
+            (SELECT count(*) FROM direct_offers WHERE retired_at IS NULL AND valid_until>=current_date) AS recorded_current_direct_offers,
+            (SELECT count(*) FROM direct_offer_claims a JOIN orders o ON o.id=a.order_id WHERE o.status='confirmed' AND o.quote_expires_at<=now()) AS expired_unpaid_direct_orders,
+            (SELECT count(*) FROM bundle_offers WHERE retired_at IS NULL AND valid_until>=current_date) AS recorded_current_bundle_offers,
+            (SELECT count(*) FROM bundle_offer_claims a JOIN orders o ON o.id=a.order_id WHERE o.status='confirmed' AND o.quote_expires_at<=now()) AS expired_unpaid_bundle_orders
+        """).fetchone()
+        counts=dict(counts)
+        from readiness import catalogue_stats
+        review_totals,issue_summary=catalogue_stats(c)
+        counts['approved_products_with_review_flags']=review_totals['published_flags']
     # Structural evidence only: approval hashes and data counts do not prove
     # supplier truth, carrier acceptance, current inventory or actual deployment.
     required=("seller","/about/","/policies/","/samples/","/wholesale/")
@@ -47,14 +53,17 @@ def snapshot(c):
         collections=dict(total=sum(len(v) for v in GROUPS.values()),reviewed=sum(bool(release.review(p)) for p in release.COLLECTIONS if p.count("/")>3)),
         glossary_terms=len(GLOSSARY),visible_faq_entries=len(list(questions())))
     gates=[]
-    if actual!=expected:gates.append("database_migrations")
+    if not schema["ready"]:gates.append("database_migrations")
     if release.seller_issues() or missing:gates.append("seller_and_required_policy_review")
     if not release.origin():gates.append("https_origin_configuration")
-    if not counts["eligible_products"] or not counts["recorded_stock_packs"]:gates.append("approved_catalogue_and_stock")
-    if not counts["priced_packs"]:gates.append("approved_pack_pricing")
-    if counts["approved_products_with_photo"]<counts["approved_products"]:gates.append("approved_product_photography")
-    if not counts["current_reviewed_documents"]:gates.append("technical_evidence")
-    return dict(schema=dict(expected=expected,actual=actual),release=dict(public_mode=release.live(),
+    review_gates=classify_catalogue_issues(issue_summary)
+    if schema['ready']:
+        if not counts["eligible_products"] or not counts["recorded_stock_packs"]:gates.append("approved_catalogue_and_stock")
+        if not counts["priced_packs"]:gates.append("approved_pack_pricing")
+        if counts["approved_products_with_photo"]<counts["approved_products"]:gates.append("approved_product_photography")
+        if not counts["current_reviewed_documents"]:gates.append("technical_evidence")
+        if review_gates['blocking']:gates.append('approved_catalogue_review')
+    return dict(schema=schema,catalogue_checked=schema["ready"],catalogue_gate_details=review_gates,release=dict(public_mode=release.live(),
         https_origin_configured=bool(release.origin()),missing_seller_fields=release.seller_issues(),
         missing_required_reviews=missing,live_checkout_configured=live_checkout.enabled(),
         direct_offers_configured=direct_offers.enabled(),bundle_offers_configured=bundle_offers.enabled()),
@@ -70,7 +79,9 @@ def launch_report():
     with db() as c:
         c.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
         report=snapshot(c)
-    return jsonify(report)
+    response=jsonify(report)
+    response.headers["Cache-Control"]="private, no-store"
+    return response
 
 if __name__=="__main__":
     import argparse
