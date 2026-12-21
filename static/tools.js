@@ -19,4 +19,5 @@ else if(t==='landed-cost'){const total=n('goods')+n('freight')+n('clearance')+n(
 else if(t==='stock-planner'){const needed=n('perbatch')*n('batches')*(1+n('buffer')/100),short=Math.max(0,needed-n('stock')),count=Math.ceil(short/n('pack'));r=Number.isSafeInteger(count)?'Total requirement: '+fmt(needed)+'; additional quantity: '+fmt(short)+'; packs to order: '+count:'Quantity exceeds calculator range.';}
 else if(t==='fill-yield'){const net=n('availablemass')*(1-n('loss')/100),count=Math.floor(net/n('fillmass'));r='Estimated usable mass: '+fmt(net)+' g; whole units: '+count+'; remainder: '+fmt(Math.max(0,net-count*n('fillmass')))+' g';}
 else if(t==='cost'){const c=n('cost')/n('units');r='Unit cost: '+fmt(c)+'; target selling price: '+fmt(c/(1-n('margin')/100));}
+else if(typeof planningResult==='function'){r=planningResult(t,Object.fromEntries(f))||'Calculator not available.';}
 out.textContent=r;});}

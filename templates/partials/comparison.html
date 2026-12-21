@@ -18,7 +18,8 @@
   <label>Quantity for {{r.name}}<input type="number" name="quantity" min="1" max="10000" value="1" required></label>
   {% for v in r.variants %}
     <p><strong>{{v.pack_label}}</strong> · {{v.sku}}{% if v.weight_g %} · {{v.weight_g}} g{% endif %}<br>
-    {{'Recorded stock' if v.available_qty>0 else 'Confirm availability'}} · <a href="{{url_for('contact',product=r.slug,sku=v.sku)}}">Request a quote for {{v.pack_label}}</a></p>
+    {{'Recorded stock' if v.available_qty>0 else 'Confirm availability'}}{% if show_reference_prices() and v.price_minor is defined and v.price_minor is not none and v.currency %} · {{v.price_minor|price(v.currency)}} reference per pack{% endif %} · <a href="{{url_for('contact',product=r.slug,sku=v.sku)}}">Request a quote for {{v.pack_label}}</a></p>
+    {% if show_reference_prices() and v.tiers %}<details><summary>Volume reference tiers for {{v.pack_label}}</summary>{% for tier in v.tiers %}<p>{{tier.minimum_qty}}+ packs · {{tier.unit_price_minor|price(tier.currency)}} per pack</p>{% endfor %}</details>{% endif %}
   {% else %}<p>Ask about available packs.</p>{% endfor %}
   {% if r.dept=='fragrance-oils' %}
     <details><summary>Paid sample terms</summary><p>{{seller.samples}}</p></details>

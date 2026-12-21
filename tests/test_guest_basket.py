@@ -9,10 +9,17 @@ from app import app
 from database import db
 from localization import LOCALES
 from manage import migrate
-from basket_support import LABELS, spreadsheet_value
+from basket_support import LABELS, spreadsheet_value, reference_estimate
 
 
 class BasketLabels(unittest.TestCase):
+    def test_reference_estimate_never_mixes_or_invents_prices(self):
+        rows=[dict(currency='USD',price_minor=1234,quantity=2),dict(currency='USD',price_minor=300,quantity=3)]
+        self.assertEqual(reference_estimate(rows),dict(currency='USD',total_minor=3368))
+        self.assertIsNone(reference_estimate(rows+[dict(currency='AED',price_minor=1,quantity=1)]))
+        self.assertIsNone(reference_estimate(rows+[dict(currency='USD',price_minor=None,quantity=1)]))
+        self.assertIsNone(reference_estimate([]))
+
     def test_languages_and_spreadsheet_text(self):
         self.assertEqual(set(LABELS),{'en',*LOCALES})
         for labels in LABELS.values():
@@ -64,6 +71,20 @@ class GuestBasket(unittest.TestCase):
         for i in (1,2):self.assertIn(self.key+str(i),html)
         attrs=dict(re.findall(r'name="(csrf|snapshot)" value="([^"]+)"',html))
         return dict(attrs,lang='ar',name='Fixture',email=self.email,country='AE',request='Please quote')
+
+    def test_reference_estimate_opt_in(self):
+        from unittest.mock import patch
+        with db() as c:c.execute("UPDATE variants SET price_minor=1234,currency='USD' WHERE id=ANY(%s)",(self.ids,))
+        for enabled in ('0','1'):
+            with patch.dict(os.environ,SHOW_REFERENCE_PRICES=enabled):
+                response=self.client.get('/basket/')
+                self.assertEqual(response.status_code,200)
+                self.assertEqual(b'Reference merchandise estimate' in response.data,enabled=='1')
+                self.assertEqual(b'USD 37.02' in response.data,enabled=='1')
+        with patch.dict(os.environ,SHOW_REFERENCE_PRICES='1'):
+            with db() as c:c.execute("UPDATE variants SET currency='AED' WHERE id=%s",(self.ids[1],))
+            self.assertIn(b'Reference estimate unavailable',self.client.get('/basket/').data)
+            self.assertNotIn(b'Reference merchandise estimate',self.client.get('/basket/?lang=ar').data)
 
     def test_localized_and_export(self):
         for lang in LABELS:

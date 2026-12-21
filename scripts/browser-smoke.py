@@ -151,7 +151,15 @@ try:
                 ('break-even',{"fixed":"1200","variable":"8","revenue":"12"},'break even: 300'),
                 ('landed-cost',{"goods":"300","freight":"50","clearance":"35","tax":"15","other":"0","saleable":"10"},'40.00'),
                 ('stock-planner',{"perbatch":"100","batches":"10","buffer":"10","stock":"600","pack":"250"},'packs to order: 2'),
-                ('fill-yield',{"availablemass":"1000","loss":"5","fillmass":"50"},'whole units: 19')]:
+                ('fill-yield',{"availablemass":"1000","loss":"5","fillmass":"50"},'whole units: 19'),
+                ('pack-cost-comparison',{"qtya":"0.5","pricea":"50","qtyb":"1","priceb":"90"},'second: 90.0000'),
+                ('reorder-point',{"daily":"100","lead":"8","buffer":"200","stock":"800"},'1000.00'),
+                ('carton-planner',{"units":"110","capacity":"48"},'unused slots: 34'),
+                ('sample-kit-planner',{"kits":"10","scents":"6","size":"12","buffer":"10"},'792.00 ml'),
+                ('component-cost',{"mass":"300","price":"80","units":"100"},'0.2400'),
+                ('labor-cost',{"workers":"2","minutes":"90","rate":"20","units":"60"},'1.0000'),
+                ('weighted-unit-cost',{"qtya":"10","costa":"5","qtyb":"30","costb":"7"},'6.5000'),
+                ('repeatability-summary',{"first":"9","second":"10","third":"11"},'20.00%')]:
                 page.goto(root+'/tools/'+key+'/')
                 for name,value in values.items():page.locator('input[name='+name+']').fill(value)
                 page.locator('#calculator button').click()

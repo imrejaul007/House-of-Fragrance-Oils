@@ -1,0 +1,238 @@
+{
+  "pack-cost-comparison": {
+    "name": "Pack cost comparison",
+    "fields": [
+      {
+        "name": "qtya",
+        "label": "First pack quantity (same unit)",
+        "min": 0.000001,
+        "max": 100000000,
+        "step": "any"
+      },
+      {
+        "name": "pricea",
+        "label": "First pack price",
+        "min": 0,
+        "max": 100000000,
+        "step": "any"
+      },
+      {
+        "name": "qtyb",
+        "label": "Second pack quantity (same unit)",
+        "min": 0.000001,
+        "max": 100000000,
+        "step": "any"
+      },
+      {
+        "name": "priceb",
+        "label": "Second pack price",
+        "min": 0,
+        "max": 100000000,
+        "step": "any"
+      }
+    ]
+  },
+  "reorder-point": {
+    "name": "Reorder point planner",
+    "fields": [
+      {
+        "name": "daily",
+        "label": "Average daily consumption",
+        "min": 0,
+        "max": 100000000,
+        "step": "any"
+      },
+      {
+        "name": "lead",
+        "label": "Lead time in days",
+        "min": 0,
+        "max": 3650,
+        "step": "any"
+      },
+      {
+        "name": "buffer",
+        "label": "Extra buffer (same quantity unit)",
+        "min": 0,
+        "max": 100000000,
+        "step": "any"
+      },
+      {
+        "name": "stock",
+        "label": "Usable unreserved stock",
+        "min": 0,
+        "max": 100000000,
+        "step": "any"
+      }
+    ]
+  },
+  "carton-planner": {
+    "name": "Carton capacity planner",
+    "fields": [
+      {
+        "name": "units",
+        "label": "Target unit count",
+        "min": 1,
+        "max": 1000000,
+        "step": "1"
+      },
+      {
+        "name": "capacity",
+        "label": "Units per carton",
+        "min": 1,
+        "max": 1000000,
+        "step": "1"
+      }
+    ]
+  },
+  "sample-kit-planner": {
+    "name": "Fragrance oil sample kit planner",
+    "fields": [
+      {
+        "name": "kits",
+        "label": "Number of complete kits",
+        "min": 1,
+        "max": 100000,
+        "step": "1"
+      },
+      {
+        "name": "scents",
+        "label": "Distinct scents per kit",
+        "min": 1,
+        "max": 100,
+        "step": "1"
+      },
+      {
+        "name": "size",
+        "label": "Oil volume per bottle (ml)",
+        "min": 12,
+        "max": 1000,
+        "step": "any"
+      },
+      {
+        "name": "buffer",
+        "label": "Additional planning allowance (%)",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      }
+    ]
+  },
+  "component-cost": {
+    "name": "Formula component cost",
+    "fields": [
+      {
+        "name": "mass",
+        "label": "Actual component mass (g)",
+        "min": 0.000001,
+        "max": 100000000,
+        "step": "any"
+      },
+      {
+        "name": "price",
+        "label": "Cost per kilogram",
+        "min": 0,
+        "max": 100000000,
+        "step": "any"
+      },
+      {
+        "name": "units",
+        "label": "Saleable unit count",
+        "min": 1,
+        "max": 1000000,
+        "step": "1"
+      }
+    ]
+  },
+  "labor-cost": {
+    "name": "Production labour cost",
+    "fields": [
+      {
+        "name": "workers",
+        "label": "Workers at this hourly cost",
+        "min": 1,
+        "max": 10000,
+        "step": "1"
+      },
+      {
+        "name": "minutes",
+        "label": "Elapsed work time (minutes)",
+        "min": 0.01,
+        "max": 1000000,
+        "step": "any"
+      },
+      {
+        "name": "rate",
+        "label": "Cost per worker-hour",
+        "min": 0,
+        "max": 100000000,
+        "step": "any"
+      },
+      {
+        "name": "units",
+        "label": "Saleable unit count",
+        "min": 1,
+        "max": 1000000,
+        "step": "1"
+      }
+    ]
+  },
+  "weighted-unit-cost": {
+    "name": "Weighted stock unit cost",
+    "fields": [
+      {
+        "name": "qtya",
+        "label": "First lot quantity",
+        "min": 0,
+        "max": 100000000,
+        "step": "any"
+      },
+      {
+        "name": "costa",
+        "label": "First lot cost per unit",
+        "min": 0,
+        "max": 100000000,
+        "step": "any"
+      },
+      {
+        "name": "qtyb",
+        "label": "Second lot quantity",
+        "min": 0,
+        "max": 100000000,
+        "step": "any"
+      },
+      {
+        "name": "costb",
+        "label": "Second lot cost per unit",
+        "min": 0,
+        "max": 100000000,
+        "step": "any"
+      }
+    ]
+  },
+  "repeatability-summary": {
+    "name": "Three-reading repeatability summary",
+    "fields": [
+      {
+        "name": "first",
+        "label": "First reading",
+        "min": 0,
+        "max": 100000000,
+        "step": "any"
+      },
+      {
+        "name": "second",
+        "label": "Second reading",
+        "min": 0,
+        "max": 100000000,
+        "step": "any"
+      },
+      {
+        "name": "third",
+        "label": "Third reading",
+        "min": 0,
+        "max": 100000000,
+        "step": "any"
+      }
+    ]
+  }
+}

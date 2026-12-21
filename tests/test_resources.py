@@ -17,13 +17,22 @@ class Resources(unittest.TestCase):
 
     def test_answers_have_unique_targets_and_real_sources(self):
         rows=list(questions())
-        self.assertEqual(len(rows),205)
+        self.assertEqual(len(rows),221)
         self.assertEqual(len(set(r['key'] for r in rows)),len(rows))
         html=self.client.get('/faq/').get_data(as_text=True)
         for r in rows:
             self.assertIn('id="'+r['key']+'"',html)
             self.assertIn(r['source'],set(release.COPY)|set(release.COLLECTIONS))
-        self.assertEqual(len(list(research())),93)
+        self.assertEqual(len(list(research())),105)
+
+    def test_new_methods_stay_review_gated(self):
+        pages=('/tools/sample-kit-planner/','/learn/how-to-plan-fragrance-oil-sample-kits/',
+               '/learn/scale-reading-repeatability-study-protocol/')
+        with patch.dict(os.environ,PUBLIC_SITE='1',PUBLIC_ORIGIN='https://localhost'),patch.dict(release.MANIFEST['reviews'],{},clear=True):
+            for path in pages:self.assertEqual(self.client.get(path).status_code,404)
+            for path in pages:
+                release.MANIFEST['reviews'][path]=dict(reviewer='CI fixture',date=date.today().isoformat(),sha256=release.digest(release.COPY[path]))
+                self.assertEqual(self.client.get(path).status_code,200)
 
     def test_country_codes_and_handoff(self):
         from resource_center import select

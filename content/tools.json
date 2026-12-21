@@ -100,5 +100,53 @@
     "intro": "Use actual available finished mass and intended net fill mass. Enter a documented loss assumption. The estimated count is not a fill-compliance result.",
     "example": "1,000 g with 5% expected loss leaves 950 g, enough for nineteen whole 50 g fills.",
     "related": "/learn/how-to-estimate-saleable-fill-yield/"
+  },
+  "pack-cost-comparison": {
+    "title": "Pack cost comparison",
+    "intro": "Compare two pack prices in the same currency and quantity unit, for the same grade and comparable commercial terms. No landed-cost or availability claim is implied.",
+    "example": "Example: 50 for 0.5 L and 90 for 1 L give 100 and 90 per litre.",
+    "related": "/learn/how-to-compare-normalized-pack-costs/"
+  },
+  "reorder-point": {
+    "title": "Reorder point planner",
+    "intro": "Use recorded average daily consumption, supplier lead time, and a separately chosen buffer. Reconcile only usable unreserved stock. The result is a trigger for a purchasing review, not an order reservation.",
+    "example": "Example: 100 units/day, 8 days lead time and 200 units buffer gives a reorder point of 1,000 units.",
+    "related": "/learn/how-to-calculate-a-material-reorder-point/"
+  },
+  "carton-planner": {
+    "title": "Carton capacity planner",
+    "intro": "Calculate full cartons for a target count using the actual carton capacity. Do not infer legal transport limits, gross weight, dimensions or permitted packaging from a unit count.",
+    "example": "Example: 110 units in cartons holding 48 requires 3 cartons with 34 unused slots.",
+    "related": "/learn/how-to-plan-carton-capacity/"
+  },
+  "sample-kit-planner": {
+    "title": "Fragrance oil sample kit planner",
+    "intro": "Estimate bottle counts and volumes for a sample assortment. Use 12 ml or larger bottles, equal per-scent counts, and an explicitly chosen allowance for handling loss. Actual grades, pack stock, minimums and permitted uses require confirmation.",
+    "example": "Example: 10 kits of 6 scents at 12 ml each require 60 bottles and 720 ml, excluding allowance.",
+    "related": "/learn/how-to-plan-fragrance-oil-sample-kits/"
+  },
+  "component-cost": {
+    "title": "Formula component cost",
+    "intro": "Use recorded ingredient mass, price per kilogram in one currency, and actual saleable unit count. This allocates one material cost only; it makes no formulation or dosage recommendation.",
+    "example": "Example: 300 g at 80 per kg costs 24 in total or 0.24 per 100 saleable units.",
+    "related": "/learn/how-to-allocate-a-formula-component-cost/"
+  },
+  "labor-cost": {
+    "title": "Production labour cost",
+    "intro": "Estimate direct labour for workers with the same entered hourly cost. Enter actual elapsed productive time and saleable output. Add supervision, overhead and other costs separately when applicable.",
+    "example": "Example: 2 workers, 90 minutes, 20 per hour and 60 units gives 60 cost or 1 per unit.",
+    "related": "/learn/how-to-allocate-direct-production-labour/"
+  },
+  "weighted-unit-cost": {
+    "title": "Weighted stock unit cost",
+    "intro": "Compute a weighted average of two cost records in the same currency and unit. Do not physically combine lots or imply material interchangeability. Accounting valuation methods may differ.",
+    "example": "Example: 10 units at 5 plus 30 at 7 gives a weighted cost of 6.50 per unit.",
+    "related": "/learn/how-to-compare-weighted-stock-unit-costs/"
+  },
+  "repeatability-summary": {
+    "title": "Three-reading repeatability summary",
+    "intro": "Summarize three nonnegative readings of the same metric in the same units and documented conditions. The mean, range and range relative to the mean are descriptive, not evidence of method validation.",
+    "example": "Example: 9, 10 and 11 gives mean 10, range 2 and relative range 20%.",
+    "related": "/learn/how-to-summarize-three-repeatability-readings/"
   }
 }

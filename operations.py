@@ -271,6 +271,7 @@ def basket():
     from bundle_offers import enabled as bundle_enabled
     return view('Quote basket',basket=True,rows=rows,signed_in=valid_customer(),
                 bundle_available=bundle_enabled() and 2<=len(rows)<=15 and not missing,
+                reference_estimate=basket_support.reference_estimate(rows) if not missing else None,
                 snapshot=basket_support.signature(rows,session['basket_nonce'],lang),**context)
 
 

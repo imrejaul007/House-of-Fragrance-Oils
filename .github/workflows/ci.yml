@@ -38,7 +38,7 @@ jobs:
       - run: python -m compileall -q *.py tests scripts
       - run: bash -n scripts/provision-database.sh && bash -n scripts/deploy-staging.sh
       - run: python -m unittest discover -s tests -v
-      - run: node --check static/tools.js && node --check static/storefront.js
+      - run: node --check static/tools.js && node --check static/storefront.js && node --check static/planning-tools.js && node tests/test-planning-tools.js
       - name: Install isolated browser test dependencies
         run: |
           pip install 'playwright>=1.51,<2'
