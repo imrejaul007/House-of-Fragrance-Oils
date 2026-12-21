@@ -2954,7 +2954,7 @@
   "scale-reading-repeatability-study-protocol": {
     "title": "Scale reading repeatability study protocol",
     "cluster": "Research protocols (proposed)",
-    "intro": "Proposed study — no measurements or outcomes are claimed. Compare repeated readings of a single check item under recorded conditions.",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Compare repeated readings of a single check item under recorded conditions.",
     "sections": [
       [
         "Question and study scope",
@@ -2973,7 +2973,12 @@
         "Obtain protocol approval before collecting observations. Retain the original records, methods, exclusions, reviewer and study dates. Review the actual observations and limitations independently before any results are published. This is an unperformed study proposal, not evidence of performance or certification."
       ]
     ],
-    "sources": [],
+    "sources": [
+      [
+        "NIST · Measurement process characterization",
+        "https://www.itl.nist.gov/div898/handbook/mpc/section1/mpc11.htm"
+      ]
+    ],
     "related": "/learn/how-to-summarize-three-repeatability-readings/",
     "related_label": "Related calculator or method",
     "worksheet": {
@@ -3017,7 +3022,7 @@
   "sample-kit-material-reconciliation-study-protocol": {
     "title": "Sample kit material reconciliation study protocol",
     "cluster": "Research protocols (proposed)",
-    "intro": "Proposed study — no batch has been tested. Reconcile intended and actual material allocation across a sample kit run.",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Reconcile intended and actual material allocation across a sample kit run.",
     "sections": [
       [
         "Question and design",
@@ -3036,7 +3041,12 @@
         "Obtain protocol approval before collecting observations. Retain the original records, methods, exclusions, reviewer and study dates. Review the actual observations and limitations independently before any results are published. This is an unperformed study proposal, not evidence of performance or certification."
       ]
     ],
-    "sources": [],
+    "sources": [
+      [
+        "GS1 · Global Traceability Standard",
+        "https://ref.gs1.org/standards/global-traceability/"
+      ]
+    ],
     "related": "/learn/how-to-plan-fragrance-oil-sample-kits/",
     "related_label": "Related calculator or method",
     "worksheet": {
@@ -3080,7 +3090,7 @@
   "carton-count-reconciliation-study-protocol": {
     "title": "Carton count reconciliation study protocol",
     "cluster": "Research protocols (proposed)",
-    "intro": "Proposed operational study. Reconcile planned carton capacity against observed pack counts; no transport compliance or actual results are claimed.",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Reconcile planned carton capacity against observed pack counts. No transport compliance is claimed.",
     "sections": [
       [
         "Question and design",
@@ -3099,7 +3109,12 @@
         "Obtain protocol approval before collecting observations. Retain the original records, methods, exclusions, reviewer and study dates. Review the actual observations and limitations independently before any results are published. This is an unperformed study proposal, not evidence of performance or certification."
       ]
     ],
-    "sources": [],
+    "sources": [
+      [
+        "NIST · Handbook 133 reference on packaged goods",
+        "https://www.nist.gov/pml/owm/nist-handbook-133-current-edition"
+      ]
+    ],
     "related": "/learn/how-to-plan-carton-capacity/",
     "related_label": "Related calculator or method",
     "worksheet": {
@@ -3143,7 +3158,7 @@
   "lot-label-handoff-study-protocol": {
     "title": "Lot label handoff study protocol",
     "cluster": "Research protocols (proposed)",
-    "intro": "Proposed traceability study. Evaluate whether labeled material identifiers remain consistent through an internal sample preparation handoff.",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Evaluate whether labeled material identifiers remain consistent through an internal sample preparation handoff.",
     "sections": [
       [
         "Question and scope",
@@ -3162,7 +3177,12 @@
         "Obtain protocol approval before collecting observations. Retain the original records, methods, exclusions, reviewer and study dates. Review the actual observations and limitations independently before any results are published. This is an unperformed study proposal, not evidence of performance or certification."
       ]
     ],
-    "sources": [],
+    "sources": [
+      [
+        "GS1 · Global Traceability Standard",
+        "https://ref.gs1.org/standards/global-traceability/"
+      ]
+    ],
     "related": "/learn/fragrance-storage-and-sample-traceability/",
     "related_label": "Related calculator or method",
     "worksheet": {

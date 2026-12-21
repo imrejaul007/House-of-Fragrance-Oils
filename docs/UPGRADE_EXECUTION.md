@@ -94,6 +94,7 @@ readiness output private.
 - [x] Add eight browser-local purchasing, sample, costing and measurement arithmetic tools (25 total), eight original worked method guides and 16 draft FAQ answers.
 - [x] Add four original proposed research protocols with worksheets (12 proposed protocols total); no completed experiments or findings.
 - [x] Preserve per-page release/review digests and guide source gates; expand route, calculator edge case and desktop/mobile regressions.
+- [x] Update protocol and worksheet coverage regressions to include four additional referenced drafts; preserve original no-results, publication gate, reference and worksheet assertions.
 - [ ] Verify CI and review actual screenshots; independently review the new methods and localize them before approval. Supplier evidence, carrier/tax/payment provider acceptance, real studies and production tests remain pending.
 
 
