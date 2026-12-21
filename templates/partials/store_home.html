@@ -16,6 +16,16 @@
     <a href="/collections/fragrance-oils/citrus/">Explore citrus &nbsp; →</a>
   </div>
 </section>
+<section class="shop-section application-discovery" aria-labelledby="application-heading">
+ <div class="section-heading"><h2 id="application-heading">What are you making?</h2><a href="/projects/" class="text-link">All projects →</a></div>
+ <p class="application-intro">Start with your intended application. Explore materials, tools and questions to ask before sourcing.</p>
+ {% set application_art={'candles':'wax','perfumery':'fragrance-oils','diffusers':'home-fragrance','soap':'body-and-bath','sprays':'containers','laundry':'blotters'} %}
+ <div class="application-discovery-grid">
+ {% for key,item in maker_projects.items() %}
+ <a class="application-discovery-card" href="/projects/{{key}}/"><img src="/static/atelier/{{application_art[key]}}.webp" alt="" width="306" height="306" loading="lazy"><span><strong>{{item[0]}}</strong><small>Materials &amp; checklist</small></span><span class="application-arrow" aria-hidden="true">→</span></a>
+ {% endfor %}
+ </div>
+</section>
 <section class="shop-section">
  <div class="section-heading"><h2>Shop by department</h2><a href="/shop/" class="text-link">Full catalog →</a></div>
  <div class="material-index">{% for g,children in store_groups.items() %}
@@ -33,12 +43,6 @@
  {% for key,name in scent_families.items() %}
  <a href="/collections/fragrance-oils/{{key}}/"><img src="/static/atelier/{{key}}.webp" width="306" height="306" alt="" loading="lazy">{{name}}</a>
  {% endfor %}
- </div>
-</section>
-<section class="bench">
- <div><p class="overline">Project checklists</p><h2>What are you<br><em>making?</em></h2><p>See the materials, tests and tools for each project.</p></div>
- <div class="project-list">
- {% for key,item in maker_projects.items() %}<a href="/projects/{{key}}/"><small>0{{loop.index}}</small>{{item[0]}}<span aria-hidden="true">→</span></a>{% endfor %}
  </div>
 </section>
 <section class="project-pair" aria-label="Featured trials">

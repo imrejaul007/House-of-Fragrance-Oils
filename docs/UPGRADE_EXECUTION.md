@@ -48,7 +48,15 @@ readiness output private.
 - [x] Preserve the primary mark; add alternate mark assets and apply the forest variant to quotation print.
 - [x] Create four original editable packaging proofs (non-commercial) and [brand and photography standards](BRAND_SYSTEM.md).
 - [x] Add contrast, source asset and browser integration tests.
-- [ ] Verify CI, review screenshots, approve final artwork, physical dielines, real product labels and photography.
+- [x] Verify Phase 01A disposable CI: [CI 50868683731](https://github.com/imrejaul007/House-of-Fragrance-Oils/actions/runs/50868683731); [PR #4 merged](https://github.com/imrejaul007/House-of-Fragrance-Oils/pull/4).
+- [ ] Review screenshots, approve final artwork, physical dielines, real product labels and photography.
+
+## Phase 02A — Storefront discovery
+
+- [x] Add bounded predictive catalogue suggestions, reviewed navigation suggestions and normal-search fallback.
+- [x] Add application-led homepage links for all six existing project checklists.
+- [x] Add server and browser regressions; document [storefront discovery](STOREFRONT_DISCOVERY.md).
+- [ ] Verify CI and review actual desktop/mobile screenshots. Continue filters, merchandising and PDP work.
 
 ## Remaining phases and acceptance dependencies
 
@@ -56,7 +64,7 @@ readiness output private.
 |---|---|---|---|
 | 00 | CI, staging scripts, readiness | Validate actual environment, approvals | Host access, restore and external evidence |
 | 01 | Shared forest/ivory tokens, original mark variants, four editable proofs | Final component and artwork review, product-specific labels and assets | Approved original assets, verified photography and printer/regulatory acceptance |
-| 02 | Responsive storefront and search | Predictive search, filters, merchandising | Browser and accessibility acceptance |
+| 02 | Responsive storefront, predictive search and application navigation | Richer filters, merchandising and product cards | Browser, accessibility and production performance acceptance |
 | 03 | 29 migrations, 7 departments, 62 collections | Structured attributes, pack identity, compatibility links | Verified supplier attributes |
 | 04 | 24 private candidates, catalogue gap register | Qualify pilot, then 100/250/500/850 verified products | Supplier records, images, stock, prices |
 | 05 | PDP gallery, notes, packs and evidence | Category-specific panels and purchase controls | Verified data per released PDP |

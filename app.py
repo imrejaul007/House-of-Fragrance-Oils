@@ -348,6 +348,27 @@ def market_guides(code=None):
 
 enquiries.register(app,page,db)
 
+@app.get('/api/storefront/suggestions')
+def storefront_suggestions():
+    import store_search
+    if set(request.args) != {'q'} or len(request.args.getlist('q')) != 1:
+        abort(400)
+    try:
+        q=store_search.normalize_query(request.args['q'])
+    except ValueError:
+        abort(400)
+    if len(q)<2 or len(q.split())>8:
+        items=[]
+    else:
+        with db() as c:
+            c.execute("SET TRANSACTION READ ONLY")
+            c.execute("SET LOCAL statement_timeout = '1500ms'")
+            items=store_search.suggest(c,q)
+    response=jsonify(items=items)
+    response.headers['Cache-Control']='no-store'
+    return response
+
+
 @app.get('/api/catalog')
 def catalog():
     try:result=answers.catalog_page(db,{'limit':100,**request.args.to_dict()})

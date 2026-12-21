@@ -56,6 +56,23 @@ try:
             page.keyboard.press('Escape')
             assert not menu.locator('.mega-panel').is_visible()
             assert page.locator('.department-tile').count()==7
+            assert page.locator('.application-discovery-card').count()==6
+            query=page.locator('#global-q')
+            query.fill('candle')
+            panel=page.locator('#search-suggestions')
+            panel.locator('a').first.wait_for(state='visible',timeout=10000)
+            assert panel.locator('a').count()<=11
+            assert panel.get_by_role('link',name='Search the full catalog',exact=True).is_visible()
+            query.press('ArrowDown')
+            assert panel.locator('a').first.evaluate('(a)=>document.activeElement===a')
+            page.keyboard.press('Escape')
+            assert not panel.is_visible()
+            assert query.evaluate('(input)=>document.activeElement===input')
+            query.fill('candles')
+            panel.locator('a').first.wait_for(state='visible',timeout=10000)
+            query.press('Enter')
+            page.wait_for_url('**/shop/?q=candles')
+            page.goto(root+'/')
             assert page.locator('.store-hero img').evaluate('(img)=>img.complete && img.naturalWidth > 0')
             assert page.evaluate('''() => {
                 const logo = document.querySelector('.shop-header .house-name').getBoundingClientRect();
