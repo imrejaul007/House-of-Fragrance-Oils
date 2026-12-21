@@ -31,8 +31,8 @@ from content_library import BUSINESS_CONTENT, MARKET_GUIDES
 class CommercialContent(unittest.TestCase):
     def test_counts_and_references(self):
         self.assertEqual(len(BUSINESS_CONTENT),12)
-        self.assertEqual(len(MARKET_GUIDES),29)
-        self.assertTrue({'au','za'}.issubset(MARKET_GUIDES))
+        self.assertEqual(len(MARKET_GUIDES),33)
+        self.assertTrue({'au','za','mx','id','tr','ng'}.issubset(MARKET_GUIDES))
         for code,g in MARKET_GUIDES.items():
             self.assertEqual(len(code),2)
             self.assertGreaterEqual(len(g['sources']),2)

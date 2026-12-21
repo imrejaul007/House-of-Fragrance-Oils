@@ -20,3 +20,16 @@ Scope: qualitative public result and supplier-page review, not measured query vo
 
 ## Validation and next release
 Run unit and disposable PostgreSQL integration tests; verify all links and noindex on staging. Validate actual shipping lanes, prices, catalog records and product documentation before commercial launch. Use Search Console country/query/page reports and Keyword Planner location filters (not available in this session) to validate volume, impressions, clicks and quote conversions. Expand to other markets only when local-language editorial content and meaningful buyer information exist. Google guidance: https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites/ and https://developers.google.com/search/docs/specialty/international/localized-versions. Do not create doorway pages or hreflang between non-equivalent pages.
+
+## Phase 13A research extension — 2026-12-22
+
+The four additional guides contain original English draft buyer guidance, three questions each and current-source reference links. Search-language examples below reflect public-facing supplier vocabulary and intended enquiries, not measured demand, local rankings, product approval or delivery promises.
+
+| Market | Qualitative buyer terminology | Observed commercial context | Customs and import reference |
+|---|---|---|---|
+| Mexico | esencias para velas; fragancias para jabón; esencias al mayoreo | [Esencias Selectas](https://esenciasselectas.com/) | [Import documentation](https://www.trade.gov/country-commercial-guides/mexico-import-requirements-and-documentation); [ANAM](https://anam.gob.mx/wp-content/uploads/2023/05/IMPO_MEXICO2023.pdf) |
+| Indonesia | bibit parfum; fragrance oil untuk lilin/sabun | [Scensora](https://www.scensora.com/id/pages/fragrance-oils) | [Import documentation](https://www.trade.gov/country-commercial-guides/indonesia-import-requirements-and-documentation); [INSW](https://www.insw.go.id/) |
+| Türkiye | mum esansı; oda kokusu esansı; toptan esans | [Madex](https://www.madex.tr/oda-ortam-kokulari) | [Ministry of Trade](https://www.trade.gov.tr/customs-formalities/frequently-asked-questions/import-regime); [Import documentation](https://www.trade.gov/country-commercial-guides/turkey-import-requirements-and-documentation) |
+| Nigeria | fragrance oils Lagos; perfume/candle supplies; detergents/soaps | [Chemicals.ng](https://www.chemicals.ng/products/iberchem-fragrance-oil-lagos-nigeria) | [Nigeria Customs Service](https://customs.gov.ng/wp-content/uploads/2025/08/NCS-Restructured-SLA_Rev.docx.pdf); [Import documentation](https://www.trade.gov/country-commercial-guides/nigeria-import-requirements-and-documentation) |
+
+Use country-specific native review and real product, classification, freight and destination evidence before publishing commercial assurances. Reference currencies are for buyer comparison only; no exchange rate, duty amount, local stock or logistics lane is asserted.
