@@ -194,7 +194,7 @@ def details(c,p,offset=0):
         reviews=c.execute("SELECT r.rating,r.body,count(*) OVER() AS total,round(avg(r.rating) OVER(),2) AS average FROM reviews r JOIN order_items i ON i.id=r.order_item_id JOIN variants v ON v.id=i.variant_id WHERE v.product_id=%s AND r.published_at IS NOT NULL ORDER BY r.published_at DESC,r.id DESC LIMIT 51 OFFSET %s",(p['id'],offset))
         batches=c.execute("SELECT b.batch_code,b.coa_document_id FROM batches b JOIN documents d ON d.id=b.coa_document_id AND d.product_id=b.product_id AND d.kind='COA' WHERE b.product_id=%s AND d.verified_at IS NOT NULL AND d.content IS NOT NULL AND (d.issued_on IS NULL OR d.issued_on<=current_date) AND (d.expires_on IS NULL OR d.expires_on>=current_date)",(p['id'],))
         images=c.execute("SELECT id,alt_text FROM product_images WHERE product_id=%s AND approved_at IS NOT NULL AND trim(alt_text)<>'' ORDER BY sort_order,id",(p['id'],))
-        specs=c.execute("SELECT s.label,s.value,s.document_id FROM product_specs s JOIN documents d ON d.id=s.document_id AND d.product_id=s.product_id WHERE s.product_id=%s AND d.verified_at IS NOT NULL AND d.content IS NOT NULL AND (d.issued_on IS NULL OR d.issued_on<=current_date) AND (d.expires_on IS NULL OR d.expires_on>=current_date) ORDER BY s.label",(p['id'],))
+        specs=c.execute("SELECT s.label,s.value,s.document_id,d.kind AS document_kind,d.issuer AS document_issuer,d.revision AS document_revision FROM product_specs s JOIN documents d ON d.id=s.document_id AND d.product_id=s.product_id WHERE s.product_id=%s AND s.approved_at IS NOT NULL AND d.verified_at IS NOT NULL AND d.content IS NOT NULL AND (d.issued_on IS NULL OR d.issued_on<=current_date) AND (d.expires_on IS NULL OR d.expires_on>=current_date) ORDER BY s.label",(p['id'],))
 
     rows=reviews.fetchall()
     packs=variants.fetchall()
@@ -218,6 +218,10 @@ def schema(p,data,path):
     properties=[{'@type':'PropertyValue','name':label,'value':p[key]}
                 for key,label in [('fragrance_family','Scent family'),('notes_top','Top notes'),
                                   ('notes_middle','Middle notes'),('notes_base','Base notes')] if p.get(key)]
+    # Only currently approved claims returned by details() enter the public schema.
+    properties.extend({'@type':'PropertyValue','name':s['label'],'value':s['value'],
+                       'url':release.absolute('/documents/'+str(s['document_id'])+'/')}
+                      for s in data.get('specs',[]))
     if properties:item['additionalProperty']=properties
     if data['images']:item['image']=[release.absolute('/media/'+str(i['id'])+'.jpg') for i in data['images']]
     if len(data['variants'])==1:item['sku']=data['variants'][0]['sku']

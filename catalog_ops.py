@@ -66,17 +66,81 @@ def product_context(c,pid):
     return dict(focus=product,memberships=memberships)
 
 
+def current_source(c,pid,did):
+    return c.execute("""SELECT id FROM documents WHERE id=%s AND product_id=%s
+        AND verified_at IS NOT NULL AND content IS NOT NULL
+        AND (issued_on IS NULL OR issued_on<=current_date)
+        AND (expires_on IS NULL OR expires_on>=current_date) FOR SHARE""",(did,pid)).fetchone()
+
+
 @bp.post('/staff/product/<int:pid>/spec/')
 @staff_required
 def spec_save(pid):
     guard()
+    from flask import session
+    if request.form.get('confirm')!='yes':abort(400)
+    label,value=field('label',100),field('value',500)
+    did=number('document_id',1)
+    version=request.form.get('version','')
+    if '\x00' in label or '\x00' in value or len(version)>20:abort(400)
     with db() as c:
-        did=number('document_id',1)
-        if not c.execute("SELECT id FROM documents WHERE id=%s AND product_id=%s AND verified_at IS NOT NULL AND content IS NOT NULL AND (issued_on IS NULL OR issued_on<=current_date) AND (expires_on IS NULL OR expires_on>=current_date)",(did,pid)).fetchone():abort(409)
-        s=c.execute("""INSERT INTO product_specs(product_id,label,value,document_id) VALUES(%s,%s,%s,%s)
-        ON CONFLICT(product_id,label) DO UPDATE SET value=excluded.value,document_id=excluded.document_id,approved_at=now() RETURNING id""",(pid,field('label',100),field('value',500),did)).fetchone()
-        audit(c,'approve','spec',s['id'])
-    return redirect(url_for('ops.admin'))
+        if not current_source(c,pid,did):abort(409)
+        if version:
+            row=c.execute("""UPDATE product_specs SET value=%s,document_id=%s,approved_at=now(),reviewed_by=%s
+                WHERE product_id=%s AND label=%s AND xmin::text=%s RETURNING id""",
+                (value,did,session['staff'],pid,label,version)).fetchone()
+        else:
+            row=c.execute("""INSERT INTO product_specs(product_id,label,value,document_id,approved_at,reviewed_by)
+                VALUES(%s,%s,%s,%s,now(),%s) ON CONFLICT(product_id,label) DO NOTHING RETURNING id""",
+                (pid,label,value,did,session['staff'])).fetchone()
+        if not row:abort(409)
+        audit(c,'approve','spec',row['id'])
+    return redirect(url_for('ops.catalog_records',pid=pid,section='specs'))
+
+
+@bp.post('/staff/product/<int:pid>/spec/<int:sid>/review/')
+@staff_required
+def spec_review(pid,sid):
+    guard()
+    from flask import session
+    action=field('action',10)
+    version=field('version',20)
+    if action not in ('approve','withdraw') or (action=='approve' and request.form.get('confirm')!='yes'):
+        abort(400)
+    with db() as c:
+        row=c.execute("""SELECT id,document_id,xmin::text AS version FROM product_specs
+            WHERE id=%s AND product_id=%s""",(sid,pid)).fetchone()
+        if not row:abort(404)
+        if row['version']!=version:abort(409)
+        if action=='approve' and not current_source(c,pid,row['document_id']):abort(409)
+        if not c.execute("""UPDATE product_specs SET approved_at=CASE WHEN %s THEN now() ELSE NULL END,
+            reviewed_by=CASE WHEN %s THEN %s ELSE NULL END
+            WHERE id=%s AND product_id=%s AND xmin::text=%s RETURNING id""",
+            (action=='approve',action=='approve',session['staff'],sid,pid,version)).fetchone():abort(409)
+        audit(c,action,'spec',sid)
+    return redirect(url_for('ops.catalog_records',pid=pid,section='specs'),303)
+
+
+# Private, bounded document renewal queue. No document is auto-verified or replaced.
+DOC_FILTERS={
+    'all':'TRUE',
+    'unverified':'r.verified_at IS NULL OR r.content IS NULL',
+    'expired':'r.verified_at IS NOT NULL AND r.content IS NOT NULL AND r.expires_on<current_date',
+    'expiring':"""r.verified_at IS NOT NULL AND r.content IS NOT NULL
+        AND (r.issued_on IS NULL OR r.issued_on<=current_date)
+        AND r.expires_on BETWEEN current_date AND current_date+30""",
+    'future':'r.verified_at IS NOT NULL AND r.content IS NOT NULL AND r.issued_on>current_date',
+    'undated':'r.verified_at IS NOT NULL AND r.content IS NOT NULL AND r.expires_on IS NULL',
+    'current':"""r.verified_at IS NOT NULL AND r.content IS NOT NULL
+        AND (r.issued_on IS NULL OR r.issued_on<=current_date)
+        AND (r.expires_on IS NULL OR r.expires_on>=current_date)"""
+}
+DOC_STATES="""CASE WHEN r.verified_at IS NULL OR r.content IS NULL THEN 'Unverified'
+    WHEN r.expires_on<current_date THEN 'Expired' WHEN r.issued_on>current_date THEN 'Not yet effective'
+    WHEN r.expires_on BETWEEN current_date AND current_date+30 THEN 'Due within 30 days'
+    WHEN r.expires_on IS NULL THEN 'No expiry recorded' ELSE 'Current' END"""
+
+
 @bp.post('/staff/image/<int:iid>/')
 @staff_required
 def image_review(iid):
@@ -133,32 +197,43 @@ def catalog_records(pid=None):
     from operations import view
     section=request.args.get('section','packs')
     q=request.args.get('q','').strip()
-    if len(q)>120:abort(400)
+    if len(q)>120 or '\x00' in q:abort(400)
     n=release.offset_arg(50)
     queries={
-        'packs':("""variants""","""r.sku,r.pack_label,r.currency,r.available_qty,r.price_minor,r.active,
+        'packs':("""variants""","""r.sku,r.pack_label,r.weight_g,r.currency,r.available_qty,r.price_minor,r.active,
             ARRAY(SELECT jsonb_build_object('qty',t.minimum_qty,'price',t.unit_price_minor,'version',t.xmin::text)
                   FROM wholesale_tiers t WHERE t.variant_id=r.id AND t.retired_at IS NULL ORDER BY t.minimum_qty) AS tiers"""),
-        'documents':('documents','r.kind,r.issuer,r.revision,r.verified_at,r.issued_on,r.expires_on'),
+        'documents':('documents','r.kind,r.issuer,r.revision,r.verified_at,r.issued_on,r.expires_on,'+DOC_STATES+' AS document_status'),
+        'specs':('product_specs',"""r.label,r.value,r.document_id,r.approved_at,r.reviewed_by,
+            sd.kind AS document_kind,sd.revision AS document_revision,sd.issuer AS document_issuer,
+            (sd.id IS NOT NULL AND sd.verified_at IS NOT NULL AND sd.content IS NOT NULL
+             AND (sd.issued_on IS NULL OR sd.issued_on<=current_date)
+             AND (sd.expires_on IS NULL OR sd.expires_on>=current_date)) AS source_current"""),
         'images':('product_images','r.alt_text,r.approved_at,r.sort_order')
     }
     if section not in queries:abort(404)
     table,cols=queries[section]
+    validity=request.args.get('validity','all') if section=='documents' else 'all'
+    if validity not in DOC_FILTERS:abort(400)
+    join=' LEFT JOIN documents sd ON sd.id=r.document_id AND sd.product_id=p.id' if section=='specs' else ''
     with db() as c:
         context=product_context(c,pid) if pid is not None else {}
         if pid is not None:
             condition='p.id=%s'
             params=(pid,n)
         else:
-            condition="""p.name ILIKE %s OR p.slug ILIKE %s OR
-                EXISTS (SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.sku ILIKE %s)"""
-            params=('%'+q+'%',)*3+(n,)
-        order='r.sort_order,r.id' if section=='images' and pid is not None else 'r.id DESC'
+            condition="""(strpos(lower(p.name),lower(%s))>0 OR strpos(lower(p.slug),lower(%s))>0 OR
+                EXISTS (SELECT 1 FROM variants v WHERE v.product_id=p.id AND strpos(lower(v.sku),lower(%s))>0))"""
+            params=(q,)*3+(n,)
+        if section=='documents':
+            condition+=' AND ('+DOC_FILTERS[validity]+')'
+        order=('r.expires_on NULLS LAST,r.id' if section=='documents' and validity in ('expired','expiring')
+               else 'r.sort_order,r.id' if section=='images' and pid is not None else 'r.id DESC')
         rows=c.execute(f"""SELECT p.name,p.slug,r.id,r.product_id,r.xmin::text AS version,{cols}
-            FROM {table} r JOIN products p ON p.id=r.product_id
+            FROM {table} r JOIN products p ON p.id=r.product_id{join}
             WHERE {condition} ORDER BY {order} LIMIT 51 OFFSET %s""",params).fetchall()
-    return view('Product review' if context else 'Catalog records',records=rows[:50],section=section,q=q,
-                **context,**release.paging(rows,n,50,section=section,q=q))
+    return view('Product review' if context else 'Catalog records',records=rows[:50],section=section,q=q,validity=validity,
+                **context,**release.paging(rows,n,50,section=section,q=q,validity=validity if validity!='all' else ''))
 
 @bp.post('/staff/pack/<int:vid>/')
 @staff_required

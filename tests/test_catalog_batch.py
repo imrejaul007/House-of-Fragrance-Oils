@@ -61,8 +61,8 @@ class CatalogueBatch(unittest.TestCase):
         batch.templates(self.root)
         self.slug='batch-'+uuid.uuid4().hex[:14]
         self.sku=self.slug.upper()
-        self.write('products',self.slug+',Fixture material,fragrance-oils,woody,Test description,Woody,AE')
-        self.pack=f'{self.slug},{self.sku},100 ml,1234,AED,8'
+        self.write('products',self.slug+',Fixture material,fragrance-oils,woody,Test description,Woody,AE,,,')
+        self.pack=f'{self.slug},{self.sku},100 ml,1234,AED,8,'
         self.write('variants',self.pack)
         self.write('collections',self.slug+',fragrance-oils,floral')
         Image.new('RGBA',(48,48),(1,2,3,200)).save(self.root/'photo.png')
@@ -125,6 +125,46 @@ class CatalogueBatch(unittest.TestCase):
         self.assertFalse(conflict['applied'])
         self.assertEqual(conflict['errors'][0]['file'],'variants.csv')
         self.assertEqual(self.state()[0][2],8)
+
+    def test_unpriced_pack_and_pending_specification(self):
+        self.write('products',self.slug+',Fixture material,fragrance-oils,woody,Test description,Woody,AE,Top note,Middle note,Base note')
+        self.write('variants',f'{self.slug},{self.sku},100 ml,,,0,91.125')
+        self.write('specifications',f'{self.slug},Fixture measured property,CI recorded value,SPEC,R9')
+        self.assertTrue(batch.run(self.root)['errors'])
+        self.assertFalse(batch.run(self.root,True)['applied'])
+        self.assertEqual(self.state(),[])
+        self.write('specifications',f'{self.slug},Fixture measured property,CI recorded value,SPEC,R1')
+        preview=batch.run(self.root)
+        self.assertFalse(preview['applied'])
+        self.assertEqual(preview['errors'],[])
+        self.assertEqual(preview['counts']['specifications']['new'],1)
+        self.assertTrue(batch.run(self.root,True)['applied'])
+        self.assertEqual(batch.run(self.root,True)['counts']['specifications']['unchanged'],1)
+        with psycopg.connect() as c:
+            p=c.execute("""SELECT id,notes_top,notes_middle,notes_base FROM products WHERE slug=%s""",(self.slug,)).fetchone()
+            self.assertEqual(p[1:],('Top note','Middle note','Base note'))
+            v=c.execute("SELECT price_minor,currency,weight_g,active FROM variants WHERE sku=%s",(self.sku,)).fetchone()
+            from decimal import Decimal
+            self.assertEqual(v,(None,None,Decimal('91.125'),False))
+            self.assertEqual(c.execute("SELECT label,approved_at FROM product_specs WHERE product_id=%s",(p[0],)).fetchone(),
+                             ('Fixture measured property',None))
+            c.execute("UPDATE documents SET verified_at=now() WHERE product_id=%s",(p[0],))
+            c.execute("UPDATE products SET state='approved' WHERE id=%s",(p[0],))
+            c.execute("UPDATE variants SET active=true WHERE product_id=%s",(p[0],))
+        try:
+            client=app.test_client()
+            self.assertNotIn(b'Fixture measured property',client.get('/products/'+self.slug+'/').data)
+            self.assertEqual(client.get('/api/discovery/v1/product?sku='+self.sku).json['specifications'],[])
+        finally:
+            with psycopg.connect() as c:c.execute("UPDATE products SET state='draft' WHERE id=%s",(p[0],))
+        self.write('variants',f'{self.slug},{self.sku},100 ml,1234,,0,91.125')
+        self.assertTrue(batch.run(self.root)['errors'])
+
+    def test_recorded_weight_validation(self):
+        for value in ('0','-10','NaN','1e3','1.2345','100000001'):
+            self.write('variants',f'{self.slug},{self.sku},100 ml,1234,AED,8,{value}')
+            self.assertTrue(batch.run(self.root)['errors'],value)
+        self.assertEqual(self.state(),[])
 
     def test_photo_visibility_and_withdrawal(self):
         self.assertTrue(batch.run(self.root,True)['applied'])
