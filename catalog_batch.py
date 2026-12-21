@@ -6,6 +6,7 @@ import json
 import re
 from collections import Counter
 from datetime import date
+from decimal import Decimal
 from pathlib import Path
 
 from PIL import Image, ImageOps
@@ -14,12 +15,13 @@ import pycountry
 import images
 
 FORMATS = {
-    'products': ('slug name department collection', 'description fragrance_family origin_country'),
-    'variants': ('product_slug sku pack_label price_minor currency available_qty', ''),
+    'products': ('slug name department collection', 'description fragrance_family origin_country notes_top notes_middle notes_base'),
+    'variants': ('product_slug sku pack_label price_minor currency available_qty', 'weight_g'),
     'collections': ('product_slug department collection', ''),
     'images': ('product_slug filename alt_text', 'sort_order sha256'),
     'translations': ('product_slug locale name description', ''),
     'documents': ('product_slug filename kind revision issuer', 'issued_on expires_on sha256'),
+    'specifications': ('product_slug label value document_kind document_revision', ''),
 }
 
 
@@ -84,9 +86,22 @@ def integer(s, name):
     return int(s)
 
 
+def weight_grams(raw):
+    """Recorded net pack weight, never inferred from volume or a pack label."""
+    if not raw:return None
+    if not re.fullmatch(r'[0-9]{1,9}(?:\.[0-9]{1,3})?',raw):
+        raise ValueError('Invalid weight_g: use positive grams with at most three decimal places')
+    weight=Decimal(raw)
+    if not 0<weight<=100_000_000:
+        raise ValueError('Invalid weight_g: out of range')
+    return weight
+
+
 def check_length(row):
     for col,limit in [('name',200),('description',4000),('fragrance_family',100),
-                      ('sku',100),('pack_label',100),('alt_text',200),('revision',100),('issuer',200)]:
+                      ('sku',100),('pack_label',100),('alt_text',200),('revision',100),('issuer',200),
+                      ('notes_top',500),('notes_middle',500),('notes_base',500),
+                      ('label',100),('value',500),('document_revision',100)]:
         if len(row.get(col,''))>limit:
             raise ValueError(col+' exceeds '+str(limit)+' characters')
 
@@ -94,7 +109,7 @@ def check_length(row):
 class Batch:
     def __init__(self,c,directory,apply):
         self.c,self.root,self.apply = c,directory,apply
-        self.seen,self.products = set(),{}
+        self.seen,self.products,self.documents = set(),{},{}
         self.counts,self.errors = {},[]
         self.collections = {(d,name):cid for d,name,cid in c.execute(
             'SELECT d.slug,co.slug,co.id FROM collections co JOIN departments d ON d.id=co.department_id')}
@@ -131,16 +146,23 @@ class Batch:
         country = r.get('origin_country','').upper() or None
         if country and (len(country)!=2 or not pycountry.countries.get(alpha_2=country)):
             raise ValueError('Invalid origin country')
+        notes=('notes_top','notes_middle','notes_base')
         attrs = (r['name'],co,r.get('description',''),r.get('fragrance_family') or None,country)
-        row = self.c.execute("""SELECT id,state,name,collection_id,description,fragrance_family,origin_country
-            FROM products WHERE slug=%s""" + (' FOR UPDATE' if self.apply else ''),(slug,)).fetchone()
+        note_values=tuple(r.get(key) or None for key in notes)
+        row = self.c.execute("""SELECT id,state,name,collection_id,description,fragrance_family,origin_country,
+            notes_top,notes_middle,notes_base FROM products WHERE slug=%s"""
+            + (' FOR UPDATE' if self.apply else ''),(slug,)).fetchone()
         if row:
             self.products[slug] = (row[0],row[1],row[3])
-            return self.same(row[2:],attrs)
+            self.same(row[2:7],attrs)
+            for index,key in enumerate(notes):
+                if key in r:self.same(row[7+index],note_values[index])
+            return 'unchanged'
         pid = None
         if self.apply:
-            pid = self.c.execute("""INSERT INTO products(slug,name,collection_id,description,fragrance_family,origin_country)
-                VALUES(%s,%s,%s,%s,%s,%s) RETURNING id""",(slug,*attrs)).fetchone()[0]
+            pid = self.c.execute("""INSERT INTO products(slug,name,collection_id,description,fragrance_family,origin_country,
+                notes_top,notes_middle,notes_base) VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING id""",
+                (slug,*attrs,*note_values)).fetchone()[0]
         self.products[slug] = (pid,'draft',co)
         return 'new'
 
@@ -150,20 +172,23 @@ class Batch:
         self.unique('variants',sku)
         if any(ch in sku for ch in '|\r\n\t'):
             raise ValueError('SKU contains a quick-order separator')
-        currency = r['currency'].upper()
-        if not re.fullmatch('[A-Z]{3}',currency):
-            raise ValueError('Invalid currency')
-        attrs = (pid,r['pack_label'],integer(r['price_minor'],'price_minor'),
-                 currency,integer(r['available_qty'],'available_qty'))
-        old = self.c.execute("""SELECT product_id,pack_label,price_minor,currency,available_qty
+        currency = r['currency'].upper() or None
+        price = integer(r['price_minor'],'price_minor') if r['price_minor'] else None
+        if (currency is None)!=(price is None) or currency and not re.fullmatch('[A-Z]{3}',currency):
+            raise ValueError('Price and three-letter currency must both be supplied or both blank')
+        weight=weight_grams(r.get('weight_g',''))
+        attrs = (pid,r['pack_label'],price,currency,integer(r['available_qty'],'available_qty'))
+        old = self.c.execute("""SELECT product_id,pack_label,price_minor,currency,available_qty,weight_g
             FROM variants WHERE sku=%s""",(sku,)).fetchone()
         if old:
-            return self.same(old,attrs)
+            self.same(old[:5],attrs)
+            if 'weight_g' in r:self.same(old[5],weight)
+            return 'unchanged'
         if state!='draft':
             raise ValueError('New packs require a draft product')
         if self.apply:
-            self.c.execute("""INSERT INTO variants(sku,product_id,pack_label,price_minor,currency,available_qty,active)
-                VALUES(%s,%s,%s,%s,%s,%s,false)""",(sku,*attrs))
+            self.c.execute("""INSERT INTO variants(sku,product_id,pack_label,price_minor,currency,available_qty,weight_g,active)
+                VALUES(%s,%s,%s,%s,%s,%s,%s,false)""",(sku,*attrs,weight))
         return 'new'
 
     def collections_row(self,r,slug):
@@ -225,13 +250,38 @@ class Batch:
             raise ValueError('Expiry precedes issue date')
         data,digest = asset(self.root,r,False)
         attrs = (digest,r['issuer'],start,end)
-        old = self.c.execute("""SELECT sha256,issuer,issued_on,expires_on FROM documents
+        old = self.c.execute("""SELECT id,sha256,issuer,issued_on,expires_on FROM documents
             WHERE product_id=%s AND kind=%s AND revision=%s""",(pid,kind,revision)).fetchone()
         if old:
-            return self.same(old,attrs)
+            self.same(old[1:],attrs)
+            self.documents[(slug,kind,revision)]=old[0]
+            return 'unchanged'
+        did=None
         if self.apply:
-            self.c.execute("""INSERT INTO documents(product_id,kind,revision,storage_key,content,sha256,issuer,issued_on,expires_on)
-                VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s)""",(pid,kind,revision,digest+'.pdf',data,*attrs))
+            did=self.c.execute("""INSERT INTO documents(product_id,kind,revision,storage_key,content,sha256,issuer,issued_on,expires_on)
+                VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING id""",
+                (pid,kind,revision,digest+'.pdf',data,*attrs)).fetchone()[0]
+        self.documents[(slug,kind,revision)]=did
+        return 'new'
+
+    def specifications_row(self,r,slug):
+        pid,_,_=self.product(slug)
+        label,value,kind,revision=r['label'],r['value'],r['document_kind'].upper(),r['document_revision']
+        self.unique('specifications',slug,label)
+        key=(slug,kind,revision)
+        if key in self.documents:
+            did=self.documents[key]  # None represents a planned document in preview.
+        else:
+            row=self.c.execute("""SELECT id FROM documents WHERE product_id=%s AND kind=%s AND revision=%s""",
+                               (pid,kind,revision)).fetchone()
+            if not row:raise ValueError('No matching source document for this product, kind and revision')
+            did=row[0]
+        old=self.c.execute("""SELECT value,document_id FROM product_specs WHERE product_id=%s AND label=%s""",
+                           (pid,label)).fetchone()
+        if old:return self.same(old,(value,did))
+        if self.apply:
+            self.c.execute("""INSERT INTO product_specs(product_id,label,value,document_id,approved_at)
+                VALUES(%s,%s,%s,%s,NULL)""",(pid,label,value,did))
         return 'new'
 
     def read(self,name,path):
@@ -248,7 +298,8 @@ class Batch:
                     if None in row or None in row.values():
                         raise ValueError('Column count mismatch')
                     r = {k:v.strip() for k,v in row.items()}
-                    if any(not r[k] for k in required) or any('\x00' in v for v in r.values()):
+                    nonempty=required-({'price_minor','currency'} if name=='variants' else set())
+                    if any(not r[k] for k in nonempty) or any('\x00' in v for v in r.values()):
                         raise ValueError('Empty required field or invalid character')
                     check_length(r)
                     slug = r.get('slug',r.get('product_slug',''))

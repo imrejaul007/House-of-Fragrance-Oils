@@ -74,7 +74,18 @@ readiness output private.
 - [x] Keep native comparison and quick quote forms independent; preserve selection across pages and with JavaScript disabled.
 - [x] Add related cards scoped to the same department and recorded family or primary collection; no compatibility assertion.
 - [x] Popular materials use distinct fulfilled orders shipped in the last 90 days, excluding refunded and sandbox orders; require three per product and two products to show module. No fabricated popularity, sales figures or customer details.
-- [ ] Verify CI, screenshots and actual production performance; seasonal campaigns require approved product selection and evidence.
+- [x] Verify disposable browser, database and release checks: [CI 50886256363](https://github.com/imrejaul007/House-of-Fragrance-Oils/actions/runs/50886256363), [PR #6 merged](https://github.com/imrejaul007/House-of-Fragrance-Oils/pull/6).
+- [ ] Verify actual production performance; seasonal campaigns require approved product selection and evidence.
+
+## Phases 03A / 04A / 05A / 08A / 12A — Source-backed catalogue intake and review
+
+- [x] Expand atomic candidate CSV intake with optional scent notes and recorded gram weight; permit unknown price/currency pair without invented values.
+- [x] Stage technical claims against exact same-product document kind and revision; require individual staff approval with current verified source.
+- [x] Migration 030 adds pending/withdrawn claims and reviewer attribution while retaining historical approvals.
+- [x] Add version-checked correction and withdrawal workflows and private current/renewal document filters.
+- [x] Display source issuer, kind and revision on PDP specifications; include only current approved claims in product metadata.
+- [ ] Verify CI and migration on actual host; intake real supplier data and specialist-reviewed claims, seller approvals, imagery, and stock.
+
 
 
 ## Remaining phases and acceptance dependencies

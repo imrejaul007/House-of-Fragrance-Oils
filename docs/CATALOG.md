@@ -18,15 +18,18 @@ Any subset of the following files can be included. Omit optional headers or leav
 
 | File | Required columns | Optional columns |
 |---|---|---|
-| products.csv | slug, name, department, collection | description, fragrance_family, origin_country |
-| variants.csv | product_slug, sku, pack_label, price_minor, currency, available_qty | |
+| products.csv | slug, name, department, collection | description, fragrance_family, origin_country, notes_top, notes_middle, notes_base |
+| variants.csv | product_slug, sku, pack_label, price_minor, currency, available_qty | weight_g |
 | collections.csv | product_slug, department, collection | |
 | images.csv | product_slug, filename, alt_text | sort_order, sha256 |
 | translations.csv | product_slug, locale, name, description | |
 | documents.csv | product_slug, filename, kind, revision, issuer | issued_on, expires_on, sha256 |
+| specifications.csv | product_slug, label, value, document_kind, document_revision | |
 
 - Products enter as drafts. Use a two-letter origin code only when documented. Slugs use lowercase letters, digits and internal hyphens.
-- New pack and secondary collection assignments require a draft. Packs start inactive. Use whole counts and integer minor currency units with a three-letter currency code. SKU matching is case-sensitive. Keep quick-order separators out of SKUs.
+- New pack and secondary collection assignments require a draft. Packs start inactive. Use whole counts and integer minor currency units with a three-letter currency code; if pricing is unconfirmed, leave BOTH price_minor and currency blank. Never substitute zero for an unknown price. The optional weight_g is a recorded weight in grams, positive with at most three decimal places. Do not infer weight from volume. SKU matching is case-sensitive. Keep quick-order separators out of SKUs.
+- Optional top, middle and base note fields are descriptive scent impressions, not ingredient or allergen disclosure.
+- Specification rows must point to the exact product, document kind and revision already in the database or supplied in this batch. A claim is staged with no approval even when its source has been verified. Duplicate labels and conflicting revisions reject the batch. Older sheets may omit new optional columns; omitted columns never overwrite existing data.
 - Translation rows accept the 13 catalog language codes. Each new translation starts as a draft. An identical repeat leaves the current approval intact. Conflicting text, unsupported languages or duplicate product and language pairs reject the entire batch. Open the staff product review and select Review product translations to compare the draft with the source.
 - Asset filenames are relative to the import directory. Absolute paths, parent traversal and links outside it are rejected. Optional SHA-256 values refer to the original file. Keep the inputs mounted read-only while processing.
 - Use still images up to 15 MiB and 25 million pixels. The importer corrects orientation, flattens transparent areas on white, writes a JPEG without source metadata and generates four display sizes. Supply a descriptive caption. A lower sort order appears earlier.
@@ -38,6 +41,14 @@ Any subset of the following files can be included. Omit optional headers or leav
 Open /staff/readiness/ or /staff/catalog/ and follow the product review link. The tabs show only the selected product, in pages of 50 records. Verify the source, rights and accuracy of each photograph, current documents, pack details, prices, stock and permissions. Refresh the review if another staff member has changed the record. Changing the caption or gallery order of an approved photo updates the public display immediately. Hide a photo before editing if another review is needed.
 
 The primary collection is protected. Removing an additional membership leaves the product, pack stock and primary URL intact. Apply the current runtime grants before using removal. Review the product claims before changing publication status. No import command approves product claims, activates a pack, publishes a photo or verifies a document.
+
+### Review technical claims and document renewals
+
+Migration 030 allows pending and withdrawn specification claims, with individual review attribution. Previously approved records retain their dates; reviewer attribution for historical claims must not be invented.
+
+Open the product review **Technical specifications** tab. Compare the exact label, value, units and applicability with the current verified source. Approve or withdraw the claim with a version check; a withdrawn or expired source also suppresses the claim from the PDP, product JSON-LD and exact SKU discovery. Approving a source document does not approve draft claims. A correction or new source requires an explicit review. A stale or conflicting edit is rejected.
+
+Open [the staff document queue](/staff/catalog/?section=documents) to filter by unverified, expired, due within 30 days, not yet effective, no expiry recorded, or currently valid. Expired and expiring lists are ordered by date. A missing expiry is not evidence of indefinite validity. Review actual supplier renewal documents and record new revisions before replacing claims. These private queues do not email suppliers or auto-approve renewals.
 
 ## Check publication
 

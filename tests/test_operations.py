@@ -134,7 +134,7 @@ class OperationsTest(unittest.TestCase):
         self.assertIn(key.encode(),get(guest,f"/collections/{co2[1]}/{co2[2]}/").data)
         review_url=f"/staff/product/{product}/review/"
         self.assertEqual(get(guest,review_url).status_code,302)
-        for section in ("packs","documents","images"):
+        for section in ("packs","documents","images","specs"):
             screen=get(admin,review_url+"?section="+section)
             self.assertEqual(screen.status_code,200)
             self.assertIn(b"Primary collection",screen.data)
@@ -148,8 +148,36 @@ class OperationsTest(unittest.TestCase):
         self.assertNotIn(b"Remove from",get(admin,review_url).data)
         self.assertEqual(post(admin,f"/staff/product/{product}/collection/",{"collection_id":co2[0]}).status_code,302)
         self.assertEqual(post(admin,unlink,{"version":member_version}).status_code,409)
-        self.assertEqual(post(admin,f"/staff/product/{product}/spec/",{"label":"CI specification","value":"fixture only","document_id":doc}).status_code,302)
+        spec_url=f"/staff/product/{product}/spec/"
+        spec_args={"label":"CI specification","value":"fixture only","document_id":doc}
+        self.assertEqual(post(admin,spec_url,spec_args).status_code,400)
+        self.assertEqual(post(admin,spec_url,{**spec_args,"confirm":"yes"}).status_code,302)
+        self.assertEqual(post(admin,spec_url,{**spec_args,"confirm":"yes"}).status_code,409)
         self.assertIn(b"CI specification",get(guest,f"/products/{key}/").data)
+        with psycopg.connect() as c:
+            sid,version,reviewer=c.execute("SELECT id,xmin::text,reviewed_by FROM product_specs WHERE product_id=%s",(product,)).fetchone()
+        self.assertEqual(reviewer,staff)
+        spec_review=f"{spec_url}{sid}/review/"
+        self.assertEqual(post(guest,spec_review,{"action":"withdraw","version":version}).status_code,302)
+        self.assertEqual(post(admin,spec_review,{"action":"withdraw","version":version}).status_code,303)
+        self.assertEqual(post(admin,spec_review,{"action":"approve","version":version,"confirm":"yes"}).status_code,409)
+        self.assertNotIn(b"CI specification",get(guest,f"/products/{key}/").data)
+        with psycopg.connect() as c:
+            version=c.execute("SELECT xmin::text FROM product_specs WHERE id=%s",(sid,)).fetchone()[0]
+            c.execute("UPDATE documents SET issued_on=current_date-2,expires_on=current_date-1 WHERE id=%s",(doc,))
+        self.assertEqual(post(admin,spec_review,{"action":"approve","version":version,"confirm":"yes"}).status_code,409)
+        document_queue=review_url+"?section=documents&validity="
+        self.assertIn(b"Expired",get(admin,document_queue+"expired").data)
+        with psycopg.connect() as c:c.execute("UPDATE documents SET expires_on=current_date+10 WHERE id=%s",(doc,))
+        self.assertIn(b"Due within 30 days",get(admin,document_queue+"expiring").data)
+        self.assertIn(b"No matching records",get(admin,document_queue+"expired").data)
+        self.assertEqual(get(admin,document_queue+"invalid").status_code,400)
+        self.assertEqual(post(admin,spec_review,{"action":"approve","version":version,"confirm":"yes"}).status_code,303)
+        self.assertIn(b"CI specification",get(guest,f"/products/{key}/").data)
+        with psycopg.connect() as c:
+            c.execute("UPDATE documents SET issued_on=current_date-2,expires_on=current_date-1 WHERE id=%s",(doc,))
+        self.assertNotIn(b"CI specification",get(guest,f"/products/{key}/").data)
+        with psycopg.connect() as c:c.execute("UPDATE documents SET expires_on=NULL WHERE id=%s",(doc,))
         with tempfile.TemporaryDirectory() as tmp:
             photo=Path(tmp)/"fixture.png";Image.new('RGB',(32,32),(20,60,80)).save(photo)
             attach_image(key,"CI fixture image",str(photo))
