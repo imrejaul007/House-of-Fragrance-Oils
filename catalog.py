@@ -100,9 +100,12 @@ def card_facts(c,products,pack='',available=False):
     if not products:return
     rows=c.execute("""SELECT p.slug,p.notes_top,p.notes_middle,p.notes_base,
         ARRAY(SELECT DISTINCT x.kind FROM documents x WHERE x.product_id=p.id AND """+CURRENT+""" ORDER BY 1) kinds,
-        chosen.pack_label AS pack,chosen.price_minor AS pack_price_minor,chosen.currency AS pack_currency
+        chosen.id AS pack_id,chosen.sku AS pack_sku,chosen.pack_label AS pack,
+        chosen.price_minor AS pack_price_minor,chosen.currency AS pack_currency,
+        chosen.available_qty>0 AS pack_has_stock,
+        (SELECT count(*) FROM variants v WHERE v.product_id=p.id AND v.active) AS pack_count
         FROM products p LEFT JOIN LATERAL (
-            SELECT v.pack_label,v.price_minor,v.currency FROM variants v
+            SELECT v.id,v.sku,v.pack_label,v.price_minor,v.currency,v.available_qty FROM variants v
             WHERE v.product_id=p.id AND v.active
             AND (%s='' OR replace(lower(v.pack_label),' ','')=replace(lower(%s),' ',''))
             AND (NOT %s OR v.available_qty>0) ORDER BY weight_g NULLS LAST,v.id LIMIT 1
@@ -112,7 +115,57 @@ def card_facts(c,products,pack='',available=False):
         notes=[n.strip() for key in ('notes_top','notes_middle','notes_base')
                for n in (row[key] or '').split(',') if n.strip()]
         by_slug[row['slug']].update(notes=list(dict.fromkeys(notes))[:2],kinds=row['kinds'],pack=row['pack'],
-                                    pack_price_minor=row['pack_price_minor'],pack_currency=row['pack_currency'])
+                                    pack_price_minor=row['pack_price_minor'],pack_currency=row['pack_currency'],
+                                    pack_id=row['pack_id'],pack_sku=row['pack_sku'],
+                                    pack_has_stock=row['pack_has_stock'],pack_count=row['pack_count'])
+
+
+# All merchandising candidates use the same public-product and approved-image rules.
+CARD_COLUMNS="""p.slug,p.name,p.description,p.fragrance_family,p.origin_country,d.slug AS dept,
+    (SELECT json_build_object('id',id,'alt',alt_text) FROM product_images
+     WHERE product_id=p.id AND approved_at IS NOT NULL AND btrim(alt_text)<>'' ORDER BY sort_order,id LIMIT 1) AS cover,
+    EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active AND v.available_qty>0) AS has_stock"""
+CARD_FROM=""" FROM products p JOIN collections co ON co.id=p.collection_id
+    JOIN departments d ON d.id=co.department_id """
+
+
+def related_cards(c,product):
+    """Same recorded family in the same department, or same primary collection.
+    This is a discovery relationship, not evidence of formula compatibility.
+    """
+    rows=c.execute("SELECT "+CARD_COLUMNS+CARD_FROM+"WHERE "+release.product_condition()+"""
+        AND p.id<>%s AND d.slug=%s AND (
+            (btrim(coalesce(%s,''))<>'' AND p.fragrance_family=%s) OR co.slug=%s)
+        ORDER BY (btrim(coalesce(%s,''))<>'' AND p.fragrance_family=%s) DESC NULLS LAST,
+            (co.slug=%s) DESC,p.name,p.id LIMIT 6""",
+        (product['id'],product['dept'],product['fragrance_family'],product['fragrance_family'],
+         product['collection'],product['fragrance_family'],product['fragrance_family'],product['collection'])).fetchall()
+    card_facts(c,rows)
+    return rows
+
+
+def popular_cards(c):
+    """Rank by distinct fulfilled, non-refunded, non-sandbox shipped orders in 90 days.
+    Require 3 qualifying orders per product and at least two qualifying materials.
+    Do not expose order counts, customer data, or synthetic rankings.
+    """
+    rows=c.execute("""WITH sold AS (
+        SELECT v.product_id,count(DISTINCT o.id) AS fulfilled_orders
+        FROM orders o JOIN order_items i ON i.order_id=o.id
+        JOIN variants v ON v.id=i.variant_id
+        WHERE o.status='fulfilled' AND btrim(coalesce(o.payment_reference,''))<>''
+        AND EXISTS(SELECT 1 FROM shipment_records s WHERE s.order_id=o.id
+            AND s.dispatch_date BETWEEN current_date-89 AND current_date
+            AND btrim(s.tracking_number)<>'')
+        AND NOT EXISTS(SELECT 1 FROM refund_records r WHERE r.order_id=o.id)
+        AND NOT EXISTS(SELECT 1 FROM sandbox_checkouts b WHERE b.order_id=o.id)
+        GROUP BY v.product_id HAVING count(DISTINCT o.id)>=3
+    ) SELECT """+CARD_COLUMNS+CARD_FROM+"""JOIN sold ON sold.product_id=p.id WHERE """+
+        release.product_condition()+""" AND EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active)
+        ORDER BY sold.fulfilled_orders DESC,p.name,p.id LIMIT 8""").fetchall()
+    if len(rows)<2:return []
+    card_facts(c,rows)
+    return rows
 
 
 def application_matrix(tests):

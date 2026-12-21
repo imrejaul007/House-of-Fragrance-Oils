@@ -172,8 +172,15 @@ try:
             assert page.locator('.sourcing-form').get_attribute('dir') == 'rtl'
             assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 2')
             page.goto(root+'/shop/')
-            card=page.locator('a.shop-product-card').first
+            card=page.locator('.shop-product-card .product-card-media').first
             assert card.count(), 'Expected the isolated test catalog fixtures'
+            quick=page.locator('.card-quote-form').first
+            assert quick.count(), 'Expected an active fixture pack'
+            quick_sku=quick.locator('input[name=variant_id]').input_value()
+            quick.locator('button').click()
+            page.wait_for_url(root+'/basket/')
+            assert page.locator('input[name=variant_id][value="'+quick_sku+'"]').count()
+            page.goto(root+'/shop/')
             if page.locator('.compare-form').count():
                 page.locator('.compare-form input[name=p]').first.check()
                 selected=page.locator('.compare-form input[name=p]:checked').first.input_value()

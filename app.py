@@ -75,7 +75,7 @@ def headers(r):
     r.headers["X-Content-Type-Options"]="nosniff"
     r.headers["Referrer-Policy"]="no-referrer"
     r.headers["Content-Security-Policy"]="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
-    if request.endpoint=='health' or r.status_code>=400 or session.get('last_enquiry') or session.get('basket') or session.get('customer') or session.get('staff') or request.endpoint=='ops.localized_product' or request.path.startswith(('/contact','/cookies','/quote-status','/compare','/api','/staff','/account','/basket','/logout','/quick-order','/products/','/webhooks/')):
+    if getattr(g,'card_forms',False) or request.endpoint=='health' or r.status_code>=400 or session.get('last_enquiry') or session.get('basket') or session.get('customer') or session.get('staff') or request.endpoint=='ops.localized_product' or request.path.startswith(('/contact','/cookies','/quote-status','/compare','/api','/staff','/account','/basket','/logout','/quick-order','/products/','/webhooks/')):
         r.headers['Cache-Control']='no-store'
     if request.method=='GET' and r.status_code==200 and request.endpoint in measurement.EVENTS:
         measurement.record(measurement.EVENTS[request.endpoint])
@@ -165,6 +165,10 @@ def page(title,**kw):
                     'author':{'@type':'Organization','name':'House of Fragrance Oils','@id':release.absolute('/#organization')}}
         references=[href for _,href in kw['guide_content'].get('sources',[]) if href.startswith('https://')]
         if references:structured['citation']=references
+    # Quick quote forms carry a private session token, never a cacheable public page.
+    if any(row.get('pack_id') for key in ('products','featured','popular','related') for row in kw.get(key,[])):
+        kw['card_csrf']=csrf()
+        g.card_forms=True
     return render_template('page.html',title=title,groups=GROUPS,slug=slug,ops_csrf=csrf() if product else None,canonical=canonical,description=description,structured=structured,**kw)
 
 projects.register(app,page)
@@ -186,7 +190,8 @@ def cookies():
 @app.get('/')
 def home():
     with db() as c:
-        featured=c.execute("""SELECT p.slug,p.name,p.description,p.fragrance_family,
+        featured=c.execute("""SELECT p.slug,p.name,p.description,p.fragrance_family,p.origin_country,
+        (SELECT d.slug FROM collections co JOIN departments d ON d.id=co.department_id WHERE co.id=p.collection_id) AS dept,
         (SELECT json_build_object('id',id,'alt',alt_text) FROM product_images WHERE product_id=p.id AND approved_at IS NOT NULL AND trim(alt_text)<>'' ORDER BY sort_order,id LIMIT 1) AS cover,
         EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active AND v.available_qty>0) AS has_stock,
         EXISTS(SELECT 1 FROM documents x WHERE x.product_id=p.id AND x.verified_at IS NOT NULL AND x.content IS NOT NULL AND (x.issued_on IS NULL OR x.issued_on<=current_date) AND (x.expires_on IS NULL OR x.expires_on>=current_date)) AS has_docs
@@ -199,7 +204,8 @@ def home():
             AND (d.expires_on IS NULL OR d.expires_on>=current_date))
         ORDER BY p.created_at DESC,p.id DESC LIMIT 8""").fetchall()
         materials.card_facts(c,featured)
-    return page('Fragrance oils, candle supplies and perfumery materials',home=True,summary='Compare fragrance oils, waxes, packs and product documentation for candles, perfumery and home care. Plan a trial batch and request a written quote.',featured=featured)
+        popular=materials.popular_cards(c)
+    return page('Fragrance oils, candle supplies and perfumery materials',home=True,summary='Compare fragrance oils, waxes, packs and product documentation for candles, perfumery and home care. Plan a trial batch and request a written quote.',featured=featured,popular=popular)
 
 from global_discovery import register as register_discovery
 register_discovery(app, page, db)
@@ -309,7 +315,7 @@ def detail(product):
         data['checked_at']=datetime.now(timezone.utc).strftime('%d %b %Y · %H:%M UTC')
         if offset and not data['reviews']:abort(404)
         alternates=localization.alternate_products(c,p['id'],product)
-        related=c.execute("SELECT slug,name FROM products p WHERE "+release.product_condition()+" AND id<>%s AND fragrance_family=%s ORDER BY name LIMIT 6",(p['id'],p['fragrance_family'])).fetchall()
+        related=materials.related_cards(c,p)
     root='/collections/'+p['dept']+'/'
     trail=[('Home','/'),(p['department'],root),(p['category'],root+p['collection']+'/'),(p['name'],request.path)]
     return page(p['name'],product=p,alternates=alternates if not offset else [],related=related,trail=trail,

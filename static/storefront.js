@@ -12,9 +12,10 @@ document.querySelectorAll('a.pack-question, a.pack-sample').forEach(link => {
     else synchronize();
   });
 });
-document.querySelectorAll('.compare-form').forEach(form => {
+document.querySelectorAll('.compare-form').forEach(wrapper => {
+  const form = wrapper.querySelector('form.compare-tray');
   const key = 'house.compare.v1';
-  const boxes = Array.from(form.querySelectorAll('input[type=checkbox][name=p]'));
+  const boxes = Array.from(wrapper.querySelectorAll('input[type=checkbox][name=p]'));
   const status = form.querySelector('[role=status]');
   const clear = form.querySelector('.clear-compare');
   let selected = new Set();
