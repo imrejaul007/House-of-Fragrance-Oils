@@ -10,6 +10,6 @@ The default deployment is staging and blocks indexing. Restrict staging access a
 
 Run tests only on a disposable database as in [.github/workflows/ci.yml](.github/workflows/ci.yml). Use the maintenance account to migrate, grant runtime access and backfill image sizes before upgrading existing storefronts.
 
-The [competitive upgrade register](docs/COMPETITIVE_UPGRADE.md) and read-only launch report (`docker compose exec -T app python launch_readiness.py`) separate source-code features from actual operating evidence.
+The [master execution register](docs/UPGRADE_EXECUTION.md), [competitive upgrade register](docs/COMPETITIVE_UPGRADE.md) and read-only launch report (`docker compose exec -T app python launch_readiness.py`) separate source-code features from actual operating evidence.
 
 See [Phase 1 readiness and the 24-oil sourcing pilot](docs/PILOT.md) for the private staging pages, evidence workflow and operating checks.
