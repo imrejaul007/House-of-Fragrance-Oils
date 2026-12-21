@@ -76,12 +76,13 @@ class CollectionDiscovery(unittest.TestCase):
             self.assertIn(b'data-total="1"',response.data)
             self.assertIn(b'Remove Recorded origin: AE',response.data)
             self.assertIn(b'Remove Approved photo',response.data)
-            self.assertIn(b'noindex',response.headers["X-Robots-Tag"])
+            self.assertIn('noindex',response.headers["X-Robots-Tag"])
             response=client.get("/shop/?"+urlencode(dict(q=key,origin="FR",photo=1)))
             self.assertIn(b'data-total="0"',response.data)
             self.assertIn(b'No approved products match',response.data)
         finally:
             with db() as c:
                 c.execute("DELETE FROM product_images WHERE product_id IN (SELECT id FROM products WHERE slug=ANY(%s))",(slugs,))
+                c.execute("DELETE FROM inventory_movements WHERE variant_id IN (SELECT v.id FROM variants v JOIN products p ON p.id=v.product_id WHERE p.slug=ANY(%s))",(slugs,))
                 c.execute("DELETE FROM variants WHERE product_id IN (SELECT id FROM products WHERE slug=ANY(%s))",(slugs,))
                 c.execute("DELETE FROM products WHERE slug=ANY(%s)",(slugs,))

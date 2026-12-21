@@ -63,6 +63,7 @@ readiness output private.
 
 - [x] Implement exact matching counts, search relevance, five sort options and origin/photo filters.
 - [x] Add native collapsible filter controls, applied-filter links, explicit sort pagination and regression tests.
+- [x] Diagnose CI 50874369473: disposable fixtures now commit before HTTP snapshot reads, delete fixture-only stock ledger entries, and assert text header values.
 - [ ] Verify full CI and production performance; continue merchandising, multi-select facets and PDP work.
 
 ## Remaining phases and acceptance dependencies
