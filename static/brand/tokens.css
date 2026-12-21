@@ -1,0 +1,36 @@
+/* HFO design tokens — public shell only. Staff tools retain their own styles.
+   Use semantic aliases below in new components; don't redeclare the palette. */
+.hfo-store {
+  --hfo-forest: #244b3f;
+  --hfo-ink: #192e29;
+  --hfo-muted: #495c53;
+  --hfo-brass: #795322;
+  --hfo-paper: #ffffff;
+  --hfo-ivory: #f8f5ed;
+  --hfo-sage: #f0f4ef;
+  --hfo-hero: #e8efe7;
+  --hfo-line: #d4ddd5;
+  --hfo-field-border: #78877d;
+  --hfo-signature: #e84d16; /* Decorative original floral mark, not body text. */
+  --hfo-font-body: Arial, Helvetica, sans-serif;
+  --hfo-font-heading: Arial, Helvetica, sans-serif;
+  --hfo-font-editorial: Georgia, "Times New Roman", serif;
+  --hfo-font-label: "Courier New", monospace;
+  --hfo-radius-card: 5px;
+  --hfo-radius-small: 3px;
+  --hfo-control-height: 46px;
+  --hfo-section-gap: clamp(26px, 3vw, 44px);
+  --hfo-space-sm: 12px;
+  --hfo-space-md: 24px;
+  --brand: var(--hfo-forest);
+  --ink: var(--hfo-ink);
+  --muted: var(--hfo-muted);
+  --line: var(--hfo-line);
+  --soft: var(--hfo-sage);
+  --paper: var(--hfo-paper);
+  --cream: var(--hfo-ivory);
+  --accent: var(--hfo-brass);
+  --serif: var(--hfo-font-heading); /* compatibility alias for earlier components */
+}
+.hfo-store .preview-note { color: var(--hfo-muted); }
+.hfo-store :focus-visible { outline-offset: 3px; }

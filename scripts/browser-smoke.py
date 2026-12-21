@@ -42,6 +42,11 @@ try:
             assert page.locator('.answer-row').count()==7
             page.locator('.answer-row a').first.click()
             assert page.locator('.answer-row:target').count()==1
+            for brand_path in ('/', '/l/ar/buying-guide/', '/basket/'):
+                page.goto(root+brand_path)
+                assert page.locator('link[href="/static/brand/tokens.css"]').count()==1
+                assert page.evaluate("getComputedStyle(document.body).getPropertyValue('--hfo-forest').trim()") == '#244b3f', (width,brand_path,'brand tokens missing')
+                assert page.evaluate("getComputedStyle(document.body).getPropertyValue('--brand').trim()") == '#244b3f'
             page.goto(root+'/')
             if width<=760:page.locator('.mobile-nav-toggle').click()
             menu=page.locator('.department-menu').first
