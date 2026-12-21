@@ -68,10 +68,17 @@ jobs:
           test -n "$(find backups -type f -name 'pre-migration-*.dump' -print -quit)"
       - name: Deploy staging app and verify loopback health
         run: bash scripts/deploy-staging.sh
+      - name: Verify deployed image and runtime evidence
+        run: |
+          python3 deployment_checks.py --expected-revision "$(git rev-parse HEAD)"
+          if python3 deployment_checks.py --expected-revision 0000000000000000000000000000000000000000; then exit 1; fi
       - name: Verify rejected upgrades preserve the running app
         run: |
           current="$(docker compose ps -q app)"
           test -n "$current"
+          if ENABLE_BUNDLE_OFFERS=1 bash scripts/deploy-staging.sh > /tmp/live-flags.log 2>&1; then exit 1; fi
+          grep -F 'Live commerce requested' /tmp/live-flags.log
+          test "$(docker inspect -f '{{.State.Running}}' "$current")" = true
           (cd backups && sha256sum --check ./*.dump.sha256)
           if flock .database-provision.lock bash scripts/deploy-staging.sh > /tmp/locked.log 2>&1; then exit 1; fi
           grep -F 'database operation is already running' /tmp/locked.log

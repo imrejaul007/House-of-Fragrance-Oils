@@ -14,7 +14,9 @@ implementation without treating an existing route, table, draft, or CI run as pr
 - [x] Add schema-history diagnostics that stop before reading newer tables on an outdated database.
 - [x] Classify approved-product catalogue flags as acceptance blockers or advisory review items.
 - [x] Add regression tests and document the report's limitations.
-- [ ] Run the new checks on a disposable database and confirm CI.
+- [x] Run Phase 00A checks on a disposable database: [CI 50856326756](https://github.com/imrejaul007/House-of-Fragrance-Oils/actions/runs/50856326756); [PR #2 merged](https://github.com/imrejaul007/House-of-Fragrance-Oils/pull/2).
+- [x] Implement running image revision, loopback binding, database identity and restricted-role evidence checks in Phase 00B.
+- [ ] Verify Phase 00B checks on disposable CI and the authorized VPS.
 - [ ] Verify dedicated Hostinger checkout, deployed revision, database, restricted runtime role and migration history.
 - [ ] Verify encrypted off-host backup, independent restoration, HTTPS/DNS and external HTTP health.
 - [ ] Obtain genuine seller details and required content review decisions.

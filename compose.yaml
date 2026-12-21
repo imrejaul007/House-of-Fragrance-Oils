@@ -28,7 +28,10 @@ services:
       db:
         condition: service_healthy
   app:
-    build: .
+    build:
+      context: .
+      args:
+        HOUSE_SOURCE_REVISION: ${HOUSE_SOURCE_REVISION:-unknown}
     restart: unless-stopped
     environment: &app_env
       PGHOST: db
