@@ -33,6 +33,9 @@ def snapshot(c):
         (SELECT count(*) FROM bundle_offer_claims a JOIN orders o ON o.id=a.order_id WHERE o.status='confirmed' AND o.quote_expires_at<=now()) AS expired_unpaid_bundle_orders
     """).fetchone()
     counts=dict(counts)
+    from readiness import catalogue_stats
+    review_totals,issue_summary=catalogue_stats(c)
+    counts['approved_products_with_review_flags']=review_totals['published_flags']
     # Structural evidence only: approval hashes and data counts do not prove
     # supplier truth, carrier acceptance, current inventory or actual deployment.
     required=("seller","/about/","/policies/","/samples/","/wholesale/")
@@ -55,7 +58,7 @@ def snapshot(c):
         https_origin_configured=bool(release.origin()),missing_seller_fields=release.seller_issues(),
         missing_required_reviews=missing,live_checkout_configured=live_checkout.enabled(),
         direct_offers_configured=direct_offers.enabled(),bundle_offers_configured=bundle_offers.enabled()),
-        counts=counts,content=content,code_gate_failures=gates,
+        counts=counts,content=content,catalogue_review_flags=issue_summary,code_gate_failures=gates,
         external_acceptance_required=["Actual stock/price reconciliation","Seller policy and specialist evidence review",
         "Hosting, DNS, TLS, proxy and external health checks","Provider and freight acceptance","Native editorial review",
         "Production indexing and monitoring"],

@@ -8,7 +8,7 @@ Baseline main ed31cc2a39ed4ea8ed5c70c5a310177cb0865f15; its GitHub Actions run 5
 | 1 | Original commerce design, contrast and keyboard checks | Shared forest/ivory design and compact typography |
 | 2 | Home, navigation, collection, search, mobile browser checks | Shopping-first home and catalogue hierarchy; further UI QA pending |
 | 3 | Verified attributes, variant identity, application data | Added exact application/base evidence matrix and source-backed specification discovery |
-| 4 | Approved catalogue, stock, prices, product photos | Supplier/business evidence required |
+| 4 | Approved catalogue, stock, prices, product photos | Staff review by department/status, gap summary, safe CSV and full read-only CLI export; actual supplier/business evidence required |
 | 5 | Commercial product detail and pack buying controls | Optional pack/tier reference pricing, compatibility matrix, document finder, quote controls and limited fixed order options; actual stock and unrestricted checkout pending |
 | 6 | Cart, payment, tax, fulfillment, reconciliation and refunds | Added disabled-by-default live hosted checkout for staff-authorized confirmed quotations; limited fixed single-SKU wholesale ordering with exact staff-approved destination terms and atomic stock reservation; exact multi-SKU basket offers with verified combined freight/tax terms and all-or-nothing reservation; unrestricted instant cart, provider acceptance and automated tax/fulfillment remain pending |
 | 7 | Volume prices, quick order and wholesale | Existing quote workflows and opt-in volume reference price display; operational acceptance pending |

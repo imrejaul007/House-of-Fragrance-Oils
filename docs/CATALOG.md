@@ -47,3 +47,15 @@ Compare the product page, catalogue card, exact SKU discovery endpoint and MCP l
 ## Maintain commercial details
 
 Use the pack editor to enter a missing currency and the price in minor units. Retire existing volume prices without a verified currency before setting one. Once assigned, a different currency or pack requires a new SKU. Current volume prices can be updated or retired at their threshold. Changes affect future quotations. The original price, name and size stay on each issued quotation. A stale edit returns a conflict so staff can reload the latest data. Stock changes require a correction reference.
+
+
+## Catalogue gap register
+
+Open /staff/readiness/ and filter by primary department, record status or a literal search phrase. The breakdown counts flagged product records, including the approved subset; it is not a certification or automatic rejection. Missing stock and renewal alerts require operational review, not an assumption that every listed product must be immediately purchasable. The CSV uses spreadsheet-safe text and exports up to 1,000 flagged records per request. For more rows use the returned X-Next-After cursor and Link header, preserving the filters. For a complete consistent read-only snapshot from the dedicated app service, use:
+
+```bash
+docker compose exec -T app python readiness.py --catalogue-csv > catalogue-gaps.csv
+docker compose exec -T app python readiness.py --catalogue-csv --state approved --department fragrance-oils > approved-oil-gaps.csv
+```
+
+Keep these operational registers private. The launch readiness JSON includes the aggregate gap counts. Neither export changes product status or approves evidence.

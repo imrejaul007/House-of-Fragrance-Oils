@@ -1,15 +1,17 @@
 """Read-only publication and catalog diagnostics for staff."""
 import os
 from datetime import datetime
-from flask import request
+from flask import request, abort, Response, url_for
 from operations import bp, db, staff_required, view
 import release
 from catalog import CURRENT, REPORT
+from taxonomy import GROUPS, slug
 
 CHECKS = f"""
 WITH audit AS (
-    SELECT p.id,p.name,p.slug,p.state,co.name AS collection,
+    SELECT p.id,p.name,p.slug,p.state,dep.slug AS department,co.name AS collection,
         array_remove(ARRAY[
+            CASE WHEN nullif(btrim(p.name),'') IS NULL THEN 'Name' END,
             CASE WHEN nullif(btrim(p.description),'') IS NULL THEN 'Description' END,
             CASE WHEN nullif(btrim(p.origin_country),'') IS NULL THEN 'Origin' END,
             CASE WHEN NOT EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active)
@@ -64,23 +66,83 @@ def review_status():
                 mail=valid_cutoff and all(os.getenv(k) for k in ('SMTP_HOST','SMTP_FROM','SOURCING_INBOX')))
 
 
+DEPARTMENTS = {slug(g):g for g in GROUPS}
+REGISTER_COLUMNS = ('id','slug','name','department','collection','state','gaps')
+
+def catalogue_filter(q='',department='',state='all'):
+    if (len(q)>120 or '\x00' in q or department not in ('',*DEPARTMENTS)
+            or state not in ('all','approved','draft')):
+        raise ValueError('Invalid catalogue filter')
+    sql=""" WHERE (%s='' OR department=%s) AND (%s='all' OR state=%s)
+        AND (%s='' OR strpos(lower(coalesce(name,'')),lower(%s))>0
+            OR strpos(lower(slug),lower(%s))>0
+            OR strpos(lower(collection),lower(%s))>0
+            OR strpos(lower(array_to_string(gaps,', ')),lower(%s))>0)"""
+    return sql,(department,department,state,state,q,q,q,q,q)
+
+def catalogue_stats(c,where='',params=()):
+    totals=c.execute(CHECKS+""" SELECT count(*) AS products,
+        count(*) FILTER(WHERE state='approved') AS approved,
+        count(*) FILTER(WHERE cardinality(gaps)>0) AS flagged,
+        count(*) FILTER(WHERE state='approved' AND cardinality(gaps)>0) AS published_flags
+        FROM audit"""+where,params).fetchone()
+    issues=c.execute(CHECKS+""" SELECT issue,count(*) AS records,
+        count(*) FILTER(WHERE state='approved') AS approved_records
+        FROM audit CROSS JOIN LATERAL unnest(gaps) AS g(issue)"""+where+
+        " GROUP BY issue ORDER BY approved_records DESC,records DESC,issue",params).fetchall()
+    return dict(totals),[dict(row) for row in issues]
+
+def query_filters():
+    q=request.args.get('q','').strip()
+    department=request.args.get('department','')
+    state=request.args.get('state','all')
+    try:where,params=catalogue_filter(q,department,state)
+    except ValueError:abort(400)
+    return q,department,state,where,params
+
+def write_catalogue_csv(output,rows):
+    import csv
+    from basket_support import spreadsheet_value
+    writer=csv.writer(output,quoting=csv.QUOTE_ALL)
+    writer.writerow(REGISTER_COLUMNS)
+    for r in rows:
+        writer.writerow(spreadsheet_value(' | '.join(r[k]) if k=='gaps' else r[k]) for k in REGISTER_COLUMNS)
+
 @bp.get('/staff/readiness/')
 @staff_required
 def readiness():
-    q = request.args.get('q','').strip()[:120]
-    offset = release.offset_arg(50)
+    q,department,state,where,params=query_filters()
+    offset=release.offset_arg(50)
     with db() as c:
-        stats = c.execute(CHECKS + """
-            SELECT count(*) AS products, count(*) FILTER(WHERE state='approved') AS approved,
-                count(*) FILTER(WHERE cardinality(gaps)>0) AS flagged,
-                count(*) FILTER(WHERE state='approved' AND cardinality(gaps)>0) AS published_flags
-            FROM audit""").fetchone()
-        rows = c.execute(CHECKS + """
-            SELECT * FROM audit WHERE cardinality(gaps)>0 AND
-                (name ILIKE %s OR slug ILIKE %s OR collection ILIKE %s OR array_to_string(gaps,',') ILIKE %s)
-            ORDER BY state, id LIMIT 51 OFFSET %s""", ('%'+q+'%',)*4+(offset,)).fetchall()
-    return view('Publication review', readiness=review_status(), stats=stats, issues=rows[:50],
-                q=q, **release.paging(rows,offset,50,q=q))
+        c.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+        stats,issue_summary=catalogue_stats(c,where,params)
+        rows=c.execute(CHECKS+" SELECT * FROM audit"+where+
+            " AND cardinality(gaps)>0 ORDER BY state,id LIMIT 51 OFFSET %s",params+(offset,)).fetchall()
+    return view('Publication review',readiness=review_status(),stats=stats,issues=rows[:50],
+        issue_summary=issue_summary,departments=DEPARTMENTS,department=department,catalogue_state=state,
+        q=q,**release.paging(rows,offset,50,q=q,department=department,state=state))
+
+@bp.get('/staff/readiness/catalogue.csv')
+@staff_required
+def catalogue_register():
+    import io
+    q,department,state,where,params=query_filters()
+    try:after=int(request.args.get('after','0'))
+    except ValueError:abort(400)
+    if not 0<=after<=9223372036854775807:abort(400)
+    with db() as c:
+        c.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+        rows=c.execute(CHECKS+" SELECT * FROM audit"+where+
+            " AND cardinality(gaps)>0 AND id>%s ORDER BY id LIMIT 1001",params+(after,)).fetchall()
+    output=io.StringIO(newline='')
+    write_catalogue_csv(output,rows[:1000])
+    response=Response(output.getvalue().encode('utf-8-sig'),mimetype='text/csv',
+        headers={'Content-Disposition':'attachment; filename=house-catalogue-review.csv','Cache-Control':'private, no-store'})
+    if len(rows)>1000:
+        cursor=rows[999]['id']
+        response.headers['X-Next-After']=str(cursor)
+        response.headers['Link']='<'+url_for('ops.catalogue_register',q=q,department=department,state=state,after=cursor)+'>; rel="next"'
+    return response
 
 
 @bp.get('/staff/readiness/phase-one.json')
@@ -153,3 +215,19 @@ def translation_queue():
     return view('Translation review',queue_rows=entries[:50],totals=totals,queue_lang=lang,
                 languages=LOCALES,queue_state=state,q=q,
                 **release.paging(entries,offset,50,lang=lang,state=state,q=q))
+
+if __name__=='__main__':
+    import argparse
+    import sys
+    parser=argparse.ArgumentParser(description='Export flagged catalogue rows without modifying records')
+    parser.add_argument('--catalogue-csv',action='store_true',required=True)
+    parser.add_argument('--department',choices=['',*DEPARTMENTS],default='')
+    parser.add_argument('--state',choices=('all','approved','draft'),default='all')
+    parser.add_argument('--q',default='')
+    args=parser.parse_args()
+    where,params=catalogue_filter(args.q,args.department,args.state)
+    with db() as c:
+        c.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+        rows=c.execute(CHECKS+" SELECT * FROM audit"+where+
+            " AND cardinality(gaps)>0 ORDER BY id",params)
+        write_catalogue_csv(sys.stdout,rows)

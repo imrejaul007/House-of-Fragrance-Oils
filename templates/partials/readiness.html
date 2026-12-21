@@ -12,10 +12,12 @@
 <p>For fragrance oils, check current SDS, IFRA, allergen and specification records. Review any failed test in its original application. These checks flag records for staff and do not change publication status.</p>
 <p>{{stats.products}} active or draft records · {{stats.approved}} approved · {{stats.flagged}} need review, including {{stats.published_flags}} approved.</p>
 <p>Check the relevance of the files and commercial terms separately. A complete record alone cannot establish suitability, stock or permission to publish.</p>
-<form method="get"><label>Find a product, collection or missing field<input name="q" value="{{q}}" maxlength="120"></label><button>Search</button><a href="/staff/readiness/">Clear</a></form>
+<form method="get"><label>Find a product, collection or missing field<input name="q" value="{{q}}" maxlength="120"></label><label>Primary department<select name="department"><option value="">All departments</option>{% for key,label in departments.items() %}<option value="{{key}}" {% if department==key %}selected{% endif %}>{{label}}</option>{% endfor %}</select></label><label>Record status<select name="state">{% for s in ('all','approved','draft') %}<option value="{{s}}" {% if catalogue_state==s %}selected{% endif %}>{{s|capitalize}}</option>{% endfor %}</select></label><button>Search</button><a href="/staff/readiness/">Clear</a></form>
+<p>Counts reflect the selected filters. The CSV exports flagged records in pages of up to 1,000.</p><p><a href="{{url_for('ops.catalogue_register',q=q,department=department,state=catalogue_state)}}">Download filtered catalogue gap register</a></p>
+<h3>Gap breakdown</h3>{% for gap in issue_summary %}<p>{{gap.issue}} · {{gap.records}} records ({{gap.approved_records}} approved)</p>{% else %}<p>No gaps under the selected filters.</p>{% endfor %}
 {% for row in issues %}
 <section class="card"><h3>{{row.name}} · {{row.state}}</h3>
-<p>{{row.collection}} · {{row.gaps|join(' · ')}}</p>
+<p>{{row.department}} / {{row.collection}} · {{row.gaps|join(' · ')}}</p>
 <a href="{{url_for('ops.catalog_records',pid=row.id)}}">Open product record</a></section>
 {% else %}<p>No matching flagged products.</p>{% endfor %}
 <p><a href="/staff/readiness/phase-one.json">View pilot counts, missing approvals and weekly quote outcomes</a></p>
