@@ -86,7 +86,17 @@
           "/contact/"
         ]
       ]
-    }
+    },
+    "faq": [
+      [
+        "Can the same fragrance name identify a unique formulation?",
+        "No. Compare the supplier, manufacturer reference, grade and lot before treating two oils as the same material."
+      ],
+      [
+        "What should I record before evaluating an oil?",
+        "Record its exact supplier grade, lot, intended use, base and document revisions so trial results can be traced to the right material."
+      ]
+    ]
   },
   "choosing-fragrance-for-candles": {
     "title": "Choosing fragrance for candles",
@@ -171,7 +181,17 @@
           "/contact/"
         ]
       ]
-    }
+    },
+    "faq": [
+      [
+        "Can a good blotter impression predict candle hot throw?",
+        "No. Test the exact wax, fragrance, vessel and wick combination under documented conditions."
+      ],
+      [
+        "Does a tested oil work in every wax?",
+        "A report applies to its actual tested materials and conditions. A change of wax requires a compatibility decision and appropriate testing."
+      ]
+    ]
   },
   "fragrance-families-and-notes": {
     "title": "Fragrance families and notes",
@@ -364,7 +384,17 @@
           "/contact/"
         ]
       ]
-    }
+    },
+    "faq": [
+      [
+        "Can all oils be mixed with the same diffuser base?",
+        "No universal compatibility is implied. Review the exact product and base documentation and assess the intended combination."
+      ],
+      [
+        "Is evaporation rate the same as fragrance intensity?",
+        "No. Measure mass change and sensory observations separately under comparable documented conditions."
+      ]
+    ]
   },
   "room-and-linen-spray-formulation": {
     "title": "Room and linen spray formulation",
@@ -394,7 +424,17 @@
         "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1200AppD"
       ]
     ],
-    "related": "/collections/fragrance-oils/room-and-linen-spray-oils/"
+    "related": "/collections/fragrance-oils/room-and-linen-spray-oils/",
+    "faq": [
+      [
+        "Does a clear spray prove it is stable over time?",
+        "No. Clarity at one observation time does not establish stability, packaging compatibility or microbiological suitability."
+      ],
+      [
+        "Can I select a spray solvent using only a fragrance percentage?",
+        "No. Choose the complete system using validated base instructions, actual compatibility evidence and relevant safety assessment."
+      ]
+    ]
   },
   "soap-fragrance-compatibility": {
     "title": "Soap fragrance compatibility",
@@ -424,7 +464,17 @@
         "https://www.fda.gov/cosmetics/cosmetics-labeling-regulations/cosmetics-labeling-guide"
       ]
     ],
-    "related": "/collections/fragrance-oils/soap-and-body-oils/"
+    "related": "/collections/fragrance-oils/soap-and-body-oils/",
+    "faq": [
+      [
+        "Does soap discoloration alone establish fragrance quality?",
+        "No. Record it under the actual formulation and method. Review performance against the intended appearance and other acceptance criteria."
+      ],
+      [
+        "Can a melt and pour soap observation establish cold process suitability?",
+        "No. They are different processing systems. Obtain relevant evidence or a controlled trial for the intended base."
+      ]
+    ]
   },
   "fine-fragrance-formulation": {
     "title": "Fine fragrance formulation",
@@ -454,7 +504,17 @@
         "https://www.fda.gov/cosmetics/cosmetics-labeling-regulations/cosmetics-labeling-guide"
       ]
     ],
-    "related": "/collections/fragrance-oils/fine-fragrance-oils/"
+    "related": "/collections/fragrance-oils/fine-fragrance-oils/",
+    "faq": [
+      [
+        "Is a higher concentrate percentage always more suitable?",
+        "No. Review documented limits, the actual carrier, stability and sensory performance for the intended use."
+      ],
+      [
+        "Does an identical scent name mean two perfume concentrates can be substituted?",
+        "No. Check grade, supplier, composition-related evidence and results for the exact formulation before substituting."
+      ]
+    ]
   },
   "sds-ifra-and-allergen-documents": {
     "title": "SDS, IFRA and allergen documents",
@@ -539,7 +599,17 @@
           "/contact/"
         ]
       ]
-    }
+    },
+    "faq": [
+      [
+        "Is an SDS the same as an IFRA conformity certificate?",
+        "No. They serve different purposes. Use the applicable document for hazard information or fragrance conformity for the intended application."
+      ],
+      [
+        "Can I use a certificate for a similarly named oil?",
+        "Not unless the supplier establishes that it covers the exact grade and material. Keep the current matching revision with the purchasing record."
+      ]
+    ]
   },
   "wholesale-fragrance-sourcing": {
     "title": "Wholesale fragrance sourcing",
@@ -624,7 +694,17 @@
           "/contact/"
         ]
       ]
-    }
+    },
+    "faq": [
+      [
+        "What details are needed to compare bulk pack quotations?",
+        "Identify exact grade, net pack size, unit, quantity, currency, delivery term, offer expiry and required documents."
+      ],
+      [
+        "Does a quotation reserve inventory?",
+        "A request or quotation alone does not necessarily reserve stock. Check the applicable order and confirmation terms."
+      ]
+    ]
   },
   "product-costing-and-margins": {
     "title": "Product costing and margins",
@@ -1100,7 +1180,17 @@
         "https://ifrafragrance.org/using-the-standards"
       ]
     ],
-    "related": "/quality/"
+    "related": "/quality/",
+    "faq": [
+      [
+        "Can a numerical limit comparison certify a finished product?",
+        "No. It compares a stated percentage to one documented value; the intended category, complete formula and assessment still require review."
+      ],
+      [
+        "What if two current documents give different maximum values?",
+        "Do not choose a value arbitrarily. Confirm identity, applicability, revision and the reason for the discrepancy with the issuer or qualified reviewer."
+      ]
+    ]
   },
   "fragrance-storage-and-sample-traceability": {
     "title": "Fragrance storage and sample traceability",
@@ -2185,7 +2275,17 @@
       ]
     ],
     "related": "/learn/supplier-qualification-for-fragrance-oils/",
-    "related_label": "Read the related method"
+    "related_label": "Read the related method",
+    "faq": [
+      [
+        "Does a new lot require a new supplier SKU?",
+        "Not necessarily. Record the actual lot alongside the stable grade and pack code, and apply the receiving and change-review procedure."
+      ],
+      [
+        "What should I do when the COA lot number does not match the pack?",
+        "Place the release decision on hold and request a corrected or reconciled record from the supplier."
+      ]
+    ]
   },
   "how-to-plan-a-fragrance-sample-budget": {
     "title": "How to plan a fragrance sample budget",
@@ -2368,5 +2468,231 @@
     ],
     "related": "/learn/supplier-evidence-consistency-study-protocol/",
     "related_label": "Read the related method"
+  },
+  "how-to-calculate-mixed-concentrate-strength": {
+    "title": "How to calculate mixed concentrate strength",
+    "cluster": "Perfumery",
+    "intro": "When two mixtures contain the same named material at different known mass fractions, a mass balance can estimate the combined concentration. It cannot establish that the mixture is stable or suitable.",
+    "sections": [
+      [
+        "Define the same constituent",
+        "Identify the constituent being counted and confirm that both input percentages refer to that same material on a mass basis. A fragrance accord, a whole fragrance concentrate and an individual constituent are not interchangeable. Preserve the supplier's terminology and the actual formulation records."
+      ],
+      [
+        "Calculate the weighted amount",
+        "Multiply each mixture mass by its stated fraction to obtain the corresponding constituent mass. Add those amounts and divide by the total mixture mass. For illustration, combining 100 g at 20% with 100 g at 10% gives 30 g of the named material in 200 g, or 15%."
+      ],
+      [
+        "Document the limitations",
+        "The arithmetic assumes conservation of mass and the named material. It does not address reactions, evaporation, incompatibility, different constituent definitions or regulatory limits. Record the assumptions and obtain the required specialist review before using a new formula."
+      ]
+    ],
+    "sources": [
+      [
+        "IFRA — Using the standards",
+        "https://ifrafragrance.org/using-the-standards"
+      ]
+    ],
+    "related": "/learn/perfume-concentration-and-dilution-mathematics/",
+    "related_label": "Related method and reference reading",
+    "faq": [
+      [
+        "Can I average two concentration percentages directly?",
+        "Only when the two mixture masses are equal and the percentages refer to the same constituent and mass basis. Otherwise calculate the weighted mass balance."
+      ],
+      [
+        "Does mixed concentration establish the safe use level?",
+        "No. It is an arithmetic estimate; review the complete formulation, intended use, actual documentation and appropriate assessment separately."
+      ]
+    ]
+  },
+  "how-to-calculate-manufacturing-break-even-units": {
+    "title": "How to calculate manufacturing break even units",
+    "cluster": "Business",
+    "intro": "A break-even estimate separates fixed costs from variable cost per saleable unit and compares them with revenue per unit. Use a clearly stated period and product mix.",
+    "sections": [
+      [
+        "Choose the period and cost basis",
+        "Record fixed costs for a defined month or other production period. Estimate variable cost for one saleable unit, including the material and packaging actually consumed. Use the same currency and distinguish taxes collected on behalf of authorities from business revenue."
+      ],
+      [
+        "Calculate contribution and units",
+        "Subtract the variable unit cost from net selling revenue per unit. Divide the fixed cost by the positive difference and round up to whole saleable units. With fixed cost 1,200, unit variable cost 8 and unit revenue 12, contribution is 4 and break-even is 300 units."
+      ],
+      [
+        "Review before committing production",
+        "A zero or negative unit contribution does not produce a finite break-even at that price. Different product mixes, discounts, returns, unused capacity and changes in costs can change the outcome. Compare multiple documented scenarios before committing to purchasing or production."
+      ]
+    ],
+    "sources": [
+      [
+        "Small Business Administration · Break-even calculator",
+        "https://www.sba.gov/counseling/plan-your-business/break-even-point-calculator/"
+      ]
+    ],
+    "related": "/learn/product-costing-and-margins/",
+    "related_label": "Related method and reference reading",
+    "faq": [
+      [
+        "What if the selling price is below variable unit cost?",
+        "The contribution per unit is negative; increasing sales at that unchanged price and cost does not cover fixed costs."
+      ],
+      [
+        "Is break-even a cash-flow forecast?",
+        "No. Timing of invoices, supplier payments, inventory and capital expenditure must be modeled separately."
+      ]
+    ]
+  },
+  "how-to-build-a-landed-cost-worksheet-for-fragrance-orders": {
+    "title": "How to build a landed cost worksheet for fragrance orders",
+    "cluster": "Wholesale and purchasing",
+    "intro": "A landed-cost worksheet brings the material quotation and verified transport and import cost components onto the same currency and quantity basis.",
+    "sections": [
+      [
+        "Separate the original quote",
+        "Record the exact product grade, pack quantity, quotation currency and delivery term. Identify charges already included in that amount. Convert using a recorded exchange rate only for internal comparison and retain the original quote and conversion date."
+      ],
+      [
+        "Record the additional cost components",
+        "Enter the freight and insurance actually payable, separately quoted customs clearance service fees, assessed or documented estimates of duties and taxes, and other relevant handling charges. Do not count a charge twice or assume that a clearance fee includes import duties. Mark unresolved items as unknown instead of entering zero."
+      ],
+      [
+        "Calculate and reconcile per unit",
+        "Divide the total documented cost by the number of usable units or the appropriate documented net quantity. Compare this estimate with the actual supplier, carrier and customs records after delivery. Review the cost allocation separately when a consignment contains multiple materials."
+      ]
+    ],
+    "sources": [
+      [
+        "International Trade Administration · Components of export pricing",
+        "https://www.trade.gov/determine-total-export-price"
+      ]
+    ],
+    "related": "/learn/cost-of-importing-fragrance-materials/",
+    "related_label": "Related method and reference reading",
+    "faq": [
+      [
+        "Does a customs clearance fee include import duties?",
+        "Not automatically. Check the written scope and record duties, taxes and clearance service fees separately unless their inclusion is expressly confirmed."
+      ],
+      [
+        "What if a freight or customs charge is still unknown?",
+        "Keep the calculation explicitly provisional. Obtain an actual quote or broker assessment before treating the estimate as final."
+      ]
+    ]
+  },
+  "how-to-plan-material-purchases-from-production-demand": {
+    "title": "How to plan material purchases from production demand",
+    "cluster": "Wholesale and purchasing",
+    "intro": "A purchasing plan converts a documented material requirement per batch into whole pack quantities after accounting for usable stock and an explicitly chosen buffer.",
+    "sections": [
+      [
+        "Establish the production requirement",
+        "Multiply the material quantity needed for one approved batch by the number of planned batches. Use the same unit for demand, stock and pack size. Keep separate grade and lot records instead of combining incompatible materials."
+      ],
+      [
+        "Reconcile available inventory",
+        "Count only stock released for the intended production use. Exclude quarantined, rejected or already reserved quantities. State the buffer separately and base it on observed variability or a deliberate planning assumption, not on a higher concentration."
+      ],
+      [
+        "Calculate a purchase quantity",
+        "Subtract usable stock from the planned requirement including the buffer, but do not allow a negative purchase requirement. Divide by the actual pack size and round up to whole packs. Confirm minimum quantity, available inventory, supplier lead time and current documentation independently."
+      ]
+    ],
+    "sources": [
+      [
+        "Small Business Administration · Break-even calculator",
+        "https://www.sba.gov/counseling/plan-your-business/break-even-point-calculator/"
+      ]
+    ],
+    "related": "/learn/how-to-calculate-fragrance-oil-reorder-quantities/",
+    "related_label": "Related method and reference reading",
+    "faq": [
+      [
+        "Should quarantined inventory count as usable stock?",
+        "No. Include it only after an authorized quality decision releases the exact lot for the intended use."
+      ],
+      [
+        "Does a purchase calculation reserve supplier stock?",
+        "No. It is an estimate. Obtain a written offer or approved order for the actual pack and delivery terms."
+      ]
+    ]
+  },
+  "how-to-estimate-saleable-fill-yield": {
+    "title": "How to estimate saleable fill yield",
+    "cluster": "Documentation and quality",
+    "intro": "A fill-yield estimate converts available finished material into a count of whole units at the intended net fill, allowing for a stated process loss.",
+    "sections": [
+      [
+        "Choose a consistent measurement basis",
+        "Use mass for both available finished material and planned fill mass. If the product is sold by volume, use the relevant measured density or a validated filling method. Identify the batch and do not treat nominal container capacity as a measured net fill."
+      ],
+      [
+        "Account for loss and whole units",
+        "Apply an expected loss based on production records to the available mass. Divide the remainder by the target fill mass and round down. For example, 1,000 g with a hypothetical 5% loss leaves 950 g, or nineteen whole 50 g units."
+      ],
+      [
+        "Reconcile actual filling records",
+        "Record actual filled quantities, rejects, spillage and remaining material. An estimate does not establish compliance with net-content requirements. Use appropriate equipment, controls and local requirements for the actual filled units."
+      ]
+    ],
+    "sources": [
+      [
+        "ISO · Quality management systems overview",
+        "https://www.iso.org/standard/9001"
+      ]
+    ],
+    "related": "/learn/batch-records-for-fragrance-makers/",
+    "related_label": "Related method and reference reading",
+    "faq": [
+      [
+        "Should the fill yield count fractional bottles?",
+        "No. For a count of saleable whole units, round down after accounting for process loss."
+      ],
+      [
+        "Can a nominal bottle capacity determine fill mass?",
+        "Not without a validated basis. Use the intended net fill and the measured material properties or filling method."
+      ]
+    ]
+  },
+  "how-to-compare-fragrance-batch-repeatability": {
+    "title": "How to compare fragrance batch repeatability",
+    "cluster": "Research methods",
+    "intro": "Repeatability studies help determine how much observed variation occurs when an identified procedure is repeated under documented conditions.",
+    "sections": [
+      [
+        "Keep the comparison traceable",
+        "Define the same grade, substrate, process method, measurement equipment and observation intervals for independent preparation replicates. Record every actual sample identifier and any changes to the planned method."
+      ],
+      [
+        "Summarize observed variability",
+        "Retain individual measurements and calculate a suitable summary such as the mean and observed range when appropriate. Report the number of observations and the measurement units. Do not hide an unusual reading merely because it differs from the expected result."
+      ],
+      [
+        "Limit the interpretation",
+        "A small set of consistent observations does not prove that another production site, material lot or scale will behave identically. Review deviations and measurement uncertainty. Make acceptance criteria explicit before the comparison and retain the raw evidence with the reviewed study."
+      ]
+    ],
+    "sources": [
+      [
+        "CandleScience · fragrance evaluation on blotters",
+        "https://www.candlescience.com/how-to-evaluate-fragrance-oils/"
+      ],
+      [
+        "IFRA · conformity statements for fragrance mixtures",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards/certification-of-ifra-standards"
+      ]
+    ],
+    "related": "/learn/how-to-design-a-controlled-fragrance-comparison/",
+    "related_label": "Related method and reference reading",
+    "faq": [
+      [
+        "Are repeated readings of one sample independent preparation replicates?",
+        "No. They assess repeated measurements of that sample. Independently prepared batches provide different information about preparation variability."
+      ],
+      [
+        "Should an unusual observation be removed automatically?",
+        "No. Document any justified exclusion, its reason and its effect on the analysis."
+      ]
+    ]
   }
 }

@@ -315,7 +315,7 @@ def learn(guide=None):
 @app.get('/tools/')
 @app.get('/tools/<tool>/')
 def tools(tool=None):
-    names={'batch':'Batch calculator','blend':'Blend calculator','spray':'Spray planner','cost':'Cost and margin','base-load':'Base-relative fragrance load','yield':'Batch yield','dilution':'Concentration dilution','scale':'Formula scaling','density':'Mass and volume converter','pack-planner':'Pack requirement planner','retail-margin':'Selling price and margin','evaporation':'Diffuser mass loss tracker'}
+    names={'batch':'Batch calculator','blend':'Blend calculator','spray':'Spray planner','cost':'Cost and margin','base-load':'Base-relative fragrance load','yield':'Batch yield','dilution':'Concentration dilution','scale':'Formula scaling','density':'Mass and volume converter','pack-planner':'Pack requirement planner','retail-margin':'Selling price and margin','evaporation':'Diffuser mass loss tracker','mixed-strength':'Mixed concentrate strength','break-even':'Manufacturing break-even','landed-cost':'Landed cost per usable unit','stock-planner':'Production purchase planner','fill-yield':'Saleable fill yield'}
     if tool is None: return page('Maker calculators',summary='Plan a trial batch, scale your formula, estimate yield or compare material costs. Find calculators and reviewed wax, wick and fragrance records.',links=[(v,url_for('tools',tool=k)) for k,v in names.items() if release.available('/tools/'+k+'/')]+[('IFRA documented limit comparison','/tools/ifra-check/'),('Documented wick and wax finder','/tools/wick-selector/'),('My private formulation notebook','/account/formulas/')])
     if tool not in names: abort(404)
     return page(names[tool],tool=tool,tool_copy=TOOL_CONTENT[tool],body=TOOL_CONTENT[tool]['intro'])

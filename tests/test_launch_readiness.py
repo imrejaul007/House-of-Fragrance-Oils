@@ -13,7 +13,7 @@ class LaunchReadiness(unittest.TestCase):
             result=snapshot(c)
         self.assertEqual(result["schema"]["actual"],result["schema"]["expected"])
         self.assertIn("seller_and_required_policy_review",result["code_gate_failures"])
-        self.assertEqual(result["content"]["learning"]["total"],58)
+        self.assertEqual(result["content"]["learning"]["total"],64)
         self.assertEqual(result["content"]["markets"]["total"],29)
         self.assertIn("external_acceptance_required",result)
         self.assertNotIn("STRIPE_LIVE_KEY",str(result))

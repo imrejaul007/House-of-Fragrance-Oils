@@ -30,6 +30,11 @@ def questions():
             record = release.COLLECTIONS[path]
             for q,a in [(record['q'],record['a']), *record.get('questions',[])]:
                 yield item(department, key.replace('/','-')+'-'+slug(q), (q,a), path, child)
+    for key, record in GUIDE_CONTENT.items():
+        path='/learn/'+key+'/'
+        if release.available(path):
+            for q,a in record.get('faq',[]):
+                yield item('Learning and technical guidance','guide-'+key+'-'+slug(q),(q,a),path,record['title'])
     for code, record in MARKET_GUIDES.items():
         path = '/market-guides/'+code+'/'
         if release.available(path):

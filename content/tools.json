@@ -70,5 +70,35 @@
     "intro": "Enter measurements of the same vessel and reeds at two times. Keep the weighing configuration consistent and record any spills, reed changes or environmental variation.",
     "example": "A measured mass decrease from 240 g to 230 g over five days is 10 g lost, or 2 g/day on average. It is not a prediction of remaining life or fragrance intensity.",
     "related": "/learn/diffuser-lifetime-measurement/"
+  },
+  "mixed-strength": {
+    "title": "Mixed concentrate strength",
+    "intro": "Combine two mixtures containing the same named constituent using a mass balance. The input percentages must refer to that constituent, not merely a similar scent or grade.",
+    "example": "100 g at 20% plus 100 g at 10% gives 200 g containing 30 g of the named constituent, or 15%.",
+    "related": "/learn/how-to-calculate-mixed-concentrate-strength/"
+  },
+  "break-even": {
+    "title": "Manufacturing break-even",
+    "intro": "Enter fixed costs for a stated period, variable cost per saleable unit and net unit revenue, all in the same currency. This is a simplified operating calculation, not a cash-flow forecast.",
+    "example": "Fixed cost 1,200, variable cost 8 and unit revenue 12 gives contribution 4 and break-even 300 whole units.",
+    "related": "/learn/how-to-calculate-manufacturing-break-even-units/"
+  },
+  "landed-cost": {
+    "title": "Landed cost per usable unit",
+    "intro": "Enter verified or explicitly assumed costs in a single currency. Enter zero only when a charge is confirmed not applicable or included in another entered amount; leave unknown charges for separate review.",
+    "example": "A merchandise cost of 300, freight 50, clearance 35 and duties/taxes 15 gives 400 total, or 40 per ten usable units.",
+    "related": "/learn/how-to-build-a-landed-cost-worksheet-for-fragrance-orders/"
+  },
+  "stock-planner": {
+    "title": "Production purchase planner",
+    "intro": "Use the same unit for per-batch material requirement, usable stock and pack size. Buffer is a purchasing allowance, not a fragrance concentration.",
+    "example": "Ten batches requiring 100 g each plus 10% buffer, with 600 g usable stock and 250 g packs, require two packs.",
+    "related": "/learn/how-to-plan-material-purchases-from-production-demand/"
+  },
+  "fill-yield": {
+    "title": "Saleable fill yield",
+    "intro": "Use actual available finished mass and intended net fill mass. Enter a documented loss assumption. The estimated count is not a fill-compliance result.",
+    "example": "1,000 g with 5% expected loss leaves 950 g, enough for nineteen whole 50 g fills.",
+    "related": "/learn/how-to-estimate-saleable-fill-yield/"
   }
 }

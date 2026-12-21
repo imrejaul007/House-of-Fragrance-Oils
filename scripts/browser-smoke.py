@@ -104,7 +104,12 @@ try:
                 ('density',{'amount':'90','density':'0.9'},'100.00 ml'),
                 ('pack-planner',{'need':'2.3','pack':'0.5'},'Packs: 5'),
                 ('retail-margin',{'unitcost':'8','selling':'12'},'33.33%'),
-                ('evaporation',{'initialmass':'240','currentmass':'230','days':'5'},'2.00 g/day')]:
+                ('evaporation',{'initialmass':'240','currentmass':'230','days':'5'},'2.00 g/day'),
+                ('mixed-strength',{"massa":"100","strengtha":"20","massb":"100","strengthb":"10"},'15.00%'),
+                ('break-even',{"fixed":"1200","variable":"8","revenue":"12"},'break even: 300'),
+                ('landed-cost',{"goods":"300","freight":"50","clearance":"35","tax":"15","other":"0","saleable":"10"},'40.00'),
+                ('stock-planner',{"perbatch":"100","batches":"10","buffer":"10","stock":"600","pack":"250"},'packs to order: 2'),
+                ('fill-yield',{"availablemass":"1000","loss":"5","fillmass":"50"},'whole units: 19')]:
                 page.goto(root+'/tools/'+key+'/')
                 for name,value in values.items():page.locator('input[name='+name+']').fill(value)
                 page.locator('#calculator button').click()
