@@ -34,6 +34,10 @@ if flags!=["PUBLIC_SITE=0"]:
 done < <(docker ps -aq --filter "label=com.docker.compose.project=$project")
 # Keep this command staging-only even if run from a shell with exported variables.
 [[ "${PUBLIC_SITE:-0}" == 0 ]] || fail 'Public mode requested. Staging upgrade refused.'
+# Reject requested live-commerce flags before stopping or modifying any service.
+for flag in ENABLE_STRIPE_LIVE_CHECKOUT ENABLE_DIRECT_OFFERS ENABLE_BUNDLE_OFFERS; do
+  [[ "${!flag:-0}" == 0 ]] || fail 'Live commerce requested. Staging upgrade refused.'
+done
 unset PUBLIC_SITE COMPOSE_PROJECT_NAME COMPOSE_FILE POSTGRES_PASSWORD RUNTIME_DB_PASSWORD SECRET_KEY APP_PORT PUBLIC_ORIGIN
 compose=(docker compose -p "$project" --env-file .env -f compose.yaml)
 # Existing app is stopped before migrations: old code must not process new schema.
@@ -44,6 +48,9 @@ import json,sys
 app=json.load(sys.stdin)["services"]["app"]
 if str(app["environment"].get("PUBLIC_SITE","0"))!="0":
     raise SystemExit("Refusing to upgrade a public deployment with the staging command")
+if any(str(app["environment"].get(flag,"0"))!="0" for flag in
+       ("ENABLE_STRIPE_LIVE_CHECKOUT","ENABLE_DIRECT_OFFERS","ENABLE_BUNDLE_OFFERS")):
+    raise SystemExit("Refusing staging upgrade with live commerce flags enabled")
 ' || fail 'Staging configuration check failed.'
   if [[ -n "$("${compose[@]}" --profile notifications ps -q notifications)" ]]; then
     fail 'Notification worker is running. Confirm staging isolation before upgrading.'
