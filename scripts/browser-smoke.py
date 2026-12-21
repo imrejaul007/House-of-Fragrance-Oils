@@ -72,6 +72,14 @@ try:
             panel.locator('a').first.wait_for(state='visible',timeout=10000)
             query.press('Enter')
             page.wait_for_url('**/shop/?q=candles')
+            if width==390:
+                nojs=browser.new_page(viewport={'width':width,'height':height},java_script_enabled=False)
+                nojs.goto(root+'/')
+                nojs.locator('#global-q').fill('candle')
+                nojs.locator('.global-search button').click()
+                nojs.wait_for_url('**/shop/?q=candle')
+                assert not nojs.locator('#search-suggestions').is_visible()
+                nojs.close()
             page.goto(root+'/')
             assert page.locator('.store-hero img').evaluate('(img)=>img.complete && img.naturalWidth > 0')
             assert page.evaluate('''() => {

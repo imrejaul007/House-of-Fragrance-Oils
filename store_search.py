@@ -25,8 +25,9 @@ def resource_matches(q):
     def add(name, path, kind):
         label = name.casefold()
         if all(term in label for term in terms):
-            rows.append((not label.startswith(q.casefold()), name.casefold(),
-                         dict(name=name, url=path, kind=kind)))
+            rank = (label != q.casefold(), not label.startswith(q.casefold()),
+                    {"Project": 0, "Collection": 1, "Guide": 2}[kind], label, path)
+            rows.append((rank, dict(name=name, url=path, kind=kind)))
     for department, children in GROUPS.items():
         root = "/collections/" + slug(department) + "/"
         if not release.live() or release.review(root):
@@ -41,7 +42,7 @@ def resource_matches(q):
         path = "/learn/" + key + "/"
         if release.available(path):
             add(guide["title"], path, "Guide")
-    return [item for _, _, item in sorted(rows, key=lambda row: (row[0], row[1], row[2]["url"]))[:RESOURCE_LIMIT]]
+    return [item for _, item in sorted(rows, key=lambda row: row[0])[:RESOURCE_LIMIT]]
 
 
 def suggest(c, q):

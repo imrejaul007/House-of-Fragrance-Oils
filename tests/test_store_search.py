@@ -21,6 +21,8 @@ class SearchSuggestionTests(unittest.TestCase):
             self.assertTrue(any(x["kind"] == "Project"
                                 for x in store_search.resource_matches("candle")))
             self.assertLessEqual(len(store_search.resource_matches("candle")), 5)
+            self.assertEqual(store_search.resource_matches("candles and wax melts")[0]["url"],
+                             "/projects/candles/")
         with patch.dict(os.environ, PUBLIC_SITE="1"), patch.object(release, "review", return_value=None):
             self.assertTrue(all(x["kind"] == "Project"
                                 for x in store_search.resource_matches("candle")))

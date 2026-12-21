@@ -86,6 +86,7 @@ document.querySelectorAll('.header-search').forEach(wrapper => {
     serial += 1;
     clearTimeout(timer);
     if (controller) controller.abort();
+    controller = null;
     panel.hidden = true;
     list.replaceChildren();
     status.textContent = '';
