@@ -19,7 +19,7 @@ from content_library import GUIDE_CONTENT
 class GuideContent(unittest.TestCase):
     def test_legacy_and_depth(self):
         self.assertTrue({slug(g) for g in GUIDES}.issubset(GUIDE_CONTENT))
-        self.assertEqual(len(GUIDE_CONTENT),64)
+        self.assertEqual(len(GUIDE_CONTENT),76)
         for key,g in GUIDE_CONTENT.items():
             self.assertEqual(slug(g['title']),key)
             self.assertGreaterEqual(len(g['sections']),3)
@@ -44,7 +44,12 @@ class CommercialContent(unittest.TestCase):
 from content_library import TOOL_CONTENT, GLOSSARY
 class ReferenceContent(unittest.TestCase):
     def test_tool_and_glossary(self):
-        self.assertEqual(len(TOOL_CONTENT),17)
+        self.assertEqual(len(TOOL_CONTENT),25)
+        from content_library import PLANNING_TOOLS
+        self.assertEqual(len(PLANNING_TOOLS),8)
+        self.assertTrue(set(PLANNING_TOOLS)<=set(TOOL_CONTENT))
+        self.assertTrue(all(len({f['name'] for f in p['fields']})==len(p['fields']) for p in PLANNING_TOOLS.values()))
+        self.assertEqual(sum(g['cluster']=='Research protocols (proposed)' for g in GUIDE_CONTENT.values()),12)
         self.assertEqual(len(GLOSSARY),40)
         self.assertEqual(len({term for term,_ in GLOSSARY}),40)
 

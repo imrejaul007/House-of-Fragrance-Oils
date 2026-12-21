@@ -1,21 +1,21 @@
 # CandleScience parity development programme
 
-Baseline main ed31cc2a39ed4ea8ed5c70c5a310177cb0865f15; its GitHub Actions run 50069552495 passed. This is evidence of disposable CI only, not production. Existing source includes 24 migrations, 62 collections, 34 learning guides and 20 market guides. Keep Flask/PostgreSQL, publication digests, quote safeguards and verified-document rules. Do not copy competitor assets or infer their private backend.
+Baseline main ed31cc2a39ed4ea8ed5c70c5a310177cb0865f15; its GitHub Actions run 50069552495 passed. This is evidence of disposable CI only, not production. Original baseline included 24 migrations, 62 collections, 34 learning guides and 20 market guides. See UPGRADE_EXECUTION.md for current validated increments. Keep Flask/PostgreSQL, publication digests, quote safeguards and verified-document rules. Do not copy competitor assets or infer their private backend.
 
 | Phase | Deliverable and acceptance | Current increment |
 |---|---|---|
 | 0 | Actual DNS/TLS, VPS, database, backup restore, deployed revision, production crawl | CI baseline and read-only launch readiness report implemented; VPS revision and external acceptance pending |
 | 1 | Original commerce design, contrast and keyboard checks | Shared forest/ivory design and compact typography |
-| 2 | Home, navigation, collection, search, mobile browser checks | Shopping-first home and catalogue hierarchy; further UI QA pending |
-| 3 | Verified attributes, variant identity, application data | Added exact application/base evidence matrix and source-backed specification discovery |
-| 4 | Approved catalogue, stock, prices, product photos | Staff review by department/status, gap summary, safe CSV and full read-only CLI export; actual supplier/business evidence required |
+| 2 | Home, navigation, collection, search, mobile browser checks | Shopping-first homepage, predictive search, exact result counts, scoped facets, independent quote/compare cards, related materials and evidence-based merchandising; production UI QA pending |
+| 3 | Verified attributes, variant identity, application data | Exact application/base evidence matrix; source-linked specification intake, approval and withdrawal |
+| 4 | Approved catalogue, stock, prices, product photos | Staff review, safe CSV and CLI export; draft notes, measured gram weights, optional unconfirmed prices and exact document-revision claims; actual supplier/business evidence required |
 | 5 | Commercial product detail and pack buying controls | Optional pack/tier reference pricing, compatibility matrix, document finder, quote controls and limited fixed order options; actual stock and unrestricted checkout pending |
 | 6 | Cart, payment, tax, fulfillment, reconciliation and refunds | Added disabled-by-default live hosted checkout for staff-authorized confirmed quotations; limited fixed single-SKU wholesale ordering with exact staff-approved destination terms and atomic stock reservation; exact multi-SKU basket offers with verified combined freight/tax terms and all-or-nothing reservation; unrestricted instant cart, provider acceptance and automated tax/fulfillment remain pending |
-| 7 | Volume prices, quick order and wholesale | Existing quote workflows and opt-in volume reference price display; operational acceptance pending |
-| 8 | Searchable document centre, batch and version checks | Added bounded document finder by product, SKU, type and exact batch; evidence and acceptance pending |
-| 9 | Methods, study records, raw data and reviewed results | Eight proposed protocols; separate study submission, observations JSON, independent staff publication, withdrawal, public data and sitemap implemented; actual lab results pending |
-| 10 | Academy, original guides and source review | 64 learning guides and 205 buyer FAQ entries, including reviewed-source-gated technical guide questions; all new material requires approval |
-| 11 | Maker tools, formulas, privacy, calculations | 17 arithmetic tools; owner-scoped formula export, archive/restore and confirmed deletion implemented; production backup retention approval pending |
+| 7 | Volume prices, quick order and wholesale | Existing quote workflows, base-pack merchandise estimate and opt-in volume reference price display; operational acceptance pending |
+| 8 | Searchable document centre, batch and version checks | Bounded document finder and private document renewal/status queue; evidence and actual renewals pending |
+| 9 | Methods, study records, raw data and reviewed results | Twelve proposed protocols with worksheets; separate study submission, observations JSON, independent staff publication, withdrawal, public data and sitemap implemented; actual lab results pending |
+| 10 | Academy, original guides and source review | 76 learning guides and 221 buyer FAQ entries, including reviewed-source-gated technical guide questions; all new material requires approval |
+| 11 | Maker tools, formulas, privacy, calculations | 25 arithmetic tools (planning target reached in source); owner-scoped formula export, archive/restore and confirmed deletion implemented; production backup retention approval pending |
 | 12 | SEO/AEO/GEO/AXO, product offers and feeds | Reviewed document/study API and MCP search, conditional document hub indexing and reviewed study sitemaps; production validation pending |
 | 13 | Native review, country-specific commerce, local shipping | 29 market guides, including source-checked Qatar, Kuwait, Oman, Bahrain, Netherlands, Switzerland, Japan, South Korea and Brazil; verified shipping and native review pending |
 | 14 | Security, accessibility, payment and load tests | Add regression checks; full acceptance pending |

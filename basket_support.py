@@ -42,6 +42,15 @@ def spreadsheet_value(value):
     return value
 
 
+def reference_estimate(rows):
+    """Base pack merchandise arithmetic only; never mix currencies or fill missing prices."""
+    if not rows:return None
+    currency=rows[0].get('currency')
+    if not currency or any(r.get('currency')!=currency or r.get('price_minor') is None for r in rows):
+        return None
+    return dict(currency=currency,total_minor=sum(r['price_minor']*r['quantity'] for r in rows))
+
+
 def download(rows, kind):
     if not rows or len(rows)!=len(session.get('basket',{})):
         abort(409)

@@ -2694,5 +2694,533 @@
         "No. Document any justified exclusion, its reason and its effect on the analysis."
       ]
     ]
+  },
+  "how-to-compare-normalized-pack-costs": {
+    "title": "How to compare normalized pack costs",
+    "cluster": "Wholesale and purchasing",
+    "intro": "Compare merchandise prices against the same quantity unit before considering freight, duties, quality and commercial terms.",
+    "sections": [
+      [
+        "Establish comparable inputs",
+        "Record the actual SKU, grade, supplier price, currency, quantity and validity of each offer. Choose one quantity unit and convert both packs into it using verified conversion factors. Keep mass-based and volume-based prices separate unless a documented density permits a proper comparison."
+      ],
+      [
+        "Calculate the unit price",
+        "Divide the quoted price for each pack by its stated quantity. As an illustrative calculation, 50 for 0.5 L is 100 per litre, whereas 90 for 1 L is 90 per litre. The comparison is valid only for those entered costs and quantities."
+      ],
+      [
+        "Make a complete purchasing decision",
+        "Confirm minimum order, usable material, grades and actual taxes or freight separately. A lower merchandise unit price does not establish a lower landed cost or better performance. Preserve the original written quotations and obtain the same scope before selecting a supplier."
+      ]
+    ],
+    "sources": [],
+    "related": "/tools/pack-cost-comparison/",
+    "related_label": "Related calculator or method",
+    "faq": [
+      [
+        "Can I compare grams directly with millilitres?",
+        "No. Use a documented density for the exact grade and relevant measurement conditions, or compare in separate groups."
+      ],
+      [
+        "Does the lower calculated pack cost include shipping?",
+        "Only if the supplied price explicitly includes the same charges. Record other charges separately."
+      ]
+    ]
+  },
+  "how-to-calculate-a-material-reorder-point": {
+    "title": "How to calculate a material reorder point",
+    "cluster": "Wholesale and purchasing",
+    "intro": "A reorder point is a review threshold calculated from consumption, lead time and a separately established purchasing buffer.",
+    "sections": [
+      [
+        "Establish the consumption record",
+        "Measure the average daily use over a stated period using released batches, not nominal recipe demand alone. Keep quantities in one unit and separate grades and lots where necessary. Review atypical demand, rejected material and production changes before choosing the input."
+      ],
+      [
+        "Translate lead time into requirement",
+        "Multiply average daily use by the confirmed lead time in days, then add an explicitly selected buffer quantity. For illustration, 100 units per day for eight days plus 200 units gives a threshold of 1,000 units. Record how the buffer was selected."
+      ],
+      [
+        "Trigger review instead of automatic ordering",
+        "Compare the threshold with usable, unreserved stock and reconcile outstanding purchase orders. Confirm supplier lead time, current document validity, pack identity, freight and minimum order before placing an order. Recalculate when conditions change."
+      ]
+    ],
+    "sources": [],
+    "related": "/tools/reorder-point/",
+    "related_label": "Related calculator or method",
+    "faq": [
+      [
+        "Is the buffer a fragrance concentration?",
+        "No. It is a purchasing quantity held against planning uncertainty, unrelated to formulation dosage."
+      ],
+      [
+        "Should rejected stock count toward the threshold?",
+        "No. Use only stock released for the intended use and exclude already committed quantities."
+      ]
+    ]
+  },
+  "how-to-plan-carton-capacity": {
+    "title": "How to plan carton capacity",
+    "cluster": "Wholesale and purchasing",
+    "intro": "An initial carton calculation turns an item count into whole carton capacity; it is not a transport or packaging compliance assessment.",
+    "sections": [
+      [
+        "Record a specific pack configuration",
+        "Obtain the intended inner pack and outer carton specification. Confirm the actual number of saleable units per carton for that arrangement and count only those units. Different bottle sizes, protective inserts and dividers can make two cartons incompatible."
+      ],
+      [
+        "Calculate whole cartons and unused slots",
+        "Divide the intended unit count by confirmed carton capacity and round up to a whole carton. For 110 units and 48 slots per carton, three cartons provide 144 slots, leaving 34 unused. Record whether partial cartons are permitted by the supplier."
+      ],
+      [
+        "Reconcile logistics separately",
+        "Confirm actual outer dimensions, gross weight, packing materials, labeling and carrier acceptance for the goods and destination. Never calculate transport legality from the number of bottles alone. Use the carton calculation for purchasing and packing coordination only."
+      ]
+    ],
+    "sources": [],
+    "related": "/tools/carton-planner/",
+    "related_label": "Related calculator or method",
+    "faq": [
+      [
+        "Does this tool establish carrier acceptance?",
+        "No. Verify the material, package and transport requirements using the actual carrier and applicable documentation."
+      ],
+      [
+        "What does unused carton capacity mean?",
+        "It is the remaining number of slots, not spare load weight or permitted storage volume."
+      ]
+    ]
+  },
+  "how-to-plan-fragrance-oil-sample-kits": {
+    "title": "How to plan fragrance oil sample kits",
+    "cluster": "Wholesale and purchasing",
+    "intro": "Build a volume and bottle-count worksheet for a fragrance oil assortment without implying availability, safety or automatic order fulfillment.",
+    "sections": [
+      [
+        "Define the assortment before filling",
+        "List the exact scents, grades and intended number of kits. Use a consistent bottle volume of at least 12 ml for fragrance oil sample programmes and record the actual fill target. Label every candidate with its product and lot identifier so evaluation can be traced."
+      ],
+      [
+        "Count bottles and material by scent",
+        "Multiply planned kits by distinct scents for the total bottle count. For each scent, multiply kit count by bottle volume. Ten kits with six scents at 12 ml require 60 bottles and 120 ml of each scent, or 720 ml total before any handling allowance."
+      ],
+      [
+        "Prepare a sourcing and reconciliation record",
+        "Set any additional allowance from documented handling needs or a stated planning assumption. Confirm actual pack sizes, minimums, available stock and supplier evidence separately. Do not mix unused material from different lots or fill unknown material to substitute for a missing candidate."
+      ]
+    ],
+    "sources": [],
+    "related": "/tools/sample-kit-planner/",
+    "related_label": "Related calculator or method",
+    "faq": [
+      [
+        "Can I infer the cost from volume alone?",
+        "No. Obtain the actual written price for each grade and pack, together with packaging and logistics charges."
+      ],
+      [
+        "Does the planning allowance change bottle fill?",
+        "No. The allowance applies to planned material procurement; maintain the intended labeled bottle fill."
+      ]
+    ]
+  },
+  "how-to-allocate-a-formula-component-cost": {
+    "title": "How to allocate a formula component cost",
+    "cluster": "Business",
+    "intro": "Track the cost of one documented material in a production batch by using mass and the actual price basis; no dosage or compatibility recommendation is made.",
+    "sections": [
+      [
+        "Record the material and price basis",
+        "Identify the exact component, grade, lot, recorded mass and purchase currency. Convert a verified cost per kilogram to a cost per gram by dividing by 1,000. Do not convert a price per litre into a mass cost without a corresponding documented density."
+      ],
+      [
+        "Allocate the material cost",
+        "Multiply the recorded component mass in grams by the cost per gram. For example, 300 g at 80 per kilogram costs 24. Dividing that component cost across 100 saleable units results in 0.24 per unit in the entered currency."
+      ],
+      [
+        "Reconcile the complete production cost",
+        "Repeat the calculation for remaining components, using the same currency and a consistent basis. Add packaging, labour, applicable freight and other costs without double counting. Compare the sum against the verified batch record and preserve any losses or rounding differences."
+      ]
+    ],
+    "sources": [],
+    "related": "/tools/component-cost/",
+    "related_label": "Related calculator or method",
+    "faq": [
+      [
+        "Is the result a total finished-product cost?",
+        "No. It allocates one entered component only; all other applicable costs must be reconciled separately."
+      ],
+      [
+        "Does this calculator set a formulation rate?",
+        "No. Supply the actual authorized mass; the calculator makes no safe-use or compatibility recommendation."
+      ]
+    ]
+  },
+  "how-to-allocate-direct-production-labour": {
+    "title": "How to allocate direct production labour",
+    "cluster": "Business",
+    "intro": "Direct labour costing uses time, the actual labour cost basis and recorded saleable output, with other costs tracked separately.",
+    "sections": [
+      [
+        "Set the time and cost basis",
+        "Identify the workers carrying out the batch, record the elapsed productive time, and use the actual cost basis per worker-hour. This simple worksheet assumes each entered worker uses the same rate. For different rates or time records, calculate groups separately and add their costs."
+      ],
+      [
+        "Calculate labour and unit allocation",
+        "Convert recorded minutes to hours, multiply by worker count and hourly cost, and divide by saleable units. For two workers who each spend 90 minutes at 20 per hour, recorded direct labour totals 60; over 60 saleable units this is 1 per unit."
+      ],
+      [
+        "Confirm the reconciliation period",
+        "Keep setup, breaks, downtime, rework, supervision and overhead recorded under the operator's costing policy. Use actual saleable output rather than a proposed count for finalized reports. Avoid using the worksheet as a payroll, employment or tax calculation."
+      ]
+    ],
+    "sources": [],
+    "related": "/tools/labor-cost/",
+    "related_label": "Related calculator or method",
+    "faq": [
+      [
+        "What if employees have different hourly costs?",
+        "Allocate each rate and time group separately, then sum the direct costs before dividing by saleable outputs."
+      ],
+      [
+        "Does the tool calculate payroll obligations?",
+        "No. It is an internal arithmetic allocation using the amounts entered."
+      ]
+    ]
+  },
+  "how-to-compare-weighted-stock-unit-costs": {
+    "title": "How to compare weighted stock unit costs",
+    "cluster": "Business",
+    "intro": "A weighted average describes the entered cost records per common unit; it does not authorize physical mixing of materials or establish a required accounting method.",
+    "sections": [
+      [
+        "Keep lot evidence separate",
+        "Record each documented lot quantity and unit cost in the same currency and unit. Verify that the cost basis is equivalent. Preserve actual supplier and lot identifiers; a shared product name alone is not evidence that two grades are suitable for combination."
+      ],
+      [
+        "Weight each cost by its quantity",
+        "Multiply each lot quantity by its own unit cost, add the two cost amounts, and divide by total quantity. For 10 units costing 5 each and 30 units costing 7 each, the combined calculation is 260 divided by 40, or 6.50."
+      ],
+      [
+        "Apply the result within its scope",
+        "Use the calculated figure as a comparison of the stated inputs. Keep original purchase records, actual lot allocation and write-offs intact. Inventory valuation and accounting treatment depend on the business's approved method; the worksheet is not a substitute for reconciliation."
+      ]
+    ],
+    "sources": [],
+    "related": "/tools/weighted-unit-cost/",
+    "related_label": "Related calculator or method",
+    "faq": [
+      [
+        "Can I average the two unit prices directly?",
+        "Only equal quantities produce that result. Otherwise use the quantity-weighted calculation."
+      ],
+      [
+        "Does a weighted cost permit combining two lots?",
+        "No. The price calculation provides no material compatibility or release decision."
+      ]
+    ]
+  },
+  "how-to-summarize-three-repeatability-readings": {
+    "title": "How to summarize three repeatability readings",
+    "cluster": "Research methods",
+    "intro": "Summarize three comparable observations descriptively while retaining the individual readings and experimental limitations.",
+    "sections": [
+      [
+        "Record comparable observations",
+        "Choose one nonnegative metric, unit, measurement method and documented test conditions. Assign an identifier to each reading. Record the instrument, sample and any deviation. Do not exclude an unusual reading silently or combine different units simply because their numbers look similar."
+      ],
+      [
+        "Calculate a descriptive summary",
+        "Compute the mean from the sum divided by three, then subtract the minimum from the maximum to obtain the range. If the mean is positive, dividing the range by the mean and multiplying by 100 gives the relative range. A zero mean has no defined relative range."
+      ],
+      [
+        "Report observations without overclaiming",
+        "Retain all three original data values, units and the observation context. Three observations alone do not demonstrate method validation, long-term precision, safety or batch equivalence. Review unexpected differences under a pre-established protocol and record any additional study needed."
+      ]
+    ],
+    "sources": [],
+    "related": "/tools/repeatability-summary/",
+    "related_label": "Related calculator or method",
+    "faq": [
+      [
+        "Is a small range evidence of regulatory compliance?",
+        "No. It is descriptive arithmetic only and cannot establish compliance or method validation."
+      ],
+      [
+        "May I omit an outlier before entering readings?",
+        "Apply a pre-established exclusion rule, document the cause and preserve the original observation."
+      ]
+    ]
+  },
+  "scale-reading-repeatability-study-protocol": {
+    "title": "Scale reading repeatability study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Compare repeated readings of a single check item under recorded conditions.",
+    "sections": [
+      [
+        "Question and study scope",
+        "Choose one balance, one check item with a recorded reference value where available, and a planned set of repeated readings. Establish what the study may and may not assess; it is not a calibration or a claim of certified accuracy."
+      ],
+      [
+        "Observation procedure",
+        "Record device identification, measurement unit, placement and zeroing checks. Take readings under consistent conditions using the approved procedure. Preserve each reading independently, alongside time, operator and any observed variation."
+      ],
+      [
+        "Analysis and limitations",
+        "Summarize the recorded readings using the selected descriptive measures. Compare against the documented acceptance criteria only if those criteria were established in advance. Investigate deviations without presenting a small spread as proof of validated accuracy."
+      ],
+      [
+        "Publication gate",
+        "Obtain protocol approval before collecting observations. Retain the original records, methods, exclusions, reviewer and study dates. Review the actual observations and limitations independently before any results are published. This is an unperformed study proposal, not evidence of performance or certification."
+      ]
+    ],
+    "sources": [
+      [
+        "NIST · Measurement process characterization",
+        "https://www.itl.nist.gov/div898/handbook/mpc/section1/mpc11.htm"
+      ]
+    ],
+    "related": "/learn/how-to-summarize-three-repeatability-readings/",
+    "related_label": "Related calculator or method",
+    "worksheet": {
+      "title": "Proposed study worksheet",
+      "intro": "Complete with real observed data only. Leave unmeasured fields blank.",
+      "headers": [
+        "Field",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Instrument",
+          "Device and check-item identifiers",
+          "Record"
+        ],
+        [
+          "Observations",
+          "Individual values, units and conditions",
+          "Raw data"
+        ],
+        [
+          "Summary",
+          "Mean, range and exceptions",
+          "Independent review"
+        ]
+      ],
+      "fields": [
+        "Study and sample identifiers",
+        "Controlled conditions and exceptions",
+        "Raw record location and review decision"
+      ],
+      "links": [
+        [
+          "Reviewed studies",
+          "/research/studies/"
+        ]
+      ]
+    }
+  },
+  "sample-kit-material-reconciliation-study-protocol": {
+    "title": "Sample kit material reconciliation study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Reconcile intended and actual material allocation across a sample kit run.",
+    "sections": [
+      [
+        "Question and design",
+        "Choose one approved material grade, planned kit count, documented bottle fill and a traceable source lot. Record the actual input quantity and container tare where applicable. Use consistent units throughout the study."
+      ],
+      [
+        "Record observed allocation",
+        "Track filled bottles, rejected bottles, retained material and documented handling losses separately. Record measured rather than assumed material quantities where feasible. If reconciliation relies on volume-to-mass conversion, use a documented density and state the basis."
+      ],
+      [
+        "Analyze and investigate differences",
+        "Compare measured input against recorded output, remaining and rejected quantities. Report any unexplained balance difference without assigning a cause unless the investigation actually supports it. Keep operator notes, lot identifiers and test limitations."
+      ],
+      [
+        "Publication gate",
+        "Obtain protocol approval before collecting observations. Retain the original records, methods, exclusions, reviewer and study dates. Review the actual observations and limitations independently before any results are published. This is an unperformed study proposal, not evidence of performance or certification."
+      ]
+    ],
+    "sources": [
+      [
+        "GS1 · Global Traceability Standard",
+        "https://ref.gs1.org/standards/global-traceability/"
+      ]
+    ],
+    "related": "/learn/how-to-plan-fragrance-oil-sample-kits/",
+    "related_label": "Related calculator or method",
+    "worksheet": {
+      "title": "Proposed study worksheet",
+      "intro": "Complete with real observed data only. Leave unmeasured fields blank.",
+      "headers": [
+        "Field",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Input",
+          "Source lot and measured quantity",
+          "Traceable"
+        ],
+        [
+          "Allocation",
+          "Accepted, rejected and retained",
+          "Reconciled"
+        ],
+        [
+          "Difference",
+          "Unexplained amount and investigation",
+          "Review"
+        ]
+      ],
+      "fields": [
+        "Study and sample identifiers",
+        "Controlled conditions and exceptions",
+        "Raw record location and review decision"
+      ],
+      "links": [
+        [
+          "Reviewed studies",
+          "/research/studies/"
+        ]
+      ]
+    }
+  },
+  "carton-count-reconciliation-study-protocol": {
+    "title": "Carton count reconciliation study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Reconcile planned carton capacity against observed pack counts. No transport compliance is claimed.",
+    "sections": [
+      [
+        "Question and design",
+        "Choose a specific approved inner pack and carton configuration. Record carton identifier, insert configuration, intended count and permitted partial-carton decision. Use the same documented configuration across the sample."
+      ],
+      [
+        "Count and record",
+        "Record the number of accepted units in each carton and note discrepancies, damaged packaging or missing inserts. Preserve the actual count and any changes in configuration. Do not treat calculated capacity as recorded inventory."
+      ],
+      [
+        "Review packing variance",
+        "Compare observed counts with planned capacity and document exceptions. Keep any packaging or carrier suitability questions separate for the authorized reviewer. Report the study's limited scope rather than claiming it determines safe transport or stacking."
+      ],
+      [
+        "Publication gate",
+        "Obtain protocol approval before collecting observations. Retain the original records, methods, exclusions, reviewer and study dates. Review the actual observations and limitations independently before any results are published. This is an unperformed study proposal, not evidence of performance or certification."
+      ]
+    ],
+    "sources": [
+      [
+        "NIST · Handbook 133 reference on packaged goods",
+        "https://www.nist.gov/pml/owm/nist-handbook-133-current-edition"
+      ]
+    ],
+    "related": "/learn/how-to-plan-carton-capacity/",
+    "related_label": "Related calculator or method",
+    "worksheet": {
+      "title": "Proposed study worksheet",
+      "intro": "Complete with real observed data only. Leave unmeasured fields blank.",
+      "headers": [
+        "Field",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Configuration",
+          "Inner pack, outer carton, insert ID",
+          "Matched"
+        ],
+        [
+          "Count",
+          "Individual observed carton counts",
+          "Recorded"
+        ],
+        [
+          "Exceptions",
+          "Damage, short count or configuration changes",
+          "Investigated"
+        ]
+      ],
+      "fields": [
+        "Study and sample identifiers",
+        "Controlled conditions and exceptions",
+        "Raw record location and review decision"
+      ],
+      "links": [
+        [
+          "Reviewed studies",
+          "/research/studies/"
+        ]
+      ]
+    }
+  },
+  "lot-label-handoff-study-protocol": {
+    "title": "Lot label handoff study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Evaluate whether labeled material identifiers remain consistent through an internal sample preparation handoff.",
+    "sections": [
+      [
+        "Question and scope",
+        "Select a documented lot and define the receiving, sample preparation and handoff records that should carry its identifier. Make a planned list of fields and assign a reviewer; avoid exposing confidential supplier data in public outputs."
+      ],
+      [
+        "Record each handoff",
+        "Compare the actual identifier on the original pack, working label, finished sample and handoff record. Record matches, missing fields, transcription differences or ambiguous entries individually using an approved checklist."
+      ],
+      [
+        "Summarize without certification claims",
+        "Calculate the recorded count in each discrepancy category and investigate exceptions. Retain the original source records and the reviewer decision. A limited internal exercise does not certify all production, suppliers or future traceability."
+      ],
+      [
+        "Publication gate",
+        "Obtain protocol approval before collecting observations. Retain the original records, methods, exclusions, reviewer and study dates. Review the actual observations and limitations independently before any results are published. This is an unperformed study proposal, not evidence of performance or certification."
+      ]
+    ],
+    "sources": [
+      [
+        "GS1 · Global Traceability Standard",
+        "https://ref.gs1.org/standards/global-traceability/"
+      ]
+    ],
+    "related": "/learn/fragrance-storage-and-sample-traceability/",
+    "related_label": "Related calculator or method",
+    "worksheet": {
+      "title": "Proposed study worksheet",
+      "intro": "Complete with real observed data only. Leave unmeasured fields blank.",
+      "headers": [
+        "Field",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Identity",
+          "Original lot and pack reference",
+          "Verified"
+        ],
+        [
+          "Handoff",
+          "Observed label and record fields",
+          "Matched"
+        ],
+        [
+          "Exception",
+          "Discrepancy and resolution evidence",
+          "Review"
+        ]
+      ],
+      "fields": [
+        "Study and sample identifiers",
+        "Controlled conditions and exceptions",
+        "Raw record location and review decision"
+      ],
+      "links": [
+        [
+          "Reviewed studies",
+          "/research/studies/"
+        ]
+      ]
+    }
   }
 }

@@ -84,7 +84,19 @@ readiness output private.
 - [x] Migration 030 adds pending/withdrawn claims and reviewer attribution while retaining historical approvals.
 - [x] Add version-checked correction and withdrawal workflows and private current/renewal document filters.
 - [x] Display source issuer, kind and revision on PDP specifications; include only current approved claims in product metadata.
-- [ ] Verify CI and migration on actual host; intake real supplier data and specialist-reviewed claims, seller approvals, imagery, and stock.
+- [x] Verify disposable CI: [50887468472](https://github.com/imrejaul007/House-of-Fragrance-Oils/actions/runs/50887468472), [PR #7 merged](https://github.com/imrejaul007/House-of-Fragrance-Oils/pull/7).
+- [ ] Verify migration on actual host; intake real supplier data and specialist-reviewed claims, seller approvals, imagery, and stock.
+
+## Phases 06A / 07A / 09A / 10A / 11A / 12B / 14A — Planning and quote evidence
+
+- [x] Add opt-in reference merchandise arithmetic to the English quote basket; suppress totals for missing or mixed-currency prices or unavailable lines. No payment, reservation, freight or tax calculation.
+- [x] Add recorded reference pack prices and existing tiers to comparison when enabled.
+- [x] Add eight browser-local purchasing, sample, costing and measurement arithmetic tools (25 total), eight original worked method guides and 16 draft FAQ answers.
+- [x] Add four original proposed research protocols with worksheets (12 proposed protocols total); no completed experiments or findings.
+- [x] Preserve per-page release/review digests and guide source gates; expand route, calculator edge case and desktop/mobile regressions.
+- [x] Update protocol and worksheet coverage regressions to include four additional referenced drafts; preserve original no-results, publication gate, reference and worksheet assertions.
+- [ ] Verify CI and review actual screenshots; independently review the new methods and localize them before approval. Supplier evidence, carrier/tax/payment provider acceptance, real studies and production tests remain pending.
+
 
 
 
@@ -95,15 +107,15 @@ readiness output private.
 | 00 | CI, staging scripts, readiness | Validate actual environment, approvals | Host access, restore and external evidence |
 | 01 | Shared forest/ivory tokens, original mark variants, four editable proofs | Final component and artwork review, product-specific labels and assets | Approved original assets, verified photography and printer/regulatory acceptance |
 | 02 | Predictive search, application navigation, result counts and expanded filters | Merchandising, product cards and remaining multi-select facets | Browser, accessibility and production performance acceptance |
-| 03 | 29 migrations, 7 departments, 62 collections | Structured attributes, pack identity, compatibility links | Verified supplier attributes |
+| 03 | 30 migrations, 7 departments, 62 collections | Structured attributes, pack identity, compatibility links | Verified supplier attributes |
 | 04 | 24 private candidates, catalogue gap register | Qualify pilot, then 100/250/500/850 verified products | Supplier records, images, stock, prices |
 | 05 | PDP gallery, notes, packs and evidence | Category-specific panels and purchase controls | Verified data per released PDP |
 | 06 | Quote checkout, exact single and multi-SKU offers | General cart, destination rates, refunds, invoices | Provider tests and explicit live approval |
 | 07 | Quotes, procurement, accounts | Trade tiers, repeat order, warehouse and supplier workflows | Operational reconciliation |
 | 08 | Document finder and batch records | Renewal queue, revision and applicability | Genuine current supplier documents |
-| 09 | 8 draft protocols, research publication | Study worksheets, observations and reviewed reports | Real lab work; target 40 projects |
-| 10 | 64 guides, 205 FAQ entries | Original reviewed learning and project content | Target 300 guides, 100 projects, 500 answers |
-| 11 | 17 arithmetic tools and selectors | Verified calculations, product-linked tools and workspace | Target 25 integrated tools; privacy tests |
+| 09 | 12 draft protocols, research publication | Study worksheets, observations and reviewed reports | Real lab work; target 40 projects |
+| 10 | 76 guides, 221 FAQ entries | Original reviewed learning and project content | Target 300 guides, 100 projects, 500 answers |
+| 11 | 25 arithmetic tools and selectors | Verified calculations, product-linked tools and workspace | 25 arithmetic tools implemented; production and privacy acceptance pending |
 | 12 | Canonicals, sitemaps, discovery API/MCP | External crawl, feeds, accessibility and monitoring | Approved public content, verified offers |
 | 13 | 29 market guides, locale workflow | Substantive market research and native review | Target 196 countries, proposed 19 languages |
 | 14 | Disposable CI and browser smoke tests | Security, concurrency, load, accessibility, recovery | No critical defects; operational evidence |
