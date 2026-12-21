@@ -74,9 +74,9 @@ def purchase_line(oid):
     with db() as c:
         o=c.execute("SELECT * FROM purchase_orders WHERE id=%s AND status='draft' FOR UPDATE",(oid,)).fetchone()
         if not o:abort(409)
-        r=c.execute("SELECT * FROM supplier_offers WHERE id=%s AND supplier_id=%s AND currency=%s AND valid_until>=current_date",(offer_id,o['supplier_id'],o['currency'])).fetchone()
+        r=c.execute("SELECT * FROM supplier_offers WHERE id=%s AND supplier_id=%s AND currency=%s AND valid_until>=current_date FOR SHARE",(offer_id,o['supplier_id'],o['currency'])).fetchone()
         if not r or qty<r['minimum_qty']:abort(409)
-        c.execute("INSERT INTO purchase_items(po_id,variant_id,quantity,unit_cost_minor) VALUES(%s,%s,%s,%s) ON CONFLICT(po_id,variant_id) DO UPDATE SET quantity=excluded.quantity,unit_cost_minor=excluded.unit_cost_minor",(oid,r['variant_id'],qty,r['unit_cost_minor']))
+        c.execute("INSERT INTO purchase_items(po_id,variant_id,quantity,unit_cost_minor,source_offer_id) VALUES(%s,%s,%s,%s,%s) ON CONFLICT(po_id,variant_id) DO UPDATE SET quantity=excluded.quantity,unit_cost_minor=excluded.unit_cost_minor,source_offer_id=excluded.source_offer_id",(oid,r['variant_id'],qty,r['unit_cost_minor'],r['id']))
         audit(c,'line','purchase_order',oid)
     return redirect(url_for('ops.purchase_detail',oid=oid))
 @bp.post('/staff/purchase/<uuid:oid>/state/')
@@ -88,7 +88,15 @@ def purchase_state(oid):
         o=c.execute("SELECT * FROM purchase_orders WHERE id=%s FOR UPDATE",(oid,)).fetchone()
         if not o or o['status']!='draft':abort(409)
         ref=field('reference',200,False)
-        if state=='issued' and (not ref or not c.execute("SELECT id FROM purchase_items WHERE po_id=%s LIMIT 1",(oid,)).fetchone() or not c.execute("SELECT id FROM suppliers WHERE id=%s AND status='approved'",(o['supplier_id'],)).fetchone()):abort(409)
+        if state=='issued':
+            if not ref or not c.execute("SELECT id FROM suppliers WHERE id=%s AND status='approved' FOR SHARE",(o['supplier_id'],)).fetchone():abort(409)
+            lines=c.execute("SELECT * FROM purchase_items WHERE po_id=%s ORDER BY id FOR UPDATE",(oid,)).fetchall()
+            if not lines:abort(409)
+            # Revalidate the exact offer at issue time; a stale draft must be
+            # re-selected, never silently repriced or inferred from another offer.
+            for line in lines:
+                offer=c.execute("SELECT * FROM supplier_offers WHERE id=%s AND supplier_id=%s AND variant_id=%s AND currency=%s AND valid_until>=current_date FOR SHARE",(line['source_offer_id'],o['supplier_id'],line['variant_id'],o['currency'])).fetchone()
+                if not offer or offer['unit_cost_minor']!=line['unit_cost_minor'] or offer['minimum_qty']>line['quantity']:abort(409)
         c.execute('UPDATE purchase_orders SET status=%s,reference=%s WHERE id=%s',(state,ref,oid))
         audit(c,state,'purchase_order',oid)
     return redirect(url_for('ops.purchase_detail',oid=oid))
