@@ -343,7 +343,20 @@ class OperationsTest(unittest.TestCase):
         self.assertEqual(get(admin,f"/staff/purchase/{po}/").status_code,200)
         self.assertEqual(post(admin,f"/staff/purchase/{po}/line/",{"offer_id":offer_id,"quantity":2}).status_code,409)
         self.assertEqual(post(admin,f"/staff/purchase/{po}/line/",{"offer_id":offer_id,"quantity":5}).status_code,302)
-        self.assertEqual(post(admin,f"/staff/purchase/{po}/state/",{"state":"issued","reference":"CI external PO","confirm":"yes"}).status_code,302)
+        issue={"state":"issued","reference":"CI external PO","confirm":"yes"}
+        with psycopg.connect() as c:
+            self.assertEqual(c.execute("SELECT source_offer_id FROM purchase_items WHERE po_id=%s",(po,)).fetchone()[0],offer_id)
+            c.execute("UPDATE supplier_offers SET unit_cost_minor=301 WHERE id=%s",(offer_id,))
+        self.assertEqual(post(admin,f"/staff/purchase/{po}/state/",issue).status_code,409)
+        with psycopg.connect() as c:
+            c.execute("UPDATE supplier_offers SET unit_cost_minor=300,valid_until=current_date-1 WHERE id=%s",(offer_id,))
+        self.assertEqual(post(admin,f"/staff/purchase/{po}/state/",issue).status_code,409)
+        with psycopg.connect() as c:
+            c.execute("UPDATE supplier_offers SET valid_until=current_date+1 WHERE id=%s",(offer_id,))
+            c.execute("UPDATE purchase_items SET source_offer_id=NULL WHERE po_id=%s",(po,))
+        self.assertEqual(post(admin,f"/staff/purchase/{po}/state/",issue).status_code,409)
+        self.assertEqual(post(admin,f"/staff/purchase/{po}/line/",{"offer_id":offer_id,"quantity":5}).status_code,302)
+        self.assertEqual(post(admin,f"/staff/purchase/{po}/state/",issue).status_code,302)
         with psycopg.connect() as c:
             pi=c.execute("SELECT id FROM purchase_items WHERE po_id=%s",(po,)).fetchone()[0]
             before=c.execute("SELECT available_qty FROM variants WHERE id=%s",(variant,)).fetchone()[0]
