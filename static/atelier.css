@@ -1,8 +1,6 @@
 /* House of Fragrance Oils · public pages */
 .hfo-store {
-  --ink:#271e1b; --brand:#2a201c; --muted:#685d54; --line:#dcd3c7; --soft:#f3eee5;
-  --paper:#fdfaf4; --accent:#ac3610; --serif:Georgia,'Times New Roman',serif;
-  font:16px/1.55 Arial,Helvetica,sans-serif; background:var(--paper); color:var(--ink);
+  font:16px/1.55 var(--hfo-font-body); background:var(--paper); color:var(--ink);
 }
 .hfo-store :is(h1,h2,.house-name,.directory a,.project-list a,.product-card-copy h3){
   font-family:var(--serif);font-weight:400;line-height:1.04;letter-spacing:-.04em;overflow-wrap:anywhere
@@ -11,16 +9,16 @@
 .hfo-store h1{font-size:clamp(41px,5vw,76px)}
 .hfo-store :is(h1,h2) em{color:var(--accent)}
 .hfo-store :is(.card,.editorial,form,button,input,select,textarea,.store-btn,.shop-product-card,.account-summary,.gallery-primary,.trial-card,.trial-sheet){border-radius:0}
-.hfo-store :is(button,.button,.store-btn){background:var(--brand);color:white;border:1px solid var(--brand);font:600 14px/1.25 Arial,sans-serif;padding:13px 20px;min-height:46px}
+.hfo-store :is(button,.button,.store-btn){background:var(--brand);color:white;border:1px solid var(--brand);font:600 14px/1.25 var(--hfo-font-body);padding:13px 20px;min-height:var(--hfo-control-height)}
 .hfo-store :is(.store-btn,button,.button):hover{background:var(--accent);color:white}
 .hfo-store :is(.card,.editorial,.trial-sheet,.account-summary,.trial-card,.filter-panel,.store-main>form:not(.compare-form)){background:var(--soft);border-color:var(--line);color:var(--ink);box-shadow:none}
 .hfo-store main>form:not(.compare-form){padding:clamp(15px,2.4vw,36px);margin:22px 0}
 .hfo-store .card:hover{border-color:var(--accent)}
 .hfo-store a{text-underline-offset:4px}
 .hfo-store a:hover:not(.store-btn,.button,.shop-brand){text-decoration:underline;text-decoration-thickness:1px}
-.hfo-store :focus-visible{outline:3px solid #cc4a18;outline-offset:3px}
+.hfo-store :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .hfo-store .skip-link:focus{z-index:50}
-.hfo-store :is(input,textarea,select){min-width:0;max-width:100%;accent-color:var(--accent);border-color:#a19789}
+.hfo-store :is(input,textarea,select){min-width:0;max-width:100%;accent-color:var(--accent);border-color:var(--hfo-field-border)}
 .hfo-store :is(.shop-header,.localized-header){background:var(--paper)}
 .shop-announcement .store-wrap{padding-block:6px}
 .hfo-store .shop-header-main{grid-template-columns:1fr minmax(240px,1.5fr) 1fr;padding-block:17px}
@@ -42,7 +40,7 @@
 .hero-visual img{position:absolute;inset:0}
 .hero-visual a{position:absolute;bottom:18px;right:18px;padding:9px 15px;background:var(--paper);font-size:13px;text-decoration:none}
 .hero-actions,.trade-panel>div:first-child{align-items:center;gap:20px}
-.hfo-store .overline,.directory small,.project-list small,.hfo-store .note-grid small{font:600 11px/1.3 'Courier New',monospace;letter-spacing:.11em;text-transform:uppercase;color:var(--accent)}
+.hfo-store .overline,.directory small,.project-list small,.hfo-store .note-grid small{font:600 11px/1.3 var(--hfo-font-label);letter-spacing:.11em;text-transform:uppercase;color:var(--accent)}
 .shop-section{margin-block:clamp(36px,4.4vw,70px)}
 .section-heading{align-items:center}
 .section-heading h2{margin:0}
@@ -202,25 +200,23 @@
 .hfo-store .sourcing-form fieldset legend{max-width:100%}
 
 /* Commerce hierarchy: original forest / ivory system, applied to the shared public shell. */
-.hfo-store{--ink:#192e29;--brand:#244b3f;--muted:#495c53;--line:#d4ddd5;--soft:#f0f4ef;--paper:#fff;--accent:#795322;--serif:Arial,Helvetica,sans-serif}
-.hfo-store :is(h1,h2,.house-name,.directory a,.project-list a,.product-card-copy h3){font-family:Arial,Helvetica,sans-serif;font-weight:650;letter-spacing:-.025em;line-height:1.16}
+.hfo-store :is(h1,h2,.house-name,.directory a,.project-list a,.product-card-copy h3){font-family:var(--hfo-font-heading);font-weight:650;letter-spacing:-.025em;line-height:1.16}
 .hfo-store h1{font-size:clamp(30px,4vw,52px)}
 .hfo-store h2{font-size:clamp(23px,2.5vw,34px)}
-.hfo-store .store-hero{background:#e8efe7}
+.hfo-store .store-hero{background:var(--hfo-hero)}
 .hfo-store .store-hero h1{font-size:clamp(34px,4.6vw,62px);line-height:1.08;letter-spacing:-.04em}
 .hfo-store .store-hero-copy>p:not(.overline){color:var(--muted)}
-.hfo-store .global-search{border-radius:5px}
-.hfo-store .shop-product-card{border:1px solid var(--line);border-radius:5px}
+.hfo-store .global-search{border-radius:var(--hfo-radius-card)}
+.hfo-store .shop-product-card{border:1px solid var(--line);border-radius:var(--hfo-radius-card)}
 .hfo-store .product-card-copy h3{font-size:18px;line-height:1.3}
-.hfo-store .product-card-action{background:var(--soft);padding:9px 10px;border:0;border-radius:3px}
+.hfo-store .product-card-action{background:var(--soft);padding:9px 10px;border:0;border-radius:var(--hfo-radius-small)}
 .hfo-store .section-heading{gap:12px;flex-wrap:wrap}
-.hfo-store .shop-section{margin-block:clamp(26px,3vw,44px)}
+.hfo-store .shop-section{margin-block:var(--hfo-section-gap)}
 .hfo-store .bench{padding:clamp(20px,3vw,38px)}
 .hfo-store .bench h2{font-size:clamp(28px,3vw,40px)}
 .hfo-store :is(.project-list a,.directory a){font-size:clamp(15px,1.6vw,20px)}
 .hfo-store .folio{padding:clamp(18px,3vw,38px)}
 .hfo-store .folio h1{font-size:clamp(28px,3.3vw,44px)}
-.hfo-store :focus-visible{outline-color:#795322}
 .store-service-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);margin:24px 0;gap:0}
 .store-service-strip a{min-width:0;padding:15px;text-decoration:none;display:flex;flex-direction:column;gap:3px;border-inline-end:1px solid var(--line)}
 .store-service-strip a:last-child{border-inline-end:0}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120mm" height="85mm" viewBox="0 0 120 85">
+  <title>Discovery kit sleeve panel — editable design proof</title>
+  <desc>Concept face only; dieline must fit approved carton. Not for commercial printing.</desc>
+  <rect width="120" height="85" fill="#f8f5ed"/>
+  <rect x="2" y="2" width="116" height="81" fill="none" stroke="#244b3f" stroke-width=".35" stroke-dasharray="1 1"/>
+  <rect x="4" y="4" width="112" height="20" fill="#244b3f"/>
+  <g fill="#ffffff" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <text x="60" y="12" font-size="4" font-weight="bold">HOUSE OF</text>
+    <text x="60" y="17" font-size="3.6" font-weight="bold">FRAGRANCE OILS</text>
+    <text x="60" y="21" font-size="2.3">DISCOVERY SERIES</text>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif">
+  <text x="60" y="34.00" text-anchor="middle" font-size="3" fill="#192e29">[COLLECTION NAME]</text>
+  <text x="60" y="41.80" text-anchor="middle" font-size="3" fill="#192e29">[VERIFIED CONTENTS]</text>
+  <text x="60" y="49.60" text-anchor="middle" font-size="3" fill="#192e29">[NET QUANTITIES / UNITS]</text>
+  <text x="60" y="57.40" text-anchor="middle" font-size="3" fill="#192e29">[KIT SKU / LOT REFERENCE]</text>
+  <text x="60" y="65.20" text-anchor="middle" font-size="3" fill="#192e29">[MARKET-SPECIFIC LABELS INSIDE]</text>
+  </g>
+  <path d="M5 73 H115" stroke="#795322" stroke-width=".4"/>
+  <text x="60" y="79" font-family="Arial, Helvetica, sans-serif" font-size="2.6" fill="#795322" text-anchor="middle" font-weight="bold">DESIGN PROOF — NOT FOR SALE</text>
+</svg>

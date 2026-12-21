@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52mm" height="66mm" viewBox="0 0 52 66">
+  <title>Fragrance oil front label — editable design proof</title>
+  <desc>Front panel only; pair with reviewed back label. Not for commercial printing.</desc>
+  <rect width="52" height="66" fill="#f8f5ed"/>
+  <rect x="2" y="2" width="48" height="62" fill="none" stroke="#244b3f" stroke-width=".35" stroke-dasharray="1 1"/>
+  <rect x="4" y="4" width="44" height="20" fill="#244b3f"/>
+  <g fill="#ffffff" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <text x="26" y="12" font-size="4" font-weight="bold">HOUSE OF</text>
+    <text x="26" y="17" font-size="3.6" font-weight="bold">FRAGRANCE OILS</text>
+    <text x="26" y="21" font-size="2.3">FRAGRANCE CONCENTRATE</text>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif">
+  <text x="26" y="34.00" text-anchor="middle" font-size="3" fill="#192e29">[COMMERCIAL NAME]</text>
+  <text x="26" y="39.00" text-anchor="middle" font-size="3" fill="#192e29">[FRAGRANCE FAMILY / GRADE]</text>
+  <text x="26" y="44.00" text-anchor="middle" font-size="3" fill="#192e29">[NET QUANTITY + UNIT]</text>
+  <text x="26" y="49.00" text-anchor="middle" font-size="3" fill="#192e29">[SKU] • [LOT]</text>
+  </g>
+  <path d="M5 54 H47" stroke="#795322" stroke-width=".4"/>
+  <text x="26" y="60" font-family="Arial, Helvetica, sans-serif" font-size="2.6" fill="#795322" text-anchor="middle" font-weight="bold">DESIGN PROOF — NOT FOR SALE</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="75mm" height="95mm" viewBox="0 0 75 95">
+  <title>Wax, base and maker supply label — editable design proof</title>
+  <desc>No claims about safety, composition or use. Not for commercial printing.</desc>
+  <rect width="75" height="95" fill="#f8f5ed"/>
+  <rect x="2" y="2" width="71" height="91" fill="none" stroke="#244b3f" stroke-width=".35" stroke-dasharray="1 1"/>
+  <rect x="4" y="4" width="67" height="20" fill="#244b3f"/>
+  <g fill="#ffffff" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <text x="37.5" y="12" font-size="4" font-weight="bold">HOUSE OF</text>
+    <text x="37.5" y="17" font-size="3.6" font-weight="bold">FRAGRANCE OILS</text>
+    <text x="37.5" y="21" font-size="2.3">MAKER MATERIALS</text>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif">
+  <text x="37.5" y="34.00" text-anchor="middle" font-size="3" fill="#192e29">[PRODUCT NAME]</text>
+  <text x="37.5" y="42.00" text-anchor="middle" font-size="3" fill="#192e29">[MATERIAL / GRADE]</text>
+  <text x="37.5" y="50.00" text-anchor="middle" font-size="3" fill="#192e29">[NET QUANTITY + UNIT]</text>
+  <text x="37.5" y="58.00" text-anchor="middle" font-size="3" fill="#192e29">[SKU] • [LOT]</text>
+  </g>
+  <path d="M5 83 H70" stroke="#795322" stroke-width=".4"/>
+  <text x="37.5" y="89" font-family="Arial, Helvetica, sans-serif" font-size="2.6" fill="#795322" text-anchor="middle" font-weight="bold">DESIGN PROOF — NOT FOR SALE</text>
+</svg>

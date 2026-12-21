@@ -16,7 +16,8 @@ implementation without treating an existing route, table, draft, or CI run as pr
 - [x] Add regression tests and document the report's limitations.
 - [x] Run Phase 00A checks on a disposable database: [CI 50856326756](https://github.com/imrejaul007/House-of-Fragrance-Oils/actions/runs/50856326756); [PR #2 merged](https://github.com/imrejaul007/House-of-Fragrance-Oils/pull/2).
 - [x] Implement running image revision, loopback binding, database identity and restricted-role evidence checks in Phase 00B.
-- [ ] Verify Phase 00B checks on disposable CI and the authorized VPS.
+- [x] Verify Phase 00B on disposable CI: [CI 50857638535](https://github.com/imrejaul007/House-of-Fragrance-Oils/actions/runs/50857638535); [PR #3 merged](https://github.com/imrejaul007/House-of-Fragrance-Oils/pull/3).
+- [ ] Verify Phase 00B checks on the authorized VPS.
 - [ ] Verify dedicated Hostinger checkout, deployed revision, database, restricted runtime role and migration history.
 - [ ] Verify encrypted off-host backup, independent restoration, HTTPS/DNS and external HTTP health.
 - [ ] Obtain genuine seller details and required content review decisions.
@@ -41,12 +42,20 @@ not unique products. These diagnostics do not change publication decisions,
 prove compliance, validate supplier truth or authorize payments. Keep raw
 readiness output private.
 
+## Phase 01A — Shared brand system
+
+- [x] Consolidate public storefront color, typography, control and spacing tokens across main, account, maker and localized layouts.
+- [x] Preserve the primary mark; add alternate mark assets and apply the forest variant to quotation print.
+- [x] Create four original editable packaging proofs (non-commercial) and [brand and photography standards](BRAND_SYSTEM.md).
+- [x] Add contrast, source asset and browser integration tests.
+- [ ] Verify CI, review screenshots, approve final artwork, physical dielines, real product labels and photography.
+
 ## Remaining phases and acceptance dependencies
 
 | Phase | Existing foundation | Next implementation batch | Acceptance / dependency |
 |---|---|---|---|
 | 00 | CI, staging scripts, readiness | Validate actual environment, approvals | Host access, restore and external evidence |
-| 01 | Original forest/ivory design | Brand tokens, component and packaging guidelines | Approved original assets |
+| 01 | Shared forest/ivory tokens, original mark variants, four editable proofs | Final component and artwork review, product-specific labels and assets | Approved original assets, verified photography and printer/regulatory acceptance |
 | 02 | Responsive storefront and search | Predictive search, filters, merchandising | Browser and accessibility acceptance |
 | 03 | 29 migrations, 7 departments, 62 collections | Structured attributes, pack identity, compatibility links | Verified supplier attributes |
 | 04 | 24 private candidates, catalogue gap register | Qualify pilot, then 100/250/500/850 verified products | Supplier records, images, stock, prices |
