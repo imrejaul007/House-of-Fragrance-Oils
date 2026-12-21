@@ -15,6 +15,8 @@ flock -n 8 || fail 'Another staging deployment is running.'
 exec 9>.database-provision.lock
 flock -n 9 || fail 'A database operation is already running.'
 git diff --quiet && git diff --cached --quiet || fail 'Tracked files have uncommitted changes; review before deploying.'
+# Label the image with this checkout revision, not an inherited shell value.
+export HOUSE_SOURCE_REVISION="$(git rev-parse HEAD)"
 # Check all project containers before any stop or mutation.
 while IFS= read -r id; do
   [[ -z "$id" ]] && continue
@@ -74,5 +76,9 @@ if ! "${compose[@]}" exec -T app python scripts/check-staging.py; then
   "${compose[@]}" stop app
   fail 'Staging response checks failed. Review the app logs before restarting.'
 fi
-printf 'STAGING_APP_DEPLOYED_AND_VERIFIED\nCommit: %s\n' "$(git rev-parse HEAD)"
+if ! python3 deployment_checks.py --expected-revision "$HOUSE_SOURCE_REVISION"; then
+  "${compose[@]}" stop app
+  fail 'Running deployment evidence check failed; app stopped. Review the report.'
+fi
+printf 'STAGING_APP_DEPLOYED_AND_VERIFIED\nCommit: %s\n' "$HOUSE_SOURCE_REVISION"
 printf 'Loopback only. Existing reverse proxy, DNS, other databases and public indexing are unchanged.\n'

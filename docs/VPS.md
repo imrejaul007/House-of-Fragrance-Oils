@@ -35,3 +35,28 @@ For daily backups, use the existing host scheduler to call the same script by ab
 The staging script holds the database lock before stopping the app and through final verification. A running backup, a public app container, or an app with unknown release mode blocks the upgrade. Check the running configuration before retrying. The internal --locked flag requires the inherited lock descriptor. Pre-migration dumps have adjacent SHA-256 files. Verify them from the backups directory with `sha256sum --check ./*.dump.sha256`. Store independent copies off-host.
 
 The uncached /healthz endpoint requires contiguous migration history, the expected department, collection and destination counts and the active product translation review trigger. Investigate an unexpected 503 before routing traffic. The endpoint does not verify seller approval or third-party services.
+
+## Read-only running deployment evidence (Phase 00B)
+
+The staging deployment command now labels its app build with the trusted checkout's
+full Git revision and verifies the actual running container before reporting success.
+The label is build metadata, not a cryptographic attestation of the image contents.
+Use only a reviewed checkout and build context.
+
+After deploying the new revision, run from the same authorized checkout:
+
+```sh
+python3 deployment_checks.py --expected-revision "$(git rev-parse HEAD)"
+```
+
+The command checks the exact project and checkout labels, running app image
+revision, app loopback binding, absence of published database ports, actual
+database and restricted runtime role, migration history, local HTTP health and
+disabled staging commerce flags. It uses a read-only database transaction,
+does not pull, build, restart, write to the database or alter any settings.
+It returns nonzero for missing evidence. A legacy unlabeled image fails
+revision verification; do not interpret that as evidence of a damaged database.
+
+Run the existing readiness report separately for catalogue and editorial
+coverage. Neither report proves external TLS/DNS, encrypted off-host backup,
+provider acceptance or public deployment. Keep detailed reports private.
