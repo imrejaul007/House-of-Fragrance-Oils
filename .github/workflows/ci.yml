@@ -35,7 +35,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: python -m compileall app.py manage.py taxonomy.py operations.py commerce.py publishing.py runtime_role.py identity.py catalog_ops.py payments.py localization.py services.py procurement.py maker.py compatibility.py global_discovery.py discovery_mcp.py
+      - run: python -m compileall -q *.py tests scripts
       - run: bash -n scripts/provision-database.sh && bash -n scripts/deploy-staging.sh
       - run: python -m unittest discover -s tests -v
       - run: node --check static/tools.js && node --check static/storefront.js
