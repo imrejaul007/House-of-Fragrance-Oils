@@ -1,2 +1,32 @@
-{% macro product_card(p) %}<a class="shop-product-card" href="/products/{{p.slug}}/"><div class="product-card-media">{% if p.cover %}<img src="/media/{{p.cover.id}}/320.jpg" srcset="/media/{{p.cover.id}}/320.jpg 320w, /media/{{p.cover.id}}/640.jpg 640w" sizes="(max-width: 760px) 46vw, 320px" alt="{{p.cover.alt or p.name}}" loading="lazy" width="320" height="320">{% else %}<img src="/static/atelier/{{material_art(p.fragrance_family,p.dept)}}.webp" alt="" width="306" height="306" loading="lazy"><span class="art-label">Category illustration</span>{% endif %}{% if p.kinds %}<span class="product-evidence-tag">{{p.kinds|join(" · ")}}</span>{% endif %}</div><div class="product-card-copy">{% if p.fragrance_family %}<small>{{p.fragrance_family}}</small>{% endif %}<h3>{{p.name}}</h3><p>{{p.notes|join(' · ') if p.notes else p.description}}</p>
-<span class="pack-fact">{{p.pack or 'Ask about packs'}}</span>{% if show_reference_prices() and p.pack_price_minor is defined and p.pack_price_minor is not none and p.pack_currency %}<strong class="reference-price">{{p.pack_price_minor|price(p.pack_currency)}} / {{p.pack}} <small>Reference price</small></strong>{% endif %}<span class="product-quote">{% if p.has_stock %}Recorded stock · confirm quote{% else %}Request price & availability{% endif %}</span><span class="product-card-action">View product <span aria-hidden="true">→</span></span></div></a>{% endmacro %}
+{% macro product_card(p,card_csrf=none) %}
+<article class="shop-product-card">
+  <a class="product-card-media" href="/products/{{p.slug}}/" aria-label="View {{p.name}}">
+    {% if p.cover %}<img src="/media/{{p.cover.id}}/320.jpg" srcset="/media/{{p.cover.id}}/320.jpg 320w, /media/{{p.cover.id}}/640.jpg 640w" sizes="(max-width: 760px) 46vw, 320px" alt="{{p.cover.alt or p.name}}" loading="lazy" width="320" height="320">
+    {% else %}<img src="/static/atelier/{{material_art(p.fragrance_family,p.dept)}}.webp" alt="" width="306" height="306" loading="lazy"><span class="art-label">Category illustration</span>{% endif %}
+    {% if p.kinds %}<span class="product-evidence-tag" title="Current reviewed document types">{{p.kinds|join(" · ")}}</span>{% endif %}
+  </a>
+  <div class="product-card-copy">
+    {% if p.fragrance_family %}<small>{{p.fragrance_family}}</small>{% endif %}
+    <h3><a href="/products/{{p.slug}}/">{{p.name}}</a></h3>
+    <p>{{p.notes|join(' · ') if p.notes else p.description}}</p>
+    {% if p.pack %}
+    <span class="pack-fact">{{p.pack}}{% if p.pack_count|default(0)>1 %} <small>· {{p.pack_count}} pack options</small>{% endif %}</span>
+    {% if p.pack_sku %}<span class="card-sku">{{p.pack_sku}}</span>{% endif %}
+    {% if show_reference_prices() and p.pack_price_minor is defined and p.pack_price_minor is not none and p.pack_currency %}<strong class="reference-price">{{p.pack_price_minor|price(p.pack_currency)}} / {{p.pack}} <small>Reference price</small></strong>{% endif %}
+    <span class="product-quote">{% if p.pack_has_stock %}Recorded stock · confirm by quote{% else %}Confirm this pack's availability{% endif %}</span>
+    {% else %}<span class="pack-fact">Ask about packs</span><span class="product-quote">Request price &amp; availability</span>{% endif %}
+    {% if card_csrf and p.pack_id %}
+    <form class="card-quote-form" method="post" action="/basket/add/">
+      <input type="hidden" name="csrf" value="{{card_csrf}}">
+      <input type="hidden" name="variant_id" value="{{p.pack_id}}">
+      <input type="hidden" name="quantity" value="1">
+      <input type="hidden" name="card_product" value="{{p.slug}}">
+      <input type="hidden" name="card_sku" value="{{p.pack_sku}}">
+      <input type="hidden" name="card_pack" value="{{p.pack}}">
+      <button type="submit" aria-label="Add one {{p.pack}} pack of {{p.name}} to quote basket">Add to quote basket</button>
+    </form>
+    {% endif %}
+    <a class="product-card-action" href="/products/{{p.slug}}/">{{'View all packs' if p.pack_count|default(0)>1 else 'View product'}} <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+{% endmacro %}

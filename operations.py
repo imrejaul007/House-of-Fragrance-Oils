@@ -203,7 +203,14 @@ def account():
 def add():
     guard();vid=number('variant_id',1);qty=number('quantity',1,10000)
     with db() as c:
-        if not c.execute("SELECT v.id FROM variants v JOIN products p ON p.id=v.product_id WHERE v.id=%s AND v.active AND "+release.product_condition(),(vid,)).fetchone(): abort(404)
+        chosen=c.execute("SELECT v.id,v.sku,v.pack_label,p.slug FROM variants v JOIN products p ON p.id=v.product_id WHERE v.id=%s AND v.active AND "+release.product_condition(),(vid,)).fetchone()
+        if not chosen:abort(404)
+        # Card forms bind the rendered SKU, pack label and product to the chosen id.
+        # Other existing pack forms remain supported.
+        fields={'card_product':'slug','card_sku':'sku','card_pack':'pack_label'}
+        if any(key in request.form for key in fields):
+            if any(len(request.form.getlist(key))!=1 or request.form[key]!=chosen[column] for key,column in fields.items()):
+                abort(409)
     basket=session.get('basket',{})
     if len(basket)>=30 and str(vid) not in basket:return limit_error()
     total=basket.get(str(vid),0)+qty

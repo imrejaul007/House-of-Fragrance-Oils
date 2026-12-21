@@ -57,14 +57,25 @@ readiness output private.
 - [x] Add application-led homepage links for all six existing project checklists.
 - [x] Add server and browser regressions; document [storefront discovery](STOREFRONT_DISCOVERY.md).
 - [x] Correct Phase 02A homepage ordering regression from [CI 50872097837](https://github.com/imrejaul007/House-of-Fragrance-Oils/actions/runs/50872097837); preserve existing shopping-first test.
-- [ ] Verify corrected CI and review actual desktop/mobile screenshots.
+- [x] Verify corrected desktop/mobile and isolated infrastructure CI: [50885399544](https://github.com/imrejaul007/House-of-Fragrance-Oils/actions/runs/50885399544), [PR #5 merged](https://github.com/imrejaul007/House-of-Fragrance-Oils/pull/5).
 
 ## Phase 02B — Collection browsing
 
 - [x] Implement exact matching counts, search relevance, five sort options and origin/photo filters.
 - [x] Add native collapsible filter controls, applied-filter links, explicit sort pagination and regression tests.
 - [x] Diagnose CI 50874369473: disposable fixtures now commit before HTTP snapshot reads, delete fixture-only stock ledger entries, and assert text header values.
-- [ ] Verify full CI and production performance; continue merchandising, multi-select facets and PDP work.
+- [x] Verify full disposable CI: [50885399544](https://github.com/imrejaul007/House-of-Fragrance-Oils/actions/runs/50885399544).
+- [ ] Verify production performance.
+
+## Phase 02C — Product merchandising and pack selection
+
+- [x] Product cards show exact selected active pack, SKU, pack count, current document types and pack-specific stock signal; prices remain opt-in reference prices.
+- [x] Add one pack to quote basket using existing CSRF-guarded endpoint, without reserving stock, initiating payment or promising pricing.
+- [x] Keep native comparison and quick quote forms independent; preserve selection across pages and with JavaScript disabled.
+- [x] Add related cards scoped to the same department and recorded family or primary collection; no compatibility assertion.
+- [x] Popular materials use distinct fulfilled orders shipped in the last 90 days, excluding refunded and sandbox orders; require three per product and two products to show module. No fabricated popularity, sales figures or customer details.
+- [ ] Verify CI, screenshots and actual production performance; seasonal campaigns require approved product selection and evidence.
+
 
 ## Remaining phases and acceptance dependencies
 

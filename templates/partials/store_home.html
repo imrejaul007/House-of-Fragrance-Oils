@@ -25,7 +25,12 @@
 </section>
 {% if featured %}<section class="shop-section">
  <div class="section-heading"><h2>Recently added materials</h2><a href="/shop/?sort=new" class="text-link">View more →</a></div>
- <div class="store-product-grid">{% for p in featured %}{{product_card(p)}}{% endfor %}</div>
+ <div class="store-product-grid">{% for p in featured %}{{product_card(p,card_csrf)}}{% endfor %}</div>
+</section>{% endif %}
+{% if popular %}<section class="shop-section" aria-labelledby="popular-materials-heading">
+ <div class="section-heading"><h2 id="popular-materials-heading">Popular materials</h2><a href="/shop/" class="text-link">Explore all →</a></div>
+ <p>Based on qualifying fulfilled orders shipped in the last 90 days.</p>
+ <div class="store-product-grid">{% for p in popular %}{{product_card(p,card_csrf)}}{% endfor %}</div>
 </section>{% endif %}
 <section class="shop-section application-discovery" aria-labelledby="application-heading">
  <p class="overline">Project checklists</p>

@@ -128,3 +128,18 @@
 }
 .hfo-store.customer-store .store-main>form.pack-comparison{max-width:100%;padding:0;background:transparent;border:0}
 .comparison-grid:has(>section:only-child){max-width:640px}
+
+/* Independent pack quote controls and native comparison form. */
+.hfo-store .compare-card{display:flex;flex-direction:column;min-width:0}
+.hfo-store .compare-card>.shop-product-card{flex:1}
+.shop-product-card .product-card-media,.shop-product-card h3 a{color:inherit;text-decoration:none}
+.shop-product-card h3 a:hover,.shop-product-card h3 a:focus-visible{text-decoration:underline}
+.product-card-copy h3,.card-sku,.pack-fact{overflow-wrap:anywhere}
+.product-card-copy .pack-fact small{text-transform:none;letter-spacing:0;font-size:11px}
+.card-sku{font-size:11px;color:var(--muted);margin-bottom:9px}
+.product-card-copy .product-quote{margin-top:auto;padding-block:7px}
+.hfo-store .card-quote-form,.hfo-store form.compare-tray{display:flex;max-width:none;background:none;border:0;padding:0;margin:0}
+.hfo-store .card-quote-form button{width:100%;min-height:44px;white-space:normal;padding:9px;line-height:1.25;font-size:13px}
+.hfo-store form.compare-tray{border-top:1px solid var(--line);padding-block:14px;margin-block:12px}
+.related-compare{display:block;padding:12px 0;font-size:13px;overflow-wrap:anywhere}
+@media(max-width:760px){.hfo-store .card-quote-form button{font-size:12px;padding:8px 5px}.card-sku{font-size:10px}.product-card-copy .pack-fact{font-size:12px}.hfo-store .compare-label{font-size:12px}}
