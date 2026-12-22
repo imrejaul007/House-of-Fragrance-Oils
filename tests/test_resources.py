@@ -17,13 +17,13 @@ class Resources(unittest.TestCase):
 
     def test_answers_have_unique_targets_and_real_sources(self):
         rows=list(questions())
-        self.assertEqual(len(rows),233)
+        self.assertEqual(len(rows),257)
         self.assertEqual(len(set(r['key'] for r in rows)),len(rows))
         html=self.client.get('/faq/').get_data(as_text=True)
         for r in rows:
             self.assertIn('id="'+r['key']+'"',html)
             self.assertIn(r['source'],set(release.COPY)|set(release.COLLECTIONS))
-        self.assertEqual(len(list(research())),109)
+        self.assertEqual(len(list(research())),123)
 
     def test_new_methods_stay_review_gated(self):
         pages=('/tools/sample-kit-planner/','/learn/how-to-plan-fragrance-oil-sample-kits/',
