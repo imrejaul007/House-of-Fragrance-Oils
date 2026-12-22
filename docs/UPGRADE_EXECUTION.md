@@ -216,6 +216,14 @@ readiness output private.
 - [x] Supply example systemd service/timer and isolated local Git regression tests (no real remote or production activity).
 - [ ] Install and verify once on the actual authorized host. Public activation, reverse proxy, live payments, production rollback plan and operational approval remain separate.
 
+- [x] Full CI [50974568574](https://github.com/imrejaul007/House-of-Fragrance-Oils/actions/runs/50974568574); [PR #21 merged](https://github.com/imrejaul007/House-of-Fragrance-Oils/pull/21).
+
+## Phase 13E — Sixteen more destination buying guides
+
+- [x] Source-linked original country guides for Tanzania, Uganda, Rwanda, Ghana, Ethiopia, Senegal, Cameroon, Algeria, Tunisia, Jordan, Kazakhstan, Argentina, Peru, Ecuador, Uruguay and Costa Rica.
+- [x] Forty-eight additional buyer answers, localized candidate search wording and eight native aliases. Keep existing exact country codes, editorial approval, FAQ discovery, sitemap and country-topic tests.
+- [ ] Qualitative search phrases require native buyer validation; authority links are research references, not measured search volumes, customs advice, price or shipping guarantees. Review each draft and any active importer/route independently.
+
 ## Remaining phases and acceptance dependencies
 
 | Phase | Existing foundation | Next implementation batch | Acceptance / dependency |
@@ -230,10 +238,10 @@ readiness output private.
 | 07 | Quotes, procurement, accounts | Further trade tiers, warehouse and supplier workflows | Operational reconciliation |
 | 08 | Document finder and batch records | Review real renewal records and applicability | Genuine current supplier documents |
 | 09 | 20 draft protocols, research publication | Study worksheets, observations and reviewed reports | Real lab work; target 40 projects |
-| 10 | 112 guides, 349 FAQ entries | Original reviewed learning and project content | Target 300 guides and 500 answers; 100 project checklists drafted, review pending |
+| 10 | 112 guides, 397 FAQ entries | Original reviewed learning and project content | Target 300 guides and 500 answers; 100 project checklists drafted, review pending |
 | 11 | 25 arithmetic tools and selectors | Verified calculations, product-linked tools and workspace | 25 arithmetic tools implemented; production and privacy acceptance pending |
 | 12 | Canonicals, sitemaps, discovery API/MCP | External crawl, feeds, accessibility and monitoring | Approved public content, verified offers |
-| 13 | 53 market guides, locale workflow | Substantive market research and native review | Target 196 countries; 19 starter languages implemented, native review pending |
+| 13 | 69 market guides, locale workflow | Substantive market research and native review | Target 196 countries; 19 starter languages implemented, native review pending |
 | 14 | Disposable CI and browser smoke tests | Security, concurrency, load, accessibility, recovery | No critical defects; operational evidence |
 | 15 | Staging release procedure | Authorized public deployment, monitoring and growth | DNS/TLS, approvals, live acceptance |
 
