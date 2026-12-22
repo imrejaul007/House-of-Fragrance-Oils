@@ -68,7 +68,7 @@ def material_art(family, department):
         (slug(name) for name in GROUPS if slug(name)==department), 'fragrance-oils')
 
 app.jinja_env.globals.update(store_groups=GROUPS,basket_words=basket_support.LABELS,store_slug=slug, scent_families=SCENTS,
-                            material_art=material_art, note_art=note_art, maker_projects=projects.PROJECTS,
+                            material_art=material_art, note_art=note_art, maker_projects=projects.FEATURED,
                             buying_markets=MARKET_GUIDES)
 
 @app.after_request
@@ -156,7 +156,7 @@ def page(title,**kw):
                     'mainEntity':{'@type':'ItemList','itemListElement':[
                         {'@type':'ListItem','position':pos,'name':name,'url':release.absolute(path)}
                         for pos,(name,path) in enumerate(entries,1)]}}
-    if request.endpoint=='projects' and canonical:
+    if request.endpoint=='projects' and canonical and release.indexable():
         listed=[(name,path) for name,path in kw['links'] if path.startswith(('/projects/','/collections/')) and path!='/projects/']
         structured={'@context':'https://schema.org','@type':'ItemList','name':title,'url':canonical,
                     'itemListElement':[dict({'@type':'ListItem'},position=pos,name=name,url=release.absolute(path))

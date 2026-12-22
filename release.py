@@ -5,7 +5,7 @@ from urllib.parse import urlsplit, urlencode
 from pathlib import Path
 from flask import abort, g, redirect, request
 from content_library import (BUSINESS_CONTENT, GUIDE_CONTENT, MARKET_GUIDES,
-    LOCALIZED_BUYING, TOOL_CONTENT, GLOSSARY, collection_copy)
+    LOCALIZED_BUYING, TOOL_CONTENT, GLOSSARY, PROJECT_CONTENT, collection_copy)
 from taxonomy import GROUPS, slug
 
 MANIFEST=json.loads(Path(__file__).with_name('content').joinpath('release.json').read_text())
@@ -14,7 +14,8 @@ COPY={**{'/'+k+'/':v for k,v in BUSINESS_CONTENT.items()},
       **{'/learn/'+k+'/':v for k,v in GUIDE_CONTENT.items()},
       **{'/market-guides/'+k+'/':v for k,v in MARKET_GUIDES.items()},
       **{'/l/'+k+'/buying-guide/':v for k,v in LOCALIZED_BUYING.items()},
-      **{'/tools/'+k+'/':v for k,v in TOOL_CONTENT.items()},'/glossary/':GLOSSARY}
+      **{'/tools/'+k+'/':v for k,v in TOOL_CONTENT.items()},
+      **{'/projects/'+k+'/':v for k,v in PROJECT_CONTENT.items()},'/glossary/':GLOSSARY}
 COLLECTIONS={}
 for group,children in GROUPS.items():
     root='/collections/'+slug(group)+'/'

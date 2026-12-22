@@ -12,7 +12,8 @@
 {% if guide_content.faq %}<a href="#guide-questions">Common questions</a>{% endif %}{% if guide_content.sources %}<a href="#references">Reference reading</a>{% endif %}
 </nav><article class="editorial"><p><small>{% if not destination or request.endpoint=='market_guides' %}{% set r=review(request.path) %}{% if r %}Reviewed by {{r.reviewer}} · {{r.date}}{% else %}House of Fragrance Oils editorial draft · independent specialist review pending{% endif %}{% endif %}</small></p>{% for heading,paragraph in guide_content.sections %}<h2 id="chapter-{{loop.index}}">{{heading}}</h2><p>{{paragraph}}</p>{% endfor %}{% if guide_content.worksheet %}{% with sheet=guide_content.worksheet %}{% include 'partials/worksheet.html' %}{% endwith %}{% endif %}
 {% if guide_content.faq %}<h2 id="guide-questions">Common questions</h2>{% for q,a in guide_content.faq %}<details class="trial-faq"><summary>{{q}}</summary><p>{{a}}</p></details>{% endfor %}{% endif %}{% if guide_content.sources %}<h2 id="references">Reference reading</h2><ul>{% for name,url in guide_content.sources %}<li><a href="{{url}}" rel="noopener">{{name}}</a></li>{% endfor %}</ul>{% endif %}<p>{% if approved_link(guide_content.related) %}<a href="{{guide_content.related}}">{{guide_content.related_label or "Related resource"}}</a> · {% endif %}<a href="/learn/">All guides</a></p></article></div>{% endif %}
-{% if links and not department_name %}
+{% if project_directory %}{% include 'partials/project_directory.html' %}{% endif %}
+{% if links and not department_name and not project_directory %}
 <div class="grid">{% for name,href in links if approved_link(href) %}<a class="card collection-link" href="{{href}}"><strong>{{name}}</strong><span aria-hidden="true"> →</span></a>{% endfor %}</div>{% endif %}
 {% if pilot_groups %}{% include 'partials/pilot.html' %}{% endif %}
 {% if cookies_form %}

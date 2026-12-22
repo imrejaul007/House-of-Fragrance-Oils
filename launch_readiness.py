@@ -9,7 +9,7 @@ import catalog
 import live_checkout
 import direct_offers
 import bundle_offers
-from content_library import GUIDE_CONTENT, MARKET_GUIDES, TOOL_CONTENT, LOCALIZED_BUYING, GLOSSARY
+from content_library import GUIDE_CONTENT, MARKET_GUIDES, TOOL_CONTENT, LOCALIZED_BUYING, GLOSSARY, PROJECT_CONTENT
 from taxonomy import GROUPS
 from resource_center import questions
 from release_gates import migration_status, classify_catalogue_issues
@@ -49,7 +49,7 @@ def snapshot(c):
     def coverage(prefix,keys,suffix="/"):
         return dict(total=len(keys),reviewed=sum(bool(release.review(prefix+k+suffix)) for k in keys))
     content=dict(learning=coverage("/learn/",GUIDE_CONTENT),markets=coverage("/market-guides/",MARKET_GUIDES),
-        calculators=coverage("/tools/",TOOL_CONTENT),localized_buying=coverage("/l/",LOCALIZED_BUYING,"/buying-guide/"),
+        projects=coverage("/projects/",PROJECT_CONTENT),calculators=coverage("/tools/",TOOL_CONTENT),localized_buying=coverage("/l/",LOCALIZED_BUYING,"/buying-guide/"),
         collections=dict(total=sum(len(v) for v in GROUPS.values()),reviewed=sum(bool(release.review(p)) for p in release.COLLECTIONS if p.count("/")>3)),
         glossary_terms=len(GLOSSARY),visible_faq_entries=len(list(questions())))
     gates=[]

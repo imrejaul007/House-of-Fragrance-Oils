@@ -6,7 +6,7 @@ import measurement, release, basket_support
 from operations import basket_rows
 from localization import LOCALES
 from content_library import read
-from projects import PROJECTS
+from projects import PROJECTS, available as project_available
 
 LABELS=read('enquiry_labels.json')
 
@@ -66,7 +66,7 @@ def register(app,page,db):
                            if slug(name)==collection.rstrip('/').split('/')[-1])
                 data['request']=f'Please confirm sample options, pack sizes and availability for {label}.'
             project=PROJECTS.get(fields.get('project'))
-            if project:data['application']=project[0]
+            if project and project_available(fields.get('project')):data['application']=project[0]
             code=fields.get('country','')
             country=pycountry.countries.get(alpha_2=code.upper()) if len(code)==2 else None
             data['country']=country.name if country else ''

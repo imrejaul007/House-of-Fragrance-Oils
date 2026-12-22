@@ -18,3 +18,7 @@ Public reference material was reviewed for the relevant concepts (GS1 traceabili
 ## Evidence and destination expansion
 
 The draft library contains 112 learning guides (including 20 proposed research protocols), 53 market guides, 349 centralized FAQ entries, 25 tools and 13 localized buying guides. The 12 new country guides include buyer-intent phrases and official reference links; the 16 practical guides and six protocols add sourcing, document renewal, warehousing, maker and packaging evidence workflows. All drafts remain subject to release-manifest review. No keyword volumes, verified product availability, study results or approved translations are asserted.
+
+## Project sourcing checklists
+
+100 original project checklists (the original six application overviews plus 94 focused project records) cover candles, melts, diffusers, sprays, fine fragrance, soap and body, laundry and home care, packaging/procurement, and sampling/research. Each includes materials, an appropriate planning tool, a request brief and evidence/record questions. The project directory, enquiry prefill, REST/MCP and sitemap use the same digest-reviewed source. These are not validated recipes, laboratory outcomes or stock claims. Review and production approval remain required.

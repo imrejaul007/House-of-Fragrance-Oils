@@ -38,9 +38,9 @@
  <p class="application-intro">Start with your intended application. Explore materials, tools and questions to ask before sourcing.</p>
  {% set application_art={'candles':'wax','perfumery':'fragrance-oils','diffusers':'home-fragrance','soap':'body-and-bath','sprays':'containers','laundry':'blotters'} %}
  <div class="application-discovery-grid">
- {% for key,item in maker_projects.items() %}
+ {% for key,item in maker_projects.items() if approved_link('/projects/'+key+'/') %}
  <a class="application-discovery-card" href="/projects/{{key}}/"><img src="/static/atelier/{{application_art[key]}}.webp" alt="" width="306" height="306" loading="lazy"><span><strong>{{item[0]}}</strong><small>Materials &amp; checklist</small></span><span class="application-arrow" aria-hidden="true">→</span></a>
- {% endfor %}
+ {% else %}<p>Request material sourcing details for your planned application.</p>{% endfor %}
  </div>
 </section>
 <nav class="store-service-strip" aria-label="Sourcing services"><a href="/quick-order/"><strong>Quick order</strong><span>Search by pack code</span></a><a href="/samples/"><strong>Sample requests</strong><span>Evaluate before bulk buying</span></a><a href="/research/"><strong>Research &amp; methods</strong><span>Read technical resources</span></a><a href="/wholesale/"><strong>Wholesale</strong><span>Request a written offer</span></a></nav>
@@ -57,7 +57,7 @@
     <p class="overline">01 &nbsp; / &nbsp; CANDLE STUDIO</p>
     <h2>One wax, two scents</h2>
     <p>Compare how two profiles smell in the same wax. Record the vessel, wick and cure time so the next batch has a useful reference.</p>
-    <a href="/projects/candles/">Plan a candle trial →</a>
+    {% if approved_link("/projects/candles/") %}<a href="/projects/candles/">Plan a candle trial →</a>{% else %}<a href="/contact/">Ask about candle materials →</a>{% endif %}
     {% if not public_site() %}<a href="/pilot/candle/">Preview 12 candle candidates →</a>{% endif %}
   </article>
   <article>
