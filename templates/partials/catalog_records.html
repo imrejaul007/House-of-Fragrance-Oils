@@ -28,7 +28,7 @@
 {% if not focus or section=='documents' %}<form method="get"><input type="hidden" name="section" value="{{section}}">
 {% if not focus %}<label>Product name, slug or SKU<input name="q" maxlength="120" value="{{q}}"></label>{% endif %}
 {% if section=='documents' %}<label>Document review status<select name="validity">
-{% for code,label in [('all','All records'),('unverified','Unverified or missing file'),('expired','Expired'),('expiring','Expires in 30 days'),('future','Not yet effective'),('undated','No expiry recorded'),('current','Currently valid (including upcoming renewals)')] %}
+{% for code,label in [('all','All records'),('unverified','Unverified or missing file'),('superseded','Superseded revisions'),('expired','Expired'),('expiring','Expires in 30 days'),('future','Not yet effective'),('undated','No expiry recorded'),('current','Currently valid (including upcoming renewals)')] %}
 <option value="{{code}}" {% if validity==code %}selected{% endif %}>{{label}}</option>{% endfor %}</select></label>{% endif %}
 <button>Apply filters</button></form>{% endif %}
 {% if focus and section=='specs' %}<p>Specification claims are private until individually approved against a current, verified document for this product. Withdrawing the source or claim removes it from public discovery.</p>
@@ -67,13 +67,13 @@
 {% else %}<p>Complete the base price and currency before adding tiers.</p>{% endif %}
 {% elif section=='documents' %}
 <p>Record {{r.id}} · {{r.kind}} · {{r.issuer}} · {{r.revision}} · {{r.document_status}}</p>
-<a href="/staff/document/{{r.id}}/">Download for review</a>
-<form method="post" action="/staff/document/{{r.id}}/verify/">{{token()}}<input type="hidden" name="version" value="{{r.version}}">
+<p><a href="/staff/document/{{r.id}}/">Download for review</a> · <a href="/staff/document/{{r.id}}/replacement/">Revision history and replacement review</a></p>
+{% if r.document_status != 'Superseded' %}<form method="post" action="/staff/document/{{r.id}}/verify/">{{token()}}<input type="hidden" name="version" value="{{r.version}}">
 <label>Issue date<input type="date" name="issued_on" value="{{r.issued_on or ''}}"></label>
 <label>Expiry date<input type="date" name="expires_on" value="{{r.expires_on or ''}}"></label>
 <label><input type="checkbox" name="confirm" value="yes" required> Authenticity, scope and validity reviewed</label>
 <button>Verify document</button></form>
-{% if r.verified_at %}<form method="post" action="/staff/document/{{r.id}}/verify/">{{token()}}<input type="hidden" name="version" value="{{r.version}}"><button name="withdraw" value="yes">Withdraw approval</button></form>{% endif %}
+{% if r.verified_at %}<form method="post" action="/staff/document/{{r.id}}/verify/">{{token()}}<input type="hidden" name="version" value="{{r.version}}"><button name="withdraw" value="yes">Withdraw approval</button></form>{% endif %}{% endif %}
 {% elif section=='specs' %}
 <h3>{{r.label}}</h3><p>{{r.value}}</p>
 <p>{{'Approved claim' if r.approved_at else 'Pending or withdrawn claim'}} · {{'Current source' if r.source_current else 'Source not current or verified'}}</p>

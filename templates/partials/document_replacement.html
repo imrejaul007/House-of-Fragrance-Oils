@@ -1,0 +1,40 @@
+{% if replacement_old is defined %}
+<section class="card">
+<p><a href="{{url_for('ops.catalog_records',pid=replacement_old.product_id,section='documents')}}">Back to {{replacement_product.name}} documents</a></p>
+<h2>{{replacement_old.kind}} · Revision {{replacement_old.revision}}</h2>
+<p>{{replacement_old.issuer}} · Record {{replacement_old.id}} · {{'Current' if replacement_old.current else 'Not current'}}</p>
+<p><a href="/staff/document/{{replacement_old.id}}/">Download original for review</a></p>
+<p>References retained: {{replacement_impact.approved_claims}} approved claims, {{replacement_impact.approved_tests}} approved tests, {{replacement_impact.linked_batches}} batches. These references never move automatically.</p>
+{% if replacement_history %}
+<h3>Superseded</h3>
+<p>Replacement <a href="{{url_for('ops.document_replacement',did=replacement_history.replacement_document_id)}}">revision {{replacement_history.revision}}</a> · {{replacement_history.decided_at.date()}}</p>
+<p>{{replacement_history.reason}}</p>
+<p>Original approval recorded {{replacement_history.previous_verified_at.date()}}. The superseded file remains private and cannot be reverified through the application.</p>
+{% elif not replacement_supported %}
+<p>COAs and test reports describe batch-specific or experiment-specific evidence. Review or withdraw them individually, rather than treating another report as a replacement.</p>
+{% elif not replacement_old.verified_at or not replacement_old.has_file %}
+<p>Only a previously verified document with its file can be explicitly superseded. Review current records separately.</p>
+{% else %}
+<p>Choose only a current verified revision from the exact same material, document type and issuer. Verify equivalent scope, effective dates and content independently. The original is withdrawn from public discovery, and associated claims require separate review.</p>
+{% endif %}
+{% if replacement_prior %}
+<h3>Revisions replaced by this document</h3>
+<ul>{% for previous in replacement_prior %}<li><a href="{{url_for('ops.document_replacement',did=previous.old_document_id)}}">Revision {{previous.revision}}</a> · {{previous.decided_at.date()}}</li>{% endfor %}</ul>
+{% endif %}
+</section>
+{% for candidate in replacement_candidates %}
+<section class="card">
+<h2>Revision {{candidate.revision}}</h2>
+<p>{{candidate.issuer}} · Issued {{candidate.issued_on or 'not recorded'}} · Expires {{candidate.expires_on or 'not recorded'}}</p>
+<p><a href="/staff/document/{{candidate.id}}/">Download candidate revision</a></p>
+<form method="post">{{token()}}
+<input type="hidden" name="replacement_id" value="{{candidate.id}}">
+<input type="hidden" name="old_version" value="{{replacement_old.version}}">
+<input type="hidden" name="replacement_version" value="{{candidate.version}}">
+<label>Reason and scope comparison<textarea name="reason" maxlength="1200" required></textarea></label>
+<label><input type="checkbox" name="confirm" value="yes" required> I reviewed both files, confirmed equivalent scope and understand that existing claims are not transferred.</label>
+<button>Supersede original with this revision</button>
+</form>
+</section>
+{% else %}{% if replacement_supported and replacement_old.verified_at and not replacement_history %}<p>No current verified same-issuer replacement found. Import and review a real revision first.</p>{% endif %}{% endfor %}
+{% endif %}

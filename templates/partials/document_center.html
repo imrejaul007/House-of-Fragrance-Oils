@@ -3,9 +3,11 @@
 <form action="/documents/" method="get" class="document-search">
 <label>Product name or active SKU<input name="q" type="search" maxlength="120" value="{{q}}"></label>
 <label>Document type<select name="kind"><option value="">All types</option>{% for k in document_kinds %}<option value="{{k}}" {% if k==kind %}selected{% endif %}>{{k}}</option>{% endfor %}</select></label>
+<label>Exact issuer<input name="issuer" maxlength="120" value="{{issuer}}"></label>
+<label>Exact revision<input name="revision" maxlength="120" value="{{revision}}"></label>
 <label>Exact batch code<input name="batch" maxlength="120" value="{{batch}}"></label>
 <button>Find documents</button><a href="/documents/">Clear filters</a></form>
 <p role="status">{{document_rows|length}} documents shown{% if document_next is not none %} · more available{% endif %}.</p>
 {% for d in document_rows %}<article class="document-result"><div><strong><a href="/products/{{d.slug}}/">{{d.name}}</a></strong><p>{{d.kind}} · {{d.issuer}} · Revision {{d.revision}}{% if d.issued_on %} · Issued {{d.issued_on}}{% endif %}{% if d.expires_on %} · Expires {{d.expires_on}}{% endif %}</p></div><a href="/documents/{{d.id}}/" class="store-btn">Download {{d.kind}} (PDF)</a></article>{% else %}<p>No current reviewed documents match. <a href="/contact/?files=1">Request supporting documents</a>.</p>{% endfor %}
-<nav aria-label="Document results pages">{% if document_previous is not none %}<a href="{{url_for('document_center',q=q,kind=kind,batch=batch,offset=document_previous)}}">Previous results</a>{% endif %} {% if document_next is not none %}<a href="{{url_for('document_center',q=q,kind=kind,batch=batch,offset=document_next)}}">Next results</a>{% endif %}</nav>
+<nav aria-label="Document results pages">{% if document_previous is not none %}<a href="{{url_for('document_center',q=q,kind=kind,batch=batch,issuer=issuer,revision=revision,offset=document_previous)}}">Previous results</a>{% endif %} {% if document_next is not none %}<a href="{{url_for('document_center',q=q,kind=kind,batch=batch,issuer=issuer,revision=revision,offset=document_next)}}">Next results</a>{% endif %}</nav>
 </section>

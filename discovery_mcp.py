@@ -32,8 +32,8 @@ TOOLS.append({'name':'search_faq','description':'Find individual buyer answers a
     'inputSchema':{'type':'object','properties':{'query':TEXT,'topic':{'type':'string','maxLength':80},**PAGE},
                    'required':['query'],'additionalProperties':False}})
 
-TOOLS.append({'name':'search_documents','description':'Find current reviewed product documents by material, SKU, type or exact batch.',
-    'inputSchema':{'type':'object','properties':{'query':TEXT,'kind':TEXT,'batch':TEXT,**PAGE},'required':['query'],'additionalProperties':False}})
+TOOLS.append({'name':'search_documents','description':'Find current reviewed product documents by material, SKU, type, exact issuer, revision or batch.',
+    'inputSchema':{'type':'object','properties':{'query':TEXT,'kind':TEXT,'batch':TEXT,'issuer':TEXT,'revision':TEXT,**PAGE},'required':['query'],'additionalProperties':False}})
 TOOLS.append({'name':'search_studies','description':'Find separately reviewed completed studies, not proposed protocols.',
     'inputSchema':{'type':'object','properties':{'query':TEXT,'topic':TEXT,**PAGE},'required':['query'],'additionalProperties':False}})
 

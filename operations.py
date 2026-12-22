@@ -139,6 +139,7 @@ def doc_verify(did):
         d=c.execute("SELECT issued_on,expires_on,xmin::text AS version FROM documents WHERE id=%s AND content IS NOT NULL FOR UPDATE",(did,)).fetchone()
         if not d:abort(404)
         if request.form.get('version',d['version'])!=d['version']:abort(409)
+        if not withdraw and c.execute('SELECT 1 FROM document_supersessions WHERE old_document_id=%s',(did,)).fetchone():abort(409)
         if withdraw:
             c.execute("UPDATE documents SET verified_at=NULL,reviewed_by=NULL WHERE id=%s",(did,))
         else:

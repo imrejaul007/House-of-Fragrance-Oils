@@ -6,7 +6,7 @@ from catalog import CURRENT
 KINDS=("SDS","IFRA","COA","ALLERGEN","SPEC","ORIGIN","TEST")
 PAGE=30
 
-def search(c,q="",kind="",batch="",offset=0,limit=PAGE):
+def search(c,q="",kind="",batch="",offset=0,limit=PAGE,issuer="",revision=""):
     conditions=[release.product_condition(),CURRENT]
     args=[]
     if kind:
@@ -17,6 +17,12 @@ def search(c,q="",kind="",batch="",offset=0,limit=PAGE):
             strpos(lower(p.slug),lower(%s))>0 OR EXISTS(SELECT 1 FROM variants v
             WHERE v.product_id=p.id AND v.active AND strpos(lower(v.sku),lower(%s))>0))""")
         args.extend([q,q,q])
+    if issuer:
+        conditions.append("lower(x.issuer)=lower(%s)")
+        args.append(issuer)
+    if revision:
+        conditions.append("lower(x.revision)=lower(%s)")
+        args.append(revision)
     if batch:
         conditions.append("""EXISTS(SELECT 1 FROM batches b WHERE b.product_id=p.id
             AND b.coa_document_id=x.id AND lower(b.batch_code)=lower(%s))""")
@@ -35,8 +41,9 @@ def api_page(db,args):
         return v.strip()
     q,kind,batch=clean("query") or clean("q"),clean("kind").upper(),clean("batch")
     if kind and kind not in KINDS:raise ValueError
+    issuer,revision=clean("issuer"),clean("revision")
     with db() as c:
-        rows=search(c,q,kind,batch,n,size)
+        rows=search(c,q,kind,batch,n,size,issuer=issuer,revision=revision)
     return dict(items=[dict(product=r["name"],product_url=release.absolute("/products/"+r["slug"]+"/"),
         kind=r["kind"],issuer=r["issuer"],revision=r["revision"],
         issued_on=str(r["issued_on"]) if r["issued_on"] else None,
@@ -56,21 +63,23 @@ def register(app,page,db):
         q=request.args.get("q","").strip()
         kind=request.args.get("kind","").strip().upper()
         batch=request.args.get("batch","").strip()
+        issuer=request.args.get("issuer","").strip()
+        revision=request.args.get("revision","").strip()
         offset=request.args.get("offset","0")
-        if len(q)>120 or len(batch)>120 or "\x00" in q+batch or (kind and kind not in KINDS):
+        if len(q)>120 or len(batch)>120 or len(issuer)>120 or len(revision)>120 or "\x00" in q+batch+issuer+revision or (kind and kind not in KINDS):
             abort(400)
         if not offset.isascii() or not offset.isdigit() or len(offset)>5 or int(offset)%PAGE or int(offset)>9990:
             abort(400)
         n=int(offset)
         # Unfiltered visits show a bounded first page. Query variants remain noindex.
         with db() as c:
-            rows=search(c,q,kind,batch,n)
+            rows=search(c,q,kind,batch,n,issuer=issuer,revision=revision)
         if n and not rows:
             abort(404)
         g.eligible=bool(rows)
         return page("Technical document finder",
-            summary="Find current reviewed documents by material, active pack code, document type or exact batch reference.",
+            summary="Find current reviewed documents by material, active pack code, document type, exact issuer, revision or batch reference.",
             document_finder=True,document_rows=rows[:PAGE],document_kinds=KINDS,
-            q=q,kind=kind,batch=batch,document_offset=n,
+            q=q,kind=kind,batch=batch,issuer=issuer,revision=revision,document_offset=n,
             document_previous=max(0,n-PAGE) if n else None,
             document_next=n+PAGE if len(rows)>PAGE and n+PAGE<=9990 else None)

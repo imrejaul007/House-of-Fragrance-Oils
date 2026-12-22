@@ -160,7 +160,17 @@ readiness output private.
 - [x] Add private review and selection of original pack quantities from owned fulfilled orders; page at most 30 lines, show exact historical descriptions and current listing status, and skip legacy or changed packs.
 - [x] Add adjustable quote quantities, current basket count, all-or-nothing validation of selected lines, ownership/verified account checks and existing whole-order shortcut.
 - [x] Add isolated regression tests for stale lines, wrong account, draft order, malformed quantities and unchanged stock/history.
-- [ ] Full CI and actual buyer/operations acceptance required; no stock reservation, payment or quote creation.
+- [x] Verify full disposable CI: [50965624275](https://github.com/imrejaul007/House-of-Fragrance-Oils/actions/runs/50965624275), [PR #15 merged](https://github.com/imrejaul007/House-of-Fragrance-Oils/pull/15).
+- [ ] Actual buyer/operations acceptance required; no stock reservation, payment or quote creation.
+
+## Phases 03B / 08B / 12D — Explicit technical-document revision management
+
+- [x] Migration 031 adds immutable replacement history and prevents re-verification of superseded documents. Existing records are not automatically changed.
+- [x] Staff-only replacement review shows old and candidate revision, source impact and retained history; requires same product, kind, exact issuer, current replacement, reason, CSRF and both record versions.
+- [x] Preserve all historical claims, batches and test links; suppress old source from public discovery. Never infer equivalence or auto-transfer approvals. COAs and tests remain individually reviewed.
+- [x] Add exact issuer and revision filters to document hub, discovery API and MCP; preserve public current-document scope and noindex for filtered pages.
+- [x] Extend isolated document and least-privilege regression tests.
+- [ ] Full CI verification and real supplier review required. No actual supplier files superseded or approved by code changes.
 
 ## Remaining phases and acceptance dependencies
 
@@ -169,12 +179,12 @@ readiness output private.
 | 00 | CI, staging scripts, readiness | Validate actual environment, approvals | Host access, restore and external evidence |
 | 01 | Shared forest/ivory tokens, original mark variants, four editable proofs | Final component and artwork review, product-specific labels and assets | Approved original assets, verified photography and printer/regulatory acceptance |
 | 02 | Predictive search, application navigation, result counts and expanded filters | Production UX/accessibility and performance review | Browser, accessibility and production performance acceptance |
-| 03 | 30 migrations, 7 departments, 62 collections | Structured attributes, pack identity, compatibility links | Verified supplier attributes |
+| 03 | 31 migrations, 7 departments, 62 collections | Structured attributes, pack identity, compatibility links | Verified supplier attributes |
 | 04 | 24 private candidates, catalogue gap register | Qualify pilot, then 100/250/500/850 verified products | Supplier records, images, stock, prices |
 | 05 | PDP gallery, notes, pack planner and evidence | Further verified category-specific attributes and supplier data | Verified data per released PDP |
 | 06 | Quote checkout, exact single and multi-SKU offers | General cart, destination rates, refunds, invoices | Provider tests and explicit live approval |
 | 07 | Quotes, procurement, accounts | Further trade tiers, warehouse and supplier workflows | Operational reconciliation |
-| 08 | Document finder and batch records | Renewal queue, revision and applicability | Genuine current supplier documents |
+| 08 | Document finder and batch records | Review real renewal records and applicability | Genuine current supplier documents |
 | 09 | 14 draft protocols, research publication | Study worksheets, observations and reviewed reports | Real lab work; target 40 projects |
 | 10 | 90 guides, 281 FAQ entries | Original reviewed learning and project content | Target 300 guides, 100 projects, 500 answers |
 | 11 | 25 arithmetic tools and selectors | Verified calculations, product-linked tools and workspace | 25 arithmetic tools implemented; production and privacy acceptance pending |
