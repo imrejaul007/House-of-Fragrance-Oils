@@ -4,3 +4,8 @@
 .hfo-store .basket-line,.hfo-store .basket-summary,.localized-header nav a{overflow-wrap:anywhere;min-width:0}
 .hfo-store .basket-controls form{flex-wrap:wrap;min-width:0}
 .hfo-store .basket-summary .store-btn,.localized-store .basket-controls button{white-space:normal;text-align:center;height:auto;min-height:44px;max-width:100%}
+
+.repeat-pack-form{max-width:720px}
+.repeat-pack-line{overflow-wrap:anywhere}
+.repeat-pack-line input[type=number]{max-width:150px}
+.repeat-pack-form button{white-space:normal}

@@ -1,3 +1,27 @@
+{% if repeat_rows is defined %}
+<p><a href="/account/order/{{repeat_order_id}}/">Back to previous order</a></p>
+<p>Review the original pack descriptions and choose quantities for a new quotation. A changed pack needs assistance from sourcing. Quote prices, freight and stock must be confirmed again. Blank or zero skips a line.</p>
+{% if repeat_rows %}
+<form method="post" action="/account/order/{{repeat_order_id}}/reorder-selection/" class="repeat-pack-form">{{token()}}
+  {% set selectable=repeat_rows|selectattr('eligible')|list %}
+  {% for row in repeat_rows %}
+  <section class="card repeat-pack-line">
+    <h2>{{row.name_snapshot or 'Historical material name unavailable'}}</h2>
+    <p>{{row.pack_snapshot or 'Historical pack description unavailable'}} · <bdi>{{row.sku_snapshot}}</bdi></p>
+    <p>Previously ordered: {{row.quantity}} packs{% if row.eligible %} · In quote basket: {{row.in_basket}}{% endif %}</p>
+    {% if row.eligible %}
+    <p><a href="/products/{{row.slug}}/">Review current product</a> · {{'Recorded stock' if row.stocked else 'Confirm availability'}}</p>
+    <input type="hidden" name="item_id" value="{{row.id}}">
+    <label>New quantity for {{row.sku_snapshot}}<input name="quantity" type="number" min="0" max="10000" step="1" inputmode="numeric" placeholder="0"></label>
+    {% else %}
+    <p>Original pack unavailable or its identity has changed. <a href="{{url_for('contact',purpose='wholesale')}}">Ask sourcing for alternatives</a>.</p>
+    {% endif %}
+  </section>
+  {% endfor %}
+  {% if selectable %}<button class="store-btn" type="submit">Add selected previous packs to quote basket</button>{% else %}<p>No matching packs on this page are available for repeat quoting.</p>{% endif %}
+</form>
+{% else %}<p>No packs were recorded for this order.</p>{% endif %}
+{% endif %}
 {% if requests_list is defined %}
 <p>Requests sent with your verified email appear here. Open a quotation to check its terms and expiry.</p>
 {% for row in requests_list %}
@@ -35,6 +59,7 @@
 {% if not staff_order %}
 <h2>Order again</h2>
 <p>Add these packs to your existing quote basket. Prices, freight and availability will be checked again.</p>
+<p><a class="store-btn outline" href="/account/order/{{order.id}}/reorder-selection/">Review and select previous packs</a></p>
 <form method="post" action="/account/order/{{order.id}}/reorder/">{{token()}}<button>Add previous quantities to quote basket</button></form>
 {% endif %}
 <h2>Returns and delivery issues</h2>
