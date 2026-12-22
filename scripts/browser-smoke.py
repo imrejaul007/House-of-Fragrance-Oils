@@ -1,9 +1,19 @@
 """Disposable CI browser verification, not a production endpoint test."""
-import os, subprocess, sys, time, urllib.request
+import os, subprocess, sys, time, urllib.request, uuid
+import psycopg
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 assert os.environ.get('PGDATABASE','').endswith('_test'), 'test database only'
 root='http://127.0.0.1:8099'
+pack_fixture='browser-packs-'+uuid.uuid4().hex
+with psycopg.connect() as conn:
+    pid=conn.execute("""INSERT INTO products(slug,name,description,state,collection_id)
+        VALUES(%s,'ZZZ pack selection fixture','Disposable browser fixture','approved',
+            (SELECT id FROM collections WHERE slug='candle-and-wax-melt-oils' LIMIT 1))
+        RETURNING id""",(pack_fixture,)).fetchone()[0]
+    for j in (1,2):
+        conn.execute("""INSERT INTO variants(product_id,sku,pack_label,weight_g,active,available_qty)
+            VALUES(%s,%s,%s,%s,true,0)""",(pid,pack_fixture+'-'+str(j),str(100*j)+' g',100*j))
 server=subprocess.Popen([sys.executable,'-m','gunicorn','--bind','127.0.0.1:8099','--workers','1','app:app'])
 try:
     for _ in range(60):
@@ -249,6 +259,28 @@ try:
                 page.go_back()
             page.get_by_role('link',name='Request quotation',exact=True).first.click()
             assert page.locator('input[name=product]').input_value()
+            # Native multi-pack submission tested with JS disabled in a fresh context.
+            planner=browser.new_page(viewport={'width':width,'height':height},java_script_enabled=False)
+            planner.goto(root+'/products/'+pack_fixture+'/')
+            assert planner.locator('.product-buying-checklist').count()==1
+            details=planner.locator('.product-pack-planner')
+            details.locator('summary').focus()
+            planner.keyboard.press('Enter')
+            form=details.locator('form')
+            assert form.is_visible()
+            inputs=form.locator('input[name=quantity]')
+            assert inputs.count()==2
+            inputs.nth(0).fill('2')
+            inputs.nth(1).fill('3')
+            assert planner.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 2'),(width,'multi-pack overflow')
+            if os.environ.get('CI'):
+                Path('ui-screenshots').mkdir(exist_ok=True)
+                planner.screenshot(path=f'ui-screenshots/product-packs-{width}.png',full_page=True)
+            form.get_by_role('button',name='Add selected packs to quote basket').click()
+            planner.wait_for_url(root+'/basket/')
+            assert planner.locator('.basket-line').count()==2
+            assert planner.locator('.basket-line input[name=quantity]').evaluate_all('(inputs) => inputs.map(i => i.value)')==['2','3']
+            planner.close()
             assert not errors,errors
             if os.environ.get('CI'):
                 Path('ui-screenshots').mkdir(exist_ok=True)
@@ -266,3 +298,8 @@ finally:
     server.terminate()
     try:server.wait(timeout=10)
     except subprocess.TimeoutExpired:server.kill();server.wait()
+    with psycopg.connect() as conn:
+        conn.execute("DELETE FROM inventory_movements WHERE variant_id IN (SELECT id FROM variants WHERE product_id=%s)",(pid,))
+        conn.execute("DELETE FROM variants WHERE product_id=%s",(pid,))
+        conn.execute("DELETE FROM product_collections WHERE product_id=%s",(pid,))
+        conn.execute("DELETE FROM products WHERE id=%s",(pid,))

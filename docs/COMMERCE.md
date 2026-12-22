@@ -17,3 +17,11 @@ Quote revisions (migration 013): staff may add, update or remove lines on open e
 The English basket offers a guest form or an account request. Each translated product carries the language through edits, the enquiry form and its receipt. Product names fall back to the approved English material when the translation is missing. Only the selected pack and quantity are requested. Commercial prices and freight remain subject to a formal offer.
 
 The server checks the reviewed list again before writing enquiry lines in one transaction. A changed or withdrawn pack requires another review. A successful guest submission clears the basket and keeps its receipt reference. A retry of the same submitted form cannot insert duplicate lines. Downloads are private and use current product and pack records. CSV output quotes cells and escapes spreadsheet formulas. JSON preserves exact text. Neither file contains contact details, prices or the number of packs in stock.
+
+### Product-page pack planner
+
+Products with two to thirty active packs display a native expandable multi-pack quote form. Leave a row blank or zero to skip it. Quantities are pack counts added to the existing basket. The form works without JavaScript. More than thirty options retain individual selection and quick order.
+
+Single product-page and multi-pack forms bind the displayed product and pack identity (product ID, name, slug, variant ID, SKU, label, recorded weight) to the browser's session CSRF token using a domain-separated HMAC. Recheck selected identities and current listing eligibility before editing the basket. A stale, cross-product or invalid selection, or exceeded basket limit, leaves all existing lines unchanged. Price and stock are not bound to an offer; zero-recorded-stock active packs remain eligible for enquiry. No order, reservation or payment is created.
+
+Product-page purchasing question panels are general prompts by department and collection, not supplier facts. Verified product specifications and application results remain governed by their existing document and review gates.

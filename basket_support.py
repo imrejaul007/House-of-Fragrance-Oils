@@ -27,6 +27,19 @@ def signature(rows, token, lang):
     return hmac.new(current_app.secret_key.encode(),body,hashlib.sha256).hexdigest()
 
 
+def pack_signature(row, token):
+    """Bind a product-page pack form to material and pack identity, not price or stock."""
+    values=[row[key] for key in ('id','product_id','slug','name','sku','pack_label')]
+    values.append(str(row.get('weight_g')) if row.get('weight_g') is not None else None)
+    body=json.dumps(['product-pack-v1',token,values],separators=(',',':')).encode()
+    return hmac.new(current_app.secret_key.encode(),body,hashlib.sha256).hexdigest()
+
+
+def current_pack(row, token, submitted):
+    return (isinstance(submitted,str) and len(submitted)==64 and submitted.isascii()
+            and hmac.compare_digest(pack_signature(row,token),submitted))
+
+
 def check_snapshot(rows, token, lang, submitted):
     if (not rows or len(rows)!=len(session.get('basket',{})) or not token
             or not submitted.isascii() or not hmac.compare_digest(signature(rows,token,lang),submitted)):

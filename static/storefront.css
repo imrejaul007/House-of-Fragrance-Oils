@@ -160,3 +160,19 @@
 .hfo-store .price-facet p{font-size:12px;color:var(--muted);margin:8px 0 0}
 @media(max-width:760px){.hfo-store .facet-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hfo-store .facet-group{padding:8px}.hfo-store .facet-options{max-height:145px}.hfo-store .price-fields{grid-template-columns:1fr}}
 @media(max-width:360px){.hfo-store .facet-grid{grid-template-columns:1fr}}
+
+/* Native multi-pack quotation and evidence-first buying questions. */
+.hfo-store .product-pack-planner{border:1px solid var(--line);border-radius:5px;padding:14px;margin-top:14px}
+.hfo-store .product-pack-planner summary{cursor:pointer;color:var(--brand);font-weight:600}
+.hfo-store .product-pack-form{max-width:none;margin:0}
+.hfo-store .product-pack-choice{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(58px,78px);align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.hfo-store .product-pack-choice div{min-width:0;overflow-wrap:anywhere}
+.hfo-store .product-pack-choice small{display:block;color:var(--muted);font-size:12px}
+.hfo-store .product-pack-choice label{font-size:12px}
+.hfo-store .product-pack-choice input[type=number]{min-width:0;width:100%;padding:8px}
+.hfo-store .pack-field-sku{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hfo-store .product-pack-form .store-btn{width:100%;white-space:normal;margin-top:12px}
+.hfo-store .product-buying-checklist{background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:16px;margin-top:20px}
+.hfo-store .product-buying-checklist li{margin:.5em 0}
+
+.hfo-store .variant-row>div{min-width:0;overflow-wrap:anywhere}
