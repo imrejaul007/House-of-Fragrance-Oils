@@ -142,7 +142,17 @@ readiness output private.
 - [x] Add Egypt, Morocco, Pakistan, Bangladesh, Vietnam, Thailand, Chile and Colombia original English buying guides; 24 new source-linked buyer FAQs, destination links and reference currencies.
 - [x] Include qualitative candidate buyer vocabulary in Arabic, French, Urdu, Bengali, Vietnamese, Thai and Spanish, without search-volume, ranking or delivery claims.
 - [x] Extend exact destination alias, review-gate, route and catalogue-link tests.
-- [ ] Full CI verification, native editorial review and shipment-specific importer/provider confirmation remain required.
+- [x] Verify full disposable CI: [50963443949](https://github.com/imrejaul007/House-of-Fragrance-Oils/actions/runs/50963443949), [PR #13 merged](https://github.com/imrejaul007/House-of-Fragrance-Oils/pull/13).
+- [ ] Native editorial review and shipment-specific importer/provider confirmation remain required.
+
+## Phases 05B / 07B — Product-page multi-pack quote planning
+
+- [x] Add native keyboard-accessible multi-pack selection for products with two to thirty pack options; preserve individual pack and quick-SKU order controls.
+- [x] Bind rendered single and multiple pack identities to the browser's form token; check current product name, SKU, label and recorded weight without implying price or stock commitment.
+- [x] Enforce all-or-nothing quote basket updates, 30 distinct SKUs, 10,000 packs per SKU and cross-product rejection. No reservation or payment.
+- [x] Add original purchasing questions for all seven departments and explicit fragrance application collections, clearly separate from verified technical specifications.
+- [x] Extend isolated server and keyboard/no-JavaScript desktop/mobile regression coverage.
+- [ ] Validate CI and actual production purchasing workflows; supplier-specific evidence and confirmed commercial terms remain necessary.
 
 ## Remaining phases and acceptance dependencies
 
@@ -153,7 +163,7 @@ readiness output private.
 | 02 | Predictive search, application navigation, result counts and expanded filters | Production UX/accessibility and performance review | Browser, accessibility and production performance acceptance |
 | 03 | 30 migrations, 7 departments, 62 collections | Structured attributes, pack identity, compatibility links | Verified supplier attributes |
 | 04 | 24 private candidates, catalogue gap register | Qualify pilot, then 100/250/500/850 verified products | Supplier records, images, stock, prices |
-| 05 | PDP gallery, notes, packs and evidence | Category-specific panels and purchase controls | Verified data per released PDP |
+| 05 | PDP gallery, notes, pack planner and evidence | Further verified category-specific attributes and supplier data | Verified data per released PDP |
 | 06 | Quote checkout, exact single and multi-SKU offers | General cart, destination rates, refunds, invoices | Provider tests and explicit live approval |
 | 07 | Quotes, procurement, accounts | Trade tiers, repeat order, warehouse and supplier workflows | Operational reconciliation |
 | 08 | Document finder and batch records | Renewal queue, revision and applicability | Genuine current supplier documents |

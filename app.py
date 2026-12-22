@@ -15,6 +15,7 @@ import answers
 import resource_center
 import research_studies
 import basket_support
+import product_buying
 import measurement, enquiries
 import buyer_support
 import readiness
@@ -352,6 +353,10 @@ def detail(product):
         if offset and not data['reviews']:abort(404)
         alternates=localization.alternate_products(c,p['id'],product)
         related=materials.related_cards(c,p)
+    token=csrf()
+    data['pack_tokens']={v['id']:basket_support.pack_signature(
+        dict(v,product_id=p['id'],slug=p['slug'],name=p['name']),token) for v in data['variants']}
+    data['buying_questions']=product_buying.questions(p['dept'],p['collection'])
     root='/collections/'+p['dept']+'/'
     trail=[('Home','/'),(p['department'],root),(p['category'],root+p['collection']+'/'),(p['name'],request.path)]
     return page(p['name'],product=p,alternates=alternates if not offset else [],related=related,trail=trail,

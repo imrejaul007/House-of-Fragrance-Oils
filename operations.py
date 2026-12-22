@@ -203,13 +203,17 @@ def account():
 def add():
     guard();vid=number('variant_id',1);qty=number('quantity',1,10000)
     with db() as c:
-        chosen=c.execute("SELECT v.id,v.sku,v.pack_label,p.slug FROM variants v JOIN products p ON p.id=v.product_id WHERE v.id=%s AND v.active AND "+release.product_condition(),(vid,)).fetchone()
+        chosen=c.execute("SELECT v.id,v.product_id,v.sku,v.pack_label,v.weight_g,p.slug,p.name FROM variants v JOIN products p ON p.id=v.product_id WHERE v.id=%s AND v.active AND "+release.product_condition(),(vid,)).fetchone()
         if not chosen:abort(404)
         # Card forms bind the rendered SKU, pack label and product to the chosen id.
         # Other existing pack forms remain supported.
         fields={'card_product':'slug','card_sku':'sku','card_pack':'pack_label'}
         if any(key in request.form for key in fields):
             if any(len(request.form.getlist(key))!=1 or request.form[key]!=chosen[column] for key,column in fields.items()):
+                abort(409)
+        if 'pack_identity' in request.form:
+            proofs=request.form.getlist('pack_identity')
+            if len(proofs)!=1 or not basket_support.current_pack(chosen,session['ops_csrf'],proofs[0]):
                 abort(409)
     basket=session.get('basket',{})
     if len(basket)>=30 and str(vid) not in basket:return limit_error()
@@ -341,6 +345,44 @@ def basket_clear_unavailable():
     with db() as c:rows=basket_rows(c)
     session['basket']={str(r['id']):r['quantity'] for r in rows}
     return return_to_basket()
+
+@bp.post('/basket/product-packs/')
+def basket_product_packs():
+    guard()
+    products=request.form.getlist('product')
+    ids=request.form.getlist('variant_id')
+    quantities=request.form.getlist('quantity')
+    proofs=request.form.getlist('pack_identity')
+    if (len(products)!=1 or not products[0] or len(products[0])>200
+            or not 1<=len(ids)<=30 or len(ids)!=len(quantities) or len(ids)!=len(proofs)
+            or len(set(ids))!=len(ids)):
+        abort(400)
+    wanted={}
+    for key,qty,proof in zip(ids,quantities,proofs):
+        if (not re.fullmatch('[1-9][0-9]{0,18}',key) or int(key)>9223372036854775807
+                or (qty and not re.fullmatch('[0-9]{1,5}',qty)) or (qty and int(qty)>10000)):
+            abort(400)
+        if qty and int(qty)>0:
+            wanted[key]=(int(qty),proof)
+    if not wanted:
+        return view('Choose pack quantities',message='No packs were added. Return to the product and enter at least one quantity.'),422
+    with db() as c:
+        rows=c.execute("""SELECT v.id,v.product_id,v.sku,v.pack_label,v.weight_g,p.slug,p.name
+            FROM variants v JOIN products p ON p.id=v.product_id
+            WHERE p.slug=%s AND v.id=ANY(%s) AND v.active AND """+release.product_condition(),
+            (products[0],[int(key) for key in wanted])).fetchall()
+    if (len(rows)!=len(wanted) or any(not basket_support.current_pack(
+            row,session['ops_csrf'],wanted[str(row['id'])][1]) for row in rows)):
+        return view('Review your pack choices',message='A selected pack or its material changed. No packs were added. Refresh the product page and review the current pack details.'),409
+    basket=dict(session.get('basket',{}))
+    for key,(qty,_) in wanted.items():
+        basket[key]=basket.get(key,0)+qty
+        if basket[key]>10000:return limit_error()
+    if len(basket)>30:return limit_error()
+    session['basket']=basket
+    measurement.record('basket_bulk_add')
+    return redirect(url_for('ops.basket'),303)
+
 
 @bp.post('/basket/compare/')
 def basket_compare():
