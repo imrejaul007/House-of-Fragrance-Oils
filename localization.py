@@ -151,7 +151,13 @@ LABELS={
  'zh':('包装','数量','加入询价单','文件','应用测试'),
  'ha':('Marufi','Yawa','Ƙara zuwa neman farashi','Takardu','Gwaje-gwaje'),
  'sw':('Kifurushi','Idadi','Ongeza kwenye ombi la bei','Nyaraka','Majaribio'),
- 'hi':('पैक','मात्रा','कोटेशन में जोड़ें','दस्तावेज़','परीक्षण')}
+ 'hi':('पैक','मात्रा','कोटेशन में जोड़ें','दस्तावेज़','परीक्षण'),
+ "tr":("Paket","Miktar","Teklif talebine ekle","Belgeler","Uygulama testleri"),
+ "nl":("Verpakking","Hoeveelheid","Toevoegen aan offerteaanvraag","Documenten","Toepassingstests"),
+ "ko":("포장 단위","수량","견적 요청에 추가","서류","적용 시험"),
+ "th":("ขนาดบรรจุ","จำนวน","เพิ่มในคำขอใบเสนอราคา","เอกสาร","การทดสอบการใช้งาน"),
+ "vi":("Quy cách","Số lượng","Thêm vào yêu cầu báo giá","Tài liệu","Thử nghiệm ứng dụng"),
+ "id":("Kemasan","Jumlah","Tambahkan ke permintaan penawaran","Dokumen","Uji aplikasi")}
 
 
 def catalog_alternates(c,locale='en'):

@@ -202,7 +202,7 @@ readiness output private.
 ## Phase 13D — Nineteen-language starter catalogue and buyer workflows
 
 - [x] Add Turkish, Dutch, Korean, Thai, Vietnamese and Indonesian original six-section buying guides.
-- [x] Add localized catalogue UI, all 34 enquiry labels including validation and receipt status, and nine quote-basket controls per locale.
+- [x] Add localized catalogue UI, five product-pack and document controls, all 34 enquiry labels including validation and receipt status, and nine quote-basket controls per locale.
 - [x] Integrate supported locales with existing product translation intake/review, buyer approval digests, alternate URLs and readiness reporting.
 - [ ] Native specialist and UI review before launch; no product translations, local stock, freight confirmations or complete site-wide translations are asserted.
 

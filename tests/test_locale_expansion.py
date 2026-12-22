@@ -4,7 +4,7 @@ import os
 import unittest
 from unittest.mock import patch
 from app import app
-from localization import LOCALES
+from localization import LOCALES, LABELS as PRODUCT_LABELS
 from content_library import LOCALIZED_BUYING, read
 import release
 
@@ -13,6 +13,7 @@ NEW=('tr','nl','ko','th','vi','id')
 class LocaleExpansion(unittest.TestCase):
     def test_locale_packs(self):
         self.assertEqual(len(LOCALES),19)
+        self.assertEqual(set(PRODUCT_LABELS),set(LOCALES))
         self.assertEqual(set(LOCALES),set(LOCALIZED_BUYING))
         enquiry=read('enquiry_labels.json')
         basket=read('basket_labels.json')
@@ -22,6 +23,7 @@ class LocaleExpansion(unittest.TestCase):
         for locale in NEW:
             with self.subTest(locale=locale):
                 self.assertEqual(len(LOCALES[locale]),8)
+                self.assertEqual(len(PRODUCT_LABELS[locale]),5)
                 self.assertEqual(set(enquiry[locale]),set(enquiry['en']))
                 self.assertEqual(set(basket[locale]),set(basket['en']))
                 self.assertEqual(len(LOCALIZED_BUYING[locale]['sections']),6)

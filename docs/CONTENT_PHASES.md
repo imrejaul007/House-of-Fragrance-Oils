@@ -25,4 +25,4 @@ The draft library contains 112 learning guides (including 20 proposed research p
 
 ## Additional language coverage
 
-Nineteen non-English starter locale packs now cover buying guides and the specified buyer catalogue, basket and enquiry controls. Six added locales contribute 36 native-language guide sections and 306 interface labels in total. Native review remains pending; the guide digest gates apply independently per locale.
+Nineteen non-English starter locale packs now cover buying guides and the specified buyer catalogue, basket and enquiry controls. Six added locales contribute 36 native-language guide sections and 336 interface labels in total. Native review remains pending; the guide digest gates apply independently per locale.
