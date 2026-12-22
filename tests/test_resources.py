@@ -17,7 +17,7 @@ class Resources(unittest.TestCase):
 
     def test_answers_have_unique_targets_and_real_sources(self):
         rows=list(questions())
-        self.assertEqual(len(rows),397)
+        self.assertEqual(len(rows),500)
         self.assertEqual(len(set(r['key'] for r in rows)),len(rows))
         html=self.client.get('/faq/').get_data(as_text=True)
         for r in rows:

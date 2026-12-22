@@ -30,3 +30,7 @@ Nineteen non-English starter locale packs now cover buying guides and the specif
 ## Sixteen more destination profiles
 
 Source-linked qualitative buyer intent, application-specific sourcing briefs and three questions per destination expand the original editorial collection to 69 country guides and 397 centralized FAQ entries. No shipping, tax, local inventory, keyword volume or publication approval is inferred. Independent editorial, native and importer review remain required.
+
+## Project buyer questions
+
+103 new sourcing FAQ answers are integrated with the 100 original project records. The central FAQ library now contains 500 draft entries. Each source and the FAQ hub separately require valid editorial approvals in public mode; changing the project's answer withdraws an old digest approval. The project checklist API and its public HTML display the same answers. No laboratory, stock or legal conclusions are implied.
