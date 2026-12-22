@@ -197,6 +197,15 @@ readiness output private.
 - [x] Share the same reviewed catalogue across HTML, read-only REST, MCP, approval register, launch report and sitemap. Unreviewed records cannot be indexed or retrieved publicly. Keep six featured home cards stable.
 - [ ] Independent specialist review, real product evidence, actual completed research, and production acceptance remain required. These are project sourcing checklists, not validated finished-product recipes.
 
+- [x] Full CI [50973037559](https://github.com/imrejaul007/House-of-Fragrance-Oils/actions/runs/50973037559); [PR #19 merged](https://github.com/imrejaul007/House-of-Fragrance-Oils/pull/19).
+
+## Phase 13D — Nineteen-language starter catalogue and buyer workflows
+
+- [x] Add Turkish, Dutch, Korean, Thai, Vietnamese and Indonesian original six-section buying guides.
+- [x] Add localized catalogue UI, all 34 enquiry labels including validation and receipt status, and nine quote-basket controls per locale.
+- [x] Integrate supported locales with existing product translation intake/review, buyer approval digests, alternate URLs and readiness reporting.
+- [ ] Native specialist and UI review before launch; no product translations, local stock, freight confirmations or complete site-wide translations are asserted.
+
 ## Remaining phases and acceptance dependencies
 
 | Phase | Existing foundation | Next implementation batch | Acceptance / dependency |
@@ -214,7 +223,7 @@ readiness output private.
 | 10 | 112 guides, 349 FAQ entries | Original reviewed learning and project content | Target 300 guides and 500 answers; 100 project checklists drafted, review pending |
 | 11 | 25 arithmetic tools and selectors | Verified calculations, product-linked tools and workspace | 25 arithmetic tools implemented; production and privacy acceptance pending |
 | 12 | Canonicals, sitemaps, discovery API/MCP | External crawl, feeds, accessibility and monitoring | Approved public content, verified offers |
-| 13 | 53 market guides, locale workflow | Substantive market research and native review | Target 196 countries, proposed 19 languages |
+| 13 | 53 market guides, locale workflow | Substantive market research and native review | Target 196 countries; 19 starter languages implemented, native review pending |
 | 14 | Disposable CI and browser smoke tests | Security, concurrency, load, accessibility, recovery | No critical defects; operational evidence |
 | 15 | Staging release procedure | Authorized public deployment, monitoring and growth | DNS/TLS, approvals, live acceptance |
 

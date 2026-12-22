@@ -348,5 +348,185 @@
         "मूल सामग्री कोड, पैक का SKU, शुद्ध मात्रा और उपलब्ध होने पर बैच नंबर दें। नया लिखित कोटेशन माँगें; पिछला ऑर्डर वर्तमान मूल्य, उपलब्धता या दस्तावेज़ की वैधता की पुष्टि नहीं करता।"
       ]
     ]
+  },
+  "tr": {
+    "title": "Koku yağı satın alma rehberi",
+    "intro": "Önce gerçek uygulamayı tanımlayın: mum, sabun, parfüm, çubuklu oda kokusu veya ev bakım ürünü. Bir koku adı tek başına bileşimi, teknik uygunluğu veya stok durumunu göstermez.",
+    "sections": [
+      [
+        "Numune planı",
+        "Ürün ve parti kodunu, kullanılacak bazın kimliğini ve istenen numune miktarını belirtin. Deneme koşullarını ve gözlemleri ayrı kaydedin."
+      ],
+      [
+        "Teknik belgeler",
+        "Doğru ürün kodu, belge tarihi ve revizyonu ile amaçlanan kullanım kapsamını eşleştirin. Güncel güvenlik bilgi formunu ve ilgili uygunluk belgelerini isteyin."
+      ],
+      [
+        "Mum esansı toptan nasıl istenir?",
+        "Mumun wax türünü, kabını, hedef miktarı ve planlanan denemeyi açıklayın. Aynı koku adı başka wax ile aynı sonucu garanti etmez."
+      ],
+      [
+        "Litre ile kilogram aynı mı?",
+        "Hacim ve kütle farklı ölçülerdir. Yalnızca ölçülmüş veya belgelenmiş uygun yoğunlukla dönüştürün."
+      ],
+      [
+        "Yazılı teklif",
+        "Net miktar, paket kodu, şehir, posta kodu, para birimi ve hedef alım sıklığını verin. Teslimat, fiyat ve belgeler her sipariş için doğrulanmalıdır."
+      ],
+      [
+        "Tekrar sipariş",
+        "Önceki SKU, paket, parti ve belge revizyonunu verin. Önceki alım güncel stok veya fiyat kanıtı değildir."
+      ]
+    ]
+  },
+  "nl": {
+    "title": "Inkoopgids voor geurolie",
+    "intro": "Begin met het eindproduct: kaars, parfum, zeep, geurdiffuser of huishoudelijk product. De geurnaam alleen bewijst geen samenstelling, compatibiliteit of leverbaarheid.",
+    "sections": [
+      [
+        "Monsters vergelijken",
+        "Vraag monsters met een herkenbare product- en partijcode aan. Gebruik bij de beoordeling de werkelijke basis, verpakking en geplande toepassing."
+      ],
+      [
+        "Documenten aanvragen",
+        "Controleer de exacte productcode, uitgever, revisie en het toepassingsgebied van het document. Vraag het actuele veiligheidsinformatieblad en toepassingsspecifieke gegevens."
+      ],
+      [
+        "Geurolie voor kaarsen groothandel",
+        "Vermeld de was, houder, gewenste hoeveelheid en proefopstelling. Dezelfde geurnaam garandeert geen identiek brandgedrag."
+      ],
+      [
+        "Hoe bereken ik een prijs per kilo?",
+        "Vraag een offerte voor de exacte nettohoeveelheid en verpakking. Reken volume niet om naar massa zonder passende dichtheidsgegevens."
+      ],
+      [
+        "Bestemming en offerte",
+        "Vermeld plaats, postcode, valuta, verpakkingen, benodigde documenten en gewenste datum. Prijs, voorraad en transport moeten per bestelling worden bevestigd."
+      ],
+      [
+        "Herhaalbestelling",
+        "Gebruik de vorige product- en verpakkingscode met actuele revisies. Een eerdere levering is geen bevestiging van de huidige voorraad of documentgeldigheid."
+      ]
+    ]
+  },
+  "ko": {
+    "title": "향료 오일 구매 가이드",
+    "intro": "먼저 실제 완제품의 용도를 정하세요. 캔들, 비누, 향수, 리드 디퓨저 또는 생활용품인지 구분해야 합니다. 향 이름만으로 원료의 구성이나 적합성을 판단할 수 없습니다.",
+    "sections": [
+      [
+        "샘플과 평가 계획",
+        "제품 코드와 로트가 확인된 샘플을 요청하고 실제로 사용할 베이스와 포장을 지정하세요. 평가 조건과 관찰 결과를 기록하세요."
+      ],
+      [
+        "기술 자료 확인",
+        "제품 코드, 발행자, 개정 번호와 적용 범위를 일치시킵니다. 최신 안전보건자료와 해당 용도에 필요한 자료를 요청하세요."
+      ],
+      [
+        "캔들용 향료 오일 도매 문의",
+        "왁스 종류, 용기, 요청 수량과 시험 계획을 제시하세요. 동일한 향 이름이 동일한 연소 결과를 보장하지 않습니다."
+      ],
+      [
+        "킬로그램 단위 가격",
+        "정확한 순질량과 포장 단위에 대한 서면 견적을 요청하세요. 밀도 자료 없이 부피와 질량을 동일하게 취급하지 마세요."
+      ],
+      [
+        "배송지와 견적",
+        "도시, 우편번호, 선호 통화, 포장 수량과 필요한 서류를 제공하세요. 가격, 재고 및 운송 가능 여부는 주문별로 확인해야 합니다."
+      ],
+      [
+        "재주문",
+        "기존 제품 코드, 포장 SKU, 로트 및 자료 개정 번호를 제시하세요. 이전 주문이 현재 재고나 자료의 유효성을 증명하지는 않습니다."
+      ]
+    ]
+  },
+  "th": {
+    "title": "คู่มือการสั่งซื้อน้ำมันหอมและหัวน้ำหอม",
+    "intro": "ระบุผลิตภัณฑ์ปลายทางก่อน เช่น เทียนหอม สบู่ น้ำหอม ก้านไม้หอม หรือผลิตภัณฑ์ดูแลบ้าน ชื่อกลิ่นเพียงอย่างเดียวไม่ยืนยันส่วนประกอบ ความเหมาะสม หรือความพร้อมของสินค้า",
+    "sections": [
+      [
+        "เตรียมตัวอย่าง",
+        "ขอตัวอย่างที่ระบุรหัสสินค้าและล็อต พร้อมแจ้งเบสและบรรจุภัณฑ์ที่จะใช้จริง บันทึกเงื่อนไขการทดลองและผลที่สังเกตได้"
+      ],
+      [
+        "ตรวจสอบเอกสาร",
+        "ตรวจสอบรหัสผลิตภัณฑ์ ผู้ออกเอกสาร ฉบับปรับปรุง และขอบเขตการใช้งาน ขอเอกสารข้อมูลความปลอดภัยฉบับปัจจุบันและเอกสารที่เกี่ยวข้อง"
+      ],
+      [
+        "ขอราคาหัวน้ำหอมสำหรับเทียน",
+        "แจ้งชนิดไข ภาชนะ ปริมาณ และแผนการทดสอบ ชื่อกลิ่นเดียวกันไม่ได้รับประกันผลการเผาไหม้เหมือนกัน"
+      ],
+      [
+        "ราคาเทียบตามน้ำหนัก",
+        "ขอใบเสนอราคาสำหรับน้ำหนักสุทธิและขนาดบรรจุที่แน่นอน อย่าเทียบลิตรกับกิโลกรัมหากไม่มีข้อมูลความหนาแน่นที่เหมาะสม"
+      ],
+      [
+        "ใบเสนอราคาและปลายทาง",
+        "แจ้งเมือง รหัสไปรษณีย์ สกุลเงิน จำนวนแพ็ก และเอกสารที่ต้องการ ต้องยืนยันราคา สต็อก และความเป็นไปได้ในการขนส่งเป็นรายคำสั่งซื้อ"
+      ],
+      [
+        "สั่งซื้อซ้ำ",
+        "ระบุรหัสสินค้า SKU บรรจุภัณฑ์ ล็อต และฉบับเอกสารเดิม การซื้อครั้งก่อนไม่ยืนยันสต็อก ราคา หรือความถูกต้องของเอกสารในปัจจุบัน"
+      ]
+    ]
+  },
+  "vi": {
+    "title": "Hướng dẫn mua hương liệu và dầu thơm",
+    "intro": "Trước hết xác định sản phẩm cuối: nến, xà phòng, nước hoa, khuếch tán que hoặc sản phẩm chăm sóc nhà cửa. Tên mùi không tự chứng minh thành phần, độ tương thích hoặc tình trạng hàng.",
+    "sections": [
+      [
+        "Chọn mẫu thử",
+        "Yêu cầu mã nguyên liệu và lô rõ ràng, nêu loại nền và bao bì thực tế. Ghi điều kiện đánh giá và kết quả quan sát riêng."
+      ],
+      [
+        "Kiểm tra tài liệu kỹ thuật",
+        "Đối chiếu mã sản phẩm, đơn vị phát hành, phiên bản và phạm vi sử dụng. Yêu cầu phiếu an toàn hóa chất hiện hành và tài liệu phù hợp mục đích."
+      ],
+      [
+        "Hương liệu làm nến bán buôn",
+        "Nêu loại sáp, vật chứa, lượng yêu cầu và kế hoạch thử nghiệm. Cùng tên mùi không bảo đảm cùng kết quả cháy."
+      ],
+      [
+        "Giá hương liệu theo kilogram",
+        "Yêu cầu báo giá bằng văn bản cho khối lượng tịnh và quy cách cụ thể. Không quy đổi lít thành kilogram nếu thiếu dữ liệu khối lượng riêng phù hợp."
+      ],
+      [
+        "Chuẩn bị yêu cầu báo giá",
+        "Cung cấp thành phố, mã bưu chính, tiền tệ, quy cách, số lượng và tài liệu cần thiết. Giá, hàng và khả năng vận chuyển cần xác nhận theo từng đơn."
+      ],
+      [
+        "Đặt hàng lặp lại",
+        "Cung cấp mã sản phẩm, SKU quy cách, lô và phiên bản tài liệu trước đây. Đơn hàng cũ không chứng minh tồn kho, giá hoặc hiệu lực tài liệu hiện tại."
+      ]
+    ]
+  },
+  "id": {
+    "title": "Panduan pembelian minyak pewangi",
+    "intro": "Tentukan dahulu produk akhir: lilin, sabun, parfum, diffuser stik, atau produk perawatan rumah. Nama aroma saja tidak membuktikan komposisi, kompatibilitas, atau ketersediaan bahan.",
+    "sections": [
+      [
+        "Rencana sampel",
+        "Minta sampel dengan kode bahan dan lot yang jelas. Sebutkan basis dan kemasan yang benar-benar akan digunakan, lalu catat kondisi uji dan hasil pengamatan."
+      ],
+      [
+        "Dokumen teknis",
+        "Cocokkan kode produk, penerbit, revisi dan cakupan penggunaan. Minta lembar data keselamatan terbaru dan dokumen sesuai aplikasi."
+      ],
+      [
+        "Minyak pewangi lilin grosir",
+        "Sebutkan jenis wax, wadah, jumlah dan rencana pengujian. Nama aroma yang sama tidak menjamin hasil pembakaran yang sama."
+      ],
+      [
+        "Harga per kilogram",
+        "Minta penawaran tertulis untuk berat bersih dan kemasan yang tepat. Jangan menyamakan liter dan kilogram tanpa data densitas yang sesuai."
+      ],
+      [
+        "Penawaran dan tujuan pengiriman",
+        "Sebutkan kota, kode pos, mata uang, jumlah kemasan serta dokumen yang diperlukan. Harga, stok dan kelayakan pengiriman harus dikonfirmasi per pesanan."
+      ],
+      [
+        "Pemesanan ulang",
+        "Cantumkan kode produk, SKU kemasan, lot dan revisi dokumen sebelumnya. Pesanan lama tidak membuktikan stok, harga atau validitas dokumen saat ini."
+      ]
+    ]
   }
 }

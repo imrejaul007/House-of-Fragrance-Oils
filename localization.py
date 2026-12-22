@@ -21,7 +21,13 @@ LOCALES={
 'zh':('中文','原料目录','搜索','暂无已审核产品。','申请报价','英文技术资料','测试环境 · 无在线支付','可用语言'),
 'ha':('Hausa','Kundin kayan haɗi','Bincika','Babu kayan da aka amince da su.','Nemi farashi','Bayanan fasaha a Turanci','Wurin gwaji · babu biyan kuɗi ta intanet','Harsunan da ake da su'),
 'sw':('Kiswahili','Katalogi ya malighafi','Tafuta','Hakuna bidhaa zilizoidhinishwa.','Omba nukuu ya bei','Taarifa za kiufundi kwa Kiingereza','Mazingira ya majaribio · hakuna malipo mtandaoni','Lugha zinazopatikana'),
-'hi':('हिन्दी','सामग्री सूची','खोजें','कोई स्वीकृत उत्पाद नहीं है।','कोटेशन का अनुरोध करें','अंग्रेज़ी में तकनीकी जानकारी','परीक्षण परिवेश · ऑनलाइन भुगतान नहीं','उपलब्ध भाषाएँ')
+'hi':('हिन्दी','सामग्री सूची','खोजें','कोई स्वीकृत उत्पाद नहीं है।','कोटेशन का अनुरोध करें','अंग्रेज़ी में तकनीकी जानकारी','परीक्षण परिवेश · ऑनलाइन भुगतान नहीं','उपलब्ध भाषाएँ'),
+"tr":("Türkçe","Malzeme kataloğu","Ara","Onaylanmış ürün bulunmuyor.","Teklif isteyin","Teknik bilgiler İngilizce","Test ortamı · çevrimiçi ödeme yok","Kullanılabilir diller"),
+"nl":("Nederlands","Materialencatalogus","Zoeken","Geen goedgekeurde producten.","Offerte aanvragen","Technische gegevens in het Engels","Testomgeving · geen online betaling","Beschikbare talen"),
+"ko":("한국어","원료 카탈로그","검색","승인된 제품이 없습니다.","견적 요청","영문 기술 정보","테스트 환경 · 온라인 결제 없음","사용 가능한 언어"),
+"th":("ไทย","แคตตาล็อกวัตถุดิบ","ค้นหา","ยังไม่มีผลิตภัณฑ์ที่ได้รับอนุมัติ","ขอใบเสนอราคา","ข้อมูลทางเทคนิคภาษาอังกฤษ","สภาพแวดล้อมทดสอบ · ไม่มีการชำระเงินออนไลน์","ภาษาที่ใช้ได้"),
+"vi":("Tiếng Việt","Danh mục nguyên liệu","Tìm kiếm","Chưa có sản phẩm được duyệt.","Yêu cầu báo giá","Thông tin kỹ thuật bằng tiếng Anh","Môi trường thử nghiệm · không thanh toán trực tuyến","Ngôn ngữ có sẵn"),
+"id":("Bahasa Indonesia","Katalog bahan","Cari","Belum ada produk yang disetujui.","Minta penawaran","Informasi teknis dalam bahasa Inggris","Lingkungan pengujian · tanpa pembayaran daring","Bahasa yang tersedia")
 }
 def alternate_products(c,pid,slug):
     if not origin():return []

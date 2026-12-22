@@ -22,3 +22,7 @@ The draft library contains 112 learning guides (including 20 proposed research p
 ## Project sourcing checklists
 
 100 original project checklists (the original six application overviews plus 94 focused project records) cover candles, melts, diffusers, sprays, fine fragrance, soap and body, laundry and home care, packaging/procurement, and sampling/research. Each includes materials, an appropriate planning tool, a request brief and evidence/record questions. The project directory, enquiry prefill, REST/MCP and sitemap use the same digest-reviewed source. These are not validated recipes, laboratory outcomes or stock claims. Review and production approval remain required.
+
+## Additional language coverage
+
+Nineteen non-English starter locale packs now cover buying guides and the specified buyer catalogue, basket and enquiry controls. Six added locales contribute 36 native-language guide sections and 306 interface labels in total. Native review remains pending; the guide digest gates apply independently per locale.
