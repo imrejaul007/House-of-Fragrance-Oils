@@ -2,7 +2,7 @@
 from flask import request, abort, g, jsonify
 import answers
 import release
-from content_library import GUIDE_CONTENT, MARKET_GUIDES, BUSINESS_CONTENT
+from content_library import GUIDE_CONTENT, MARKET_GUIDES, BUSINESS_CONTENT, PROJECT_CONTENT
 from taxonomy import GROUPS, slug
 
 ALIASES = {'ae':'UAE Dubai Abu Dhabi','gb':'UK Britain','us':'USA America',
@@ -43,6 +43,11 @@ def questions():
         if release.available(path):
             for q,a in record.get('faq',[]):
                 yield item('Learning and technical guidance','guide-'+key+'-'+slug(q),(q,a),path,record['title'])
+    for key, record in PROJECT_CONTENT.items():
+        path='/projects/'+key+'/'
+        if release.available(path):
+            for q,a in record.get('faq',[]):
+                yield item('Project sourcing','project-'+key+'-'+slug(q),(q,a),path,record['title'])
     for code, record in MARKET_GUIDES.items():
         path = '/market-guides/'+code+'/'
         if release.available(path):

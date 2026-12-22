@@ -24,7 +24,7 @@ def checklist(key):
     reviewed=release.review(path)
     tool_path='/tools/'+tool+'/'
     return dict(key=key,title=title,group=record['group'],brief=brief,
-        sections=record['sections'],url=release.absolute(path),
+        sections=record['sections'],faq=record['faq'],url=release.absolute(path),
         status='reviewed' if reviewed else 'editorial_draft',
         reviewed_on=reviewed['date'] if reviewed else None,
         collections=[dict(name=item,url=release.absolute(COLLECTION_URLS[item])) for item in items],
@@ -42,7 +42,8 @@ def search(query='',group=''):
         if not available(key) or (group and record['group']!=group):
             continue
         content=' '.join([key,record['title'],record['group'],record['brief'],
-                         *record['collections'],*(text for _,text in record['sections'])]).casefold()
+                         *record['collections'],*(text for _,text in record['sections']),
+                         *(text for pair in record['faq'] for text in pair)]).casefold()
         if all(term in content for term in terms):
             items.append(checklist(key))
     return items
@@ -85,6 +86,7 @@ def register(app,page):
                       ('Explore buying guides','/learn/'),('All projects','/projects/')])
         return page(title+' supplies',body=brief,project=key,links=links,
                     guide_content={'sections':PROJECT_CONTENT[key]['sections'],
+                        'faq':PROJECT_CONTENT[key]['faq'],
                         'related':'/contact/?project='+key,'related_label':'Request a written sourcing quotation'})
 
     @app.get('/returns/')

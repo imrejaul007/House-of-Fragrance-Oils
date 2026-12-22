@@ -224,6 +224,15 @@ readiness output private.
 - [x] Forty-eight additional buyer answers, localized candidate search wording and eight native aliases. Keep existing exact country codes, editorial approval, FAQ discovery, sitemap and country-topic tests.
 - [ ] Qualitative search phrases require native buyer validation; authority links are research references, not measured search volumes, customs advice, price or shipping guarantees. Review each draft and any active importer/route independently.
 
+- [x] Full CI [50975299634](https://github.com/imrejaul007/House-of-Fragrance-Oils/actions/runs/50975299634); [PR #22 merged](https://github.com/imrejaul007/House-of-Fragrance-Oils/pull/22).
+
+## Phases 10E / 12F — Complete 500-answer buyer FAQ source target
+
+- [x] Add 103 original application-specific buyer questions to the 100 project sourcing checklists. Every project has at least one distinct question; three broader workflows have a second.
+- [x] Surface the questions in each project detail page, project API/MCP and shared FAQ search. Add project-source and FAQ-hub approval gating; a changed project digest withdraws unreviewed answers.
+- [x] Validate unique answer anchors, original source paths, API/MCP parity, exact-digest review and 500 total draft FAQ answers.
+- [ ] Independent factual and specialist review remain required. The numeric draft target is not a claim of approved answer coverage or ranking.
+
 ## Remaining phases and acceptance dependencies
 
 | Phase | Existing foundation | Next implementation batch | Acceptance / dependency |
@@ -238,7 +247,7 @@ readiness output private.
 | 07 | Quotes, procurement, accounts | Further trade tiers, warehouse and supplier workflows | Operational reconciliation |
 | 08 | Document finder and batch records | Review real renewal records and applicability | Genuine current supplier documents |
 | 09 | 20 draft protocols, research publication | Study worksheets, observations and reviewed reports | Real lab work; target 40 projects |
-| 10 | 112 guides, 397 FAQ entries | Original reviewed learning and project content | Target 300 guides and 500 answers; 100 project checklists drafted, review pending |
+| 10 | 112 guides, 500 FAQ entries | Original reviewed learning and project content | Target 300 guides; 500 answers and 100 project checklists drafted, review pending |
 | 11 | 25 arithmetic tools and selectors | Verified calculations, product-linked tools and workspace | 25 arithmetic tools implemented; production and privacy acceptance pending |
 | 12 | Canonicals, sitemaps, discovery API/MCP | External crawl, feeds, accessibility and monitoring | Approved public content, verified offers |
 | 13 | 69 market guides, locale workflow | Substantive market research and native review | Target 196 countries; 19 starter languages implemented, native review pending |

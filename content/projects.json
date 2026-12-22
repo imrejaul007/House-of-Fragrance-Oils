@@ -22,6 +22,16 @@
         "Evidence and trial record",
         "Compare specific material records and obtain qualified finished-candle evidence."
       ]
+    ],
+    "faq": [
+      [
+        "What should I tell a supplier before choosing a candle fragrance?",
+        "Provide the wax grade, vessel geometry, wick candidates, target net fill and intended fragrance code. Ask for evidence for that exact combination rather than a universal burn claim."
+      ],
+      [
+        "How can two candle test records be compared responsibly?",
+        "Confirm that the relevant configuration and stated test conditions match. If not, describe the differences and avoid treating the results as equivalent."
+      ]
     ]
   },
   "diffusers": {
@@ -46,6 +56,12 @@
       [
         "Evidence and trial record",
         "Request actual compatibility and evaporation records for the proposed combination."
+      ]
+    ],
+    "faq": [
+      [
+        "What should I include in a reed diffuser sourcing brief?",
+        "Identify the base, fragrance, reed material and dimensions, bottle and target pack. Keep observed consumption and clarity records linked to the exact combination."
       ]
     ]
   },
@@ -72,6 +88,16 @@
         "Evidence and trial record",
         "Request current application documents and qualified formulation review."
       ]
+    ],
+    "faq": [
+      [
+        "Can I request fragrance samples without specifying the finished format?",
+        "You can describe a sensory brief first, but identify concentrate versus finished perfume and the carrier and use before comparing suitability or ordering production quantities."
+      ],
+      [
+        "Should an order refer to millilitres and grams interchangeably?",
+        "No. State the required unit and exact pack; only convert mass and volume with suitable density information for that material."
+      ]
     ]
   },
   "soap": {
@@ -97,6 +123,12 @@
         "Evidence and trial record",
         "Compare exact material compatibility; qualified review determines finished-product evidence."
       ]
+    ],
+    "faq": [
+      [
+        "Should rinse-off and leave-on projects share one evidence record?",
+        "Keep their intended uses and technical review separate. Ask the supplier and qualified reviewer which records apply to each exact product."
+      ]
     ]
   },
   "sprays": {
@@ -119,6 +151,12 @@
       [
         "Evidence and trial record",
         "Confirm compatibility and relevant qualified testing before release."
+      ]
+    ],
+    "faq": [
+      [
+        "What is the difference between a room-air and fabric spray request?",
+        "State where the spray is intended to be used and which base and pump you require. Fabric compatibility is a separate evaluation; don't infer it from room-air observations."
       ]
     ]
   },
@@ -143,6 +181,12 @@
         "Evidence and trial record",
         "Review actual performance observations; avoid extrapolation to unrelated bases."
       ]
+    ],
+    "faq": [
+      [
+        "How do I describe a laundry fragrance trial?",
+        "State powder, liquid or other base, textile and wash conditions, intended assessment interval and candidate oil code. Record observed outcomes for each candidate separately."
+      ]
     ]
   },
   "soy-container-candle": {
@@ -165,6 +209,12 @@
       [
         "Evidence and trial record",
         "Record controlled burn observations for each candidate and request the matching supplier documentation."
+      ]
+    ],
+    "faq": [
+      [
+        "Can I use a previous candle wick selection with a new soy wax grade?",
+        "Use the previous result as a reference only; compare the exact current wax, wick, oil and jar and arrange appropriate qualification before selecting the finished configuration."
       ]
     ]
   },
@@ -189,6 +239,12 @@
         "Evidence and trial record",
         "Record surface and adhesion observations and arrange a qualified burn evaluation."
       ]
+    ],
+    "faq": [
+      [
+        "How can I identify a repeat purchase of coconut wax?",
+        "Request the original manufacturer's grade or supplier product code, pack identity, lot and current specification. The phrase coconut wax alone is insufficient for an exact match."
+      ]
     ]
   },
   "paraffin-jar-candle": {
@@ -211,6 +267,12 @@
       [
         "Evidence and trial record",
         "Compare batch appearance and independently documented burn suitability."
+      ]
+    ],
+    "faq": [
+      [
+        "Should I compare paraffin grades with different fragrances at the same time?",
+        "For a useful wax comparison, hold the identified fragrance and vessel consistent and change the wax grade deliberately. Record any other changed variables."
       ]
     ]
   },
@@ -235,6 +297,12 @@
         "Evidence and trial record",
         "Keep fragrance evaluation separate from burn qualification and retain supplier lot records."
       ]
+    ],
+    "faq": [
+      [
+        "How do I distinguish wax scent from the fragrance candidate?",
+        "Keep a coded reference of the unfragranced wax from the same lot and record sensory observations alongside the trial samples; do not treat the comparison as a burn qualification."
+      ]
     ]
   },
   "ceramic-vessel-candle": {
@@ -257,6 +325,12 @@
       [
         "Evidence and trial record",
         "Inspect each received vessel and verify the specific finished configuration before sale."
+      ]
+    ],
+    "faq": [
+      [
+        "What evidence is needed when buying decorative ceramic jars for candles?",
+        "Request the exact jar and glaze identity, dimensions and supplier evidence for intended candle use; arrange qualified evaluation of the finished configuration."
       ]
     ]
   },
@@ -282,6 +356,12 @@
         "Evidence and trial record",
         "Record container condition and obtain an appropriate finished-candle evaluation."
       ]
+    ],
+    "faq": [
+      [
+        "What tin measurements belong in a repeat order?",
+        "Record internal diameter, usable fill depth, closure dimensions, seam condition and supplier item code. Compare against a retained sample or drawing before reordering."
+      ]
     ]
   },
   "wide-vessel-candle": {
@@ -304,6 +384,12 @@
       [
         "Evidence and trial record",
         "Keep a separate verification record for every changed configuration."
+      ]
+    ],
+    "faq": [
+      [
+        "Can I extrapolate results from a narrow jar to a wide jar?",
+        "No. Preserve the exact vessel geometry and wick arrangement for each trial; a different width or configuration needs its own assessment."
       ]
     ]
   },
@@ -328,6 +414,12 @@
         "Evidence and trial record",
         "Evaluate release from mold and document the required holder and burn interpretation."
       ]
+    ],
+    "faq": [
+      [
+        "What should I specify when sourcing a votive holder?",
+        "Give the intended votive diameter, height, holder design and the supplier's intended-use information. Check the complete holder and candle configuration before offering it."
+      ]
     ]
   },
   "pillar-candle": {
@@ -350,6 +442,12 @@
       [
         "Evidence and trial record",
         "Check dimensional stability and arrange the qualified burn test for the final geometry."
+      ]
+    ],
+    "faq": [
+      [
+        "Why distinguish pillar wax from container wax in a quotation?",
+        "They describe different intended formats. Ask for the actual grade, specification and pack and assess whether it meets the geometry and process requirements."
       ]
     ]
   },
@@ -375,6 +473,12 @@
         "Evidence and trial record",
         "Compare appearance, dye migration and documented finished-candle performance."
       ]
+    ],
+    "faq": [
+      [
+        "Does changing the dye require a new record?",
+        "Yes, record the precise dye code, lot and appearance change alongside the wax and fragrance. Have the appropriate reviewer decide what repeat qualification is needed."
+      ]
     ]
   },
   "seasonal-candle-assortment": {
@@ -397,6 +501,12 @@
       [
         "Evidence and trial record",
         "Create a per-scent qualification register and reserve a retained sample from each lot."
+      ]
+    ],
+    "faq": [
+      [
+        "Can one seasonal scent's evidence be assigned to every scent in the set?",
+        "No. Keep a record for each fragrance SKU and batch configuration. Shared packaging doesn't establish equivalent product behavior."
       ]
     ]
   },
@@ -421,6 +531,12 @@
         "Evidence and trial record",
         "Record inspection criteria and obtain appropriate evidence before offering refills."
       ]
+    ],
+    "faq": [
+      [
+        "What should be checked before offering a candle refill?",
+        "Identify the original vessel, intended reuse instructions, refill geometry and exact wick and wax system. Have the specific finished assembly evaluated and define vessel rejection criteria."
+      ]
     ]
   },
   "clamshell-wax-melt": {
@@ -443,6 +559,12 @@
       [
         "Evidence and trial record",
         "Record release, deformation and packaging compatibility under intended conditions."
+      ]
+    ],
+    "faq": [
+      [
+        "What information should I ask a clamshell supplier for?",
+        "Request the resin or material identity, cavity dimensions, closure specification and intended-use compatibility information. Test fit and material contact with the actual melt."
       ]
     ]
   },
@@ -467,6 +589,12 @@
         "Evidence and trial record",
         "Inspect break consistency and check packaging withstands routine handling."
       ]
+    ],
+    "faq": [
+      [
+        "How should I compare two snap-bar molds?",
+        "Compare the actual cavity drawing, individual segment geometry and observed finished-piece mass. Record damaged pieces and separation behavior."
+      ]
     ]
   },
   "individual-wax-melt-cubes": {
@@ -490,6 +618,12 @@
         "Evidence and trial record",
         "Record yield, damaged pieces and wrapping fit; confirm label requirements."
       ]
+    ],
+    "faq": [
+      [
+        "How can I estimate the number of wraps needed?",
+        "Use the observed saleable cube count from the planned batch, add a documented procurement allowance, and select the exact wrap size using measured finished dimensions."
+      ]
     ]
   },
   "botanical-look-wax-melt": {
@@ -512,6 +646,12 @@
       [
         "Evidence and trial record",
         "Prefer a verified configuration; reject unqualified decoration and record appearance stability."
+      ]
+    ],
+    "faq": [
+      [
+        "Is a decorative component suitable simply because it is labeled natural?",
+        "No. Identify the decoration and obtain evidence for the intended heated use. Reject any component that lacks appropriate qualification."
       ]
     ]
   },
@@ -537,6 +677,12 @@
         "Evidence and trial record",
         "Inspect staining, scent transfer and traceability across stored samples."
       ]
+    ],
+    "faq": [
+      [
+        "How can I prevent switching colors and scent codes in a sampler?",
+        "Assign a mold and cavity map, label the separate scent and color references, and reconcile pieces with the tray record before boxing."
+      ]
     ]
   },
   "wax-melt-gift-tray": {
@@ -559,6 +705,12 @@
       [
         "Evidence and trial record",
         "Check fit, transit handling and retained samples from each scent."
+      ]
+    ],
+    "faq": [
+      [
+        "What determines the size of a gift tray?",
+        "Measure the actual wrapped pieces, required separators and handling clearances rather than estimating from the mold's nominal capacity."
       ]
     ]
   },
@@ -583,6 +735,12 @@
         "Evidence and trial record",
         "Compare current material identity and record any change requiring a repeat trial."
       ]
+    ],
+    "faq": [
+      [
+        "How do I verify that a repeat melt uses the same materials?",
+        "Compare current wax, fragrance and packaging identifiers and document revisions with the prior approved batch record; escalate anything that differs."
+      ]
     ]
   },
   "wax-melt-fragrance-screen": {
@@ -605,6 +763,12 @@
       [
         "Evidence and trial record",
         "Record times, assessor notes and observed appearance; avoid unsupported performance claims."
+      ]
+    ],
+    "faq": [
+      [
+        "Can I compare scent samples assessed at different times?",
+        "Use stated, comparable observation intervals, temperature conditions and a coded sample plan where possible. Do not treat unrelated observations as directly equivalent."
       ]
     ]
   },
@@ -630,6 +794,12 @@
         "Evidence and trial record",
         "Capture initial clarity, reference mass and observations over the planned period."
       ]
+    ],
+    "faq": [
+      [
+        "Which reference observations make a diffuser test repeatable?",
+        "Record the exact material and container codes, initial mass, reed identity, surroundings, observation interval and any visible changes."
+      ]
     ]
   },
   "rattan-reed-diffuser": {
@@ -653,6 +823,12 @@
       [
         "Evidence and trial record",
         "Record wetting and observed mass change for each identified reed type."
+      ]
+    ],
+    "faq": [
+      [
+        "Do two reeds with the same nominal diameter count as identical?",
+        "No. Compare supplier codes, material, measurements and documented compatibility; record the actual reed candidate used."
       ]
     ]
   },
@@ -678,6 +854,12 @@
         "Evidence and trial record",
         "Track color transfer, clarity and observed consumption; inspect retained samples."
       ]
+    ],
+    "faq": [
+      [
+        "How can I log visible reed or base color transfer?",
+        "Record the reed and base lot, observation time and lighting conditions with a retained reference image if available; do not assign a shelf-life conclusion from this alone."
+      ]
     ]
   },
   "narrow-neck-diffuser": {
@@ -701,6 +883,12 @@
       [
         "Evidence and trial record",
         "Check fit without damaging closure and record observed stability."
+      ]
+    ],
+    "faq": [
+      [
+        "How should I measure the opening for a reed bundle?",
+        "Use the internal opening and collar dimensions from the actual bottle and reed specifications. Confirm the physical fit without forcing the bundle."
       ]
     ]
   },
@@ -726,6 +914,12 @@
         "Evidence and trial record",
         "Record measured mass over time under stated test conditions."
       ]
+    ],
+    "faq": [
+      [
+        "Why record the delivery stopper separately from the collar?",
+        "They perform different functions and may use different materials. Keep both exact supplier codes and review fit and intended transport use."
+      ]
     ]
   },
   "small-space-diffuser": {
@@ -749,6 +943,12 @@
       [
         "Evidence and trial record",
         "Compare observed scent impressions and consumption without extrapolating to larger spaces."
+      ]
+    ],
+    "faq": [
+      [
+        "Can a trial in one room predict coverage in all small rooms?",
+        "No. Report the particular space and observation conditions and keep subjective impressions separate from measured material consumption."
       ]
     ]
   },
@@ -774,6 +974,12 @@
         "Evidence and trial record",
         "Confirm procurement acceptance criteria and collect exact-component compatibility records."
       ]
+    ],
+    "faq": [
+      [
+        "What should a recurring diffuser supply quote include?",
+        "State each location's approved placement requirements, exact refill and original assembly codes, forecast quantities and requested delivery dates or terms."
+      ]
     ]
   },
   "diffuser-refill-pack": {
@@ -797,6 +1003,12 @@
       [
         "Evidence and trial record",
         "Inspect refill container fit, leakage evidence and the intended disposal instructions."
+      ]
+    ],
+    "faq": [
+      [
+        "Can one refill be described as suitable for every diffuser bottle?",
+        "No. Identify the intended original system, actual base and refill-pack material and verify compatibility before making such a claim."
       ]
     ]
   },
@@ -822,6 +1034,12 @@
         "Evidence and trial record",
         "Record color and clarity against a retained reference without inventing shelf life."
       ]
+    ],
+    "faq": [
+      [
+        "How should I compare color observations over time?",
+        "Use the same identified sample, observation conditions and a coded retained reference. Describe actual changes without inferring unmeasured shelf life."
+      ]
     ]
   },
   "diffuser-cap-and-stopper": {
@@ -843,6 +1061,12 @@
       [
         "Evidence and trial record",
         "Inspect fit and request leakage/transport evidence for the exact assembly."
+      ]
+    ],
+    "faq": [
+      [
+        "Which drawing details matter in a closure quotation?",
+        "Request the bottle neck finish, closure or stopper dimensions, material and supplier code; confirm the specific assembly against the documented proposal."
       ]
     ]
   },
@@ -868,6 +1092,12 @@
         "Evidence and trial record",
         "Keep sensory observations and stability observations separate for each candidate."
       ]
+    ],
+    "faq": [
+      [
+        "What if individual diffuser samples have different fill masses?",
+        "Record the exact starting mass for each sample and use a comparison method appropriate to the defined conditions. Don't treat raw mass loss as directly comparable without context."
+      ]
     ]
   },
   "diffuser-reorder": {
@@ -892,6 +1122,12 @@
         "Evidence and trial record",
         "Compare current component revisions and note any renewed tests required."
       ]
+    ],
+    "faq": [
+      [
+        "What if a reed supplier changes the product specification?",
+        "Record the old and new supplier references and revisions, then ask the reviewer whether updated confirmation or a repeat trial is needed."
+      ]
     ]
   },
   "room-mist-trial": {
@@ -914,6 +1150,12 @@
       [
         "Evidence and trial record",
         "Request relevant safety and compatibility evidence and record clarity and pump behavior."
+      ]
+    ],
+    "faq": [
+      [
+        "Which base information belongs in a room mist request?",
+        "Identify the actual spray base by grade and supplier code, the intended room-air use and pump system. Request the relevant formulation and compatibility evidence."
       ]
     ]
   },
@@ -938,6 +1180,12 @@
         "Evidence and trial record",
         "Request residue and fabric compatibility observations for the exact formulation."
       ]
+    ],
+    "faq": [
+      [
+        "How should I record a fabric compatibility observation?",
+        "Identify the exact fabric and finish, sample formulation reference, evaluation conditions and observed residue or appearance. Avoid extending the result to untested fabrics."
+      ]
     ]
   },
   "water-based-room-spray": {
@@ -960,6 +1208,12 @@
       [
         "Evidence and trial record",
         "Have a qualified formulator define stability, preservation and microbial test requirements."
+      ]
+    ],
+    "faq": [
+      [
+        "Does a clear water-containing sample establish microbiological suitability?",
+        "No. Visual clarity alone is not evidence of microbiological suitability. Have a qualified specialist determine the necessary formulation and validation requirements."
       ]
     ]
   },
@@ -984,6 +1238,12 @@
         "Evidence and trial record",
         "Request SDS, application documentation and transport classification; do not infer suitability."
       ]
+    ],
+    "faq": [
+      [
+        "Can an alcohol-based spray be shipped using the previous oil-only quotation?",
+        "Do not assume that. Give the carrier and importer the exact composition and packaging documentation and ask for shipment-specific classification and acceptance."
+      ]
     ]
   },
   "travel-room-spray": {
@@ -1006,6 +1266,12 @@
       [
         "Evidence and trial record",
         "Check leakage, pump operation and carrier acceptance with the exact packed item."
+      ]
+    ],
+    "faq": [
+      [
+        "How can I compare two small spray bottles?",
+        "Match neck finish, cap, pump, net fill and material codes; ask for compatibility and transport evidence for the complete assembly."
       ]
     ]
   },
@@ -1030,6 +1296,12 @@
         "Evidence and trial record",
         "Record repeatable actuation observations and check closure compatibility."
       ]
+    ],
+    "faq": [
+      [
+        "What should a pump trial record beyond the spray pattern?",
+        "Capture pump code, neck finish, intended liquid/reference, stated actuation method and any observed interruptions or leakage."
+      ]
     ]
   },
   "trigger-spray-pack": {
@@ -1052,6 +1324,12 @@
       [
         "Evidence and trial record",
         "Inspect repeat actuation and request material compatibility documentation."
+      ]
+    ],
+    "faq": [
+      [
+        "What if the correct thread size still leaks?",
+        "Inspect the actual gasket, neck finish, fit and liquid compatibility. Ask the supplier to review the complete assembly rather than replacing a part by dimensions alone."
       ]
     ]
   },
@@ -1076,6 +1354,12 @@
         "Evidence and trial record",
         "Record legibility and adhesion after the planned qualified compatibility checks."
       ]
+    ],
+    "faq": [
+      [
+        "How can I compare labels for a spray bottle?",
+        "Use the actual bottle substrate and label samples and define exposure and handling conditions. Record adhesion and legibility before approving the artwork."
+      ]
     ]
   },
   "room-spray-scent-assortment": {
@@ -1099,6 +1383,12 @@
         "Evidence and trial record",
         "Document observed scent differences and any clarity or residue changes separately."
       ]
+    ],
+    "faq": [
+      [
+        "Should all candidate samples use the same base lot?",
+        "A consistent identified base helps interpret a comparison. Record any deviations and separate scent impressions from observed physical stability."
+      ]
     ]
   },
   "spray-refill-pack": {
@@ -1121,6 +1411,12 @@
       [
         "Evidence and trial record",
         "Confirm refill handling, packaging compatibility and label requirements."
+      ]
+    ],
+    "faq": [
+      [
+        "What should the label identify on a refill pack?",
+        "Identify the product and intended compatible system, net contents and applicable instructions. Have the qualified reviewer verify market-specific label information."
       ]
     ]
   },
@@ -1146,6 +1442,12 @@
         "Evidence and trial record",
         "Qualified review must precede formulation and finished-product testing."
       ]
+    ],
+    "faq": [
+      [
+        "What is needed to evaluate a perfume concentrate as a leave-on product?",
+        "Request the exact material identity and current application-specific conformity documents, then have the carrier and intended finished formulation reviewed by a qualified specialist."
+      ]
     ]
   },
   "oil-roll-on-evaluation": {
@@ -1169,6 +1471,12 @@
         "Evidence and trial record",
         "Request current conformity and compatibility evidence for the intended use."
       ]
+    ],
+    "faq": [
+      [
+        "What parts of a roll-on should be kept in the compatibility record?",
+        "Record the bottle, roller, insert, cap and intended liquid by exact identifiers and retain the relevant supplier compatibility documents."
+      ]
     ]
   },
   "solid-perfume-feasibility": {
@@ -1191,6 +1499,12 @@
       [
         "Evidence and trial record",
         "Record compatibility and stability requirements before assigning a commercial formula."
+      ]
+    ],
+    "faq": [
+      [
+        "Can a fragrance oil simply be added to any solid base?",
+        "No. Match the exact carrier and structuring base to the intended application and have the finished formulation appropriately assessed before commercialization."
       ]
     ]
   },
@@ -1216,6 +1530,12 @@
         "Evidence and trial record",
         "Confirm actual availability, packaging fit and current documentation for each item."
       ]
+    ],
+    "faq": [
+      [
+        "How should I preserve identification inside a discovery set?",
+        "Use distinct product and pack identifiers on the individual samples and reconcile the set contents against its packing list and current documentation."
+      ]
     ]
   },
   "blotter-scent-screen": {
@@ -1240,6 +1560,12 @@
         "Evidence and trial record",
         "Record opening and drydown observations against coded samples."
       ]
+    ],
+    "faq": [
+      [
+        "Why code blotters instead of writing only marketing notes?",
+        "A coded assessment helps relate observations to the actual material identity and planned intervals. Scent descriptions remain sensory observations, not ingredient statements."
+      ]
     ]
   },
   "floral-accord-comparison": {
@@ -1262,6 +1588,12 @@
       [
         "Evidence and trial record",
         "Separate perceived notes from composition and safety document review."
+      ]
+    ],
+    "faq": [
+      [
+        "Does a rose-like impression prove the presence of natural rose material?",
+        "No. A sensory impression does not establish composition; obtain supplier identity and applicable documents for the specific accord."
       ]
     ]
   },
@@ -1286,6 +1618,12 @@
         "Evidence and trial record",
         "Document perceptions and obtain exact-product records before blend selection."
       ]
+    ],
+    "faq": [
+      [
+        "Why compare woody samples at multiple stated intervals?",
+        "It allows the buyer to document how the perceived profile changes under the specific assessment conditions without assuming a measured longevity claim."
+      ]
     ]
   },
   "amber-accord-comparison": {
@@ -1309,6 +1647,12 @@
         "Evidence and trial record",
         "Record sensory differences and request the material identity and current documentation."
       ]
+    ],
+    "faq": [
+      [
+        "Is an amber descriptor evidence of an amber ingredient?",
+        "No. Treat it as a sensory descriptor until the supplier has provided the relevant material identity and documentation."
+      ]
     ]
   },
   "citrus-profile-comparison": {
@@ -1330,6 +1674,12 @@
       [
         "Evidence and trial record",
         "Record sensory results and refer any application limitations to a qualified reviewer."
+      ]
+    ],
+    "faq": [
+      [
+        "Can two citrus-named oils share a single application document?",
+        "Do not assume they do. Verify that each specific grade and intended use are within the actual document scope."
       ]
     ]
   },
@@ -1353,6 +1703,12 @@
         "Evidence and trial record",
         "Record sensory assessment and any observed appearance changes."
       ]
+    ],
+    "faq": [
+      [
+        "How should a gourmand shortlist be recorded?",
+        "Give each candidate an exact reference and keep the evaluation conditions, scent observations and material documents separate."
+      ]
     ]
   },
   "perfume-bottle-pump-fit": {
@@ -1373,6 +1729,12 @@
       [
         "Evidence and trial record",
         "Request assembly compatibility evidence and inspect the received components."
+      ]
+    ],
+    "faq": [
+      [
+        "What measurements are needed when a cap is sourced separately?",
+        "Request the cap inner dimensions, pump and collar assembly dimensions, neck-finish drawing and matching supplier references."
       ]
     ]
   },
@@ -1395,6 +1757,12 @@
       [
         "Evidence and trial record",
         "Check leakage, actuation and compatibility with qualified evidence."
+      ]
+    ],
+    "faq": [
+      [
+        "How can I confirm an atomizer quotation uses the correct capacity?",
+        "Request the actual pack drawing and net intended fill, pump and closure reference; inspect the sample before approving bulk quantities."
       ]
     ]
   },
@@ -1420,6 +1788,12 @@
         "Evidence and trial record",
         "Record deviations and require appropriate approval before repeat production."
       ]
+    ],
+    "faq": [
+      [
+        "Can an identical commercial name justify skipping change review?",
+        "No. Match the material code, grade, lot records and current documentation to the approved batch and review any changed specification."
+      ]
     ]
   },
   "perfume-label-review": {
@@ -1443,6 +1817,12 @@
       [
         "Evidence and trial record",
         "Have the label reviewed against current product and destination requirements."
+      ]
+    ],
+    "faq": [
+      [
+        "Can the same label artwork be used in every destination?",
+        "Do not assume it can. Retain the exact finished-product identity and proposed destination, then request the applicable expert label review."
       ]
     ]
   },
@@ -1468,6 +1848,12 @@
         "Evidence and trial record",
         "Record clarity, separation and discoloration and request appropriate application evidence."
       ]
+    ],
+    "faq": [
+      [
+        "Which observations should accompany a clear soap sample?",
+        "Record the base and oil identifiers, mold and planned observation interval, including any observed clarity, appearance or separation changes."
+      ]
     ]
   },
   "opaque-melt-pour-soap": {
@@ -1491,6 +1877,12 @@
       [
         "Evidence and trial record",
         "Record visible changes and scent observations using the same conditions."
+      ]
+    ],
+    "faq": [
+      [
+        "Does an opaque base conceal all fragrance compatibility issues?",
+        "No. Record the actual visible and sensory observations and obtain suitable application evidence; appearance alone is not sufficient."
       ]
     ]
   },
@@ -1516,6 +1908,12 @@
         "Evidence and trial record",
         "Record any observed acceleration, discoloration or separation in appropriately supervised trials."
       ]
+    ],
+    "faq": [
+      [
+        "Should a cold-process fragrance trial copy a melt-and-pour result?",
+        "No. The systems and process differ. Have the exact intended soap formulation and its evidence reviewed appropriately."
+      ]
     ]
   },
   "soap-bar-mold-fit": {
@@ -1540,6 +1938,12 @@
         "Evidence and trial record",
         "Check release and repeatability; do not infer finished mass from cavity volume."
       ]
+    ],
+    "faq": [
+      [
+        "How can I estimate actual net bar weight from a mold?",
+        "Measure representative finished bars using the defined process instead of relying solely on the cavity volume or mold supplier's nominal estimate."
+      ]
     ]
   },
   "soap-colorant-compatibility": {
@@ -1562,6 +1966,12 @@
       [
         "Evidence and trial record",
         "Record color migration and appearance changes under defined conditions."
+      ]
+    ],
+    "faq": [
+      [
+        "What should be recorded when color shifts in a soap trial?",
+        "Link the colorant, base, fragrance and each lot to the observed change, along with the assessment conditions and interval."
       ]
     ]
   },
@@ -1587,6 +1997,12 @@
         "Evidence and trial record",
         "Inspect fit and traceability, and set aside retained samples."
       ]
+    ],
+    "faq": [
+      [
+        "How should individual bars be reconciled to a gift set?",
+        "Use a packing list with individual references, quantities and labels, and verify the actual set contents and fit before offering it."
+      ]
     ]
   },
   "hand-wash-fragrance-screen": {
@@ -1610,6 +2026,12 @@
       [
         "Evidence and trial record",
         "Request relevant safety records; arrange suitable stability and microbial review where applicable."
+      ]
+    ],
+    "faq": [
+      [
+        "Which packaging reference is important for a hand-wash trial?",
+        "Record the exact bottle and pump codes and the intended base identity, then request the appropriate finished-system compatibility evaluation."
       ]
     ]
   },
@@ -1635,6 +2057,12 @@
         "Evidence and trial record",
         "Have a qualified reviewer define the needed compatibility and finished-product tests."
       ]
+    ],
+    "faq": [
+      [
+        "Can a room-fragrance conformity record be used for a body wash?",
+        "Do not assume it applies. Obtain a current product-specific document covering the intended rinse-off use and qualified formulation review."
+      ]
     ]
   },
   "body-lotion-fragrance-screen": {
@@ -1659,6 +2087,12 @@
         "Evidence and trial record",
         "Request the current applicable conformity document and qualified stability evaluation."
       ]
+    ],
+    "faq": [
+      [
+        "What changes when evaluating fragrance for a leave-on lotion?",
+        "Specify that exact leave-on use and base, request records covering the intended application, and arrange suitable formulation and stability evaluation."
+      ]
     ]
   },
   "body-butter-pack": {
@@ -1681,6 +2115,12 @@
         "Evidence and trial record",
         "Review material compatibility, fill behavior and label area with the supplier."
       ]
+    ],
+    "faq": [
+      [
+        "How do I compare jar liners for a body butter?",
+        "Identify the actual base and jar, liner and closure materials and supplier codes; request compatibility evidence for the complete assembly."
+      ]
     ]
   },
   "cosmetic-pump-compatibility": {
@@ -1702,6 +2142,12 @@
       [
         "Evidence and trial record",
         "Observe appropriate dispensing performance and request the verified compatibility record."
+      ]
+    ],
+    "faq": [
+      [
+        "What can explain different output from similar pump models?",
+        "Exact pump mechanisms and the intended base and assembly can differ. Record the actual pump code and evaluate the defined combination."
       ]
     ]
   },
@@ -1727,6 +2173,12 @@
         "Evidence and trial record",
         "Compare exact items, quarantine mismatches and review renewed qualification needs."
       ]
+    ],
+    "faq": [
+      [
+        "Which change should block automatic acceptance of repeat soap materials?",
+        "An unexplained difference in product code, grade, pack or document revision should be recorded and referred for review before acceptance."
+      ]
     ]
   },
   "powder-detergent-scent-screen": {
@@ -1749,6 +2201,12 @@
       [
         "Evidence and trial record",
         "Compare sensory retention observations and arrange qualified compatibility checks."
+      ]
+    ],
+    "faq": [
+      [
+        "What should be consistent in a powder fragrance comparison?",
+        "Identify the same powder base, sample quantities, assessment method and wash/drying conditions; report deviations separately."
       ]
     ]
   },
@@ -1773,6 +2231,12 @@
         "Evidence and trial record",
         "Record clarity, separation and any viscosity changes under a qualified plan."
       ]
+    ],
+    "faq": [
+      [
+        "What observations are useful for a fragrance in liquid detergent?",
+        "Record the exact base and candidate and observed appearance, separation or viscosity changes during the defined evaluation, with qualified review."
+      ]
     ]
   },
   "fabric-conditioner-scent-screen": {
@@ -1795,6 +2259,12 @@
       [
         "Evidence and trial record",
         "Arrange suitable stability and fabric performance evaluation; request product-specific records."
+      ]
+    ],
+    "faq": [
+      [
+        "Should I use scent results from a dry powder for a fabric conditioner?",
+        "No. The use conditions and base differ. Request application-specific records and compare the actual intended system."
       ]
     ]
   },
@@ -1819,6 +2289,12 @@
         "Evidence and trial record",
         "Check packaging performance under intended storage, not generic moisture claims."
       ]
+    ],
+    "faq": [
+      [
+        "What should I measure before selecting a powder pouch?",
+        "Use the observed filled dimensions and net mass, pouch and closure specifications, storage conditions and packing method for the actual powder."
+      ]
     ]
   },
   "laundry-liquid-bottle": {
@@ -1840,6 +2316,12 @@
       [
         "Evidence and trial record",
         "Request compatibility and leakage evidence for the specific assembly."
+      ]
+    ],
+    "faq": [
+      [
+        "How can I define a bottle replacement request?",
+        "Identify the original bottle, cap, neck finish, intended liquid and net quantity, and request a compatibility review of the proposed replacement."
       ]
     ]
   },
@@ -1864,6 +2346,12 @@
         "Evidence and trial record",
         "Arrange qualified compatibility and application review; make no efficacy claim."
       ]
+    ],
+    "faq": [
+      [
+        "Does adding fragrance establish a cleaner's efficacy?",
+        "No. Sensory changes do not prove cleaning or other efficacy. Review the exact underlying formulation and any intended claim separately."
+      ]
     ]
   },
   "laundry-scent-retention-trial": {
@@ -1886,6 +2374,12 @@
       [
         "Evidence and trial record",
         "Capture observations without extrapolating to other machines, bases or fabrics."
+      ]
+    ],
+    "faq": [
+      [
+        "How should a fragrance retention comparison describe drying?",
+        "Record textile identity, wash and drying procedure, assessment intervals and sample codes. Report the specific observations rather than a broad retention guarantee."
       ]
     ]
   },
@@ -1910,6 +2404,12 @@
         "Evidence and trial record",
         "Record mismatch and escalation before accepting substitutions."
       ]
+    ],
+    "faq": [
+      [
+        "What should the supplier confirm before a home-care reorder?",
+        "The exact material and grade, net pack, current documentation, quoted quantity and delivery terms; escalate proposed substitutions."
+      ]
     ]
   },
   "glass-jar-delivery-check": {
@@ -1932,6 +2432,12 @@
       [
         "Evidence and trial record",
         "Record received counts and damage separately; quarantine affected items for supplier review."
+      ]
+    ],
+    "faq": [
+      [
+        "How do I separate breakage from a quantity discrepancy at receipt?",
+        "Record delivered cartons and units, visibly damaged items and the purchase-order quantity separately, with the batch and delivery reference."
       ]
     ]
   },
@@ -1957,6 +2463,12 @@
         "Evidence and trial record",
         "Document physical fit and request appropriate compatibility evidence."
       ]
+    ],
+    "faq": [
+      [
+        "Why record the gasket or liner independently?",
+        "Different components may affect fit or compatibility. Link exact closure, gasket or liner and bottle codes in the inspection record."
+      ]
     ]
   },
   "carton-dimensions-planning": {
@@ -1979,6 +2491,12 @@
       [
         "Evidence and trial record",
         "Calculate candidate counts and confirm the actual shipment configuration."
+      ]
+    ],
+    "faq": [
+      [
+        "Can catalogue outer carton dimensions determine internal usable capacity?",
+        "No. Measure the usable internal space, dividers and actual item dimensions before estimating pack-out or freight."
       ]
     ]
   },
@@ -2003,6 +2521,12 @@
         "Evidence and trial record",
         "Review proofs, compare printed revisions and obtain qualified approval."
       ]
+    ],
+    "faq": [
+      [
+        "How can I avoid mixing two label versions?",
+        "Keep unique artwork codes and approval status, reconcile the print proof and received rolls to the purchase record, and separate superseded stock."
+      ]
     ]
   },
   "pack-tare-verification": {
@@ -2025,6 +2549,12 @@
       [
         "Evidence and trial record",
         "Keep actual measured values and record instrument checks."
+      ]
+    ],
+    "faq": [
+      [
+        "Should a tare estimate include the lid?",
+        "Define the exact container configuration used for weighing, including closure when applicable. Record the measured tare consistently."
       ]
     ]
   },
@@ -2049,6 +2579,12 @@
         "Evidence and trial record",
         "Record discrepancies and confirm written acceptance rather than assuming equivalence."
       ]
+    ],
+    "faq": [
+      [
+        "How can I compare quotations in different currencies?",
+        "Keep each original written quote, date, grade and pack basis. If using a conversion, document the rate and date and compare identical scopes."
+      ]
     ]
   },
   "multi-sku-purchase-plan": {
@@ -2071,6 +2607,12 @@
       [
         "Evidence and trial record",
         "Request a combined written quote with separately confirmed freight and any restrictions."
+      ]
+    ],
+    "faq": [
+      [
+        "Does a multi-item product subtotal establish the final freight charge?",
+        "No. Prepare the complete packing and destination information and request a written combined shipment quotation."
       ]
     ]
   },
@@ -2095,6 +2637,12 @@
         "Evidence and trial record",
         "Compare options and obtain approval before changing requested pack or grade."
       ]
+    ],
+    "faq": [
+      [
+        "What if the required trial quantity is below an offered pack minimum?",
+        "Ask about the actual available evaluation or bulk packs and any separately quoted set. Obtain approval before increasing quantity or changing grade."
+      ]
     ]
   },
   "retained-sample-storage": {
@@ -2117,6 +2665,12 @@
       [
         "Evidence and trial record",
         "Maintain a record of retention period and authorized disposal."
+      ]
+    ],
+    "faq": [
+      [
+        "What should connect a retained sample to its source record?",
+        "Include a unique reference, supplier material and lot code, receipt information, container, location and relevant storage instructions."
       ]
     ]
   },
@@ -2141,6 +2695,12 @@
         "Evidence and trial record",
         "Hold ambiguous records for review and preserve the original supplier identifiers."
       ]
+    ],
+    "faq": [
+      [
+        "Can products with different supplier lots share one receiving line?",
+        "Keep each lot identifiable, even when allocated against the same purchase order; reconcile quantities to their individual receiving records."
+      ]
     ]
   },
   "supplier-change-review": {
@@ -2164,6 +2724,12 @@
         "Evidence and trial record",
         "Review applicability and requalification requirements before accepting a change."
       ]
+    ],
+    "faq": [
+      [
+        "What is the first step when a supplier substitutes a grade?",
+        "Record the offered and original codes, documents and change reason and hold the decision for an authorized review instead of assuming equivalence."
+      ]
     ]
   },
   "international-pack-quote": {
@@ -2186,6 +2752,16 @@
       [
         "Evidence and trial record",
         "Ask carrier and importer to verify eligibility; no assumed duty, delivery or clearance promise."
+      ]
+    ],
+    "faq": [
+      [
+        "What should I provide to request a shipment-specific quotation?",
+        "Give accurate item identities and net quantities, carton dimensions and gross mass if known, destination and relevant product transport documents."
+      ],
+      [
+        "Does an indicative source price include customs and delivery?",
+        "No. Ask for the actual material quote, freight and applicable clearance or importer charges as distinct line items with confirmed terms."
       ]
     ]
   },
@@ -2212,6 +2788,12 @@
         "Evidence and trial record",
         "Request a written sample offer and prepare a coded sensory review sheet."
       ]
+    ],
+    "faq": [
+      [
+        "How can a sampler distinguish sensory family from ingredient origin?",
+        "Use family terms as sensory descriptions and retain the exact candidate supplier and material documents for any origin or composition question."
+      ]
     ]
   },
   "supplier-grade-sample-comparison": {
@@ -2235,6 +2817,12 @@
         "Evidence and trial record",
         "Record only observed outcomes and request evidence; do not infer grade equivalence."
       ]
+    ],
+    "faq": [
+      [
+        "Does a sample with stronger perceived scent prove a better grade?",
+        "No. Record the particular assessment and candidate identity, then compare relevant application performance and documentary scope against your actual requirements."
+      ]
     ]
   },
   "controlled-sensory-panel": {
@@ -2255,6 +2843,12 @@
       [
         "Evidence and trial record",
         "Keep subjective impressions separate from product claims and respect participant consent."
+      ]
+    ],
+    "faq": [
+      [
+        "How can the sample identity be revealed after evaluation?",
+        "Maintain a separate code-to-candidate mapping and collect assessments under the defined protocol before comparing them with the actual material records."
       ]
     ]
   },
@@ -2279,6 +2873,12 @@
         "Evidence and trial record",
         "Inspect fit and code mapping; request carrier acceptance where relevant."
       ]
+    ],
+    "faq": [
+      [
+        "What should a sample kit compartment check include?",
+        "Measure the packed sample, closure height, divider opening and carton interior and record the item-to-compartment map before finalizing the box."
+      ]
     ]
   },
   "sample-to-bulk-qualification": {
@@ -2302,6 +2902,12 @@
         "Evidence and trial record",
         "Require a compatibility review for any identity or specification change."
       ]
+    ],
+    "faq": [
+      [
+        "How can I confirm that a bulk offer corresponds to the tested sample?",
+        "Request an exact material and grade match with documented lot and revision information, and have any proposed difference reviewed before bulk purchase."
+      ]
     ]
   },
   "reference-sample-library": {
@@ -2324,6 +2930,12 @@
       [
         "Evidence and trial record",
         "Retain records of access, evaluation and disposition; do not claim stability without evidence."
+      ]
+    ],
+    "faq": [
+      [
+        "What information should accompany a sample removed from the reference library?",
+        "Log its identifier, responsible user, date, purpose and return or authorized disposition, maintaining the original batch link."
       ]
     ]
   }

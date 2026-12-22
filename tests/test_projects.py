@@ -11,12 +11,15 @@ class ProjectTests(unittest.TestCase):
     def test_catalogue(self):
         self.assertEqual(len(PROJECT_CONTENT),100)
         self.assertEqual(len(FEATURED),6)
+        self.assertEqual(sum(len(r['faq']) for r in PROJECT_CONTENT.values()),103)
+        self.assertEqual(len({q for r in PROJECT_CONTENT.values() for q,_ in r['faq']}),103)
         self.assertEqual(len({r['title'] for r in PROJECT_CONTENT.values()}),100)
         self.assertEqual(len({r['brief'] for r in PROJECT_CONTENT.values()}),100)
         for key,r in PROJECT_CONTENT.items():
             self.assertTrue(set(r['collections'])<=set(COLLECTION_URLS))
             self.assertIn(r['tool'],set(TOOL_CONTENT)|{'wick-selector','ifra-check'})
             self.assertEqual(len(r['sections']),2)
+            self.assertTrue(all(q.endswith('?') and a.strip() for q,a in r['faq']))
             self.assertEqual(release.COPY['/projects/'+key+'/'],r)
             self.assertTrue(all(len(section)==2 and section[1].strip() for section in r['sections']))
 
