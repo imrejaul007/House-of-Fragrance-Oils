@@ -13,7 +13,9 @@ ALIASES = {'ae':'UAE Dubai Abu Dhabi','gb':'UK Britain','us':'USA America',
            'bd':'Bangladesh বাংলাদেশ','th':'Thailand ประเทศไทย','cl':'Chile','co':'Colombia',
            'se':'Sverige','dk':'Danmark','no':'Norge Noreg','fi':'Suomi',
            'be':'België Belgique','at':'Österreich','gr':'Ελλάδα','ro':'România',
-           'hu':'Magyarország','lk':'ශ්‍රී ලංකාව இலங்கை','tw':'Taiwan 臺灣 台灣'}
+           'hu':'Magyarország','lk':'ශ්‍රී ලංකාව இலங்கை','tw':'Taiwan 臺灣 台灣',
+           'et':'ኢትዮጵያ','sn':'Sénégal','cm':'Cameroun','dz':'Algérie الجزائر',
+           'tn':'Tunisie تونس','jo':'الأردن','kz':'Қазақстан Казахстан','pe':'Perú'}
 
 
 def questions():

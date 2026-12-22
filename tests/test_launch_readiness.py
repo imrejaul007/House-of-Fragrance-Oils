@@ -14,7 +14,7 @@ class LaunchReadiness(unittest.TestCase):
         self.assertEqual(result["schema"]["actual"],result["schema"]["expected"])
         self.assertIn("seller_and_required_policy_review",result["code_gate_failures"])
         self.assertEqual(result["content"]["learning"]["total"],112)
-        self.assertEqual(result["content"]["markets"]["total"],53)
+        self.assertEqual(result["content"]["markets"]["total"],69)
         self.assertEqual(result["content"]["projects"]["total"],100)
         self.assertEqual(result["content"]["localized_buying"]["total"],19)
         self.assertIn("external_acceptance_required",result)
