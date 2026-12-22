@@ -60,3 +60,40 @@ revision verification; do not interpret that as evidence of a damaged database.
 Run the existing readiness report separately for catalogue and editorial
 coverage. Neither report proves external TLS/DNS, encrypted off-host backup,
 provider acceptance or public deployment. Keep detailed reports private.
+
+## Phase 00C / 14B — Read-only storage preflight
+
+Run `python3 deployment_capacity.py` from the trusted dedicated checkout on
+the **same local Linux Docker host** before provisioning or upgrading.
+The report uses the actual available filesystem blocks, inode headroom and, if
+the dedicated volume already exists, the exact PostgreSQL database size from the
+running, private, checkout-owned database. It does not expose credentials,
+read customer rows, delete files, prune Docker, change configuration or start or
+stop a service. A remote Docker context, stopped/unobservable existing database,
+foreign volume, published database port or unreadable filesystem is a hard
+failure. Review the actual host before proceeding rather than overriding it.
+
+Estimated allowances: 2 GiB reserve per distinct participating filesystem,
+2 GiB for build/pull, at least 256 MiB or one current DB size for an archive,
+at least 512 MiB or two DB sizes for the isolated restore, and at least 512 MiB
+or one DB size for migration/growth. A fresh database receives a 512 MiB minimum
+allowance. Shared devices are grouped to avoid pretending that each has separate
+free capacity. The report also requires at least 10,000 free inodes when the
+filesystem reports an inode count. These are planning heuristics, not hard
+upper bounds; other services, image layers, WAL, temporary files, tablespaces,
+filesystem quotas and concurrent operations may change actual needs. Review
+the full host capacity and retain verified off-host backups.
+
+The existing scripts now fail before build, check again before stopping an
+existing staging app, and refuse provisioning before credential or volume
+initialization if this preflight fails. Repeat backup also checks the requested
+existing private backup directory and estimated isolated restoration space
+before creating a partial archive. Default reserve may be increased, never
+reduced below 2 GiB, with `HOUSE_CAPACITY_RESERVE_GIB` or the standalone
+`--reserve-gib` option. A nonzero exit is not a request to delete anything.
+For direct restoration of an archive without the source database, the operator
+must independently establish sufficient uncompressed restore headroom.
+
+The check cannot guarantee successful deployment or reserve space; another
+process can consume capacity after the check. CI uses only disposable
+infrastructure. It does not measure the current Hostinger VPS.

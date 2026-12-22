@@ -24,6 +24,8 @@ identity="$("${client[@]}" psql -X -U house_fragrance -d house_fragrance_oils -A
 [[ "$identity" =~ ^house_fragrance_oils\|house_fragrance\|([1-9][0-9]*)\|([1-9][0-9]*)$ ]] ||
   fail 'Unexpected database identity or migration history.'
 [[ "${BASH_REMATCH[1]}" == "${BASH_REMATCH[2]}" ]] || fail 'Incomplete migration history.'
+python3 deployment_capacity.py --mode backup --backup-dir "$dest" ||
+  fail 'Insufficient or unobservable space for backup and isolated restore.'
 partial="$(mktemp "$dest/house-$(date -u +%Y%m%dT%H%M%SZ)-XXXXXX.partial")"
 trap 'rm -f -- "$partial"' EXIT
 "${client[@]}" pg_dump -Fc -U house_fragrance -d house_fragrance_oils > "$partial"
