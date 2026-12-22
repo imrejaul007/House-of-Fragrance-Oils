@@ -3870,5 +3870,1093 @@
         ]
       ]
     }
+  },
+  "how-to-compare-fragrance-sds-revisions": {
+    "title": "How to compare fragrance SDS revisions",
+    "cluster": "Documentation and quality",
+    "intro": "Review two records against the exact same material without assuming the later revision proves all earlier claims still apply.",
+    "sections": [
+      [
+        "Establish the match",
+        "Record the product identifier, issuer, language, issue date and revision from both complete documents. Check that both refer to the supplied material rather than a fragrance with a similar description. Preserve the previously received file instead of overwriting its original record."
+      ],
+      [
+        "Review the changed sections",
+        "Ask the responsible specialist to identify changes that may affect hazard communication, handling, storage or transport. A changed revision label alone does not show the scope or significance of the change. Record unclear fields and the questions sent to the issuer."
+      ],
+      [
+        "Decide what to recheck",
+        "Review linked labels, downstream records and open purchasing decisions affected by a confirmed change. Do not transfer previous application or hazard conclusions automatically. Preserve the reviewer decision and the actual date a replacement becomes effective."
+      ]
+    ],
+    "sources": [
+      [
+        "ECHA — guidance on compiling safety data sheets",
+        "https://echa.europa.eu/-/guidance-on-the-compilation-of-safety-data-sheets"
+      ],
+      [
+        "ISO — quality management principles",
+        "https://www.iso.org/files/live/sites/isoorg/files/store/en/PUB100080.pdf"
+      ]
+    ],
+    "related": "/learn/how-to-plan-fragrance-document-renewal/",
+    "related_label": "Related practical guide",
+    "faq": [
+      [
+        "Should both old and new files be retained?",
+        "Yes, retain traceable historical records under the applicable retention policy and identify the current reviewed revision."
+      ],
+      [
+        "Does a new SDS automatically replace an IFRA certificate?",
+        "No. They address different evidence and must be reviewed independently."
+      ]
+    ]
+  },
+  "how-to-review-an-ifra-certificate-after-a-product-change": {
+    "title": "How to review an IFRA certificate after a product change",
+    "cluster": "Documentation and quality",
+    "intro": "A new fragrance revision or intended application requires a specific review of the relevant conformity information.",
+    "sections": [
+      [
+        "Identify the affected scope",
+        "Write down the fragrance mixture code, supplier, current certificate revision and the planned finished-product application. Identify what changed: supplied material, intended format, formula, or documentary basis. The certificate concerns the fragrance mixture and specified use conditions, not a general approval for every product."
+      ],
+      [
+        "Ask the supplier for the appropriate record",
+        "Request an applicable certificate from the supplier for the actual fragrance mixture and intended use. Record the version of the relevant standards and the date of the document where supplied. Do not copy a value from a similarly named oil or a different application."
+      ],
+      [
+        "Review downstream decisions separately",
+        "Have the responsible reviewer assess the new record and any impacted formulation and label decisions. Preserve prior records and use a documented hold or reassessment process if the intended use is not covered. A certificate does not replace a finished-product safety evaluation."
+      ]
+    ],
+    "sources": [
+      [
+        "IFRA — certification of conformity",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards/certification-of-ifra-standards"
+      ],
+      [
+        "ISO — quality management principles",
+        "https://www.iso.org/files/live/sites/isoorg/files/store/en/PUB100080.pdf"
+      ]
+    ],
+    "related": "/learn/how-to-verify-an-ifra-certificate/",
+    "related_label": "Related practical guide",
+    "faq": [
+      [
+        "Can a conformity certificate cover a differently coded blend automatically?",
+        "No. Confirm the exact mixture identity and applicability with the issuing supplier."
+      ],
+      [
+        "Can a certificate determine a finished product's complete safety or legal status?",
+        "No. It is one part of the evidence and does not replace applicable product assessment and legal review."
+      ]
+    ]
+  },
+  "how-to-record-fragrance-allergen-disclosure-scope": {
+    "title": "How to record fragrance allergen disclosure scope",
+    "cluster": "Documentation and quality",
+    "intro": "Build a record comparison that distinguishes supplier data, ingredient classification and the intended finished product.",
+    "sections": [
+      [
+        "Identify the reported material",
+        "Record the supplier code, document revision, relevant formulation identity, units, and stated scope of the disclosure. Keep any declared reporting limits and missing fields visible. Do not treat a blank field as a declaration of absence."
+      ],
+      [
+        "Separate the blend from the finished product",
+        "An ingredient-level or fragrance-compound disclosure is not automatically a finished-product label. Request the actual formulation and intended product category for specialist assessment of the applicable jurisdiction's requirements. Avoid applying a rule from one product type to an unrelated type."
+      ],
+      [
+        "Record the review result",
+        "Maintain an evidence map linking each assessed field to the original document and review date. If a material changes, recheck the disclosure and any affected product label instead of copying the previous list. Keep confidential composition information within authorized access."
+      ]
+    ],
+    "sources": [
+      [
+        "European Commission — fragrance allergens labelling",
+        "https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-products-specific-topics/fragrance-allergens-labelling_en"
+      ],
+      [
+        "IFRA — certification of conformity",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards/certification-of-ifra-standards"
+      ]
+    ],
+    "related": "/learn/fragrance-allergens-and-labeling/",
+    "related_label": "Related practical guide",
+    "faq": [
+      [
+        "Can a scent note list substitute for allergen data?",
+        "No. Odour descriptions are not ingredient or allergen disclosures."
+      ],
+      [
+        "Does a blank supplier field prove that the allergen is absent?",
+        "No. Ask the issuer what the field means, including any relevant reporting limit."
+      ]
+    ]
+  },
+  "how-to-distinguish-fragrance-brand-origin-and-shipment-origin": {
+    "title": "How to distinguish fragrance brand origin and shipment origin",
+    "cluster": "Wholesale and purchasing",
+    "intro": "Keep brand identity, actual product origin and cargo dispatch location as separate evidence fields.",
+    "sections": [
+      [
+        "Define the distinct questions",
+        "Brand origin describes a business or identity, while an origin statement concerning goods should relate to the actual material and the applicable determination. A dispatch location records where the consignment leaves. None of these fields proves the others. Ask for the exact SKU and supplier evidence."
+      ],
+      [
+        "Prepare the import review",
+        "Request the product's origin record and the intended route for the local importer or customs professional. Where preferential treatment is proposed, verify the applicable rules and required documents with the professional handling the transaction. A brand name or marketing country alone is not origin evidence."
+      ],
+      [
+        "Preserve the source and date",
+        "Keep the supplier's origin declaration reference, product and lot where applicable, date and review status. Track later changes instead of editing historical orders to match new descriptions. Keep an unknown origin as unknown until reviewed."
+      ]
+    ],
+    "sources": [
+      [
+        "European Commission — importing goods",
+        "https://trade.ec.europa.eu/access-to-markets/en/content/guide-import-goods"
+      ],
+      [
+        "US International Trade Administration — commercial invoice",
+        "https://www.trade.gov/commercial-invoice"
+      ]
+    ],
+    "related": "/learn/international-fragrance-shipping/",
+    "related_label": "Related practical guide",
+    "faq": [
+      [
+        "Does the shipping warehouse establish manufacturing origin?",
+        "No. Dispatch location and actual product origin are distinct records."
+      ],
+      [
+        "Can country-of-brand identity be used as a tariff preference claim?",
+        "No. Ask a qualified importer to evaluate the applicable origin requirements for the actual goods."
+      ]
+    ]
+  },
+  "how-to-prepare-a-fragrance-shipment-packing-list": {
+    "title": "How to prepare a fragrance shipment packing list",
+    "cluster": "Wholesale and purchasing",
+    "intro": "Construct a package-level record without estimating weight, contents or shipment facts from promotional pack labels.",
+    "sections": [
+      [
+        "List the physical packages",
+        "For each actual carton or other package, record its identifier, the exact pack SKUs and quantities, and recorded weight and dimensions where required. Distinguish the inner retail units from outer shipping packages. Preserve mixed-carton detail instead of assuming every carton is identical."
+      ],
+      [
+        "Reconcile with the commercial record",
+        "Compare line totals against the corresponding order and commercial invoice, including the specified unit of measure. Note shortages, substitutions or extra packs before finalizing the shipment record. Any measured values should come from the documented packing operation."
+      ],
+      [
+        "Review for handoff",
+        "Have the packing and logistics teams confirm the actual package records and applicable carrier documentation. Keep revised copies, dates and a record of which version was provided to the importer. A packing list does not replace classification or transport acceptance."
+      ]
+    ],
+    "sources": [
+      [
+        "US International Trade Administration — packing list",
+        "https://www.trade.gov/packing-list"
+      ],
+      [
+        "US International Trade Administration — commercial invoice",
+        "https://www.trade.gov/commercial-invoice"
+      ]
+    ],
+    "related": "/learn/how-to-plan-carton-capacity/",
+    "related_label": "Related practical guide",
+    "faq": [
+      [
+        "Can a carton count be used to calculate net mass?",
+        "Only with verified contents and a documented unit basis; measure or verify actual weights when required."
+      ],
+      [
+        "Does a packing list prove carrier acceptance?",
+        "No. The proposed transport and applicable cargo documentation must be reviewed separately."
+      ]
+    ]
+  },
+  "how-to-reconcile-a-fragrance-invoice-with-an-accepted-quote": {
+    "title": "How to reconcile a fragrance invoice with an accepted quote",
+    "cluster": "Wholesale and purchasing",
+    "intro": "Review commercial documents line by line before treating an invoice as a record of the stated transaction.",
+    "sections": [
+      [
+        "Compare the agreed basis",
+        "Identify the quote revision, expiry, accepted commercial terms, seller and receiving details. Match the SKU, pack and quantity on each invoice line. Preserve the original currency and minor-unit amounts, and identify any explicitly approved difference."
+      ],
+      [
+        "Separate merchandise and logistics",
+        "Check separately stated freight, charges and tax entries against the agreed documentation. A quote may have included estimates rather than final values. Do not silently treat a changed freight amount or exchange rate as previously accepted."
+      ],
+      [
+        "Resolve and record differences",
+        "Ask the relevant commercial owner to explain mismatches and obtain a corrected document or authorized change. Preserve the original invoice and reference any formal correction. Reviewing an invoice is not proof that the payment was received or the consignment dispatched."
+      ]
+    ],
+    "sources": [
+      [
+        "US International Trade Administration — commercial invoice",
+        "https://www.trade.gov/commercial-invoice"
+      ],
+      [
+        "ISO — quality management principles",
+        "https://www.iso.org/files/live/sites/isoorg/files/store/en/PUB100080.pdf"
+      ]
+    ],
+    "related": "/learn/how-to-evaluate-fragrance-quotation-validity/",
+    "related_label": "Related practical guide",
+    "faq": [
+      [
+        "Does an accepted quote prove an invoice has been paid?",
+        "No. Payment requires its own reconciled evidence."
+      ],
+      [
+        "Can a different currency be substituted on the invoice?",
+        "Only when the commercial terms and documented approvals support the change; preserve the agreed currency otherwise."
+      ]
+    ]
+  },
+  "how-to-prepare-a-fragrance-cargo-classification-enquiry": {
+    "title": "How to prepare a fragrance cargo classification enquiry",
+    "cluster": "Wholesale and purchasing",
+    "intro": "Give a qualified logistics reviewer the actual material records rather than assigning a shipping class from a scent name.",
+    "sections": [
+      [
+        "Collect exact material evidence",
+        "Identify the supplied material code, package, net quantity, supplier's current safety data sheet and relevant transport information. Include the planned receiving destination and mode of transport. Do not infer a classification from brand name, fragrance family or a generic product description."
+      ],
+      [
+        "Ask the qualified party to review",
+        "Provide the records to the appropriate carrier or trained dangerous-goods professional. Ask which classification and documentation apply to the actual material and transport mode and whether the proposed shipment can be accepted. Keep unknown information unresolved."
+      ],
+      [
+        "Capture the shipment-specific decision",
+        "Record the date, source and scope of the professional review, including package restrictions or documentation requirements it identifies. A decision for a previous shipment or different composition is not automatically valid. Obtain written acceptance before arranging transport."
+      ]
+    ],
+    "sources": [
+      [
+        "ECHA — guidance on compiling safety data sheets",
+        "https://echa.europa.eu/-/guidance-on-the-compilation-of-safety-data-sheets"
+      ],
+      [
+        "IATA — dangerous goods regulations",
+        "https://www.iata.org/dgr"
+      ]
+    ],
+    "related": "/learn/international-fragrance-shipping/",
+    "related_label": "Related practical guide",
+    "faq": [
+      [
+        "Can flashpoint alone determine every transport requirement?",
+        "No. Have a trained specialist assess the relevant product evidence, classification and transport mode."
+      ],
+      [
+        "Can a freight price be treated as a carrier acceptance?",
+        "No. Obtain confirmation that the proposed actual goods and packages can be transported."
+      ]
+    ]
+  },
+  "how-to-assign-fragrance-pack-storage-locations": {
+    "title": "How to assign fragrance pack storage locations",
+    "cluster": "Documentation and quality",
+    "intro": "Create a traceability mapping between a physical storage location and exact recorded material packs.",
+    "sections": [
+      [
+        "Define a location register",
+        "Use stable identifiers for approved storage locations and record whether a location is available for normal, held or other authorized inventory states. Identify each product, pack and lot independently. Review actual segregation and handling requirements with the responsible specialist."
+      ],
+      [
+        "Record movements",
+        "When a pack changes location, record source, destination, item, lot, quantity, time and the authorized movement reference. A relocation is distinct from a receipt or sale. Retain the original identification and reconcile any simultaneous count changes."
+      ],
+      [
+        "Validate the mapping",
+        "Use an approved count or walk-through to compare the recorded versus actual location. Resolve differences with evidence before editing the balance. The location register is not a certification of safe storage or handling conditions; keep the relevant safety and facility review separate."
+      ]
+    ],
+    "sources": [
+      [
+        "GS1 — traceability process",
+        "https://support.gs1.org/support/solutions/articles/43000734475-how-does-traceability-work-"
+      ],
+      [
+        "ISO — quality management principles",
+        "https://www.iso.org/files/live/sites/isoorg/files/store/en/PUB100080.pdf"
+      ]
+    ],
+    "related": "/learn/how-to-plan-a-fragrance-material-cycle-count/",
+    "related_label": "Related practical guide",
+    "faq": [
+      [
+        "Can a storage location replace a batch identifier?",
+        "No. Location and lot identity serve separate traceability purposes."
+      ],
+      [
+        "Should held material be counted as available for order?",
+        "No. Count the material according to its recorded state and release only under an approved process."
+      ]
+    ]
+  },
+  "how-to-compare-fragrance-packaging-supplier-dimensions": {
+    "title": "How to compare fragrance packaging supplier dimensions",
+    "cluster": "Maker methods",
+    "intro": "Compare packaging options using actual dimensional records instead of appearance or nominal bottle capacity.",
+    "sections": [
+      [
+        "Define the measurement basis",
+        "Request technical drawings or recorded dimensions for the bottle, neck or fitting, closure, cap and other mating components. Record units, tolerances and revision where provided. Distinguish nominal capacity from dimensions and actual usable fill."
+      ],
+      [
+        "Identify matching components",
+        "Ask which exact closure and dispensing configuration the supplier supports and keep its part identifier. A similar visual appearance or diameter does not establish thread or seal compatibility. Plan a controlled assembly and compatibility assessment using the actual components."
+      ],
+      [
+        "Record unresolved differences",
+        "Keep compared dimensions in a worksheet with source and unit. Where data are absent or inconsistent, obtain revised evidence rather than inferring fit. Technical drawing agreement alone does not prove leakage resistance, material compatibility or safe use."
+      ]
+    ],
+    "sources": [
+      [
+        "NIST — net contents of packaged goods",
+        "https://www.nist.gov/pml/owm/nist-handbook-133-current-edition"
+      ],
+      [
+        "ISO — quality management principles",
+        "https://www.iso.org/files/live/sites/isoorg/files/store/en/PUB100080.pdf"
+      ]
+    ],
+    "related": "/learn/how-to-qualify-perfume-packaging-compatibility/",
+    "related_label": "Related practical guide",
+    "faq": [
+      [
+        "Can two bottles with a 50 ml label use the same cap?",
+        "Not necessarily. Confirm the exact fitting and corresponding closure specifications."
+      ],
+      [
+        "Does a drawing prove a package will not leak?",
+        "No. A suitability assessment of the actual material, assembly and intended conditions is still necessary."
+      ]
+    ]
+  },
+  "how-to-review-wax-grade-supplier-specifications": {
+    "title": "How to review wax grade supplier specifications",
+    "cluster": "Maker methods",
+    "intro": "Build a comparison of wax grades appropriate to the intended candle or melt project.",
+    "sections": [
+      [
+        "Identify the grade and format",
+        "Request the wax supplier's exact grade code and intended format, such as container or mold use, where documented. Compare the associated specification and current handling guidance. Do not assume all waxes described by the same botanical or material family have identical characteristics."
+      ],
+      [
+        "Review measured or specified fields",
+        "Capture the units and method or range given for each relevant property. Do not convert a supplier's specified range into an observed measurement. Set the planned candle or wax melt comparison to use the actual batch and conditions."
+      ],
+      [
+        "Record acceptance boundaries",
+        "Identify which records are complete and which require the manufacturer to confirm applicability. For a finished candle, perform the appropriate independent product assessment and applicable safety testing. Wax data by itself does not establish wick choice, burn behaviour or compliance."
+      ]
+    ],
+    "sources": [
+      [
+        "US CPSC — candles business guidance",
+        "https://www.cpsc.gov/Business--Manufacturing/Business-Education/Business-Guidance/Candles"
+      ],
+      [
+        "ISO — quality management principles",
+        "https://www.iso.org/files/live/sites/isoorg/files/store/en/PUB100080.pdf"
+      ]
+    ],
+    "related": "/learn/choosing-candle-wax/",
+    "related_label": "Related practical guide",
+    "faq": [
+      [
+        "Can different wax grades be treated as equivalent if both are soy?",
+        "No. Compare exact grade identity, supplier records and actual intended use."
+      ],
+      [
+        "Does a manufacturer's wax specification prove finished candle safety?",
+        "No. The complete candle system requires its own applicable review and testing."
+      ]
+    ]
+  },
+  "how-to-record-candle-wick-material-and-size-evidence": {
+    "title": "How to record candle wick material and size evidence",
+    "cluster": "Maker methods",
+    "intro": "Review the exact wick specification before assessing fit with the intended candle system.",
+    "sections": [
+      [
+        "Identify the supplied wick",
+        "Record the manufacturer's product series, size designation, declared materials, support or core information where applicable, and attached tab if supplied. Request the technical record and current supplier guidance instead of identifying size from appearance."
+      ],
+      [
+        "Keep intended use in context",
+        "A size designation within one manufacturer's series does not prove equivalence to another series. Specify the actual wax, vessel, fragrance and other variables of the planned evaluation. Review which safety requirements and standards apply to the destination and complete candle."
+      ],
+      [
+        "Preserve the evaluated configuration",
+        "Record the exact tested components and method reference before considering a purchase or production decision. Any change to wick construction or other material may require reassessment. Do not label a product compliant based only on a wick supplier statement."
+      ]
+    ],
+    "sources": [
+      [
+        "US CPSC — candles business guidance",
+        "https://www.cpsc.gov/Business--Manufacturing/Business-Education/Business-Guidance/Candles"
+      ],
+      [
+        "GS1 — traceability process",
+        "https://support.gs1.org/support/solutions/articles/43000734475-how-does-traceability-work-"
+      ]
+    ],
+    "related": "/learn/wick-selection-and-burn-testing/",
+    "related_label": "Related practical guide",
+    "faq": [
+      [
+        "Does a wick size from one series establish another series' equivalence?",
+        "No. Compare construction and exact supplier designations, then evaluate the actual system."
+      ],
+      [
+        "Can a wick component record replace a complete candle test?",
+        "No. The finished combination requires appropriate product testing and review."
+      ]
+    ]
+  },
+  "how-to-manage-fragrance-packaging-artwork-revisions": {
+    "title": "How to manage fragrance packaging artwork revisions",
+    "cluster": "Documentation and quality",
+    "intro": "Create a controlled artwork handoff that distinguishes approved appearance from the actual product label review.",
+    "sections": [
+      [
+        "Define the artwork identity",
+        "Record an artwork code, revision, related product and pack identifier, intended language and exact printing configuration. Keep approved brand files separate from a working artwork draft. Match the physical label or print specification rather than assuming a single file fits every pack."
+      ],
+      [
+        "Review copy with evidence",
+        "Route ingredient, hazard, net quantity, business identity and any other required label information to the appropriate reviewer. Ensure the supplied data and jurisdiction are actually applicable. Keep unknown fields visibly unresolved; do not invent a certification mark or claim."
+      ],
+      [
+        "Approve the print handoff",
+        "Retain a dated approval and compare the printer's proof with the reviewed revision. Record any print or layout changes and require a new review where content or dimensions change. A brand-design signoff alone does not establish regulatory label conformity."
+      ]
+    ],
+    "sources": [
+      [
+        "ECHA — classification of substances and mixtures",
+        "https://echa.europa.eu/web/guest/regulations/clp/classification"
+      ],
+      [
+        "GS1 — traceability process",
+        "https://support.gs1.org/support/solutions/articles/43000734475-how-does-traceability-work-"
+      ]
+    ],
+    "related": "/learn/packaging-and-labeling-checklist/",
+    "related_label": "Related practical guide",
+    "faq": [
+      [
+        "Does approval of a logo approve the finished label?",
+        "No. Verify each applicable product statement and the actual label separately."
+      ],
+      [
+        "Should the same artwork be used for different net quantities?",
+        "Only with reviewed pack-specific copy and correct physical layout."
+      ]
+    ]
+  },
+  "how-to-distinguish-net-and-gross-fragrance-shipment-mass": {
+    "title": "How to distinguish net and gross fragrance shipment mass",
+    "cluster": "Wholesale and purchasing",
+    "intro": "Maintain unit-specific mass records before using them in a packing list or shipping estimate.",
+    "sections": [
+      [
+        "Separate mass concepts",
+        "Record the declared or measured net material mass and the gross mass of the packed consignment separately. Include the container or packaging contribution only where the measurement scope supports it. A label in millilitres describes volume, not automatically product mass."
+      ],
+      [
+        "Work a simple reconciliation",
+        "In an illustrative case, ten packages each containing 250 g of material represent 2,500 g net material mass; if their recorded gross mass is 3,100 g, the arithmetic difference is 600 g. The numbers are an example, not an actual supplier shipment."
+      ],
+      [
+        "Confirm actual cargo records",
+        "Before transport, obtain the documented mass and dimensions of the actual packages. If the freight quote uses a different charging basis, ask the carrier to explain it separately. Do not replace measured shipment information with an illustrative worksheet."
+      ]
+    ],
+    "sources": [
+      [
+        "NIST — net contents of packaged goods",
+        "https://www.nist.gov/pml/owm/nist-handbook-133-current-edition"
+      ],
+      [
+        "US International Trade Administration — packing list",
+        "https://www.trade.gov/packing-list"
+      ]
+    ],
+    "related": "/learn/how-to-record-fragrance-oil-density-measurements/",
+    "related_label": "Related practical guide",
+    "faq": [
+      [
+        "Does 100 ml equal 100 g?",
+        "Not generally. A conversion requires reliable density evidence for the exact material and relevant conditions."
+      ],
+      [
+        "Is a net mass estimate the same as gross cargo mass?",
+        "No. Gross cargo mass includes the specified packing scope and must be confirmed for the actual shipment."
+      ]
+    ]
+  },
+  "how-to-reconcile-partial-fragrance-deliveries": {
+    "title": "How to reconcile partial fragrance deliveries",
+    "cluster": "Wholesale and purchasing",
+    "intro": "Track received quantities against ordered quantities without confusing open balance, received stock and supplier promises.",
+    "sections": [
+      [
+        "Define the order line",
+        "Identify the accepted order or purchase record, pack SKU and agreed quantity. Record each physical receipt against that precise line, including lot or batch where relevant, date and condition. Distinguish accepted stock from held or rejected packs."
+      ],
+      [
+        "Calculate the difference",
+        "For an illustrative request of 15 packs, if 8 were received and accepted in the first shipment, seven remain unreconciled until further receipts, an authorized cancellation or another documented commercial adjustment. A promise of a replacement is not a physical receipt."
+      ],
+      [
+        "Resolve exceptions",
+        "Reconcile later deliveries, written amendments and credits with the original order reference. Obtain approval before closing an incomplete line. Preserve receipt evidence and separate financial reconciliation from stock updates; do not count a credit as returning or receiving physical goods."
+      ]
+    ],
+    "sources": [
+      [
+        "GS1 — traceability process",
+        "https://support.gs1.org/support/solutions/articles/43000734475-how-does-traceability-work-"
+      ],
+      [
+        "ISO — quality management principles",
+        "https://www.iso.org/files/live/sites/isoorg/files/store/en/PUB100080.pdf"
+      ]
+    ],
+    "related": "/learn/how-to-reconcile-fragrance-supplier-short-shipments/",
+    "related_label": "Related practical guide",
+    "faq": [
+      [
+        "Does a promise of seven more packs mean the order is fulfilled?",
+        "No. Record actual receipt and any approved resolution before closing the line."
+      ],
+      [
+        "Do held packs count as released inventory?",
+        "No. They may be physically present but should remain in their authorized hold state."
+      ]
+    ]
+  },
+  "how-to-reconcile-fragrance-batch-material-mass": {
+    "title": "How to reconcile fragrance batch material mass",
+    "cluster": "Maker methods",
+    "intro": "Use documented mass inputs and outputs to identify a discrepancy for investigation, not to invent yield or loss assumptions.",
+    "sections": [
+      [
+        "Define the boundary",
+        "Choose the exact production run and list measured inputs, materials remaining, filled output and any documented retained samples or waste within that boundary. Use consistent mass units and the instrument's appropriate scope. Keep unmeasured values blank."
+      ],
+      [
+        "Calculate an illustrative difference",
+        "If a recorded batch input is 1,000 g and observed filled output is 920 g, retained material 30 g and recorded waste 40 g, the accounted mass is 990 g and the unexplained difference is 10 g. These values are hypothetical and do not suggest expected loss."
+      ],
+      [
+        "Investigate and report",
+        "Review measurement uncertainty, recorded transfers, packaging residues and omissions with the responsible team. Preserve the original observations and explain how the difference was resolved or why it remains open. Do not assign an unmeasured cause or substitute a theoretical yield."
+      ]
+    ],
+    "sources": [
+      [
+        "NIST — net contents of packaged goods",
+        "https://www.nist.gov/pml/owm/nist-handbook-133-current-edition"
+      ],
+      [
+        "ISO — quality management principles",
+        "https://www.iso.org/files/live/sites/isoorg/files/store/en/PUB100080.pdf"
+      ]
+    ],
+    "related": "/learn/how-to-estimate-saleable-fill-yield/",
+    "related_label": "Related practical guide",
+    "faq": [
+      [
+        "Can a material difference be assumed to be evaporation?",
+        "No. Investigate possible explanations using actual observations and preserve unresolved differences."
+      ],
+      [
+        "Can theoretical fill volume substitute for measured output mass?",
+        "No. Use documented measurements on a consistent unit basis or leave the comparison unresolved."
+      ]
+    ]
+  },
+  "how-to-evaluate-reed-diffuser-component-records": {
+    "title": "How to evaluate reed diffuser component records",
+    "cluster": "Maker methods",
+    "intro": "Prepare a sourcing checklist that keeps fragrance, base, reeds, vessel and closure requirements distinct.",
+    "sections": [
+      [
+        "Identify each component",
+        "Request the exact material identifier for the fragrance and base as well as dimensions and material information for reeds, vessel and closure. Record which combinations the respective suppliers describe and which remain untested. A scent profile does not establish component compatibility."
+      ],
+      [
+        "Design a comparison brief",
+        "Document the intended arrangement and evaluation setting; change one defined variable at a time where feasible. Record starting and end observations and relevant conditions. Seek appropriate product-specific handling and stability evidence before choosing the system."
+      ],
+      [
+        "Record the purchasing decision",
+        "Use the reviewed configuration and supplier part codes for a repeat order. If one component differs, record the difference and reassess affected requirements. A purchase worksheet does not prove scent diffusion, leakage resistance or safe performance."
+      ]
+    ],
+    "sources": [
+      [
+        "GS1 — traceability process",
+        "https://support.gs1.org/support/solutions/articles/43000734475-how-does-traceability-work-"
+      ],
+      [
+        "ISO — quality management principles",
+        "https://www.iso.org/files/live/sites/isoorg/files/store/en/PUB100080.pdf"
+      ]
+    ],
+    "related": "/learn/reed-diffuser-formulation/",
+    "related_label": "Related practical guide",
+    "faq": [
+      [
+        "Can reed count alone prove fragrance intensity?",
+        "No. The base, vessel, reed material and conditions can all affect the result; use an actual evaluation."
+      ],
+      [
+        "Can changing the closure affect the evaluation?",
+        "Yes, it changes the defined configuration. Document and reassess compatibility rather than assuming the previous result still applies."
+      ]
+    ]
+  },
+  "fragrance-sds-revision-reconciliation-study-protocol": {
+    "title": "Fragrance SDS revision reconciliation study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Evaluate whether a defined set of old and replacement safety documents can be consistently matched to identified materials without estimating actual supplier performance.",
+    "sections": [
+      [
+        "Question and scope",
+        "Choose a bounded period, document type and material identifiers; define inclusion criteria and exclude documents whose identity cannot be established from the comparison set. Write the criteria for matching issuer, mixture code, revision and effective scope before beginning."
+      ],
+      [
+        "Observe and record",
+        "Have reviewers independently record which fields match, differ or are missing. Compare revision dates, identities and documented scope. Capture references to the original files and preserve uncertain observations rather than assigning automatic equivalence."
+      ],
+      [
+        "Summarize observations",
+        "Report the number of eligible pairs, the number reviewed and counts of recorded discrepancies by field. Record any disagreement and the agreed reason for unresolved comparisons. Do not infer greater product safety or supplier compliance from a revision match."
+      ],
+      [
+        "Publication gate",
+        "Approve the protocol before collecting observations. Preserve original records, conditions, exclusions, study dates and reviewer decisions. Independently review actual data, limitations and permissions before publication. This is not a completed experiment, accreditation or product certification."
+      ]
+    ],
+    "sources": [
+      [
+        "ECHA — guidance on compiling safety data sheets",
+        "https://echa.europa.eu/-/guidance-on-the-compilation-of-safety-data-sheets"
+      ],
+      [
+        "ISO — quality management principles",
+        "https://www.iso.org/files/live/sites/isoorg/files/store/en/PUB100080.pdf"
+      ]
+    ],
+    "related": "/learn/how-to-compare-fragrance-sds-revisions/",
+    "related_label": "Related practical method",
+    "worksheet": {
+      "title": "Proposed study worksheet",
+      "intro": "Complete with actual observations only. Leave unmeasured fields blank.",
+      "headers": [
+        "Field",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Scope",
+          "Material codes and document pairs",
+          "Defined"
+        ],
+        [
+          "Evidence",
+          "Issuer, dates, revision and identity",
+          "Compared"
+        ],
+        [
+          "Exception",
+          "Missing or conflicting fields",
+          "Reviewed"
+        ]
+      ],
+      "fields": [
+        "Study identifiers and inclusion criteria",
+        "Raw record references and observations",
+        "Reviewer decision, limitations and exceptions"
+      ],
+      "links": [
+        [
+          "Reviewed studies",
+          "/research/studies/"
+        ]
+      ]
+    }
+  },
+  "fragrance-conformity-scope-completeness-study-protocol": {
+    "title": "Fragrance conformity scope completeness study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Evaluate the completeness of documented mixture identity and intended use scope for a specified set of supplier conformity records.",
+    "sections": [
+      [
+        "Question and scope",
+        "Define the material and record inclusion rules, which application descriptions will be reviewed and the fields to capture. Do not set a general numerical use limit or infer that a specific category is supported. Obtain specialist review of the intended assessment."
+      ],
+      [
+        "Observe and record",
+        "For each eligible file, record supplier reference, mixture code, document version and clearly stated application information, where present. Identify incomplete or conflicting entries. Do not create missing values or interpret an unsupported application as permitted."
+      ],
+      [
+        "Summarize observations",
+        "Report reviewed document count and field completeness with limitations, distinguishing record presence from a qualified interpretation of suitability. Keep conclusions limited to the collected records, not all products or suppliers."
+      ],
+      [
+        "Publication gate",
+        "Approve the protocol before collecting observations. Preserve original records, conditions, exclusions, study dates and reviewer decisions. Independently review actual data, limitations and permissions before publication. This is not a completed experiment, accreditation or product certification."
+      ]
+    ],
+    "sources": [
+      [
+        "IFRA — certification of conformity",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards/certification-of-ifra-standards"
+      ],
+      [
+        "ISO — quality management principles",
+        "https://www.iso.org/files/live/sites/isoorg/files/store/en/PUB100080.pdf"
+      ]
+    ],
+    "related": "/learn/how-to-review-an-ifra-certificate-after-a-product-change/",
+    "related_label": "Related practical method",
+    "worksheet": {
+      "title": "Proposed study worksheet",
+      "intro": "Complete with actual observations only. Leave unmeasured fields blank.",
+      "headers": [
+        "Field",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Scope",
+          "Document IDs and application criteria",
+          "Defined"
+        ],
+        [
+          "Fields",
+          "Mixture, version and stated scope",
+          "Recorded"
+        ],
+        [
+          "Decision",
+          "Missing or unclear evidence",
+          "Reviewed"
+        ]
+      ],
+      "fields": [
+        "Study identifiers and inclusion criteria",
+        "Raw record references and observations",
+        "Reviewer decision, limitations and exceptions"
+      ],
+      "links": [
+        [
+          "Reviewed studies",
+          "/research/studies/"
+        ]
+      ]
+    }
+  },
+  "fragrance-package-dimension-recording-study-protocol": {
+    "title": "Fragrance package dimension recording study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Compare recorded component dimensions and documentation in a selected set of packaging component pairs; no physical fit outcome is assumed.",
+    "sections": [
+      [
+        "Question and scope",
+        "Select an identified sample set of bottles and associated closures, and define measurement points, units and equipment under the relevant reviewer. Establish which drawings and component revisions will be used. Obtain approval before measuring actual components."
+      ],
+      [
+        "Observe and record",
+        "Record the actual measured values, instrument identifier and applicable conditions, without filling unavailable readings. Compare them against the matching documented dimensions and note unresolved inconsistencies. Record observations of physical assembly separately if that was approved in the study plan."
+      ],
+      [
+        "Summarize observations",
+        "Summarize the recorded dimensional differences and any limitations in equipment or component selection. Do not represent a dimension match as proof of leakage resistance, material safety or compatibility under real use conditions."
+      ],
+      [
+        "Publication gate",
+        "Approve the protocol before collecting observations. Preserve original records, conditions, exclusions, study dates and reviewer decisions. Independently review actual data, limitations and permissions before publication. This is not a completed experiment, accreditation or product certification."
+      ]
+    ],
+    "sources": [
+      [
+        "NIST — net contents of packaged goods",
+        "https://www.nist.gov/pml/owm/nist-handbook-133-current-edition"
+      ],
+      [
+        "ISO — quality management principles",
+        "https://www.iso.org/files/live/sites/isoorg/files/store/en/PUB100080.pdf"
+      ]
+    ],
+    "related": "/learn/how-to-compare-fragrance-packaging-supplier-dimensions/",
+    "related_label": "Related practical method",
+    "worksheet": {
+      "title": "Proposed study worksheet",
+      "intro": "Complete with actual observations only. Leave unmeasured fields blank.",
+      "headers": [
+        "Field",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Scope",
+          "Component codes and drawings",
+          "Defined"
+        ],
+        [
+          "Measurement",
+          "Dimensions, units and instrument",
+          "Recorded"
+        ],
+        [
+          "Review",
+          "Differences and unresolved fit questions",
+          "Reviewed"
+        ]
+      ],
+      "fields": [
+        "Study identifiers and inclusion criteria",
+        "Raw record references and observations",
+        "Reviewer decision, limitations and exceptions"
+      ],
+      "links": [
+        [
+          "Reviewed studies",
+          "/research/studies/"
+        ]
+      ]
+    }
+  },
+  "fragrance-shipment-document-line-reconciliation-study-protocol": {
+    "title": "Fragrance shipment document line reconciliation study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Examine agreement of identified packing-list and commercial-invoice line records for a bounded group of actual shipments.",
+    "sections": [
+      [
+        "Question and scope",
+        "Define which actual shipments are eligible, the line identifiers and quantity units, the reviewers and criteria for a match or discrepancy. Remove confidential buyer and price information from any publishable output without changing source evidence."
+      ],
+      [
+        "Observe and record",
+        "Compare actual pack descriptions, SKU codes, quantities and package references. Mark missing or incomparable records explicitly, and reconcile totals only when the unit basis is consistent. Preserve original documents and version dates."
+      ],
+      [
+        "Summarize observations",
+        "Report counts for the selected sample, matched lines and observed discrepancy categories, with any remaining unresolved differences. A document match is not a statement about delivered goods, customs clearance or commercial acceptance."
+      ],
+      [
+        "Publication gate",
+        "Approve the protocol before collecting observations. Preserve original records, conditions, exclusions, study dates and reviewer decisions. Independently review actual data, limitations and permissions before publication. This is not a completed experiment, accreditation or product certification."
+      ]
+    ],
+    "sources": [
+      [
+        "US International Trade Administration — packing list",
+        "https://www.trade.gov/packing-list"
+      ],
+      [
+        "US International Trade Administration — commercial invoice",
+        "https://www.trade.gov/commercial-invoice"
+      ]
+    ],
+    "related": "/learn/how-to-prepare-a-fragrance-shipment-packing-list/",
+    "related_label": "Related practical method",
+    "worksheet": {
+      "title": "Proposed study worksheet",
+      "intro": "Complete with actual observations only. Leave unmeasured fields blank.",
+      "headers": [
+        "Field",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Scope",
+          "Eligible shipment references",
+          "Defined"
+        ],
+        [
+          "Line",
+          "SKU, pack and net quantity",
+          "Matched"
+        ],
+        [
+          "Exception",
+          "Unresolved difference",
+          "Reviewed"
+        ]
+      ],
+      "fields": [
+        "Study identifiers and inclusion criteria",
+        "Raw record references and observations",
+        "Reviewer decision, limitations and exceptions"
+      ],
+      "links": [
+        [
+          "Reviewed studies",
+          "/research/studies/"
+        ]
+      ]
+    }
+  },
+  "fragrance-batch-mass-reconciliation-study-protocol": {
+    "title": "Fragrance batch mass reconciliation study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Evaluate whether recorded input and output mass fields can be reconciled for a defined group of actual production records.",
+    "sections": [
+      [
+        "Question and scope",
+        "Choose an approved run boundary, materials and recording rules for inputs, output, samples, retained material and documented waste. Specify units and measurement scope. Exclude or clearly flag records with incomplete measurement information."
+      ],
+      [
+        "Observe and record",
+        "Record the original observations and unit basis. Calculate accounted output from measured fields and the arithmetic difference from input. Do not fill missing readings, convert volume without evidence or assume a particular cause for a discrepancy."
+      ],
+      [
+        "Summarize observations",
+        "Summarize actual reviewed mass balances, observed differences and categories of unresolved information. Report instrument or data limitations; do not infer an expected universal production yield or loss rate."
+      ],
+      [
+        "Publication gate",
+        "Approve the protocol before collecting observations. Preserve original records, conditions, exclusions, study dates and reviewer decisions. Independently review actual data, limitations and permissions before publication. This is not a completed experiment, accreditation or product certification."
+      ]
+    ],
+    "sources": [
+      [
+        "NIST — net contents of packaged goods",
+        "https://www.nist.gov/pml/owm/nist-handbook-133-current-edition"
+      ],
+      [
+        "ISO — quality management principles",
+        "https://www.iso.org/files/live/sites/isoorg/files/store/en/PUB100080.pdf"
+      ]
+    ],
+    "related": "/learn/how-to-reconcile-fragrance-batch-material-mass/",
+    "related_label": "Related practical method",
+    "worksheet": {
+      "title": "Proposed study worksheet",
+      "intro": "Complete with actual observations only. Leave unmeasured fields blank.",
+      "headers": [
+        "Field",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Scope",
+          "Production boundary and material IDs",
+          "Defined"
+        ],
+        [
+          "Observation",
+          "Inputs, output and documented remainder",
+          "Recorded"
+        ],
+        [
+          "Difference",
+          "Reconciliation and unresolved values",
+          "Reviewed"
+        ]
+      ],
+      "fields": [
+        "Study identifiers and inclusion criteria",
+        "Raw record references and observations",
+        "Reviewer decision, limitations and exceptions"
+      ],
+      "links": [
+        [
+          "Reviewed studies",
+          "/research/studies/"
+        ]
+      ]
+    }
+  },
+  "fragrance-warehouse-location-match-study-protocol": {
+    "title": "Fragrance warehouse location match study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Evaluate agreement between recorded storage locations and actual identified packs for a bounded set of count observations.",
+    "sections": [
+      [
+        "Question and scope",
+        "Choose authorized locations and exact pack and lot identifiers, establish an approved count period and identify how movements during the review will be reconciled. Specify whether held inventory is included and keep its status distinct."
+      ],
+      [
+        "Observe and record",
+        "Compare the actual observed pack identifiers and location references against the current records. Do not amend inventory as part of the observation. Record each discrepancy, time, movements and possible unresolved causes without guessing."
+      ],
+      [
+        "Summarize observations",
+        "Summarize the number of locations and pack records reviewed, matched identities and observed discrepancy categories. Report limitations in the sampling and movement cutoff. Avoid generalizing to all warehouse stock or safety conditions."
+      ],
+      [
+        "Publication gate",
+        "Approve the protocol before collecting observations. Preserve original records, conditions, exclusions, study dates and reviewer decisions. Independently review actual data, limitations and permissions before publication. This is not a completed experiment, accreditation or product certification."
+      ]
+    ],
+    "sources": [
+      [
+        "GS1 — traceability process",
+        "https://support.gs1.org/support/solutions/articles/43000734475-how-does-traceability-work-"
+      ],
+      [
+        "ISO — quality management principles",
+        "https://www.iso.org/files/live/sites/isoorg/files/store/en/PUB100080.pdf"
+      ]
+    ],
+    "related": "/learn/how-to-assign-fragrance-pack-storage-locations/",
+    "related_label": "Related practical method",
+    "worksheet": {
+      "title": "Proposed study worksheet",
+      "intro": "Complete with actual observations only. Leave unmeasured fields blank.",
+      "headers": [
+        "Field",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Scope",
+          "Location, SKU, lot and count window",
+          "Defined"
+        ],
+        [
+          "Observation",
+          "Recorded versus actual location",
+          "Compared"
+        ],
+        [
+          "Review",
+          "Movements and exceptions",
+          "Reviewed"
+        ]
+      ],
+      "fields": [
+        "Study identifiers and inclusion criteria",
+        "Raw record references and observations",
+        "Reviewer decision, limitations and exceptions"
+      ],
+      "links": [
+        [
+          "Reviewed studies",
+          "/research/studies/"
+        ]
+      ]
+    }
   }
 }
