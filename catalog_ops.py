@@ -124,7 +124,8 @@ def spec_review(pid,sid):
 # Private, bounded document renewal queue. No document is auto-verified or replaced.
 DOC_FILTERS={
     'all':'TRUE',
-    'unverified':'r.verified_at IS NULL OR r.content IS NULL',
+    'unverified':'(r.verified_at IS NULL OR r.content IS NULL) AND NOT EXISTS(SELECT 1 FROM document_supersessions s WHERE s.old_document_id=r.id)',
+    'superseded':'EXISTS(SELECT 1 FROM document_supersessions s WHERE s.old_document_id=r.id)',
     'expired':'r.verified_at IS NOT NULL AND r.content IS NOT NULL AND r.expires_on<current_date',
     'expiring':"""r.verified_at IS NOT NULL AND r.content IS NOT NULL
         AND (r.issued_on IS NULL OR r.issued_on<=current_date)
@@ -135,7 +136,8 @@ DOC_FILTERS={
         AND (r.issued_on IS NULL OR r.issued_on<=current_date)
         AND (r.expires_on IS NULL OR r.expires_on>=current_date)"""
 }
-DOC_STATES="""CASE WHEN r.verified_at IS NULL OR r.content IS NULL THEN 'Unverified'
+DOC_STATES="""CASE WHEN EXISTS(SELECT 1 FROM document_supersessions s WHERE s.old_document_id=r.id) THEN 'Superseded'
+    WHEN r.verified_at IS NULL OR r.content IS NULL THEN 'Unverified'
     WHEN r.expires_on<current_date THEN 'Expired' WHEN r.issued_on>current_date THEN 'Not yet effective'
     WHEN r.expires_on BETWEEN current_date AND current_date+30 THEN 'Due within 30 days'
     WHEN r.expires_on IS NULL THEN 'No expiry recorded' ELSE 'Current' END"""

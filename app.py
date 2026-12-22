@@ -25,6 +25,7 @@ import reconciliation
 from flask import g
 import identity
 import catalog_ops
+import document_lifecycle
 import payments
 import live_checkout
 import direct_offers

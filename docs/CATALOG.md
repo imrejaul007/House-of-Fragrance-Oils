@@ -70,3 +70,9 @@ docker compose exec -T app python readiness.py --catalogue-csv --state approved 
 ```
 
 Keep these operational registers private. The launch readiness JSON includes the aggregate gap counts. Neither export changes product status or approves evidence.
+
+### Explicit document replacement (migration 031)
+
+Staff can open **Revision history and replacement review** for a verified record. The page shows referenced approved claims, tests and batch records and only current, verified candidate revisions with the same product, document kind and exact issuer. A reason, explicit scope confirmation and both observed row versions are required. SDS, IFRA, ALLERGEN, SPEC and ORIGIN records are eligible; COAs and TEST records require individual review due to their lot/experiment scope. An expired original can be replaced if previously verified. No automatic assumption based on revision number or dates is made.
+
+The operation records the original approval and reviewer (when known) in the append-only supersession history and withdraws the old public approval in one transaction. The original file and its links remain private; linked claims are suppressed until independently reviewed against an appropriate current source. No links or approvals transfer to the new revision. Superseded records cannot be reverified; if a decision was wrong, create and independently review a correct revision rather than deleting history. Migrate and refresh runtime privileges before using this workflow. The document finder and read-only API/MCP support exact issuer and revision filters; no unpublished or superseded record is exposed.
