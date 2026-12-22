@@ -15,7 +15,13 @@ def csrf():
     return session['ops_csrf']
 def guard():
     token=session.get('ops_csrf','')
-    if not token or not hmac.compare_digest(token,request.form.get('csrf','')): abort(400)
+    submitted=request.form.getlist('csrf')
+    # Duplicate, non-ASCII and oversized form values are malformed input. In
+    # particular compare_digest raises TypeError on non-ASCII str input.
+    if (not isinstance(token,str) or not token or not token.isascii() or len(token)>128
+        or len(submitted)!=1 or not submitted[0].isascii() or not submitted[0]
+        or len(submitted[0])>128 or not hmac.compare_digest(token,submitted[0])):
+        abort(400)
 def view(title,**kw): return render_template('operations.html',title=title,csrf=csrf(),**kw)
 def field(name,n=200,required=True):
     v=request.form.get(name,'').strip()

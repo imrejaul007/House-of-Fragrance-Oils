@@ -30,8 +30,11 @@ def register(app,page,db):
         fields=(request.form if posted else request.args)
         pending=session.get('enquiry_tokens',[])
         if posted:
-            token=fields.get('csrf','')
-            if not token or token not in pending:abort(400)
+            submitted=fields.getlist('csrf')
+            if (len(submitted)!=1 or not submitted[0] or len(submitted[0])>128
+                or not submitted[0].isascii() or submitted[0] not in pending):
+                abort(400)
+            token=submitted[0]
         else:
             token=('basket.' if fields.get('basket')=='1' else '')+secrets.token_urlsafe(24)
             session['enquiry_tokens']=(pending+[token])[-8:]

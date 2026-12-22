@@ -181,6 +181,15 @@ readiness output private.
 - [x] Expand content integrity and publication-boundary regression coverage.
 - [ ] Independent editorial/native review and real laboratory studies remain prerequisites for publication. Search intent and source references are editorial research, not measured keyword volumes, supplier quotes or verified delivery coverage.
 
+- [x] Full disposable CI [50970826665](https://github.com/imrejaul007/House-of-Fragrance-Oils/actions/runs/50970826665), [PR #17 merged](https://github.com/imrejaul007/House-of-Fragrance-Oils/pull/17).
+
+## Phase 14C — Malformed requests and bounded concurrent reads
+
+- [x] Reject duplicate, malformed and oversized CSRF form values in shared mutation routes and the separate contact token workflow.
+- [x] Add state-preservation and normal valid-token regression tests.
+- [x] Add a bounded isolated concurrent-read regression: 12 requests to six endpoints, capped at three workers; validate status, noindex, response sizes, readiness and FAQ limits.
+- [ ] Full production load, accessibility, TLS and security acceptance remains required. The bounded regression is not a capacity benchmark.
+
 ## Remaining phases and acceptance dependencies
 
 | Phase | Existing foundation | Next implementation batch | Acceptance / dependency |
