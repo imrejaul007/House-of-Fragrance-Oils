@@ -33,7 +33,7 @@ class EditorialPilot(unittest.TestCase):
 
     def test_worksheets(self):
         env = Environment(loader=FileSystemLoader('templates'), autoescape=True)
-        for items, count in ((GUIDE_CONTENT,18),(COLLECTIONS['collections'],8)):
+        for items, count in ((GUIDE_CONTENT,20),(COLLECTIONS['collections'],8)):
             covered = [v for v in items.values() if 'worksheet' in v]
             self.assertEqual(len(covered), count)
             for v in covered:

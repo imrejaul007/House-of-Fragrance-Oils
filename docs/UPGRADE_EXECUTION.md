@@ -116,7 +116,16 @@ readiness output private.
 - [x] Add opt-in scoped currency and exact reference-price ranges using shared display exponents; all pack, price and availability predicates match one active variant.
 - [x] Add same-currency reference sort and matching card/quote pack; reject hidden price queries, unsupported currencies and invalid bounds.
 - [x] Add unit, disposable database and keyboard/browser regression coverage; leave API, publication, stock, price and payment records unchanged.
-- [ ] Verify CI and production accessibility and load; confirm actual reference prices before enabling the separate price display flag.
+- [x] Verify full disposable CI: [50959224648](https://github.com/imrejaul007/House-of-Fragrance-Oils/actions/runs/50959224648), [PR #10 merged](https://github.com/imrejaul007/House-of-Fragrance-Oils/pull/10).
+- [ ] Verify production accessibility and load; confirm actual reference prices before enabling the separate price display flag.
+
+## Phases 09B / 10B / 12C — Procurement and quality learning content
+
+- [x] Add 12 original practical learning guides on receipt, holds, shortage reconciliation, retained samples, batch trace, change control, lead times, quotations, document renewal, study deviations, label identity and cycle counts.
+- [x] Add 24 guide-linked buyer FAQs, 2 proposed observational study protocols with worksheets and source references. No experiments or findings are represented as completed.
+- [x] Reference applicable GS1, ISO, NIST, IFRA, US OSHA and US International Trade Administration public source material; illustrative arithmetic and process examples are original, not actual supplier or lab records.
+- [x] Extend counts, related route checks, worksheet structure, FAQ and review gate regression coverage.
+- [ ] Verify full disposable CI and obtain independent subject-matter editorial review before publishing.
 
 ## Remaining phases and acceptance dependencies
 
@@ -131,8 +140,8 @@ readiness output private.
 | 06 | Quote checkout, exact single and multi-SKU offers | General cart, destination rates, refunds, invoices | Provider tests and explicit live approval |
 | 07 | Quotes, procurement, accounts | Trade tiers, repeat order, warehouse and supplier workflows | Operational reconciliation |
 | 08 | Document finder and batch records | Renewal queue, revision and applicability | Genuine current supplier documents |
-| 09 | 12 draft protocols, research publication | Study worksheets, observations and reviewed reports | Real lab work; target 40 projects |
-| 10 | 76 guides, 233 FAQ entries | Original reviewed learning and project content | Target 300 guides, 100 projects, 500 answers |
+| 09 | 14 draft protocols, research publication | Study worksheets, observations and reviewed reports | Real lab work; target 40 projects |
+| 10 | 90 guides, 257 FAQ entries | Original reviewed learning and project content | Target 300 guides, 100 projects, 500 answers |
 | 11 | 25 arithmetic tools and selectors | Verified calculations, product-linked tools and workspace | 25 arithmetic tools implemented; production and privacy acceptance pending |
 | 12 | Canonicals, sitemaps, discovery API/MCP | External crawl, feeds, accessibility and monitoring | Approved public content, verified offers |
 | 13 | 33 market guides, locale workflow | Substantive market research and native review | Target 196 countries, proposed 19 languages |
