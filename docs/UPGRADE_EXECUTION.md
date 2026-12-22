@@ -152,7 +152,15 @@ readiness output private.
 - [x] Enforce all-or-nothing quote basket updates, 30 distinct SKUs, 10,000 packs per SKU and cross-product rejection. No reservation or payment.
 - [x] Add original purchasing questions for all seven departments and explicit fragrance application collections, clearly separate from verified technical specifications.
 - [x] Extend isolated server and keyboard/no-JavaScript desktop/mobile regression coverage.
-- [ ] Validate CI and actual production purchasing workflows; supplier-specific evidence and confirmed commercial terms remain necessary.
+- [x] Verify full disposable CI: [50965135879](https://github.com/imrejaul007/House-of-Fragrance-Oils/actions/runs/50965135879), [PR #14 merged](https://github.com/imrejaul007/House-of-Fragrance-Oils/pull/14).
+- [ ] Validate actual production purchasing workflows; supplier-specific evidence and confirmed commercial terms remain necessary.
+
+## Phase 07C — Selective repeat purchase from verified order history
+
+- [x] Add private review and selection of original pack quantities from owned fulfilled orders; page at most 30 lines, show exact historical descriptions and current listing status, and skip legacy or changed packs.
+- [x] Add adjustable quote quantities, current basket count, all-or-nothing validation of selected lines, ownership/verified account checks and existing whole-order shortcut.
+- [x] Add isolated regression tests for stale lines, wrong account, draft order, malformed quantities and unchanged stock/history.
+- [ ] Full CI and actual buyer/operations acceptance required; no stock reservation, payment or quote creation.
 
 ## Remaining phases and acceptance dependencies
 
@@ -165,7 +173,7 @@ readiness output private.
 | 04 | 24 private candidates, catalogue gap register | Qualify pilot, then 100/250/500/850 verified products | Supplier records, images, stock, prices |
 | 05 | PDP gallery, notes, pack planner and evidence | Further verified category-specific attributes and supplier data | Verified data per released PDP |
 | 06 | Quote checkout, exact single and multi-SKU offers | General cart, destination rates, refunds, invoices | Provider tests and explicit live approval |
-| 07 | Quotes, procurement, accounts | Trade tiers, repeat order, warehouse and supplier workflows | Operational reconciliation |
+| 07 | Quotes, procurement, accounts | Further trade tiers, warehouse and supplier workflows | Operational reconciliation |
 | 08 | Document finder and batch records | Renewal queue, revision and applicability | Genuine current supplier documents |
 | 09 | 14 draft protocols, research publication | Study worksheets, observations and reviewed reports | Real lab work; target 40 projects |
 | 10 | 90 guides, 281 FAQ entries | Original reviewed learning and project content | Target 300 guides, 100 projects, 500 answers |

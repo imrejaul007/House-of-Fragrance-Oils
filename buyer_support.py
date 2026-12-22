@@ -1,6 +1,7 @@
 """Customer follow-up. No charge, refund, reservation or dispatch occurs here."""
 import uuid
-from flask import abort, redirect, session, url_for
+import re
+from flask import abort, redirect, request, session, url_for
 from operations import (bp, db, customer_required, staff_required, audit, field,
                         guard, view, limit_error)
 import measurement
@@ -60,6 +61,71 @@ def reorder(oid):
     session['basket'] = basket
     measurement.record('basket_bulk_add')
     return redirect(url_for('ops.basket'), 303)
+
+
+def fulfilled_order(c, oid, user):
+    if not c.execute("""SELECT id FROM orders WHERE id=%s AND customer_id=%s AND status='fulfilled'""",
+                     (oid,user['id'])).fetchone():
+        abort(404)
+
+
+def previous_packs(c,oid,offset=0,ids=None):
+    # Historical name, SKU and pack text must match the current listed variant.
+    # Legacy lines with missing snapshots, including NULL names, are not eligible.
+    query="""SELECT i.id,i.variant_id,i.quantity,i.sku_snapshot,i.name_snapshot,i.pack_snapshot,
+        coalesce(v.active AND v.sku=i.sku_snapshot AND v.pack_label=i.pack_snapshot
+            AND p.name=i.name_snapshot AND """+release.product_condition()+""",false) AS eligible,
+        p.slug,v.available_qty>0 AS stocked
+        FROM order_items i LEFT JOIN variants v ON v.id=i.variant_id
+        LEFT JOIN products p ON p.id=v.product_id WHERE i.order_id=%s"""
+    if ids is not None:
+        return c.execute(query+" AND i.id=ANY(%s) ORDER BY i.id",(oid,ids)).fetchall()
+    return c.execute(query+" ORDER BY i.id LIMIT 31 OFFSET %s",(oid,offset)).fetchall()
+
+
+@bp.route('/account/order/<uuid:oid>/reorder-selection/',methods=['GET','POST'])
+@customer_required
+def reorder_selection(oid):
+    if request.method=='GET':
+        offset=release.offset_arg(30)
+        with db() as c:
+            user=verified(c)
+            fulfilled_order(c,oid,user)
+            rows=previous_packs(c,oid,offset)
+        existing=session.get('basket',{})
+        for row in rows:
+            row['in_basket']=existing.get(str(row['variant_id']),0)
+        return view('Review previous packs',repeat_order_id=oid,repeat_rows=rows[:30],
+                    **release.paging(rows,offset,30))
+    guard()
+    ids=request.form.getlist('item_id')
+    quantities=request.form.getlist('quantity')
+    if (not 1<=len(ids)<=30 or len(ids)!=len(quantities)
+            or len(set(ids))!=len(ids)):
+        abort(400)
+    wanted={}
+    for key,qty in zip(ids,quantities):
+        if (not re.fullmatch('[1-9][0-9]{0,18}',key) or int(key)>9223372036854775807
+                or (qty and not re.fullmatch('[0-9]{1,5}',qty)) or (qty and int(qty)>10000)):
+            abort(400)
+        if qty and int(qty)>0:wanted[int(key)]=int(qty)
+    with db() as c:
+        user=verified(c)
+        fulfilled_order(c,oid,user)
+        if not wanted:
+            return view('Choose previous packs',message='No packs were added. Return to the order and enter at least one quantity.'),422
+        rows=previous_packs(c,oid,ids=list(wanted))
+    if len(rows)!=len(wanted) or any(not row['eligible'] for row in rows):
+        return view('Review your previous packs',message='A selected pack is no longer an exact match to the previous order or is unavailable. No packs were added. Refresh the selection or contact sourcing.'),409
+    basket=dict(session.get('basket',{}))
+    for item in rows:
+        key=str(item['variant_id'])
+        basket[key]=basket.get(key,0)+wanted[item['id']]
+        if not 1<=basket[key]<=10000:return limit_error()
+    if len(basket)>30:return limit_error()
+    session['basket']=basket
+    measurement.record('basket_bulk_add')
+    return redirect(url_for('ops.basket'),303)
 
 
 @bp.get('/account/watches/')
