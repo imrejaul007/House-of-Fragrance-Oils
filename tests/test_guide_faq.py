@@ -39,3 +39,27 @@ class TechnicalFAQ(unittest.TestCase):
             self.assertEqual(sum(row["source"] in paths for row in questions()),24)
             self.assertTrue(set(paths).issubset({row["url"] for row in research()}))
             for path in paths:self.assertEqual(client.get(path).status_code,200)
+
+
+    def test_new_document_logistics_maker_drafts(self):
+        from content_library import GUIDE_CONTENT, LOCALIZED_BUYING
+        from resource_center import research
+        keys=["how-to-compare-fragrance-sds-revisions","how-to-review-an-ifra-certificate-after-a-product-change","how-to-record-fragrance-allergen-disclosure-scope","how-to-distinguish-fragrance-brand-origin-and-shipment-origin","how-to-prepare-a-fragrance-shipment-packing-list","how-to-reconcile-a-fragrance-invoice-with-an-accepted-quote","how-to-prepare-a-fragrance-cargo-classification-enquiry","how-to-assign-fragrance-pack-storage-locations","how-to-compare-fragrance-packaging-supplier-dimensions","how-to-review-wax-grade-supplier-specifications","how-to-record-candle-wick-material-and-size-evidence","how-to-manage-fragrance-packaging-artwork-revisions","how-to-distinguish-net-and-gross-fragrance-shipment-mass","how-to-reconcile-partial-fragrance-deliveries","how-to-reconcile-fragrance-batch-material-mass","how-to-evaluate-reed-diffuser-component-records","fragrance-sds-revision-reconciliation-study-protocol","fragrance-conformity-scope-completeness-study-protocol","fragrance-package-dimension-recording-study-protocol","fragrance-shipment-document-line-reconciliation-study-protocol","fragrance-batch-mass-reconciliation-study-protocol","fragrance-warehouse-location-match-study-protocol"]
+        paths=['/learn/'+key+'/' for key in keys]
+        locale_paths=['/l/'+locale+'/buying-guide/' for locale in LOCALIZED_BUYING]
+        self.assertEqual(sum(len(GUIDE_CONTENT[key].get('faq',[])) for key in keys),32)
+        self.assertEqual(sum(GUIDE_CONTENT[key]['cluster']=='Research protocols (proposed)' for key in keys),6)
+        self.assertTrue(all(GUIDE_CONTENT[key]['sources'] for key in keys))
+        def approval(path):
+            return dict(reviewer='CI fixture',date=date.today().isoformat(),sha256=release.digest(release.COPY[path]))
+        with patch.dict('os.environ',PUBLIC_SITE='1',PUBLIC_ORIGIN='https://localhost'),patch.dict(
+                release.MANIFEST['reviews'],{'/faq/':approval('/faq/')},clear=True):
+            self.assertTrue(set(paths).isdisjoint({row['source'] for row in questions()}))
+            self.assertTrue(set(paths).isdisjoint({row['url'] for row in research()}))
+            for path in paths+locale_paths:
+                self.assertFalse(release.available(path))
+            for path in paths+locale_paths:
+                release.MANIFEST['reviews'][path]=approval(path)
+                self.assertTrue(release.available(path))
+            self.assertEqual(sum(row['source'] in paths for row in questions()),32)
+            self.assertTrue(set(paths).issubset({row['url'] for row in research()}))

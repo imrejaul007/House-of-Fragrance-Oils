@@ -11,3 +11,7 @@ Migration 024 withdraws a translation approval when the original product name or
 Import translation drafts with the catalogue batch command using one row per product and locale. Supported values are fr, de, es, it, pt, pl, ar, ru, ja, zh, ha, sw and hi. Open the product in staff catalog review and choose a language. The editor shows missing, draft and reviewed states for that product. Approval requires a reviewer. If another editor changed the record or the product, reload before saving. Drafts do not appear in the translated catalog, alternate links or sitemap. The primary product still needs to be eligible for publication.
 
 Staff can open /staff/readiness/translations/ to see pending work across the catalogue. Choose the language and search by source name, localized name or slug. Counts cover every matching draft and approved product in that language. The status filter narrows the displayed rows. Each page shows at most 50 records and links directly to the selected language editor.
+
+## Buying guide expansion
+
+Each of the 13 supported localized buying guides now includes two additional original draft sections on technical document revisions and repeat purchase pack identity. The 26 sections require independent native review and the existing content-digest approval before public indexing. Do not treat draft text as tax, shipping, product or stock confirmation.

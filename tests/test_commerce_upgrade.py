@@ -13,7 +13,7 @@ class CommerceUpgrade(unittest.TestCase):
 
     def test_research_protocols_are_not_results(self):
         rows=[g for g in GUIDE_CONTENT.values() if g["cluster"]=="Research protocols (proposed)"]
-        self.assertEqual(len(rows),14)
+        self.assertEqual(len(rows),20)
         for row in rows:
             self.assertIn("no experiments or results are claimed",row["intro"])
             self.assertIn("Publication gate",dict(row["sections"]))

@@ -6,11 +6,14 @@ from content_library import GUIDE_CONTENT, MARKET_GUIDES, BUSINESS_CONTENT
 from taxonomy import GROUPS, slug
 
 ALIASES = {'ae':'UAE Dubai Abu Dhabi','gb':'UK Britain','us':'USA America',
-           'sa':'KSA','kr':'South Korea','ci':'Ivory Coast','cz':'Czech Republic',
+           'sa':'KSA','kr':'South Korea','ci':'Ivory Coast','cz':'Czech Republic Česko',
            'tr':'Turkey Türkiye','vn':'Vietnam Viet Nam Việt Nam','cd':'DR Congo DRC',
            'mx':'Mexico México','id':'Indonesia Bahasa Indonesia','ng':'Nigeria Nigerian',
            'eg':'Egypt مصر','ma':'Morocco Maroc المغرب','pk':'Pakistan پاکستان',
-           'bd':'Bangladesh বাংলাদেশ','th':'Thailand ประเทศไทย','cl':'Chile','co':'Colombia'}
+           'bd':'Bangladesh বাংলাদেশ','th':'Thailand ประเทศไทย','cl':'Chile','co':'Colombia',
+           'se':'Sverige','dk':'Danmark','no':'Norge Noreg','fi':'Suomi',
+           'be':'België Belgique','at':'Österreich','gr':'Ελλάδα','ro':'România',
+           'hu':'Magyarország','lk':'ශ්‍රී ලංකාව இலங்கை','tw':'Taiwan 臺灣 台灣'}
 
 
 def questions():
@@ -66,7 +69,7 @@ def select(rows, query, topic=''):
             continue
         if 'code' in row and query:
             # Stop words such as IN and TO are also valid country codes.
-            if len(query)==2:
+            if len(query)==2 and query.isascii() and query.isalpha():
                 if {'uk':'gb'}.get(query.casefold(), query.casefold())==row['code']:
                     ranked.append((1,row))
             elif query.casefold() in (row['label']+' '+row['terms']).casefold():

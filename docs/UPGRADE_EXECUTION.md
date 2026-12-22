@@ -170,7 +170,16 @@ readiness output private.
 - [x] Preserve all historical claims, batches and test links; suppress old source from public discovery. Never infer equivalence or auto-transfer approvals. COAs and tests remain individually reviewed.
 - [x] Add exact issuer and revision filters to document hub, discovery API and MCP; preserve public current-document scope and noindex for filtered pages.
 - [x] Extend isolated document and least-privilege regression tests.
-- [ ] Full CI verification and real supplier review required. No actual supplier files superseded or approved by code changes.
+- [x] Full disposable CI [50968788846](https://github.com/imrejaul007/House-of-Fragrance-Oils/actions/runs/50968788846), [PR #16 merged](https://github.com/imrejaul007/House-of-Fragrance-Oils/pull/16).
+- [ ] Real supplier review required. No actual supplier files superseded or approved by code changes.
+
+## Phases 09C / 10C / 13C — Evidence, maker methods and buyer-intent content
+
+- [x] Write 16 original practical guides with 32 additional FAQ answers, and six proposed study protocols with worksheets and source links.
+- [x] Add 12 destination guides (Sweden, Denmark, Norway, Finland, Belgium, Austria, Greece, Romania, Czechia, Hungary, Sri Lanka and Taiwan) with local search terms, sources and 36 additional buyer questions.
+- [x] Extend the 13 localized buying guides with 26 original draft sections and support native destination aliases, including two-character non-ASCII searches.
+- [x] Expand content integrity and publication-boundary regression coverage.
+- [ ] Independent editorial/native review and real laboratory studies remain prerequisites for publication. Search intent and source references are editorial research, not measured keyword volumes, supplier quotes or verified delivery coverage.
 
 ## Remaining phases and acceptance dependencies
 
@@ -185,11 +194,11 @@ readiness output private.
 | 06 | Quote checkout, exact single and multi-SKU offers | General cart, destination rates, refunds, invoices | Provider tests and explicit live approval |
 | 07 | Quotes, procurement, accounts | Further trade tiers, warehouse and supplier workflows | Operational reconciliation |
 | 08 | Document finder and batch records | Review real renewal records and applicability | Genuine current supplier documents |
-| 09 | 14 draft protocols, research publication | Study worksheets, observations and reviewed reports | Real lab work; target 40 projects |
-| 10 | 90 guides, 281 FAQ entries | Original reviewed learning and project content | Target 300 guides, 100 projects, 500 answers |
+| 09 | 20 draft protocols, research publication | Study worksheets, observations and reviewed reports | Real lab work; target 40 projects |
+| 10 | 112 guides, 349 FAQ entries | Original reviewed learning and project content | Target 300 guides, 100 projects, 500 answers |
 | 11 | 25 arithmetic tools and selectors | Verified calculations, product-linked tools and workspace | 25 arithmetic tools implemented; production and privacy acceptance pending |
 | 12 | Canonicals, sitemaps, discovery API/MCP | External crawl, feeds, accessibility and monitoring | Approved public content, verified offers |
-| 13 | 41 market guides, locale workflow | Substantive market research and native review | Target 196 countries, proposed 19 languages |
+| 13 | 53 market guides, locale workflow | Substantive market research and native review | Target 196 countries, proposed 19 languages |
 | 14 | Disposable CI and browser smoke tests | Security, concurrency, load, accessibility, recovery | No critical defects; operational evidence |
 | 15 | Staging release procedure | Authorized public deployment, monitoring and growth | DNS/TLS, approvals, live acceptance |
 

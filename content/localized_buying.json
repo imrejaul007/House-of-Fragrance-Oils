@@ -18,6 +18,14 @@
       [
         "Quelles informations demander au fournisseur de fragrances ?",
         "Demandez la FDS, les informations IFRA pertinentes et la documentation de la composition exacte. Vérifiez l'étiquetage du mélange final."
+      ],
+      [
+        "Que vérifier lorsqu'un fournisseur remplace un document technique ?",
+        "Comparez le code exact du mélange, l'émetteur, la révision, les dates et le champ d'application. Conservez l'ancien document dans vos archives et faites examiner séparément les conséquences pour les spécifications et l'utilisation prévue."
+      ],
+      [
+        "Comment recommander un conditionnement déjà acheté ?",
+        "Reprenez la référence du produit, le code du conditionnement, la quantité nette et, si disponible, le lot d'origine. Demandez les conditions commerciales actuelles ; une ancienne commande ne prouve pas que le stock, le prix ou le document n'a pas changé."
       ]
     ]
   },
@@ -40,6 +48,14 @@
       [
         "Welche Unterlagen brauche ich beim Duftöl-Großhandel?",
         "Fordern Sie das aktuelle Sicherheitsdatenblatt, die relevanten IFRA-Angaben und gegebenenfalls Allergeninformationen an."
+      ],
+      [
+        "Was ist bei einer neuen Version eines technischen Dokuments zu prüfen?",
+        "Vergleichen Sie die genaue Materialkennung, den Aussteller, die Revision, die Daten und den Anwendungsbereich. Bewahren Sie das bisherige Dokument auf und lassen Sie betroffene Spezifikationen und Anwendungen gesondert prüfen."
+      ],
+      [
+        "Wie plane ich eine Nachbestellung?",
+        "Nennen Sie die ursprüngliche Artikelnummer, die Gebindegröße, die Nettomenge und gegebenenfalls die Charge. Holen Sie ein aktuelles Angebot ein; die frühere Bestellung bestätigt weder den heutigen Preis noch den Lagerbestand oder die Dokumentengültigkeit."
       ]
     ]
   },
@@ -62,6 +78,14 @@
       [
         "¿Cómo comparar fragancias al por mayor?",
         "Compare el precio por kilogramo neto, la documentación, el embalaje y el coste total de entrega."
+      ],
+      [
+        "¿Qué debo comprobar si cambia la revisión de un documento técnico?",
+        "Compare el identificador exacto del material, el emisor, la revisión, las fechas y el alcance. Conserve el documento anterior y solicite una revisión de las especificaciones y aplicaciones que puedan verse afectadas."
+      ],
+      [
+        "¿Cómo preparo una compra repetida del mismo envase?",
+        "Indique la referencia original del material, el SKU del envase, la cantidad neta y el lote cuando esté disponible. Solicite una cotización vigente; un pedido anterior no garantiza el precio, la existencia ni la vigencia documental actuales."
       ]
     ]
   },
@@ -84,6 +108,14 @@
       [
         "Come confrontare fragranze all'ingrosso?",
         "Confrontate peso netto, documentazione, imballaggio e costo complessivo della consegna."
+      ],
+      [
+        "Cosa verificare quando cambia la revisione di un documento tecnico?",
+        "Confrontate l'identificativo esatto del materiale, l'emittente, la revisione, le date e l'ambito di applicazione. Conservate il documento precedente e fate verificare separatamente le specifiche e gli utilizzi interessati."
+      ],
+      [
+        "Come preparare un nuovo ordine di una confezione già acquistata?",
+        "Indicate il codice originale del materiale, il codice della confezione, la quantità netta e il lotto, se disponibile. Chiedete un preventivo aggiornato: un ordine passato non conferma il prezzo, la disponibilità o la validità dei documenti attuali."
       ]
     ]
   },
@@ -106,6 +138,14 @@
       [
         "Como comparar fragrâncias por grosso?",
         "Compare o preço por quilograma líquido, documentação, embalagem e custo total de entrega."
+      ],
+      [
+        "O que verificar quando muda a revisão de um documento técnico?",
+        "Compare o identificador exato do material, o emissor, a revisão, as datas e o âmbito de aplicação. Guarde o documento anterior e solicite uma avaliação separada das especificações e utilizações afetadas."
+      ],
+      [
+        "Como preparar uma nova encomenda de uma embalagem já adquirida?",
+        "Indique o código original do material, a referência da embalagem, a quantidade líquida e o lote, quando disponível. Peça uma cotação atualizada; a encomenda anterior não comprova o preço, a disponibilidade nem a validade documental atuais."
       ]
     ]
   },
@@ -128,6 +168,14 @@
       [
         "Jak porównać kompozycje zapachowe w hurcie?",
         "Porównaj cenę za kilogram netto, dokumentację, opakowanie i całkowity koszt dostawy."
+      ],
+      [
+        "Co sprawdzić po otrzymaniu nowej wersji dokumentu technicznego?",
+        "Porównaj dokładny identyfikator materiału, wystawcę, wersję, daty i zakres dokumentu. Zachowaj poprzednią wersję i zleć oddzielną ocenę specyfikacji oraz zastosowań, których dotyczy zmiana."
+      ],
+      [
+        "Jak przygotować ponowne zamówienie tego samego opakowania?",
+        "Podaj pierwotny kod materiału, SKU opakowania, ilość netto i numer partii, jeśli jest dostępny. Poproś o aktualną ofertę; poprzednie zamówienie nie potwierdza obecnej ceny, dostępności ani ważności dokumentów."
       ]
     ]
   },
@@ -150,6 +198,14 @@
       [
         "كيف أطلب عرض سعر للزيوت العطرية في الإمارات أو السعودية؟",
         "أرسل الكمية الصافية والمدينة ونوع الاستخدام والوثائق المطلوبة. يجب تأكيد السعر والتوفر والشحن لكل طلب."
+      ],
+      [
+        "ما الذي يجب التحقق منه عند استبدال وثيقة فنية؟",
+        "قارن رمز المادة المحدد والجهة المصدرة ورقم المراجعة والتواريخ ونطاق الاستخدام. احتفظ بالوثيقة السابقة واطلب مراجعة مستقلة للمواصفات والاستخدامات التي قد تتأثر بالتغيير."
+      ],
+      [
+        "كيف أجهز طلب شراء متكرر لعبوة سبق شراؤها؟",
+        "اذكر رمز المادة الأصلي ورمز العبوة والكمية الصافية ورقم التشغيلة إن توفر. اطلب عرض سعر محدثاً؛ فالطلب السابق لا يثبت السعر الحالي أو توفر المخزون أو صلاحية الوثائق."
       ]
     ]
   },
@@ -164,6 +220,14 @@
       [
         "Оптовый запрос",
         "Укажите массу нетто, упаковку, место доставки, валюту и предполагаемый объём повторных закупок. Наличие, стоимость перевозки и условия подтверждаются отдельно. Руководство не гарантирует результаты испытаний или сроки доставки."
+      ],
+      [
+        "Что проверить при обновлении технического документа?",
+        "Сопоставьте точный код материала, организацию-издателя, редакцию, даты и область применения. Сохраните прежний документ и отдельно оцените спецификации и способы применения, которых касается изменение."
+      ],
+      [
+        "Как подготовить повторный заказ упаковки?",
+        "Укажите исходный код материала, артикул упаковки, количество нетто и номер партии, если он известен. Запросите актуальное предложение: прошлый заказ не подтверждает текущую цену, наличие или действительность документов."
       ]
     ]
   },
@@ -178,6 +242,14 @@
       [
         "卸売見積もりの依頼",
         "正味量、容器、配送先、希望通貨、継続購入予定量をお知らせください。在庫、送料、取引条件は注文ごとに確認が必要です。本ガイドは試験成績書や配送保証ではありません。"
+      ],
+      [
+        "技術文書が改訂された場合は何を確認しますか？",
+        "材料の品番、発行元、改訂番号、発行日と適用範囲を照合してください。旧版は保管し、変更の影響を受ける仕様や用途については個別に確認を依頼してください。"
+      ],
+      [
+        "以前購入した荷姿を再注文するには？",
+        "元の材料品番、荷姿のSKU、正味量、分かる場合はロット番号を伝え、最新の見積もりを依頼してください。過去の注文は現在の価格、在庫、文書の有効性を保証するものではありません。"
       ]
     ]
   },
@@ -192,6 +264,14 @@
       [
         "批发报价申请",
         "请提供净重、包装要求、收货地址及邮编、币种和预计复购数量。实际库存、运输资格、费用和交易条件需逐单确认。本指南不代表实验室认证或交付承诺。"
+      ],
+      [
+        "技术文件更新版本后应核对什么？",
+        "核对准确的材料编号、签发方、版本、日期及适用范围。保留旧版文件，并对可能受变更影响的规格和用途另行审核。"
+      ],
+      [
+        "如何再次采购以前购买的包装规格？",
+        "提供原材料编号、包装SKU、净含量以及可获得的批次号，并索取最新报价。以往订单不能证明当前价格、库存或文件仍然有效。"
       ]
     ]
   },
@@ -206,6 +286,14 @@
       [
         "Neman farashin jumla",
         "Bayyana nauyin da ake buƙata, marufi, wurin kai kaya, kuɗin da za a yi amfani da shi da yawan sayen gaba. Dole ne a tabbatar da samuwar kaya da kuɗin jigila ga kowane oda. Wannan jagora ba takardar gwajin dakin gwaje-gwaje ba ce."
+      ],
+      [
+        "Me za a duba idan an sabunta takardar fasaha?",
+        "A kwatanta lambar kayan daidai, mai bayar da takardar, sigar takardar, ranaku da iyakar amfani. A adana tsohuwar takardar, sannan a sake nazarin bayanan fasaha da hanyoyin amfani da canjin ya shafa."
+      ],
+      [
+        "Yaya za a shirya sake odar kayan da aka saya a baya?",
+        "A bayar da lambar kayan ta farko, lambar kunshi, adadin kayan da ke ciki da lambar rukuni idan akwai. A nemi sabon farashi da sharuddan ciniki; tsohuwar oda ba ta tabbatar da farashi, samuwar kaya ko ingancin takardun yanzu ba."
       ]
     ]
   },
@@ -220,6 +308,14 @@
       [
         "Omba bei ya jumla",
         "Eleza uzito halisi, kifungashio, anwani ya kupeleka, sarafu na kiasi cha ununuzi unaotarajiwa baadaye. Thibitisha upatikanaji, gharama za usafiri na masharti kwa kila agizo. Mwongozo huu si cheti cha maabara wala hakikisho la usafirishaji."
+      ],
+      [
+        "Ni nini cha kukagua hati ya kiufundi inapofanyiwa marekebisho?",
+        "Linganisha msimbo halisi wa nyenzo, mtoaji wa hati, toleo, tarehe na upeo wa matumizi. Hifadhi hati ya awali na omba ukaguzi tofauti wa vipimo na matumizi yanayoweza kuathiriwa."
+      ],
+      [
+        "Je, ninaandaaje agizo la marudio la kifurushi nilichonunua awali?",
+        "Toa msimbo wa nyenzo wa awali, SKU ya kifurushi, kiasi halisi na nambari ya kundi ikiwa inapatikana. Omba nukuu mpya; agizo la awali halithibitishi bei, upatikanaji au uhalali wa hati za sasa."
       ]
     ]
   },
@@ -242,6 +338,14 @@
       [
         "थोक फ्रेगरेंस ऑयल का प्रति किलो भाव कैसे पता करें?",
         "शुद्ध वजन, उपयोग, पैकिंग, पिन कोड और आवश्यक दस्तावेज देकर लिखित कोटेशन माँगें। लीटर और किलो को घनत्व के बिना समान न मानें।"
+      ],
+      [
+        "तकनीकी दस्तावेज़ का नया संस्करण मिलने पर क्या जाँचें?",
+        "सामग्री का सटीक कोड, जारीकर्ता, संस्करण, तारीखें और लागू उपयोग का दायरा मिलाएँ। पुराना दस्तावेज़ सुरक्षित रखें और प्रभावित विनिर्देशों तथा उपयोगों की अलग से समीक्षा कराएँ।"
+      ],
+      [
+        "पहले खरीदे गए पैक का दोबारा ऑर्डर कैसे तैयार करें?",
+        "मूल सामग्री कोड, पैक का SKU, शुद्ध मात्रा और उपलब्ध होने पर बैच नंबर दें। नया लिखित कोटेशन माँगें; पिछला ऑर्डर वर्तमान मूल्य, उपलब्धता या दस्तावेज़ की वैधता की पुष्टि नहीं करता।"
       ]
     ]
   }

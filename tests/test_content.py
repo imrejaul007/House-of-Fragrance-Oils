@@ -19,7 +19,7 @@ from content_library import GUIDE_CONTENT
 class GuideContent(unittest.TestCase):
     def test_legacy_and_depth(self):
         self.assertTrue({slug(g) for g in GUIDES}.issubset(GUIDE_CONTENT))
-        self.assertEqual(len(GUIDE_CONTENT),90)
+        self.assertEqual(len(GUIDE_CONTENT),112)
         for key,g in GUIDE_CONTENT.items():
             self.assertEqual(slug(g['title']),key)
             self.assertGreaterEqual(len(g['sections']),3)
@@ -31,8 +31,8 @@ from content_library import BUSINESS_CONTENT, MARKET_GUIDES
 class CommercialContent(unittest.TestCase):
     def test_counts_and_references(self):
         self.assertEqual(len(BUSINESS_CONTENT),12)
-        self.assertEqual(len(MARKET_GUIDES),41)
-        self.assertTrue({'au','za','mx','id','tr','ng','eg','ma','pk','bd','vn','th','cl','co'}.issubset(MARKET_GUIDES))
+        self.assertEqual(len(MARKET_GUIDES),53)
+        self.assertTrue({'au','za','mx','id','tr','ng','eg','ma','pk','bd','vn','th','cl','co','se','dk','no','fi','be','at','gr','ro','cz','hu','lk','tw'}.issubset(MARKET_GUIDES))
         for code,g in MARKET_GUIDES.items():
             self.assertEqual(len(code),2)
             self.assertGreaterEqual(len(g['sources']),2)
@@ -49,7 +49,7 @@ class ReferenceContent(unittest.TestCase):
         self.assertEqual(len(PLANNING_TOOLS),8)
         self.assertTrue(set(PLANNING_TOOLS)<=set(TOOL_CONTENT))
         self.assertTrue(all(len({f['name'] for f in p['fields']})==len(p['fields']) for p in PLANNING_TOOLS.values()))
-        self.assertEqual(sum(g['cluster']=='Research protocols (proposed)' for g in GUIDE_CONTENT.values()),14)
+        self.assertEqual(sum(g['cluster']=='Research protocols (proposed)' for g in GUIDE_CONTENT.values()),20)
         self.assertEqual(len(GLOSSARY),40)
         self.assertEqual(len({term for term,_ in GLOSSARY}),40)
 
@@ -85,6 +85,9 @@ class LocalizedContent(unittest.TestCase):
                 self.assertEqual(r.status_code,200)
                 from html import unescape
                 self.assertIn(g['title'],unescape(r.get_data(as_text=True)))
+                self.assertIn(len(g['sections']), (4,6))
+                for heading, _ in g['sections'][-2:]:
+                    self.assertIn(heading,unescape(r.get_data(as_text=True)))
                 self.assertIn(('lang="'+locale+'"').encode(),r.data)
                 self.assertEqual(r.headers['X-Robots-Tag'],'noindex, nofollow')
         self.assertIn(b'dir="rtl"',client.get('/l/ar/buying-guide/').data)
