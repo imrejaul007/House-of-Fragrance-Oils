@@ -134,7 +134,15 @@ readiness output private.
 - [x] Refuse unsafe, unavailable or foreign host observations before provisioning or upgrade; re-check after image build before stopping the app.
 - [x] Check repeat-backup destination and isolated restore headroom before creating the partial archive.
 - [x] Add synthetic unit and disposable CI regression for oversized reserve refusal preserving the currently running app.
-- [ ] Verify full CI, then run the preflight on the authorized VPS. Capacity estimate does not reserve space, guarantee restore or authorize any cleanup.
+- [x] Verify full disposable CI: [50962801536](https://github.com/imrejaul007/House-of-Fragrance-Oils/actions/runs/50962801536), [PR #12 merged](https://github.com/imrejaul007/House-of-Fragrance-Oils/pull/12).
+- [ ] Run the preflight on the authorized VPS. Capacity estimate does not reserve space, guarantee restore or authorize any cleanup.
+
+## Phase 13B — Eight additional country buying guides
+
+- [x] Add Egypt, Morocco, Pakistan, Bangladesh, Vietnam, Thailand, Chile and Colombia original English buying guides; 24 new source-linked buyer FAQs, destination links and reference currencies.
+- [x] Include qualitative candidate buyer vocabulary in Arabic, French, Urdu, Bengali, Vietnamese, Thai and Spanish, without search-volume, ranking or delivery claims.
+- [x] Extend exact destination alias, review-gate, route and catalogue-link tests.
+- [ ] Full CI verification, native editorial review and shipment-specific importer/provider confirmation remain required.
 
 ## Remaining phases and acceptance dependencies
 
@@ -150,10 +158,10 @@ readiness output private.
 | 07 | Quotes, procurement, accounts | Trade tiers, repeat order, warehouse and supplier workflows | Operational reconciliation |
 | 08 | Document finder and batch records | Renewal queue, revision and applicability | Genuine current supplier documents |
 | 09 | 14 draft protocols, research publication | Study worksheets, observations and reviewed reports | Real lab work; target 40 projects |
-| 10 | 90 guides, 257 FAQ entries | Original reviewed learning and project content | Target 300 guides, 100 projects, 500 answers |
+| 10 | 90 guides, 281 FAQ entries | Original reviewed learning and project content | Target 300 guides, 100 projects, 500 answers |
 | 11 | 25 arithmetic tools and selectors | Verified calculations, product-linked tools and workspace | 25 arithmetic tools implemented; production and privacy acceptance pending |
 | 12 | Canonicals, sitemaps, discovery API/MCP | External crawl, feeds, accessibility and monitoring | Approved public content, verified offers |
-| 13 | 33 market guides, locale workflow | Substantive market research and native review | Target 196 countries, proposed 19 languages |
+| 13 | 41 market guides, locale workflow | Substantive market research and native review | Target 196 countries, proposed 19 languages |
 | 14 | Disposable CI and browser smoke tests | Security, concurrency, load, accessibility, recovery | No critical defects; operational evidence |
 | 15 | Staging release procedure | Authorized public deployment, monitoring and growth | DNS/TLS, approvals, live acceptance |
 

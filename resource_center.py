@@ -7,8 +7,10 @@ from taxonomy import GROUPS, slug
 
 ALIASES = {'ae':'UAE Dubai Abu Dhabi','gb':'UK Britain','us':'USA America',
            'sa':'KSA','kr':'South Korea','ci':'Ivory Coast','cz':'Czech Republic',
-           'tr':'Turkey Türkiye','vn':'Vietnam','cd':'DR Congo DRC',
-           'mx':'Mexico México','id':'Indonesia Bahasa Indonesia','ng':'Nigeria Nigerian'}
+           'tr':'Turkey Türkiye','vn':'Vietnam Viet Nam Việt Nam','cd':'DR Congo DRC',
+           'mx':'Mexico México','id':'Indonesia Bahasa Indonesia','ng':'Nigeria Nigerian',
+           'eg':'Egypt مصر','ma':'Morocco Maroc المغرب','pk':'Pakistan پاکستان',
+           'bd':'Bangladesh বাংলাদেশ','th':'Thailand ประเทศไทย','cl':'Chile','co':'Colombia'}
 
 
 def questions():
