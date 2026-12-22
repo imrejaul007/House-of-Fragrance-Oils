@@ -64,4 +64,38 @@ Acceptance: existing homepage regression unchanged, exact totals across
 pagination, approved/draft separation, matching pack stock, approved photo
 selection, origin, relevance and explicit sort preservation; browser tests
 exercise native disclosure and removal of applied filters. Production load,
-comprehensive accessibility and multi-select/price facets remain open.
+comprehensive accessibility and production performance remain open.
+
+## Phase 02D — Multi-select facets and reference price ranges
+
+The English shop, collection and finder filter panels support bounded, native
+checkbox selections for scent family, documented application, pack size, document
+kind and recorded origin. No JavaScript is required. The existing one-value URLs
+remain valid. Repeated options are alternatives within a group; different groups
+combine with AND. The application and outcome must match the same current approved
+test record. Document filters require a current verified document. One filter chip
+removes just one selection. Pagination and normalized offsets retain all selections.
+Each group accepts a maximum of 12 submitted values.
+
+When SHOW_REFERENCE_PRICES=1, the scoped active-pack currency list, optional
+nonnegative minimum and maximum, and currency-specific price sorting are available.
+Amounts are entered in currency units and converted exactly to minor units using the
+same supported currency exponents as product card display. Unsupported currencies,
+excess precision and reversed ranges are rejected. No cross-currency order,
+conversion, freight, duties, taxes, discounts or checkout price is calculated.
+All selected pack, stock and price constraints must match **one active variant**.
+The sort orders choose its lowest or highest matching reference-priced pack,
+with the existing exact-SKU search precedence; the card and quote CTA use that
+same matching pack. Unpriced variants do not match a currency-specific range.
+Removing the currency chip clears both price limits and price sorting. When
+reference prices are disabled, currency options and price controls are absent;
+nonempty price-filter queries and price sort requests are rejected, not evaluated.
+The existing read-only discovery API accepts its existing one-value filters and
+does not acquire reference price queries or fields.
+
+Tests exercise legacy URLs, multi-select OR/AND, approval boundaries, range
+precision, same-variant stock/price matching, exact card/SKU selection, chip removal,
+pagination parameter retention, and native keyboard interaction. Production
+performance, comprehensive accessibility and actual price/stock acceptance remain
+unverified. No catalogue records, payment flags, deployment or release approval
+are changed.

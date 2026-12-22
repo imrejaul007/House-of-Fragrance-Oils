@@ -52,6 +52,13 @@ class Storefront(unittest.TestCase):
                 c.execute("""INSERT INTO application_tests(product_id,application,method,result,
                     evidence_document_id,approved_at,outcome,substrate)
                     VALUES (%s,'Candle','Fixture','Observed',%s,now(),'passed','Wax')""",(pid,doc))
+                c.execute("""INSERT INTO application_tests(product_id,application,method,result,
+                    evidence_document_id,approved_at,outcome,substrate)
+                    VALUES (%s,'Soap','Fixture','Observed',%s,now(),'failed','Soap base')""",(pid,doc))
+                self.assertTrue(catalog.search(c,key,application=['Candle','Soap'],outcome='failed'))
+                self.assertFalse(catalog.search(c,key,application=['Candle','Diffuser'],outcome='failed'))
+                self.assertTrue(catalog.search(c,key,document=['SDS','TEST']))
+                self.assertFalse(catalog.search(c,key,document=['SDS','COA']))
                 cases=[(code,{},True),(code.lower(),{},True),(code+'-L',{},True),
                        (code+'-OFF',{},False)]
                 cases.extend((key+' '+term,{},True) for term in (

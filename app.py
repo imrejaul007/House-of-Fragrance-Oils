@@ -7,6 +7,7 @@ from database import db
 from taxonomy import GROUPS, GUIDES, slug
 from operations import bp, csrf
 import commerce
+from money import EXPONENTS, minor_bound
 import publishing
 import catalog as materials
 import release
@@ -229,34 +230,59 @@ def shop():
 
 def browse(title,department='',collection='',**context):
     offset=release.offset_arg()
-    def arg(key):
-        value=request.args.get(key,'').strip()
+    def clean(value):
+        value=value.strip()
         if len(value)>120 or '\x00' in value:abort(400)
         return value
-    filters={k:arg(k) for k in ('q','family','application','outcome','pack','document','origin')}
-    filters['origin']=filters['origin'].upper()
-    if filters['origin'] and (len(filters['origin'])!=2 or not filters['origin'].isascii() or not filters['origin'].isalpha()):
+    def arg(key):
+        values=request.args.getlist(key)
+        if len(values)>1:abort(400)
+        return clean(values[0]) if values else ''
+    multi_keys=('family','application','pack','document','origin')
+    def many(key):
+        values=request.args.getlist(key)
+        if len(values)>12:abort(400)
+        values=[clean(v) for v in values]
+        if key in ('origin','document'):values=[v.upper() for v in values]
+        return list(dict.fromkeys(v for v in values if v))
+    filters={k:arg(k) for k in ('q','outcome')}
+    filters.update({k:many(k) for k in multi_keys})
+    if any(len(v)!=2 or not v.isascii() or not v.isalpha() for v in filters['origin']):
         abort(400)
     if filters['outcome'] not in ('','passed','failed','inconclusive','unclassified'):
         abort(400)
     if not collection:
         department=filters['department']=arg('department')
-    filters['document']=filters['document'].upper()
+    price_enabled=app.jinja_env.globals['show_reference_prices']()
+    filters.update(price_currency=arg('price_currency').upper(),price_min=arg('price_min'),price_max=arg('price_max'))
+    currency=filters['price_currency']
+    if any(filters[k] for k in ('price_currency','price_min','price_max')) and not price_enabled:abort(400)
+    if currency and currency not in EXPONENTS:abort(400)
+    try:
+        low=minor_bound(filters['price_min'],currency)
+        high=minor_bound(filters['price_max'],currency)
+    except ValueError:abort(400)
+    if low is not None and high is not None and low>high:abort(400)
     filtered=any(filters.values())
     default_sort='relevance' if filters['q'] else 'name'
     requested_sort=arg('sort')
-    filters['sort']=requested_sort if requested_sort in ('name','name_desc','new','stock','relevance') else default_sort
+    price_sorts=('price_asc','price_desc')
+    if requested_sort in price_sorts and not (price_enabled and currency):abort(400)
+    filters['sort']=requested_sort if requested_sort in ('name','name_desc','new','stock','relevance',*price_sorts) else default_sort
     for flag in ('available','evidence','photo'):
         filters[flag]='1' if arg(flag)=='1' else ''
         filtered=filtered or bool(filters[flag])
     args=dict(filters,department=department,collection=collection,available=bool(filters['available']),
               evidence=bool(filters['evidence']),photo=bool(filters['photo']))
+    args.pop('price_min');args.pop('price_max')
+    args.update(min_price=low,max_price=high)
     with db() as c:
         c.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY')
         products=materials.search(c,offset=offset,with_total=True,**args)
         result_total=products[0]['result_total'] if products else 0
-        materials.card_facts(c,products[:100],args['pack'],args['available'])
-        facets=materials.facets(c,department,collection)
+        materials.card_facts(c,products[:100],pack=args['pack'],available=args['available'],
+                             price_currency=currency,min_price=low,max_price=high,sort=filters['sort'])
+        facets=materials.facets(c,department,collection,include_prices=price_enabled)
         alternates=localization.catalog_alternates(c) if request.path=='/shop/' and not (
             filtered or offset or filters['sort']!='name') else []
     g.eligible=bool(products) and request.path!='/finder/'
@@ -265,15 +291,25 @@ def browse(title,department='',collection='',**context):
         context['summary']='Search fragrance oils and maker supplies by scent, pack code or tested application. Compare documents, test outcomes and available packs for a quotation.'
     labels={'q':'Search','family':'Family','department':'Department','application':'Tested application',
             'outcome':'Recorded outcome','pack':'Pack','document':'Document','origin':'Recorded origin',
-            'available':'Recorded stock','evidence':'Reviewed documents','photo':'Approved photo'}
+            'available':'Recorded stock','evidence':'Reviewed documents','photo':'Approved photo',
+            'price_currency':'Reference currency','price_min':'Minimum reference price','price_max':'Maximum reference price'}
     department_names={slug(g):g for g in GROUPS}
     chips=[]
     for key,label in labels.items():
         value=filters.get(key)
         if not value:continue
-        text=label if key in ('available','evidence','photo') else label+': '+(department_names.get(value,value) if key=='department' else value)
-        remaining=dict(filters);remaining.pop(key,None)
-        chips.append(dict(label=text,url=release.page_url(0,**remaining)))
+        for selected in value if key in multi_keys else [value]:
+            remaining=dict(filters)
+            if key in multi_keys:remaining[key]=[v for v in value if v!=selected]
+            else:remaining.pop(key,None)
+            if key=='price_currency':
+                remaining.pop('price_min',None);remaining.pop('price_max',None)
+                if remaining['sort'] in price_sorts:remaining['sort']=default_sort
+            shown=department_names.get(selected,selected) if key=='department' else selected
+            if key in ('price_min','price_max'):
+                shown=commerce.price(low if key=='price_min' else high,currency)
+            text=label if key in ('available','evidence','photo') else label+': '+shown
+            chips.append(dict(label=text,url=release.page_url(0,**remaining)))
     return page(title,products=products[:100],alternates=alternates,search=True,filtered=filtered,
                 result_total=result_total,result_start=offset+1 if products else 0,
                 result_end=offset+min(100,len(products)),filter_chips=chips,

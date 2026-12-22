@@ -2,6 +2,7 @@
 import measurement
 import release
 import re, uuid
+from money import EXPONENTS
 from flask import request, session, abort, redirect, url_for, render_template
 from operations import bp, db, guard, field, number, audit, view, staff_required, customer_required
 
@@ -67,10 +68,8 @@ def make_quote(eid):
 def price(amount,currency):
     """Format only supported exponents. Preserve raw amounts for other currencies."""
     code=currency.strip().upper()
-    if code in ('USD','EUR','GBP','AED','INR','SAR','QAR','CAD','AUD','CHF','CNY','SGD'):scale=2
-    elif code in ('BHD','KWD','OMR'):scale=3
-    elif code in ('JPY','KRW'):scale=0
-    else:return f'{amount} {code} minor units'
+    scale=EXPONENTS.get(code)
+    if scale is None:return f'{amount} {code} minor units'
     units,fraction=divmod(abs(amount),10**scale)
     remainder=f'.{fraction:0{scale}d}' if scale else ''
     return f"{code} {'-' if amount<0 else ''}{units:,}{remainder}"

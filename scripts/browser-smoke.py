@@ -113,10 +113,22 @@ try:
             scope='/collections/fragrance-oils/floral/'
             page.goto(root+scope)
             panel=page.locator('.filter-panel')
-            assert panel.locator('select[name=pack],select[name=document]').count()==2
+            assert panel.get_by_role('group',name='Pack size').count()==1
+            assert panel.get_by_role('group',name='Document type').count()==1
             assert not panel.locator('select[name=department]').count()
-            assert panel.locator('select[name=origin]').count()==1
+            assert panel.get_by_role('group',name='Recorded origin').count()==1
             assert panel.locator('select[name=sort] option').count()==5
+            page.goto(root+scope+'?origin=AE&origin=FR')
+            assert panel.locator('input[name=origin]:checked').count()==2
+            assert page.locator('.active-filters a').count()==2
+            page.get_by_role('link',name='Remove Recorded origin: AE',exact=True).click()
+            assert panel.locator('input[name=origin]:checked').count()==1
+            assert panel.locator('input[name=origin][value=FR]').is_checked()
+            panel.locator('input[name=origin][value=FR]').focus()
+            page.keyboard.press('Space')
+            panel.get_by_role('button',name='Apply filters').click()
+            assert not page.locator('.active-filters').count()
+            page.goto(root+scope)
             panel.locator('summary').click()
             assert not panel.locator('input[name=q]').is_visible()
             panel.locator('summary').click()

@@ -106,8 +106,17 @@ readiness output private.
 - [x] Add four original buyer guides for Mexico, Indonesia, Türkiye and Nigeria with 12 new buyer FAQs, reference currencies, source links, relevant collection links and country enquiry handoff.
 - [x] Document qualitative buyer vocabulary and source context, not search volumes or proven delivery coverage.
 - [x] Add country alias and editorial review gate regression coverage; preserve noindex and source-linked publication gates.
-- [ ] Verify CI and obtain local editorial/import review and actual shipping-provider evidence.
+- [x] Verify disposable CI [50890449667](https://github.com/imrejaul007/House-of-Fragrance-Oils/actions/runs/50890449667), [PR #9 merged](https://github.com/imrejaul007/House-of-Fragrance-Oils/pull/9).
+- [ ] Obtain local editorial/import review and actual shipping-provider evidence.
 - [ ] Expand substantively reviewed market content toward 196 target countries; independent native-language review remains necessary.
+
+## Phase 02D — Multiple facets and opt-in reference-price browsing
+
+- [x] Add multiple family, application, pack, document and origin selections, single-selection-compatible URLs, preserved pagination and one-selection removal.
+- [x] Add opt-in scoped currency and exact reference-price ranges using shared display exponents; all pack, price and availability predicates match one active variant.
+- [x] Add same-currency reference sort and matching card/quote pack; reject hidden price queries, unsupported currencies and invalid bounds.
+- [x] Add unit, disposable database and keyboard/browser regression coverage; leave API, publication, stock, price and payment records unchanged.
+- [ ] Verify CI and production accessibility and load; confirm actual reference prices before enabling the separate price display flag.
 
 ## Remaining phases and acceptance dependencies
 
@@ -115,7 +124,7 @@ readiness output private.
 |---|---|---|---|
 | 00 | CI, staging scripts, readiness | Validate actual environment, approvals | Host access, restore and external evidence |
 | 01 | Shared forest/ivory tokens, original mark variants, four editable proofs | Final component and artwork review, product-specific labels and assets | Approved original assets, verified photography and printer/regulatory acceptance |
-| 02 | Predictive search, application navigation, result counts and expanded filters | Merchandising, product cards and remaining multi-select facets | Browser, accessibility and production performance acceptance |
+| 02 | Predictive search, application navigation, result counts and expanded filters | Production UX/accessibility and performance review | Browser, accessibility and production performance acceptance |
 | 03 | 30 migrations, 7 departments, 62 collections | Structured attributes, pack identity, compatibility links | Verified supplier attributes |
 | 04 | 24 private candidates, catalogue gap register | Qualify pilot, then 100/250/500/850 verified products | Supplier records, images, stock, prices |
 | 05 | PDP gallery, notes, packs and evidence | Category-specific panels and purchase controls | Verified data per released PDP |
