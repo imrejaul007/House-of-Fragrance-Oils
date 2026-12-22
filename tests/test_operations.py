@@ -227,7 +227,7 @@ class OperationsTest(unittest.TestCase):
         self.assertEqual(post(admin,translation_url,data).status_code,302)
         self.assertIn(b'No products match',get(admin,queue).data)
         self.assertIn(b'Translation reviewed',get(admin,queue+'&state=reviewed').data)
-        self.assertIn(b'1 of 13 translations reviewed',get(admin,editor).data)
+        self.assertIn(b'1 of 19 translations reviewed',get(admin,editor).data)
         self.assertIn(b"Parfum test",get(guest,"/l/fr/shop/").data)
         self.assertEqual(get(guest,f"/l/fr/products/{key}/").status_code,200)
         self.assertEqual(post(buyer,"/account/favorite/",{"product_id":product}).status_code,302)

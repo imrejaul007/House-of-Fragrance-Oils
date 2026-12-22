@@ -152,5 +152,71 @@
     "review": "जाँचें और कोटेशन माँगें",
     "previous": "पिछला",
     "next": "अगला"
+  },
+  "tr": {
+    "title": "Teklif sepeti",
+    "update": "Güncelle",
+    "remove": "Kaldır",
+    "unavailable": "Kullanılamayan paketleri kaldır",
+    "empty": "Sepetiniz boş.",
+    "download": "Paket listesini indir",
+    "review": "İncele ve teklif iste",
+    "previous": "Önceki",
+    "next": "Sonraki"
+  },
+  "nl": {
+    "title": "Offertemand",
+    "update": "Bijwerken",
+    "remove": "Verwijderen",
+    "unavailable": "Niet-beschikbare verpakkingen verwijderen",
+    "empty": "Uw mand is leeg.",
+    "download": "Verpakkingslijst downloaden",
+    "review": "Controleren en offerte aanvragen",
+    "previous": "Vorige",
+    "next": "Volgende"
+  },
+  "ko": {
+    "title": "견적 장바구니",
+    "update": "업데이트",
+    "remove": "삭제",
+    "unavailable": "이용할 수 없는 포장 단위 삭제",
+    "empty": "장바구니가 비어 있습니다.",
+    "download": "포장 목록 다운로드",
+    "review": "검토 후 견적 요청",
+    "previous": "이전",
+    "next": "다음"
+  },
+  "th": {
+    "title": "ตะกร้าขอใบเสนอราคา",
+    "update": "อัปเดต",
+    "remove": "ลบ",
+    "unavailable": "ลบรายการบรรจุภัณฑ์ที่ไม่พร้อม",
+    "empty": "ตะกร้าของคุณว่างอยู่",
+    "download": "ดาวน์โหลดรายการบรรจุภัณฑ์",
+    "review": "ตรวจสอบและขอใบเสนอราคา",
+    "previous": "ก่อนหน้า",
+    "next": "ถัดไป"
+  },
+  "vi": {
+    "title": "Giỏ yêu cầu báo giá",
+    "update": "Cập nhật",
+    "remove": "Xóa",
+    "unavailable": "Xóa các quy cách không còn khả dụng",
+    "empty": "Giỏ của bạn đang trống.",
+    "download": "Tải danh sách quy cách",
+    "review": "Xem lại và yêu cầu báo giá",
+    "previous": "Trước",
+    "next": "Tiếp theo"
+  },
+  "id": {
+    "title": "Keranjang penawaran",
+    "update": "Perbarui",
+    "remove": "Hapus",
+    "unavailable": "Hapus kemasan yang tidak tersedia",
+    "empty": "Keranjang Anda kosong.",
+    "download": "Unduh daftar kemasan",
+    "review": "Tinjau dan minta penawaran",
+    "previous": "Sebelumnya",
+    "next": "Berikutnya"
   }
 }

@@ -16,6 +16,7 @@ class LaunchReadiness(unittest.TestCase):
         self.assertEqual(result["content"]["learning"]["total"],112)
         self.assertEqual(result["content"]["markets"]["total"],53)
         self.assertEqual(result["content"]["projects"]["total"],100)
+        self.assertEqual(result["content"]["localized_buying"]["total"],19)
         self.assertIn("external_acceptance_required",result)
         self.assertNotIn("STRIPE_LIVE_KEY",str(result))
         response=app.test_client().get("/staff/readiness/launch.json",base_url="https://localhost")
