@@ -17,13 +17,13 @@ class Resources(unittest.TestCase):
 
     def test_answers_have_unique_targets_and_real_sources(self):
         rows=list(questions())
-        self.assertEqual(len(rows),257)
+        self.assertEqual(len(rows),281)
         self.assertEqual(len(set(r['key'] for r in rows)),len(rows))
         html=self.client.get('/faq/').get_data(as_text=True)
         for r in rows:
             self.assertIn('id="'+r['key']+'"',html)
             self.assertIn(r['source'],set(release.COPY)|set(release.COLLECTIONS))
-        self.assertEqual(len(list(research())),123)
+        self.assertEqual(len(list(research())),131)
 
     def test_new_methods_stay_review_gated(self):
         pages=('/tools/sample-kit-planner/','/learn/how-to-plan-fragrance-oil-sample-kits/',
@@ -39,14 +39,14 @@ class Resources(unittest.TestCase):
         rows=[dict(topic='',label=c['name'],code=c['code']) for c in countries()]
         for c in countries():
             self.assertEqual([r['code'] for r in select(rows,c['code'].upper())],[c['code']])
-        for name,code in [('Dubai','ae'),('UK','gb'),('Singapore','sg'),('IN','in'),('México','mx'),('Turkey','tr'),('Indonesia','id'),('Nigeria','ng')]:
+        for name,code in [('Dubai','ae'),('UK','gb'),('Singapore','sg'),('IN','in'),('México','mx'),('Turkey','tr'),('Indonesia','id'),('Nigeria','ng'),('مصر','eg'),('Maroc','ma'),('پاکستان','pk'),('বাংলাদেশ','bd'),('Việt Nam','vn'),('ประเทศไทย','th'),('Chile','cl'),('Colombia','co')]:
             data=self.client.get('/international/',query_string={'q':name}).get_data(as_text=True)
             self.assertIn('/contact/?country='+code,data)
             self.assertEqual(data.count('<article>'),1)
 
     def test_new_country_guides_stay_review_gated(self):
         with patch.dict(os.environ,PUBLIC_SITE='1',PUBLIC_ORIGIN='https://localhost'),patch.dict(release.MANIFEST['reviews'],{},clear=True):
-            for code in ('mx','id','tr','ng'):
+            for code in ('mx','id','tr','ng','eg','ma','pk','bd','vn','th','cl','co'):
                 path='/market-guides/'+code+'/'
                 self.assertEqual(self.client.get(path).status_code,404)
                 self.assertNotIn(path,[g['url'] for g in research()])
