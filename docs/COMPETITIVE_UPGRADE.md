@@ -4,7 +4,7 @@ Baseline main ed31cc2a39ed4ea8ed5c70c5a310177cb0865f15; its GitHub Actions run 5
 
 | Phase | Deliverable and acceptance | Current increment |
 |---|---|---|
-| 0 | Actual DNS/TLS, VPS, database, backup restore, deployed revision, production crawl | CI baseline and read-only launch readiness report implemented; VPS revision and external acceptance pending |
+| 0 | Actual DNS/TLS, VPS, database, backup restore, deployed revision, production crawl | CI baseline and read-only launch readiness report implemented; VPS revision and external acceptance pending; read-only disk and inode capacity preflight added |
 | 1 | Original commerce design, contrast and keyboard checks | Shared forest/ivory design and compact typography |
 | 2 | Home, navigation, collection, search, mobile browser checks | Shopping-first homepage, predictive search, exact result counts, scoped multi-select facets, opt-in same-currency exact-pack reference price filters/sort, independent quote/compare cards, related materials and evidence-based merchandising; production UI QA pending |
 | 3 | Verified attributes, variant identity, application data | Exact application/base evidence matrix; source-linked specification intake, approval and withdrawal |
@@ -18,7 +18,7 @@ Baseline main ed31cc2a39ed4ea8ed5c70c5a310177cb0865f15; its GitHub Actions run 5
 | 11 | Maker tools, formulas, privacy, calculations | 25 arithmetic tools (planning target reached in source); owner-scoped formula export, archive/restore and confirmed deletion implemented; production backup retention approval pending |
 | 12 | SEO/AEO/GEO/AXO, product offers and feeds | Reviewed document/study API and MCP search, conditional document hub indexing and reviewed study sitemaps; production validation pending |
 | 13 | Native review, country-specific commerce, local shipping | 33 market guides, including source-checked Qatar, Kuwait, Oman, Bahrain, Netherlands, Switzerland, Japan, South Korea, Brazil, Mexico, Indonesia, Türkiye and Nigeria; verified shipping and native review pending |
-| 14 | Security, accessibility, payment and load tests | Add regression checks; full acceptance pending |
+| 14 | Security, accessibility, payment and load tests | Regression and disk-capacity refusal checks; full acceptance pending |
 | 15 | Verified production deploy and growth monitoring | Not deployed by this change |
 
 Targets (not inventory): 850 verified products, 300 useful guides, 40 research projects, 25 tools. The proposed protocols are drafts, not research findings; obtain specialist review and actual observations. Release only after verified seller identity, documents, pack data and operational provider checks. Maintain staging noindex until those checks are complete. Do not mark a phase complete merely because a template or database table exists.

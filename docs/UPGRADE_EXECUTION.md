@@ -125,7 +125,16 @@ readiness output private.
 - [x] Add 24 guide-linked buyer FAQs, 2 proposed observational study protocols with worksheets and source references. No experiments or findings are represented as completed.
 - [x] Reference applicable GS1, ISO, NIST, IFRA, US OSHA and US International Trade Administration public source material; illustrative arithmetic and process examples are original, not actual supplier or lab records.
 - [x] Extend counts, related route checks, worksheet structure, FAQ and review gate regression coverage.
-- [ ] Verify full disposable CI and obtain independent subject-matter editorial review before publishing.
+- [x] Verify full disposable CI: [50960086741](https://github.com/imrejaul007/House-of-Fragrance-Oils/actions/runs/50960086741), [PR #11 merged](https://github.com/imrejaul007/House-of-Fragrance-Oils/pull/11).
+- [ ] Obtain independent subject-matter editorial review before publishing.
+
+## Phases 00C / 14B — Capacity preflight and safe refusal
+
+- [x] Add read-only capacity estimates for local Docker, backup and exact dedicated database filesystems; group shared devices and check free blocks and inodes.
+- [x] Refuse unsafe, unavailable or foreign host observations before provisioning or upgrade; re-check after image build before stopping the app.
+- [x] Check repeat-backup destination and isolated restore headroom before creating the partial archive.
+- [x] Add synthetic unit and disposable CI regression for oversized reserve refusal preserving the currently running app.
+- [ ] Verify full CI, then run the preflight on the authorized VPS. Capacity estimate does not reserve space, guarantee restore or authorize any cleanup.
 
 ## Remaining phases and acceptance dependencies
 

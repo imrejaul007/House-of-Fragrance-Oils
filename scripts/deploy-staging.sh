@@ -55,8 +55,10 @@ if any(str(app["environment"].get(flag,"0"))!="0" for flag in
   if [[ -n "$("${compose[@]}" --profile notifications ps -q notifications)" ]]; then
     fail 'Notification worker is running. Confirm staging isolation before upgrading.'
   fi
-  # Verify both images can be built before stopping the current app.
+  # Refuse the build and the eventual service stop if estimated headroom is inadequate.
+  python3 deployment_capacity.py || fail 'Insufficient or unobservable host capacity; existing app left running.'
   "${compose[@]}" build app maintenance
+  python3 deployment_capacity.py || fail 'Insufficient or unobservable host capacity after build; existing app left running.'
   "${compose[@]}" stop app
 elif [[ -n "$(docker ps -aq --filter "label=com.docker.compose.project=$project")" ]]; then
   fail 'Existing containers but .env missing; recover original configuration.'

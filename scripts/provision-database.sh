@@ -8,7 +8,7 @@ root="$(pwd -P)"
 project=house-fragrance-oils
 volume="${project}_database"
 fail(){ printf 'ERROR: %s\n' "$*" >&2; exit 1; }
-for cmd in docker openssl flock git; do command -v "$cmd" >/dev/null || fail "$cmd is required; no host packages were installed."; done
+for cmd in docker openssl flock git python3; do command -v "$cmd" >/dev/null || fail "$cmd is required; no host packages were installed."; done
 docker info >/dev/null 2>&1 || fail 'Docker daemon unavailable or permission denied.'
 docker compose version >/dev/null 2>&1 || fail 'Docker Compose v2 is required.'
 if [[ "${1:-}" == --locked ]]; then
@@ -29,6 +29,8 @@ if docker volume inspect "$volume" >/dev/null 2>&1; then
   label="$(docker volume inspect --format '{{index .Labels "com.docker.compose.project"}}' "$volume")"
   [[ "$label" == "$project" ]] || fail 'Existing volume does not belong to this Compose project.'
 fi
+# Capacity check before initializing credentials, creating volumes or running migrations.
+python3 deployment_capacity.py || fail 'Insufficient or unobservable host capacity; database provisioning refused.'
 if [[ ! -e .env ]]; then
   [[ "$existing" == 0 ]] || fail 'Database volume exists but .env is missing; recover the original credentials before proceeding.'
   tmp="$(mktemp .env.new.XXXXXX)"

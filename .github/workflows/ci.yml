@@ -76,6 +76,10 @@ jobs:
         run: |
           current="$(docker compose ps -q app)"
           test -n "$current"
+          python3 deployment_capacity.py
+          if HOUSE_CAPACITY_RESERVE_GIB=4096 bash scripts/deploy-staging.sh > /tmp/capacity.log 2>&1; then exit 1; fi
+          grep -F 'existing app left running' /tmp/capacity.log
+          test "$(docker inspect -f '{{.State.Running}}' "$current")" = true
           if ENABLE_BUNDLE_OFFERS=1 bash scripts/deploy-staging.sh > /tmp/live-flags.log 2>&1; then exit 1; fi
           grep -F 'Live commerce requested' /tmp/live-flags.log
           test "$(docker inspect -f '{{.State.Running}}' "$current")" = true
