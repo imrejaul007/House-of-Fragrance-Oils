@@ -6686,5 +6686,501 @@
         ]
       ]
     }
+  },
+  "how-to-map-fragrance-supplier-codes-to-internal-skus": {
+    "title": "How to map fragrance supplier codes to internal SKUs",
+    "cluster": "Documentation and quality",
+    "intro": "A supplier reference, commercial fragrance name and internal stock code are three different things. A mapping register keeps purchasing and production aligned when those identifiers change.",
+    "sections": [
+      [
+        "Build a reference record",
+        "Create one row for the manufacturer reference and grade, supplier account, supplier ordering code, internal material code and approved pack identity. Retain a copy of the matching supplier record and its effective date. If two suppliers use the same name, create separate candidate records until their identities have been evaluated."
+      ],
+      [
+        "Worked purchasing example",
+        "In an illustrative register, supplier code O-31 refers to internal material M-014, but O-31B is a new supplier reference. Do not append the new suffix to the existing purchase order without review. Request the supplier mapping and make the proposed reference a separate candidate; record any required change assessment."
+      ],
+      [
+        "Protect history",
+        "When a reference is renamed, retain the former reference and its effective dates. Existing receipts and trial reports should continue to point to the identity recorded at the time. Authorize a replacement only after the responsible buyer and technical reviewer resolve evidence gaps. Names alone do not establish equivalent formulation, application or conformity."
+      ]
+    ],
+    "sources": [
+      [
+        "ISO — quality management principles (overview)",
+        "https://www.iso.org/quality-management/principles"
+      ],
+      [
+        "GS1 — traceability framework (overview)",
+        "https://support.gs1.org/support/solutions/articles/43000734535-what-is-the-gs1-traceability-standard-"
+      ]
+    ],
+    "related": "/learn/how-to-review-fragrance-label-and-sku-matches/",
+    "related_label": "Related practical guide"
+  },
+  "how-to-structure-fragrance-pack-and-carton-master-data": {
+    "title": "How to structure fragrance pack and carton master data",
+    "cluster": "Wholesale and purchasing",
+    "intro": "Ordering a carton and ordering a single net pack produce different quantity commitments. An explicit packaging hierarchy helps purchasing, receiving and costing reconcile the intended unit.",
+    "sections": [
+      [
+        "Define each level",
+        "For each orderable SKU, record its net contents and unit, primary container, count of primary packs per carton and any outer packaging reference. Keep a single-pack price separate from a carton price and retain the original supplier units. Do not treat a package dimension or nominal volume as verified net mass."
+      ],
+      [
+        "Worked quantity example",
+        "If a hypothetical carton contains twelve verified 250 g primary packs, three cartons contain 36 packs and 9 kg net. Shipping mass is not 9 kg unless the actual gross shipment record supports it. If a carton instead contains assorted items, list each component SKU rather than multiplying one fragrance across the carton."
+      ],
+      [
+        "Validate on receipt",
+        "Reconcile the received number of cartons, counts within each carton and label identities against the purchase order. If the supplier changes count, packaging or SKU, update prospective master data with an effective date after approval. Preserve historical order quantities and never fabricate an external trade identifier."
+      ]
+    ],
+    "sources": [
+      [
+        "ISO — quality management principles (overview)",
+        "https://www.iso.org/quality-management/principles"
+      ],
+      [
+        "GS1 — trade item hierarchy implementation guide",
+        "https://www.gs1.org/docs/gdsn/tiig/3_1/GDSN_Trade_Item_Implementation_Guide.pdf"
+      ]
+    ],
+    "related": "/learn/how-to-plan-carton-capacity/",
+    "related_label": "Related practical guide"
+  },
+  "how-to-maintain-an-approved-fragrance-supplier-list": {
+    "title": "How to maintain an approved fragrance supplier list",
+    "cluster": "Wholesale and purchasing",
+    "intro": "A qualified supplier is not automatically approved for every product, grade, packaging unit or application. Maintain a scope-specific decision register rather than a single unrestricted supplier flag.",
+    "sections": [
+      [
+        "Identify the approved scope",
+        "Record the trading entity and site, material references, intended application and evidence required by the buyer. Attach the decision date and reviewer, and identify any approved restrictions. A candidate with incomplete evidence can remain pending instead of being marked defective or fully approved."
+      ],
+      [
+        "Distinguish changes in scope",
+        "For example, a buyer may approve supply of one documented candle material but receive a separate reed diffuser candidate from the same entity. Route the new item through its own technical review. Similarly, changes of manufacturer, grade, dispatch entity or pack should be flagged rather than inheriting every prior approval."
+      ],
+      [
+        "Review decisions over time",
+        "Maintain the current decision alongside its history. Set buyer-owned review dates and identify expired documents, unresolved quality issues or missing contact confirmation. Escalate them to the responsible reviewer. A supplier list is an internal purchasing aid, not externally accredited certification or a guarantee of future stock."
+      ]
+    ],
+    "sources": [
+      [
+        "ISO — quality management principles (overview)",
+        "https://www.iso.org/quality-management/principles"
+      ],
+      [
+        "GS1 — traceability framework (overview)",
+        "https://support.gs1.org/support/solutions/articles/43000734535-what-is-the-gs1-traceability-standard-"
+      ]
+    ],
+    "related": "/learn/supplier-qualification-for-fragrance-oils/",
+    "related_label": "Related practical guide"
+  },
+  "how-to-connect-fragrance-samples-to-purchase-order-lines": {
+    "title": "How to connect fragrance samples to purchase order lines",
+    "cluster": "Wholesale and purchasing",
+    "intro": "An evaluation sample and the subsequent bulk order should be traceably related without assuming they are the same batch, grade or approved product.",
+    "sections": [
+      [
+        "Preserve sample identity",
+        "Assign a sample identifier at receipt, then record the supplier material reference, grade, lot if supplied, net quantity and intended application. Link the technical evaluation decision and relevant document versions. If a value is absent, mark it unconfirmed rather than inventing a matching bulk lot."
+      ],
+      [
+        "Prepare the order reference",
+        "Include the sample identifier and accepted material reference in the purchase request. Ask the supplier to confirm which bulk pack and grade are quoted and whether they are associated with the sampled lot. Record their reply separately if the lot has changed or cannot yet be assigned."
+      ],
+      [
+        "Follow the receiving decision",
+        "Compare the delivered label with the confirmed order and sample evidence. Document discrepancies and obtain an appropriate review before releasing material. A positive sensory preference does not establish identical composition or applicable conformity; larger purchases may require further evidence. Record approval scope instead of using a single sample passed field."
+      ]
+    ],
+    "sources": [
+      [
+        "ISO — quality management principles (overview)",
+        "https://www.iso.org/quality-management/principles"
+      ],
+      [
+        "GS1 — traceability framework (overview)",
+        "https://support.gs1.org/support/solutions/articles/43000734535-what-is-the-gs1-traceability-standard-"
+      ]
+    ],
+    "related": "/learn/how-to-prepare-a-fragrance-oil-sample-request/",
+    "related_label": "Related practical guide"
+  },
+  "how-to-reconcile-multiple-fragrance-lots-in-one-delivery": {
+    "title": "How to reconcile multiple fragrance lots in one delivery",
+    "cluster": "Documentation and quality",
+    "intro": "One invoice line can correspond to several incoming lots. Receiving should preserve the lot breakdown so that later production and customer records can be traced correctly.",
+    "sections": [
+      [
+        "Create receipt sub-lines",
+        "Keep the purchase order quantity on the parent line; record each distinct lot, pack count, identification evidence and accepted quantity in child lines. If a label is missing or unreadable, record the item separately as unresolved. Do not assign the most common lot number to all packs."
+      ],
+      [
+        "Worked receipt example",
+        "An illustrative five-pack order arrives as three packs marked lot L1 and two packs marked lot L2. The total received count is five; each lot has its own receipt record and disposition. If only four packs can be identified, record five physically received and four identified, not a false total of four received."
+      ],
+      [
+        "Link the release decision",
+        "Keep product-specific and lot-specific evidence attached at the appropriate scope. A document referring to L1 must not be copied to L2 automatically. Record which quantities are available for production only after the authorized review; the invoice itself does not establish release."
+      ]
+    ],
+    "sources": [
+      [
+        "ISO — quality management principles (overview)",
+        "https://www.iso.org/quality-management/principles"
+      ],
+      [
+        "GS1 — traceability framework (overview)",
+        "https://support.gs1.org/support/solutions/articles/43000734535-what-is-the-gs1-traceability-standard-"
+      ]
+    ],
+    "related": "/learn/how-to-trace-a-fragrance-batch-to-finished-products/",
+    "related_label": "Related practical guide"
+  },
+  "how-to-build-a-fragrance-purchase-order-exception-register": {
+    "title": "How to build a fragrance purchase order exception register",
+    "cluster": "Wholesale and purchasing",
+    "intro": "Purchase order exceptions need distinct owners and closure evidence. A dated record prevents a missing item, a document mismatch and a commercial dispute from being treated as the same problem.",
+    "sections": [
+      [
+        "Classify the difference",
+        "Save the confirmed order line and the observed difference, for example wrong pack, late shipment, missing document, incorrect quantity or changed price. Identify who observed it, the date, relevant evidence and whether the issue prevents receipt, release or invoice approval. Leave an unknown cause unresolved."
+      ],
+      [
+        "Assign actions",
+        "For a missing lot label, the receiving owner requests identification evidence and routes the item for internal review. For a changed quoted price, purchasing requests written reconciliation. Track the requested response date separately from the supplier confirmed commitment. A promised reply is not closure."
+      ],
+      [
+        "Close with a result",
+        "Record the final decision, relevant supporting record and who authorized it. Keep financial adjustment separate from technical approval. A replacement credit may resolve a billing discrepancy without resolving material identity. A recurring exception can then be reviewed without rewriting historical events."
+      ]
+    ],
+    "sources": [
+      [
+        "ISO — quality management principles (overview)",
+        "https://www.iso.org/quality-management/principles"
+      ],
+      [
+        "GS1 — traceability framework (overview)",
+        "https://support.gs1.org/support/solutions/articles/43000734535-what-is-the-gs1-traceability-standard-"
+      ]
+    ],
+    "related": "/learn/how-to-reconcile-fragrance-supplier-short-shipments/",
+    "related_label": "Related practical guide"
+  },
+  "how-to-review-fragrance-stock-allocation-before-accepting-orders": {
+    "title": "How to review fragrance stock allocation before accepting orders",
+    "cluster": "Wholesale and purchasing",
+    "intro": "Physical stock is not the same as stock available to promise. Allocation planning keeps previously reserved and unreleased quantities separate from a new order request.",
+    "sections": [
+      [
+        "Define the quantity basis",
+        "Use one exact SKU and unit. Record the physical count, approved available quantity, quantities already committed and any holds or reservations. Clarify whether the recorded available number already subtracts commitments; otherwise a calculation may subtract the same reservation twice."
+      ],
+      [
+        "Illustrative allocation",
+        "Suppose an internal count shows 40 identical packs, of which six are on documented hold and 12 of the remaining packs are reserved. If those groups do not overlap and no other adjustments apply, 22 packs remain unallocated. A proposed order for 25 packs still requires three more released packs. This is arithmetic, not a stock assertion."
+      ],
+      [
+        "Confirm at the decision point",
+        "Re-check the current record and authorized order process before promising a quantity. Capture the exact pack and destination, review any supplier lead-time assumptions, and keep backordered quantities visible separately. Do not override a hold or assume an incoming shipment will arrive on its estimated date."
+      ]
+    ],
+    "sources": [
+      [
+        "ISO — quality management principles (overview)",
+        "https://www.iso.org/quality-management/principles"
+      ],
+      [
+        "GS1 — traceability framework (overview)",
+        "https://support.gs1.org/support/solutions/articles/43000734535-what-is-the-gs1-traceability-standard-"
+      ]
+    ],
+    "related": "/learn/how-to-plan-a-fragrance-material-cycle-count/",
+    "related_label": "Related practical guide"
+  },
+  "how-to-track-fragrance-purchase-order-milestones": {
+    "title": "How to track fragrance purchase order milestones",
+    "cluster": "Wholesale and purchasing",
+    "intro": "A procurement timeline should show actual milestones, supplier commitments and buyer estimates separately. This makes a delayed shipment easier to diagnose than one generic delivery date.",
+    "sections": [
+      [
+        "Define the milestones",
+        "Record enquiry, written order acceptance, any agreed production or packing date, dispatch evidence, actual receipt and internal release where applicable. Specify the source and timezone or date convention. Distinguish a proposed date from a date accepted by a supplier or carrier."
+      ],
+      [
+        "Measure the right interval",
+        "For illustration, an accepted order on day 1 and documented dispatch on day 7 represents six elapsed days using the same day-count convention. Receipt on day 11 and internal release on day 13 describe two additional intervals. Do not call all twelve elapsed days supplier production lead time."
+      ],
+      [
+        "Use exceptions in planning",
+        "When a milestone is missed, record the revised expectation and who confirmed it while preserving the original plan. Compare only similar orders and routes, with cancelled and incomplete records clearly separated. Do not transform a historical average into a delivery guarantee."
+      ]
+    ],
+    "sources": [
+      [
+        "ISO — quality management principles (overview)",
+        "https://www.iso.org/quality-management/principles"
+      ],
+      [
+        "GS1 — traceability framework (overview)",
+        "https://support.gs1.org/support/solutions/articles/43000734535-what-is-the-gs1-traceability-standard-"
+      ]
+    ],
+    "related": "/learn/how-to-compare-fragrance-supplier-lead-time-records/",
+    "related_label": "Related practical guide"
+  },
+  "how-to-record-fragrance-warehouse-transfers-between-locations": {
+    "title": "How to record fragrance warehouse transfers between locations",
+    "cluster": "Documentation and quality",
+    "intro": "A transfer is a movement of identified stock, not a new purchase or an automatic change of material status. Each movement needs enough evidence to reconstruct where the packs went.",
+    "sections": [
+      [
+        "Create a movement record",
+        "Record the product and pack SKU, lot, amount and unit, originating location, intended destination and unique transfer reference. Add the responsible person and actual dispatch and receipt times. Do not mix units or assign one lot to a mixed-lot transfer merely for convenience."
+      ],
+      [
+        "Reconcile departure and arrival",
+        "If an illustrative transfer lists 18 packs sent and 17 accounted for at destination, preserve both observed quantities. Identify any units still in transit or unresolved rather than applying an arbitrary adjustment to make the records agree. Record evidence when the difference is investigated."
+      ],
+      [
+        "Keep status and location separate",
+        "The destination record should retain the existing hold or release status until an authorized person changes it. Reconcile transfer completion with location balances and the approved stock register. An internal movement record does not establish that a product is commercially available or suitable for use."
+      ]
+    ],
+    "sources": [
+      [
+        "ISO — quality management principles (overview)",
+        "https://www.iso.org/quality-management/principles"
+      ],
+      [
+        "GS1 — traceability framework (overview)",
+        "https://support.gs1.org/support/solutions/articles/43000734535-what-is-the-gs1-traceability-standard-"
+      ]
+    ],
+    "related": "/learn/how-to-assign-fragrance-pack-storage-locations/",
+    "related_label": "Related practical guide"
+  },
+  "how-to-manage-fragrance-supplier-document-scope-by-lot": {
+    "title": "How to manage fragrance supplier document scope by lot",
+    "cluster": "Documentation and quality",
+    "intro": "A technical record may cover a material grade, a defined lot or a particular tested application. A scope register connects each document to the evidence it actually supplies.",
+    "sections": [
+      [
+        "Capture the document identity",
+        "Record the document type, issuing entity, material reference, edition or revision, date and stated scope. Where a lot is named, preserve that exact identifier. Where no lot is stated, mark this as a grade-level or unconfirmed scope only when the document supports that reading."
+      ],
+      [
+        "Build a cross-reference",
+        "Imagine an example receipt with two supplier lots and a test report identifying only the first. Link that report to the first lot; create an unresolved evidence request for the second. A specification applying to a grade and a certificate naming a batch answer different questions and should remain separate."
+      ],
+      [
+        "Review applicability",
+        "The qualified owner determines whether a document is current and applicable to the intended use. Keep superseded records for historical decisions but do not silently extend their approval to new materials or lots. A cross-reference is not itself a regulatory, safety or performance determination."
+      ]
+    ],
+    "sources": [
+      [
+        "ISO — quality management principles (overview)",
+        "https://www.iso.org/quality-management/principles"
+      ],
+      [
+        "GS1 — traceability framework (overview)",
+        "https://support.gs1.org/support/solutions/articles/43000734535-what-is-the-gs1-traceability-standard-"
+      ]
+    ],
+    "related": "/learn/how-to-organize-a-fragrance-document-register/",
+    "related_label": "Related practical guide"
+  },
+  "how-to-record-fragrance-packaging-component-version-changes": {
+    "title": "How to record fragrance packaging component version changes",
+    "cluster": "Packaging and equipment",
+    "intro": "Bottle, cap, liner, pump and label changes deserve individual records even when the finished product name has not changed. Version tracking helps buyers understand which assembly was reviewed.",
+    "sections": [
+      [
+        "Define the assembly record",
+        "List each component reference, material description where documented, supplier drawing revision and intended pack. Attach the signed-off assembly version and the applicable technical evaluation record. If a component supplier reports an alternative, retain its proposed identifier as a separate change."
+      ],
+      [
+        "Compare the old and new versions",
+        "For example, a bottle drawing may be unchanged while the pump or label substrate has a new reference. Identify what changed and what remains unknown; have the packaging reviewer decide whether prior test observations apply. Similar external dimensions or a matching photograph do not establish compatibility."
+      ],
+      [
+        "Control the transition",
+        "Record the first authorized production lot using the revised assembly and keep older released inventory distinguishable. Avoid replacing historical component descriptions or approvals in place. The decision record should identify the actual assembly and approval scope, including any remaining checks before release."
+      ]
+    ],
+    "sources": [
+      [
+        "ISO — quality management principles (overview)",
+        "https://www.iso.org/quality-management/principles"
+      ],
+      [
+        "GS1 — traceability framework (overview)",
+        "https://support.gs1.org/support/solutions/articles/43000734535-what-is-the-gs1-traceability-standard-"
+      ]
+    ],
+    "related": "/learn/how-to-manage-fragrance-packaging-artwork-revisions/",
+    "related_label": "Related practical guide"
+  },
+  "how-to-design-a-fragrance-order-picking-verification-record": {
+    "title": "How to design a fragrance order picking verification record",
+    "cluster": "Documentation and quality",
+    "intro": "A pick record connects a confirmed order to the actual pack and lot selected. It is a verification aid for purchase and fulfilment teams, not proof of shipment acceptance.",
+    "sections": [
+      [
+        "Prepare an exact pick list",
+        "Use the confirmed order reference, exact pack SKU, quantity, storage location and applicable lot-selection rule approved by the warehouse owner. Mark unresolved substitutions separately. The picking record should never rely solely on a fragrance name or a color-coded shelf label."
+      ],
+      [
+        "Reconcile the selected items",
+        "Record physically selected quantities by pack and lot, along with the person and time responsible for the check. A hypothetical two-line order of six and four packs is not satisfied by ten packs of only the first SKU. Escalate any mismatch before completing order packing."
+      ],
+      [
+        "Preserve the handoff",
+        "Connect the verified pick record to the packing and shipment record, while recording later changes as new entries. Keep cancelled picks distinct from dispatched packs and reconcile inventory movement with the actual event. Confirm transport and commercial terms through the appropriate authorized workflow."
+      ]
+    ],
+    "sources": [
+      [
+        "ISO — quality management principles (overview)",
+        "https://www.iso.org/quality-management/principles"
+      ],
+      [
+        "GS1 — traceability framework (overview)",
+        "https://support.gs1.org/support/solutions/articles/43000734535-what-is-the-gs1-traceability-standard-"
+      ]
+    ],
+    "related": "/learn/how-to-prepare-a-fragrance-shipment-packing-list/",
+    "related_label": "Related practical guide"
+  },
+  "how-to-classify-fragrance-customer-return-stock": {
+    "title": "How to classify fragrance customer return stock",
+    "cluster": "Documentation and quality",
+    "intro": "Returned inventory should be recorded separately from approved saleable stock until its identity and disposition have been reviewed.",
+    "sections": [
+      [
+        "Log the received return",
+        "Record the original order and item where available, lot, quantities, return reason and documented condition. Note any uncertainty about the original pack or storage history. Keep the customer report distinct from the receiving team’s own observation. Do not promise replacement or credit outside the approved commercial process."
+      ],
+      [
+        "Keep disposition pending",
+        "Route returned material to the responsible quality and operations owner using their authorized handling procedure. A package that looks unopened or has a familiar label is not enough to determine its suitability. Record the available evidence and the decision without directing informal reopening, testing or disposal."
+      ],
+      [
+        "Account for the outcome",
+        "Maintain distinct records for quantity physically received, pending review, approved disposition and any commercial adjustment. Link the final decision to its author and date. A refund or exchange does not resolve the material status; an unresolved quality decision must not release stock for sale."
+      ]
+    ],
+    "sources": [
+      [
+        "ISO — quality management principles (overview)",
+        "https://www.iso.org/quality-management/principles"
+      ],
+      [
+        "GS1 — traceability framework (overview)",
+        "https://support.gs1.org/support/solutions/articles/43000734535-what-is-the-gs1-traceability-standard-"
+      ]
+    ],
+    "related": "/learn/how-to-record-fragrance-material-quarantine-decisions/",
+    "related_label": "Related practical guide"
+  },
+  "how-to-review-fragrance-production-material-issue-and-return-records": {
+    "title": "How to review fragrance production material issue and return records",
+    "cluster": "Maker methods",
+    "intro": "Production issue and material return records allow a maker to reconcile what left stores, what was used and what remains without rewriting the batch history.",
+    "sections": [
+      [
+        "Define each movement",
+        "Before comparison, capture the exact material and lot, the production batch, approved quantity unit and physical issue reference. Record material returned from the production area separately with the responsible disposition decision. Keep measurement units consistent and use original records where conversions are necessary."
+      ],
+      [
+        "Worked reconciliation",
+        "In an illustrative record, 2,000 g were issued and 300 g were documented as returned. If 1,650 g of use is recorded with the same mass basis, 50 g remains unexplained. Report that difference rather than silently assigning it to processing loss or adjusting the returned amount."
+      ],
+      [
+        "Review differences",
+        "Check recording omissions, measurement status and whether each entry refers to the same lot. Have the responsible owner resolve or document the remaining variance. Returned material does not automatically regain released status, and a balanced arithmetic record does not demonstrate product quality."
+      ]
+    ],
+    "sources": [
+      [
+        "ISO — quality management principles (overview)",
+        "https://www.iso.org/quality-management/principles"
+      ],
+      [
+        "NIST — measurement process characterization (overview)",
+        "https://www.nist.gov/publications/nistsematech-engineering-statistics-handbook-chapter-2-measurement-process"
+      ]
+    ],
+    "related": "/learn/how-to-reconcile-fragrance-batch-material-mass/",
+    "related_label": "Related practical guide"
+  },
+  "how-to-compare-fragrance-order-line-fill-rates": {
+    "title": "How to compare fragrance order line fill rates",
+    "cluster": "Wholesale and purchasing",
+    "intro": "Line fill and quantity fill measure different outcomes. Define a purchasing metric before comparing suppliers or periods, and avoid using it as evidence of material quality.",
+    "sections": [
+      [
+        "Set the measurement scope",
+        "Choose a defined order cohort, cutoff date, exact requested units and what counts as fulfilled. Keep open, cancelled and substituted lines identifiable. For a line metric, an order line is complete only under the chosen definition; quantity fill instead compares the credited received quantity with the requested quantity."
+      ],
+      [
+        "Worked comparison",
+        "Suppose three illustrative lines request ten packs each and receive ten, ten and five matching packs by the agreed cutoff. Two of three lines are complete, or about 66.7 percent; 25 of 30 packs are received, or about 83.3 percent. Report the two figures with their denominators. Do not combine unlike quantity units without an appropriate normalization."
+      ],
+      [
+        "Review the result",
+        "Describe exclusions, timing and whether receipt or internal release defines completion. When order profiles differ, report counts and grouped results rather than implying a single rate proves one supplier superior. Any ranking needs current, comparable records and a separately defined quality assessment."
+      ]
+    ],
+    "sources": [
+      [
+        "ISO — quality management principles (overview)",
+        "https://www.iso.org/quality-management/principles"
+      ],
+      [
+        "GS1 — traceability framework (overview)",
+        "https://support.gs1.org/support/solutions/articles/43000734535-what-is-the-gs1-traceability-standard-"
+      ]
+    ],
+    "related": "/learn/how-to-reconcile-partial-fragrance-deliveries/",
+    "related_label": "Related practical guide"
+  },
+  "how-to-maintain-a-fragrance-specification-question-and-decision-log": {
+    "title": "How to maintain a fragrance specification question and decision log",
+    "cluster": "Documentation and quality",
+    "intro": "A specification review often leaves open questions that need named decision owners. A question log preserves the distinction between a supplier answer and a qualified internal acceptance.",
+    "sections": [
+      [
+        "Capture the unresolved question",
+        "Write the exact product, grade, document revision and the specific missing or conflicting information. Avoid vague requests such as confirm all quality: ask which reported observation, attribute or reference needs clarification. Attach the source record and identify who needs the answer."
+      ],
+      [
+        "Record the evidence and decision separately",
+        "When a supplier responds, retain the dated message and related revised document if one exists. A different item code or unverified assertion can remain unresolved. Assign the technical or commercial decision to the authorized reviewer and record the scope and any restrictions rather than treating receipt of an email as acceptance."
+      ],
+      [
+        "Close and retain history",
+        "Give each question a state such as open, response received, reviewed or closed. Document why a question is no longer relevant if the project changes. Keep earlier evidence and decisions visible for audit. A completed question log does not substantiate compliance, stock or suitability without the underlying evidence."
+      ]
+    ],
+    "sources": [
+      [
+        "ISO — quality management principles (overview)",
+        "https://www.iso.org/quality-management/principles"
+      ],
+      [
+        "GS1 — traceability framework (overview)",
+        "https://support.gs1.org/support/solutions/articles/43000734535-what-is-the-gs1-traceability-standard-"
+      ]
+    ],
+    "related": "/learn/how-to-read-a-fragrance-test-report/",
+    "related_label": "Related practical guide"
   }
 }

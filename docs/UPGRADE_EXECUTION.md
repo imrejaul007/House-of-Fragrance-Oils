@@ -238,7 +238,14 @@ readiness output private.
 - [x] Add 20 original, reference-linked proposed studies across candle, wax melt, diffuser, spray, fine fragrance, sensory and cosmetic applications. The 40-protocol planning target is now met; no actual experiments or results are asserted.
 - [x] Add eight practical methods for designing comparisons, coded sensory assessment, visual observations, pump records, burn-report review, stability scheduling, change control and exclusions.
 - [x] Add 20 study-specific worksheets, extend source counts and review-gate regression coverage. Total: 140 learning entries, 40 proposed protocols, 46 worksheets, 500 buyer FAQ entries unchanged.
-- [ ] Verify full CI for this revision; obtain qualified method and native editorial review. Actual experiments, measurements and independently reviewed results remain outstanding.
+- [x] Previous full disposable CI [50999737208](https://github.com/imrejaul007/House-of-Fragrance-Oils/actions/runs/50999737208), [PR #24 merged](https://github.com/imrejaul007/House-of-Fragrance-Oils/pull/24).
+- [ ] Obtain qualified method and native editorial review. Actual experiments, measurements and independently reviewed results remain outstanding.
+
+## Phases 10G / 07D — Procurement operations academy
+
+- [x] Add sixteen original source-linked sourcing and quality-record guides, including distinct pack, lot, receipt, transfer, allocation and purchasing metric decisions with bounded hypothetical examples.
+- [x] Extend source count, distinctness, reference integrity and exact-digest publication regression coverage. Total: 156 learning entries, 40 proposed protocols, 500 FAQ answers, and 46 worksheets.
+- [ ] Independently review technical and editorial content; verify operational workflows using actual approved supplier and inventory records. No commercial acceptance or public approval inferred.
 
 ## Remaining phases and acceptance dependencies
 
@@ -254,7 +261,7 @@ readiness output private.
 | 07 | Quotes, procurement, accounts | Further trade tiers, warehouse and supplier workflows | Operational reconciliation |
 | 08 | Document finder and batch records | Review real renewal records and applicability | Genuine current supplier documents |
 | 09 | 40 draft protocols with worksheets, research publication | Qualified method review, actual observations and reviewed reports | 40 actual studies still require real lab work |
-| 10 | 140 guides, 500 FAQ entries | Original reviewed learning and project content | Target 300 guides; 500 answers and 100 project checklists drafted, review pending |
+| 10 | 156 guides, 500 FAQ entries | Original reviewed learning and project content | Target 300 guides; 500 answers and 100 project checklists drafted, review pending |
 | 11 | 25 arithmetic tools and selectors | Verified calculations, product-linked tools and workspace | 25 arithmetic tools implemented; production and privacy acceptance pending |
 | 12 | Canonicals, sitemaps, discovery API/MCP | External crawl, feeds, accessibility and monitoring | Approved public content, verified offers |
 | 13 | 69 market guides, locale workflow | Substantive market research and native review | Target 196 countries; 19 starter languages implemented, native review pending |
