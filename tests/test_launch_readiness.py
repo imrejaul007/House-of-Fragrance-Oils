@@ -13,7 +13,7 @@ class LaunchReadiness(unittest.TestCase):
             result=snapshot(c)
         self.assertEqual(result["schema"]["actual"],result["schema"]["expected"])
         self.assertIn("seller_and_required_policy_review",result["code_gate_failures"])
-        self.assertEqual(result["content"]["learning"]["total"],112)
+        self.assertEqual(result["content"]["learning"]["total"],140)
         self.assertEqual(result["content"]["markets"]["total"],69)
         self.assertEqual(result["content"]["projects"]["total"],100)
         self.assertEqual(result["content"]["localized_buying"]["total"],19)
