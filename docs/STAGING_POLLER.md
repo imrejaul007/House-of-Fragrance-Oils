@@ -1,0 +1,31 @@
+# Optional host-side staging update poller
+
+This is a **private staging-only** deployment mechanism, independent of GitHub Actions. It is not installed or enabled by a repository merge. Do not use it to change a public app, activate payment, alter DNS, or deploy another repository.
+
+## Prerequisites
+
+- The actual dedicated checkout is on local branch `main`, uses the exact approved origin, and has no uncommitted or unignored added files.
+- The existing private Compose deployment is already healthy and verified at the checkout revision. Complete the initial staging setup and backup checks manually using `scripts/deploy-staging.sh`.
+- The chosen deployment OS account has intentional access to this checkout, Docker and its existing `.env`, and non-interactive read-only Git credentials. Docker access is privileged; do not create a new account or grant Docker access automatically. Do not put credentials in the unit or remote URL.
+- Confirm host capacity, independent backups, network access, the repo/main merge controls, and approval to poll automatically. The poller trusts the selected Git main branch and checks fast-forward history; it does not independently require an Actions status.
+
+From the verified checkout:
+
+```sh
+bash scripts/poll-staging.sh --check
+HOUSE_AUTO_STAGING=1 bash scripts/poll-staging.sh --apply
+```
+
+Check mode reads the remote main revision without changing tracked source, stopping services or migrating the database. Apply mode requires explicit opt-in, rejects dirty or diverged checkout, verifies the exact running revision with the read-only deployment probe, fetches main, advances only by fast-forward and acquires the same staging and database-operation locks during update. It reuses the existing capacity checks, restore-verified backup, migration runner, restricted runtime grants, loopback and noindex verification; it refuses public and live-commerce flags. An unchanged revision still requires the current deployment probe but never rebuilds unnecessarily.
+
+## One-time operator setup
+
+The two files under `deploy/` are example systemd units only. Replace the example OS account and absolute path with the verified host values and review the unit before copying it to `/etc/systemd/system/house-staging-poll.service` and `/etc/systemd/system/house-staging-poll.timer`. Run the service manually and inspect its result before enabling the timer. On an authorized compatible system, `systemctl daemon-reload`, `systemctl start house-staging-poll.service`, and `systemctl enable --now house-staging-poll.timer` are the ordinary installation steps. Review the systemd journal and service status; no credentials should appear.
+
+The timer checks every five minutes (plus jitter). Disable it with `systemctl disable --now house-staging-poll.timer` before maintenance or public launch. It cannot start a public deployment and is not a production availability guarantee.
+
+## Failure and recovery
+
+A marker at the Git metadata path printed by `git rev-parse --git-path house-staging-poller.blocked` records the previous and candidate revisions before any tracked checkout change. If checkout, migration, health verification or execution fails or is interrupted, the marker persists and subsequent polls refuse to run. Inspect the actual app revision, schema history and backup evidence, and stop the timer before attempting manual recovery. Never reset source or restore the backup blindly over subsequent database changes. After authorized resolution and a successful exact-revision read-only deployment check, an operator may remove the marker and re-enable polling. No automatic database restore or forced rollback is performed.
+
+The script and tests do not create or enable a service on the VPS. Production activation requires separate DNS/TLS/reverse proxy, genuine seller, stock/document and provider approvals and suitable production release automation.

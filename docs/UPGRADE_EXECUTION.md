@@ -206,6 +206,16 @@ readiness output private.
 - [x] Integrate supported locales with existing product translation intake/review, buyer approval digests, alternate URLs and readiness reporting.
 - [ ] Native specialist and UI review before launch; no product translations, local stock, freight confirmations or complete site-wide translations are asserted.
 
+- [x] Full CI [50974105238](https://github.com/imrejaul007/House-of-Fragrance-Oils/actions/runs/50974105238); [PR #20 merged](https://github.com/imrejaul007/House-of-Fragrance-Oils/pull/20).
+
+## Phase 00D / 15A — Host-side staging poller
+
+- [x] Add explicit opt-in, exact-origin/main, clean checkout and verified-current-deployment checks.
+- [x] Use fast-forward only, share staging and database-operation locks across checkout and deployment, retain a recovery marker on any failed or interrupted update, and never auto-restore or reset.
+- [x] Reuse capacity, restore-verified backup, migrations, role grants, health, noindex and loopback checks. Private staging only; unchanged source does not rebuild.
+- [x] Supply example systemd service/timer and isolated local Git regression tests (no real remote or production activity).
+- [ ] Install and verify once on the actual authorized host. Public activation, reverse proxy, live payments, production rollback plan and operational approval remain separate.
+
 ## Remaining phases and acceptance dependencies
 
 | Phase | Existing foundation | Next implementation batch | Acceptance / dependency |

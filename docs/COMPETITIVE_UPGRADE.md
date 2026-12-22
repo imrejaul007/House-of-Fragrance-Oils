@@ -4,7 +4,7 @@ Baseline main ed31cc2a39ed4ea8ed5c70c5a310177cb0865f15; its GitHub Actions run 5
 
 | Phase | Deliverable and acceptance | Current increment |
 |---|---|---|
-| 0 | Actual DNS/TLS, VPS, database, backup restore, deployed revision, production crawl | CI baseline and read-only launch readiness report implemented; VPS revision and external acceptance pending; read-only disk and inode capacity preflight added |
+| 0 | Actual DNS/TLS, VPS, database, backup restore, deployed revision, production crawl | CI baseline and read-only launch readiness report implemented; VPS revision and external acceptance pending; read-only capacity preflight and optional staging-only fast-forward host poller added |
 | 1 | Original commerce design, contrast and keyboard checks | Shared forest/ivory design and compact typography |
 | 2 | Home, navigation, collection, search, mobile browser checks | Shopping-first homepage, predictive search, exact result counts, scoped multi-select facets, opt-in same-currency exact-pack reference price filters/sort, independent quote/compare cards, related materials and evidence-based merchandising; production UI QA pending |
 | 3 | Verified attributes, variant identity, application data | Exact application/base evidence matrix; source-linked specification intake, approval and withdrawal |

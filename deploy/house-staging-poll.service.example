@@ -1,0 +1,14 @@
+# Copy only after replacing User and absolute path and verifying the private staging app.
+[Unit]
+Description=House of Fragrance Oils private staging poll and deployment
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=house-deploy
+WorkingDirectory=/srv/house-fragrance-oils
+Environment=HOUSE_AUTO_STAGING=1
+ExecStart=/usr/bin/bash /srv/house-fragrance-oils/scripts/poll-staging.sh --apply
+TimeoutStartSec=30min
+UMask=0077
