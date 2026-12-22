@@ -143,3 +143,20 @@
 .hfo-store form.compare-tray{border-top:1px solid var(--line);padding-block:14px;margin-block:12px}
 .related-compare{display:block;padding:12px 0;font-size:13px;overflow-wrap:anywhere}
 @media(max-width:760px){.hfo-store .card-quote-form button{font-size:12px;padding:8px 5px}.card-sku{font-size:10px}.product-card-copy .pack-fact{font-size:12px}.hfo-store .compare-label{font-size:12px}}
+
+/* Native multi-facet controls: no scripting required. */
+.hfo-store .facet-help{font-size:13px;color:var(--muted);margin:12px 0 16px}
+.hfo-store .facet-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:12px;margin:16px 0}
+.hfo-store .facet-group,.hfo-store .price-facet{min-width:0;margin:0;border:1px solid var(--line);border-radius:5px;padding:10px 12px;background:#fff}
+.hfo-store .facet-group legend,.hfo-store .price-facet legend{max-width:100%;color:var(--ink);font-weight:650;font-size:13px;padding:0 4px}
+.hfo-store .facet-options{max-height:164px;overflow-y:auto;overscroll-behavior:contain;display:grid;gap:4px}
+.hfo-store .facet-options label{display:flex;align-items:flex-start;gap:8px;padding:5px 2px;font-size:13px;margin:0;line-height:1.4;overflow-wrap:anywhere}
+.hfo-store .facet-options input[type=checkbox],.hfo-store .filter-actions input[type=checkbox]{width:18px;height:18px;margin:0;flex:none;accent-color:var(--brand)}
+.hfo-store .facet-options input:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.hfo-store .facet-options .quiet{font-size:12px;margin:4px 0}
+.hfo-store .price-facet{margin:0 0 16px}
+.hfo-store .price-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}
+.hfo-store .price-fields label,.hfo-store .price-fields input,.hfo-store .price-fields select{min-width:0;width:100%}
+.hfo-store .price-facet p{font-size:12px;color:var(--muted);margin:8px 0 0}
+@media(max-width:760px){.hfo-store .facet-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hfo-store .facet-group{padding:8px}.hfo-store .facet-options{max-height:145px}.hfo-store .price-fields{grid-template-columns:1fr}}
+@media(max-width:360px){.hfo-store .facet-grid{grid-template-columns:1fr}}

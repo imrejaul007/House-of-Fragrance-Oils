@@ -4,7 +4,10 @@ import io
 import os
 import unittest
 import uuid
-from urllib.parse import urlencode
+from urllib.parse import urlencode,parse_qs,urlsplit
+from unittest.mock import patch
+from html import unescape
+import re
 from PIL import Image
 from app import app
 import catalog
@@ -19,7 +22,27 @@ class CollectionURLs(unittest.TestCase):
             self.assertEqual(release.page_url(100,sort="name"),"/shop/?offset=100")
 
     def test_invalid_origin(self):
-        self.assertEqual(app.test_client().get("/shop/?origin=123").status_code,400)
+        client=app.test_client()
+        for suffix in ("origin=123","origin=AE&origin=123","family="+"&family=".join(str(i) for i in range(13)),
+                       "q=one&q=two"):
+            self.assertEqual(client.get("/shop/?"+suffix).status_code,400)
+
+    def test_multiple_parameters_preserved_and_price_validation(self):
+        with app.test_request_context("/shop/"):
+            query=parse_qs(urlsplit(release.page_url(100,origin=["AE","FR"],pack=["100 ml","1 L"])).query)
+            self.assertEqual(query,{"origin":["AE","FR"],"pack":["100 ml","1 L"],"offset":["100"]})
+        client=app.test_client()
+        with patch.dict(os.environ,SHOW_REFERENCE_PRICES="0"):
+            self.assertEqual(client.get("/shop/?price_currency=USD").status_code,400)
+            self.assertEqual(client.get("/shop/?sort=price_asc").status_code,400)
+        with patch.dict(os.environ,SHOW_REFERENCE_PRICES="1"):
+            for suffix in ("price_min=10","price_currency=ZZZ","price_currency=USD&price_min=0.001",
+                           "price_currency=JPY&price_max=1.5","price_currency=USD&price_min=20&price_max=10",
+                           "price_currency=USD&price_min=1e3","sort=price_desc"):
+                self.assertEqual(client.get("/shop/?"+suffix).status_code,400)
+        redirect=client.get("/shop/?origin=AE&origin=FR&offset=0")
+        self.assertEqual(redirect.status_code,308)
+        self.assertEqual(parse_qs(urlsplit(redirect.location).query),{"origin":["AE","FR"]})
 
 
 @unittest.skipUnless(os.getenv("RUN_DB_TESTS")=="1" and
@@ -43,10 +66,12 @@ class CollectionDiscovery(unittest.TestCase):
                         RETURNING id""",(product,name,state,origin,key+" fixture",key)).fetchone()["id"]
                     ids.append(pid)
                 for i,pid in enumerate(ids):
-                    c.execute("""INSERT INTO variants(product_id,sku,pack_label,active,available_qty)
-                        VALUES(%s,%s,'100 ml',true,%s)""",(pid,key+"-"+str(i),int(i!=0)))
-                c.execute("""INSERT INTO variants(product_id,sku,pack_label,active,available_qty)
-                    VALUES(%s,%s,'1 L',true,5)""",(ids[0],key+"-large"))
+                    c.execute("""INSERT INTO variants(product_id,sku,pack_label,active,available_qty,price_minor,currency)
+                        VALUES(%s,%s,'100 ml',true,%s,%s,'USD')""",(pid,key+"-"+str(i),int(i!=0),[1200,2000,700][i]))
+                c.execute("""INSERT INTO variants(product_id,sku,pack_label,active,available_qty,price_minor,currency)
+                    VALUES(%s,%s,'1 L',true,5,3000,'USD')""",(ids[0],key+"-large"))
+                c.execute("""INSERT INTO variants(product_id,sku,pack_label,active,available_qty,price_minor,currency)
+                    VALUES(%s,%s,'1 L',true,8,500,'EUR')""",(ids[1],key+"-euro"))
                 out=io.BytesIO()
                 Image.new("RGB",(24,24),(255,255,255)).save(out,format="JPEG")
                 data=out.getvalue()
@@ -69,6 +94,25 @@ class CollectionDiscovery(unittest.TestCase):
                 self.assertEqual([r["slug"] for r in matches(origin="AE",photo=True)],slugs[:1])
                 self.assertFalse(matches(origin="FR",photo=True))
                 self.assertEqual([r["slug"] for r in matches(pack="100 ml",available=True)],slugs[1:2])
+                self.assertEqual({r["slug"] for r in matches(origin=["AE","FR"],family=[key,"Other"])},set(slugs[:2]))
+                self.assertEqual({r["slug"] for r in matches(pack=["100 ml","1 L"],origin=["AE","FR"],available=True)},set(slugs[:2]))
+                # In-stock 1 L does not make the cheaper out-of-stock 100 ml pack qualify.
+                self.assertFalse(matches(price_currency="USD",max_price=1500,available=True))
+                # EUR 1 L cannot satisfy the selected currency or price range.
+                self.assertFalse(matches(pack=["1 L"],price_currency="USD",max_price=2000))
+                self.assertEqual([r["slug"] for r in matches(price_currency="EUR")],slugs[1:2])
+                self.assertEqual([r["slug"] for r in matches(price_currency="USD",sort="price_asc")],slugs[:2])
+                expensive=matches(price_currency="USD",sort="price_desc")
+                self.assertEqual([r["slug"] for r in expensive],slugs[:2])
+                catalog.card_facts(c,expensive,price_currency="USD",sort="price_desc")
+                self.assertEqual(expensive[0]["pack_sku"],key+"-large")
+                economy=matches(price_currency="USD",sort="price_asc",available=True)
+                self.assertEqual([r["slug"] for r in economy],[slugs[1],slugs[0]])
+                catalog.card_facts(c,economy,price_currency="USD",sort="price_asc",available=True)
+                self.assertEqual(economy[0]["pack_sku"],key+"-1")
+                self.assertEqual(economy[1]["pack_sku"],key+"-large")
+                self.assertEqual(catalog.facets(c,"fragrance-oils","floral")["currencies"],[])
+                self.assertTrue({"USD","EUR"}.issubset(catalog.facets(c,"fragrance-oils","floral",include_prices=True)["currencies"]))
                 self.assertIn("AE",catalog.facets(c,"fragrance-oils","floral")["origins"])
                 same_pack=matches(sort="relevance",pack="100ml")
                 catalog.card_facts(c,same_pack,pack="100ml")
@@ -83,6 +127,27 @@ class CollectionDiscovery(unittest.TestCase):
                 self.assertNotIn(slugs[0],related_slugs)
                 self.assertNotIn(slugs[2],related_slugs)
             client=app.test_client()
+            with patch.dict(os.environ,SHOW_REFERENCE_PRICES="1"):
+                query=urlencode([("q",key),("origin","AE"),("origin","FR"),("pack","1 L"),("price_currency","USD"),
+                                 ("price_min","29.50"),("price_max","30"),("sort","price_asc")])
+                priced=client.get("/shop/?"+query)
+                self.assertEqual(priced.status_code,200)
+                html=priced.get_data(as_text=True)
+                self.assertIn('data-total="1"',html)
+                self.assertIn(key+"-large",html)
+                self.assertIn("USD 30.00",html)
+                self.assertNotIn(key+"-euro",html)
+                self.assertIn('Remove Minimum reference price: USD 29.50',html)
+                self.assertIn('noindex',priced.headers["X-Robots-Tag"])
+                remove=re.search(r'<a href="([^"]+)" aria-label="Remove Recorded origin: AE"',html)
+                self.assertIsNotNone(remove)
+                kept=parse_qs(urlsplit(unescape(remove.group(1))).query)
+                self.assertEqual(kept["origin"],["FR"])
+                self.assertEqual(kept["price_currency"],["USD"])
+                remove_currency=re.search(r'<a href="([^"]+)" aria-label="Remove Reference currency: USD"',html)
+                currency_removed=parse_qs(urlsplit(unescape(remove_currency.group(1))).query)
+                for field in ("price_currency","price_min","price_max"):self.assertNotIn(field,currency_removed)
+                self.assertNotIn("price_asc",currency_removed.get("sort",[]))
             response=client.get("/shop/?"+urlencode(dict(q=key,origin="ae",photo=1)))
             self.assertEqual(response.status_code,200)
             self.assertIn(b'data-total="1"',response.data)

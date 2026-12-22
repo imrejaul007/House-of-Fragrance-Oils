@@ -94,7 +94,7 @@ def offset_arg(limit=100):
 def page_url(n,**filters):
     query={k:v for k,v in filters.items() if v and not (k=='sort' and v=='name' and not filters.get('q'))}
     if n:query['offset']=n
-    return request.path+('?' + urlencode(query) if query else '')
+    return request.path+('?' + urlencode(query,doseq=True) if query else '')
 
 def paging(rows,n,limit=100,**filters):
     if n and not rows:abort(404)
@@ -135,7 +135,7 @@ def guard_request():
     if request.endpoint in ('shop','category','ops.knowledge','ops.localized_shop','detail','quick_order','ops.ifra_check','ops.wick_selector','ops.study_hub') and 'offset' in request.args:
         n=offset_arg(50 if request.endpoint=='detail' else 100)
         if not n or str(n)!=request.args['offset'] or len(request.args.getlist('offset'))!=1:
-            return redirect(page_url(n,**{k:v for k,v in request.args.items() if k!='offset'}),308)
+            return redirect(page_url(n,**{k:v for k,v in request.args.lists() if k!='offset'}),308)
 
 def configure(app):
     validate()

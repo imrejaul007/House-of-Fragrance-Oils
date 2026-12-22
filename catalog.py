@@ -1,6 +1,7 @@
 """Common catalog search and product evidence for the site and read-only clients."""
 import release
 from urllib.parse import urlencode
+from money import EXPONENTS
 
 CURRENT = """x.verified_at IS NOT NULL AND x.content IS NOT NULL
     AND (x.issued_on IS NULL OR x.issued_on<=current_date)
@@ -25,7 +26,7 @@ def scope(department, collection=''):
         AND dd.slug=%s AND (%s='' OR cc.slug=%s)))""", [department,collection,collection]*2
 
 
-def facets(c,department='',collection=''):
+def facets(c,department='',collection='',include_prices=False):
     where,params=scope(department,collection)
     return c.execute("""WITH scoped AS MATERIALIZED (SELECT p.id,p.fragrance_family,p.origin_country """
         +MEMBERSHIP+release.product_condition()+' AND '+where+""")
@@ -33,19 +34,45 @@ def facets(c,department='',collection=''):
         ARRAY(SELECT DISTINCT btrim(origin_country) FROM scoped WHERE btrim(origin_country) ~ '^[A-Z]{2}$' ORDER BY 1) origins,
         ARRAY(SELECT DISTINCT v.pack_label FROM scoped s JOIN variants v ON v.product_id=s.id AND v.active ORDER BY 1) packs,
         ARRAY(SELECT DISTINCT x.kind FROM scoped s JOIN documents x ON x.product_id=s.id WHERE """+CURRENT+""" ORDER BY 1) kinds,
-        ARRAY(SELECT DISTINCT t.application FROM """+REPORT+""" JOIN scoped s ON t.product_id=s.id ORDER BY 1) applications""",params).fetchone()
+        ARRAY(SELECT DISTINCT t.application FROM """+REPORT+""" JOIN scoped s ON t.product_id=s.id ORDER BY 1) applications,
+        """+("""ARRAY(SELECT DISTINCT btrim(v.currency) FROM scoped s JOIN variants v ON v.product_id=s.id
+            AND v.active WHERE v.price_minor IS NOT NULL AND btrim(v.currency)=ANY(%s) ORDER BY 1)"""
+            if include_prices else "ARRAY[]::text[]")+""" currencies""",params+([list(EXPONENTS)] if include_prices else [])).fetchone()
+
+
+def selections(value):
+    """Accept legacy single values, plus explicitly parsed facet selections."""
+    return [value] if isinstance(value,str) and value else list(value or ())
+
+
+def variant_filter(pack='',available=False,price_currency='',min_price=None,max_price=None):
+    """All pack, availability and reference-price constraints must match one variant."""
+    clauses=[]; params=[]
+    if pack:
+        clauses.append("replace(lower(v.pack_label),' ','')=ANY(%s)")
+        params.append([p.lower().replace(' ','') for p in selections(pack)])
+    if available:clauses.append('v.available_qty>0')
+    if price_currency:
+        clauses.extend(['v.currency=%s','v.price_minor IS NOT NULL'])
+        params.append(price_currency)
+    if min_price is not None:
+        clauses.append('v.price_minor >= %s');params.append(min_price)
+    if max_price is not None:
+        clauses.append('v.price_minor <= %s');params.append(max_price)
+    return (' AND '+' AND '.join(clauses) if clauses else ''), params
 
 
 def search(c,q='',family='',department='',application='',available=False,evidence=False,sort='name',
-           offset=0,limit=100,outcome='',pack='',document='',collection='',origin='',photo=False,with_total=False):
+           offset=0,limit=100,outcome='',pack='',document='',collection='',origin='',photo=False,with_total=False,
+           price_currency='',min_price=None,max_price=None):
     where,params=scope(department,collection)
     checks=[release.product_condition(),where]
     if family:
-        checks.append('p.fragrance_family=%s')
-        params.append(family)
+        checks.append('p.fragrance_family=ANY(%s)')
+        params.append(selections(family))
     if origin:
-        checks.append('p.origin_country=%s')
-        params.append(origin)
+        checks.append('p.origin_country=ANY(%s)')
+        params.append(selections(origin))
     if photo:
         checks.append("EXISTS(SELECT 1 FROM product_images i WHERE i.product_id=p.id AND i.approved_at IS NOT NULL AND btrim(i.alt_text)<>'')")
     if q:
@@ -59,18 +86,20 @@ def search(c,q='',family='',department='',application='',available=False,evidenc
         checks.append("""(EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active
             AND strpos(lower(v.sku),lower(%s))>0) OR ("""+' AND '.join(words or ['FALSE'])+'))')
     if application or outcome:
-        checks.append('EXISTS(SELECT 1 FROM '+REPORT+""" WHERE t.product_id=p.id
-            AND (%s='' OR t.application=%s) AND (%s='' OR t.outcome=%s))""")
-        params.extend([application,application,outcome,outcome])
-    pack_clause=" AND replace(lower(v.pack_label),' ','')=replace(lower(%s),' ','')" if pack else ''
-    if available or pack:
-        checks.append('EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active'
-                      +pack_clause+(' AND v.available_qty>0' if available else '')+')')
-        if pack:params.append(pack)
+        checks.append('EXISTS(SELECT 1 FROM '+REPORT+""" WHERE t.product_id=p.id"""
+            + (' AND t.application=ANY(%s)' if application else '')
+            + (' AND t.outcome=%s' if outcome else '')+')')
+        if application:params.append(selections(application))
+        if outcome:params.append(outcome)
+    variant_clause,variant_params=variant_filter(pack,available,price_currency,min_price,max_price)
+    stock_clause,stock_params=variant_filter(pack,True,price_currency,min_price,max_price)
+    if variant_clause:
+        checks.append('EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active'+variant_clause+')')
+        params.extend(variant_params)
     if evidence or document:
         checks.append('EXISTS(SELECT 1 FROM documents x WHERE x.product_id=p.id AND '+CURRENT+
-                      (' AND x.kind=%s' if document else '')+')')
-        if document:params.append(document.upper())
+                      (' AND x.kind=ANY(%s)' if document else '')+')')
+        if document:params.append([d.upper() for d in selections(document)])
     corpus=""" CROSS JOIN LATERAL (SELECT lower(concat_ws(' ',p.name,p.description,p.fragrance_family,
         p.notes_top,p.notes_middle,p.notes_base,(SELECT string_agg(t.application,' ') FROM """+REPORT+"""
         WHERE t.product_id=p.id))) AS haystack OFFSET 0) texts""" if q else ''
@@ -82,22 +111,31 @@ def search(c,q='',family='',department='',application='',available=False,evidenc
             WHEN strpos(lower(p.name),lower(%s))=1 THEN 1
             WHEN strpos(lower(p.name),lower(%s))>0 THEN 2 ELSE 3 END,p.name,p.id"""
         ranking_params=[q,q,q]
+    if price_currency and sort in ('price_asc','price_desc'):
+        aggregate='min' if sort=='price_asc' else 'max'
+        direction='ASC' if sort=='price_asc' else 'DESC'
+        ordering="(SELECT "+aggregate+"(v.price_minor) FROM variants v WHERE v.product_id=p.id AND v.active"+variant_clause+") "+direction+" NULLS LAST,p.name,p.id"
+        ranking_params=variant_params
     total_column='count(*) OVER() AS result_total, ' if with_total else ''
     # With a pack filter, a different pack must never supply the card's stock signal.
     sql="SELECT "+total_column+"""d.slug AS dept,p.slug,p.name,p.description,p.fragrance_family,p.origin_country,
         ARRAY(SELECT code.sku FROM variants code WHERE code.product_id=p.id AND code.active ORDER BY code.sku LIMIT 100) AS skus,
         (SELECT json_build_object('id',id,'alt',alt_text) FROM product_images WHERE product_id=p.id AND approved_at IS NOT NULL AND trim(alt_text)<>'' ORDER BY sort_order,id LIMIT 1) AS cover,
-        EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active AND v.available_qty>0"""+pack_clause+""") AS has_stock,
+        EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active"""+stock_clause+""") AS has_stock,
         EXISTS(SELECT 1 FROM documents x WHERE x.product_id=p.id AND """+CURRENT+""") AS has_docs
         FROM products p JOIN collections co ON co.id=p.collection_id JOIN departments d ON d.id=co.department_id"""+corpus+"""
         WHERE """+' AND '.join(checks)+"""
         ORDER BY EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active AND v.sku=%s) DESC,
         EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active AND lower(v.sku)=lower(%s)) DESC, """+ordering+" LIMIT %s OFFSET %s"
-    return c.execute(sql,([pack] if pack else [])+params+[q,q]+ranking_params+[limit+1,offset]).fetchall()
+    return c.execute(sql,stock_params+params+[q,q]+ranking_params+[limit+1,offset]).fetchall()
 
 
-def card_facts(c,products,pack='',available=False):
+def card_facts(c,products,pack='',available=False,price_currency='',min_price=None,max_price=None,sort='name'):
     if not products:return
+    clause,params=variant_filter(pack,available,price_currency,min_price,max_price)
+    order='v.weight_g NULLS LAST,v.id'
+    if price_currency and sort in ('price_asc','price_desc'):
+        order='v.price_minor '+('ASC' if sort=='price_asc' else 'DESC')+',v.weight_g NULLS LAST,v.id'
     rows=c.execute("""SELECT p.slug,p.notes_top,p.notes_middle,p.notes_base,
         ARRAY(SELECT DISTINCT x.kind FROM documents x WHERE x.product_id=p.id AND """+CURRENT+""" ORDER BY 1) kinds,
         chosen.id AS pack_id,chosen.sku AS pack_sku,chosen.pack_label AS pack,
@@ -107,9 +145,8 @@ def card_facts(c,products,pack='',available=False):
         FROM products p LEFT JOIN LATERAL (
             SELECT v.id,v.sku,v.pack_label,v.price_minor,v.currency,v.available_qty FROM variants v
             WHERE v.product_id=p.id AND v.active
-            AND (%s='' OR replace(lower(v.pack_label),' ','')=replace(lower(%s),' ',''))
-            AND (NOT %s OR v.available_qty>0) ORDER BY weight_g NULLS LAST,v.id LIMIT 1
-        ) chosen ON true WHERE p.slug=ANY(%s)""",(pack,pack,available,[p['slug'] for p in products]))
+            """+clause+""" ORDER BY """+order+""" LIMIT 1
+        ) chosen ON true WHERE p.slug=ANY(%s)""",params+[[p['slug'] for p in products]])
     by_slug={p['slug']:p for p in products}
     for row in rows:
         notes=[n.strip() for key in ('notes_top','notes_middle','notes_base')

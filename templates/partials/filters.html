@@ -1,19 +1,35 @@
-<form method="get" class="filter-panel"><details class="filter-disclosure" open><summary>Filters and sorting{% if filter_chips %} <span>({{filter_chips|length}} active)</span>{% endif %}</summary><div class="filter-fields"><label>Search name, SKU or scent notes<input name="q" value="{{q}}" maxlength="120" placeholder="Rose or SKU"></label>
-<label>Fragrance family<select name="family"><option value="">All families</option>{% if family and family not in families %}<option selected>{{family}}</option>{% endif %}{% for f in families %}<option {% if f==family %}selected{% endif %}>{{f}}</option>{% endfor %}</select></label>
-{% if not collection_name %}<label>Department<select name="department"><option value="">All departments</option>{% for g in groups %}<option value="{{slug(g)}}" {% if slug(g)==department %}selected{% endif %}>{{g}}</option>{% endfor %}</select></label>
-{% endif %}<label>Documented application test<select name="application"><option value="">Any application</option>{% if application and application not in applications %}<option selected>{{application}}</option>{% endif %}{% for a in applications %}<option {% if a==application %}selected{% endif %}>{{a}}</option>{% endfor %}</select></label>
+{% macro facet(name,title,options,selected) -%}
+<fieldset class="facet-group"><legend>{{title}}</legend>
+<div class="facet-options">
+{% for value in (options|list + selected)|unique(case_sensitive=true) %}
+<label><input type="checkbox" name="{{name}}" value="{{value}}" {% if value in selected %}checked{% endif %}><span>{{value}}</span></label>
+{% else %}<p class="quiet">No recorded options</p>{% endfor %}
+</div></fieldset>
+{%- endmacro %}
+<form method="get" class="filter-panel"><details class="filter-disclosure" open><summary>Filters and sorting{% if filter_chips %} <span>({{filter_chips|length}} active)</span>{% endif %}</summary>
+<p class="facet-help">Choose up to 12 options per group. Options within a group are alternatives; different groups narrow the same results.</p>
+<div class="filter-fields"><label>Search name, SKU or scent notes<input name="q" value="{{q}}" maxlength="120" placeholder="Rose or SKU"></label>
+{% if not collection_name %}<label>Department<select name="department"><option value="">All departments</option>{% for g in groups %}<option value="{{slug(g)}}" {% if slug(g)==department %}selected{% endif %}>{{g}}</option>{% endfor %}</select></label>{% endif %}
 <label>Recorded test outcome<select name="outcome"><option value="">All outcomes</option>{% for value in ['passed','failed','inconclusive','unclassified'] %}<option value="{{value}}" {% if outcome==value %}selected{% endif %}>{{value|capitalize}}</option>{% endfor %}</select></label>
-<label>Pack size<select name="pack"><option value="">Any pack</option>
-{% if pack and pack not in packs %}<option selected>{{pack}}</option>{% endif %}
-{% for size in packs %}<option {% if size==pack %}selected{% endif %}>{{size}}</option>{% endfor %}</select></label>
-
-<label>Document type<select name="document"><option value="">Any type</option>
-{% if document and document not in kinds %}<option selected>{{document}}</option>{% endif %}
-{% for kind in kinds %}<option {% if kind==document %}selected{% endif %}>{{kind}}</option>{% endfor %}</select></label>
-
-<label>Recorded origin<select name="origin"><option value="">Any origin</option>{% if origin and origin not in origins %}<option selected>{{origin}}</option>{% endif %}{% for code in origins %}<option {% if code==origin %}selected{% endif %}>{{code}}</option>{% endfor %}</select></label>
-<label>Sort<select name="sort">{% for value,label in [('relevance','Search relevance'),('name','Name A–Z'),('name_desc','Name Z–A'),('new','Recently added'),('stock','Recorded stock first')] %}<option value="{{value}}" {% if sort==value %}selected{% endif %}>{{label}}</option>{% endfor %}</select></label>
-</div><div class="filter-actions"><label><input type="checkbox" name="available" value="1" {% if available=='1' %}checked{% endif %}> Recorded stock available</label>
+<label>Sort<select name="sort">{% for value,label in [('relevance','Search relevance'),('name','Name A–Z'),('name_desc','Name Z–A'),('new','Recently added'),('stock','Recorded stock first')] %}<option value="{{value}}" {% if sort==value %}selected{% endif %}>{{label}}</option>{% endfor %}
+{% if show_reference_prices() and price_currency %}<option value="price_asc" {% if sort=='price_asc' %}selected{% endif %}>Lowest matching pack price</option><option value="price_desc" {% if sort=='price_desc' %}selected{% endif %}>Highest matching pack price</option>{% endif %}</select></label>
+</div>
+<div class="facet-grid">
+{{facet('family','Fragrance family',families,family)}}
+{{facet('application','Documented application test',applications,application)}}
+{{facet('pack','Pack size',packs,pack)}}
+{{facet('document','Document type',kinds,document)}}
+{{facet('origin','Recorded origin',origins,origin)}}
+</div>
+{% if show_reference_prices() %}
+<fieldset class="price-facet"><legend>Reference pack price</legend>
+<div class="price-fields"><label>Currency<select name="price_currency"><option value="">Any currency</option>{% if price_currency and price_currency not in currencies %}<option selected>{{price_currency}}</option>{% endif %}{% for code in currencies %}<option {% if price_currency==code %}selected{% endif %}>{{code}}</option>{% endfor %}</select></label>
+<label>Minimum (currency units)<input name="price_min" inputmode="decimal" maxlength="16" value="{{price_min}}" placeholder="No minimum"></label>
+<label>Maximum (currency units)<input name="price_max" inputmode="decimal" maxlength="16" value="{{price_max}}" placeholder="No maximum"></label></div>
+<p>Choose one currency to apply a range or enable price sorting. Prices refer to one matching pack, not a converted, landed or confirmed purchase price.</p>
+</fieldset>
+{% endif %}
+<div class="filter-actions"><label><input type="checkbox" name="available" value="1" {% if available=='1' %}checked{% endif %}> Recorded stock available</label>
 <label><input type="checkbox" name="evidence" value="1" {% if evidence=='1' %}checked{% endif %}> Reviewed documents</label>
 <label><input type="checkbox" name="photo" value="1" {% if photo=='1' %}checked{% endif %}> Approved product photograph</label>
 <button>Apply filters</button><a href="{{request.path}}">Clear filters</a></div></details></form>
