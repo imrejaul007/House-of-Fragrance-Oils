@@ -9,10 +9,20 @@ fail(){ printf 'ERROR: %s\n' "$*" >&2; exit 1; }
 for cmd in docker flock git python3; do command -v "$cmd" >/dev/null || fail "$cmd is required."; done
 docker info >/dev/null 2>&1 || fail 'Docker unavailable.'
 docker compose version >/dev/null || fail 'Docker Compose v2 required.'
-exec 8>.staging-deploy.lock
+# The host poller may already hold this exact lock across its fast-forward.
+# Refuse unknown arguments or an unrelated descriptor.
+if [[ $# == 1 && "$1" == --staging-lock-held ]]; then
+  [[ -e /proc/$$/fd/8 && /proc/$$/fd/8 -ef .staging-deploy.lock &&
+     -e /proc/$$/fd/9 && /proc/$$/fd/9 -ef .database-provision.lock ]] ||
+    fail 'Expected the inherited staging and database locks.'
+elif [[ $# == 0 ]]; then
+  exec 8>.staging-deploy.lock
+  exec 9>.database-provision.lock
+else
+  fail 'Unknown staging deployment argument.'
+fi
 flock -n 8 || fail 'Another staging deployment is running.'
 # Keep the same open file description through backup, migration and health checks.
-exec 9>.database-provision.lock
 flock -n 9 || fail 'A database operation is already running.'
 git diff --quiet && git diff --cached --quiet || fail 'Tracked files have uncommitted changes; review before deploying.'
 # Label the image with this checkout revision, not an inherited shell value.

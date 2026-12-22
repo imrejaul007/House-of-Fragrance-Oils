@@ -97,3 +97,7 @@ must independently establish sufficient uncompressed restore headroom.
 The check cannot guarantee successful deployment or reserve space; another
 process can consume capacity after the check. CI uses only disposable
 infrastructure. It does not measure the current Hostinger VPS.
+
+## Optional staged automatic updates
+
+After manually verifying the authorized dedicated private staging deployment, the [host-side staging poller](STAGING_POLLER.md) can check main and apply fast-forward updates without using GitHub Actions as a deployment runner. It requires explicit host opt-in and verified current revision, holds both existing locks, and stops retries after a failed update. Do not enable until the actual VPS path, service account, repo access and baseline health are independently checked. Public deployment is intentionally refused.

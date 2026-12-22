@@ -1,0 +1,11 @@
+[Unit]
+Description=Check House of Fragrance Oils private staging updates every five minutes
+
+[Timer]
+OnCalendar=*:0/5
+RandomizedDelaySec=30
+Persistent=true
+Unit=house-staging-poll.service
+
+[Install]
+WantedBy=timers.target

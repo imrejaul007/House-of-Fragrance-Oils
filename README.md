@@ -13,3 +13,5 @@ Run tests only on a disposable database as in [.github/workflows/ci.yml](.github
 The [master execution register](docs/UPGRADE_EXECUTION.md), [competitive upgrade register](docs/COMPETITIVE_UPGRADE.md) and read-only launch report (`docker compose exec -T app python launch_readiness.py`) separate source-code features from actual operating evidence.
 
 See [Phase 1 readiness and the 24-oil sourcing pilot](docs/PILOT.md) for the private staging pages, evidence workflow and operating checks.
+
+For an already verified private staging instance, see the optional [host-side staging poller](docs/STAGING_POLLER.md). It requires a one-time authorized host setup and is disabled by default.
