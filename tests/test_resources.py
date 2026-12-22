@@ -23,7 +23,7 @@ class Resources(unittest.TestCase):
         for r in rows:
             self.assertIn('id="'+r['key']+'"',html)
             self.assertIn(r['source'],set(release.COPY)|set(release.COLLECTIONS))
-        self.assertEqual(len(list(research())),181)
+        self.assertEqual(len(list(research())),209)
 
     def test_new_methods_stay_review_gated(self):
         pages=('/tools/sample-kit-planner/','/learn/how-to-plan-fragrance-oil-sample-kits/',

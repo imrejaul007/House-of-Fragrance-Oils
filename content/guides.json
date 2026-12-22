@@ -4958,5 +4958,1733 @@
         ]
       ]
     }
+  },
+  "how-to-define-a-fragrance-trial-acceptance-criterion": {
+    "title": "How to define a fragrance trial acceptance criterion",
+    "cluster": "Research methods",
+    "intro": "A trial needs a decision rule established before the results arrive. Distinguish a measurable response from a subjective preference and a mandatory safety decision.",
+    "sections": [
+      [
+        "Define the decision",
+        "Write a brief stating the exact finished application, comparison question and decision to be taken. For a diffuser, the question might concern the relative mass change of two documented reed systems; a scent preference is a separate response. Identify which lot, base and pack the conclusion will cover."
+      ],
+      [
+        "Set the record and review rule",
+        "Specify the unit, recording intervals, required independent repeats and who will review the observations. Leave acceptance thresholds for the responsible qualified owner to establish using the applicable supplier instructions and standards. A descriptive trial cannot substitute for regulatory or safety acceptance."
+      ],
+      [
+        "Treat incomplete tests honestly",
+        "If a record is missing or a trial deviates from its approved conditions, mark its status instead of assigning a passing score. Keep the original observations, the deviation and the reviewer decision. Use the same decision rule for both candidates."
+      ]
+    ],
+    "sources": [
+      [
+        "NIST — design of experiments overview",
+        "https://www.itl.nist.gov/div898/handbook/pmd/section3/pmd31.htm"
+      ],
+      [
+        "IFRA — conformity certificate scope",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards/certification-of-ifra-standards"
+      ]
+    ],
+    "related": "/learn/how-to-design-a-controlled-fragrance-comparison/",
+    "related_label": "Related practical guide"
+  },
+  "how-to-prepare-a-coded-fragrance-sensory-comparison": {
+    "title": "How to prepare a coded fragrance sensory comparison",
+    "cluster": "Fragrance evaluation",
+    "intro": "Reduce expectation effects by separating supplier and sample identity from assessment records. This guide concerns comparative sensory records, not an exposure or human safety test.",
+    "sections": [
+      [
+        "Plan the assessment",
+        "Have the responsible assessor approve sample handling, presentation medium and exposure conditions. Define the descriptors and rating anchors before presenting the samples. Use neutral codes and maintain the mapping in a restricted register accessible to the coordinator only."
+      ],
+      [
+        "Keep comparisons comparable",
+        "Use the same approved medium, observation windows, environment and rating prompts for each sample. Vary the presentation order using a recorded assignment. Allow the assessor to leave an unresolved response blank rather than force a descriptor."
+      ],
+      [
+        "Separate description from preference",
+        "Record descriptor ratings and preference separately. Report time points and the assessor count, including missing ratings. Decode only after recording the agreed observations. Neither a perceived note nor a preference establishes composition, allergen status or suitability for a finished application."
+      ]
+    ],
+    "sources": [
+      [
+        "ISO 6658 — sensory analysis methodology (public abstract)",
+        "https://www.iso.org/standard/65519.html"
+      ],
+      [
+        "ISO 13299 — sensory profile guidance (public abstract)",
+        "https://www.iso.org/standard/58042.html"
+      ]
+    ],
+    "related": "/learn/fragrance-sample-evaluation-scorecard/",
+    "related_label": "Related practical guide"
+  },
+  "how-to-record-visual-changes-in-wax-and-fragrance-trials": {
+    "title": "How to record visual changes in wax and fragrance trials",
+    "cluster": "Research methods",
+    "intro": "Visual observations are more useful when lighting, container and elapsed time are documented. The record should describe what was seen, not speculate about chemical causes.",
+    "sections": [
+      [
+        "Define the image record",
+        "Select consistent observation backgrounds and record the sample code, lot, age and viewing geometry. Capture a reference image before the trial and record any camera or lighting change. A color reference card can support repeatability but does not establish calibrated chemical measurements."
+      ],
+      [
+        "Describe the change",
+        "Separate observed color, haze, surface texture, deposits and visible separation. Record whether the observation concerns the full specimen or a localized region. Keep an unchanged reference where the approved plan includes one and avoid editing photographs to exaggerate differences."
+      ],
+      [
+        "Route the finding",
+        "Attach each image to the relevant time point and record the reviewer decision. Do not prescribe heating or other treatment based solely on appearance. Quarantine questionable material under the operator's approved procedure and consult the supplier or technical reviewer."
+      ]
+    ],
+    "sources": [
+      [
+        "NIST — design of experiments overview",
+        "https://www.itl.nist.gov/div898/handbook/pmd/section3/pmd31.htm"
+      ],
+      [
+        "FDA — cosmetic shelf life and factors affecting it",
+        "https://www.fda.gov/cosmetics/cosmetics-labeling/shelf-life-and-expiration-dating-cosmetics"
+      ]
+    ],
+    "related": "/learn/how-to-evaluate-fragrance-oil-appearance-changes/",
+    "related_label": "Related practical guide"
+  },
+  "how-to-compare-spray-pump-output-records": {
+    "title": "How to compare spray pump output records",
+    "cluster": "Packaging and equipment",
+    "intro": "A pump specification is not absolute proof of the amount dispensed by a finished filled pack. Compare results only for the actual closure, formulation and approved test method.",
+    "sections": [
+      [
+        "Specify the pack",
+        "Capture bottle, pump, closure and gasket references as well as the filled formulation and lot. Have the responsible technical team define a suitable dispensing test and safe handling conditions. A test using a different fluid or pump configuration must be identified as a different experiment."
+      ],
+      [
+        "Record the response",
+        "Use the actual measured mass change and number of recorded dispensing events. Keep unit and instrument resolution visible. When the approved procedure permits the calculation, divide the recorded change in mass by the corresponding count; keep individual observations instead of reporting only an average."
+      ],
+      [
+        "Make a bounded decision",
+        "Compare repeatability by pack and lot with the operator's pre-established acceptance criteria. Do not infer spray exposure, dose safety, leak resistance or shipment eligibility from mass per event. Escalate observed malfunction to the packaging reviewer."
+      ]
+    ],
+    "sources": [
+      [
+        "NIST — design of experiments overview",
+        "https://www.itl.nist.gov/div898/handbook/pmd/section3/pmd31.htm"
+      ],
+      [
+        "IFRA — conformity certificate scope",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards/certification-of-ifra-standards"
+      ]
+    ],
+    "related": "/learn/how-to-qualify-perfume-packaging-compatibility/",
+    "related_label": "Related practical guide"
+  },
+  "how-to-review-a-candle-burn-report-for-an-exact-system": {
+    "title": "How to review a candle burn report for an exact system",
+    "cluster": "Candles",
+    "intro": "A burn report is only useful when its scope matches the assembled candle, not merely a fragrance or wick name. Safety testing must be planned and conducted by appropriately qualified personnel.",
+    "sections": [
+      [
+        "Identify the tested assembly",
+        "Match the wax grade, fragrance lot, wick reference, vessel and any additions against the intended product. Ask the tester to identify the applicable edition and scope of standards and the complete observation period. Published standards summaries are orientation only, not substitutes for the actual standards."
+      ],
+      [
+        "Separate observations from acceptance",
+        "A report may record appearance, scent and flame behavior. Verify that safety findings and stop decisions are recorded independently from preference scores. A pleasing scent, clean-looking container or brief observation does not establish fire safety."
+      ],
+      [
+        "Carry forward only supported scope",
+        "Record changes to any part of the assembly in the change-control record. Ask the qualified reviewer whether the existing evidence still applies and whether further testing is needed. Hold release when the required evidence is missing."
+      ]
+    ],
+    "sources": [
+      [
+        "National Candle Association — candle safety standards overview",
+        "https://candles.org/understanding-safety-standards/"
+      ],
+      [
+        "NIST — design of experiments overview",
+        "https://www.itl.nist.gov/div898/handbook/pmd/section3/pmd31.htm"
+      ]
+    ],
+    "related": "/learn/wick-selection-and-burn-testing/",
+    "related_label": "Related practical guide"
+  },
+  "how-to-plan-a-fragrance-stability-observation-calendar": {
+    "title": "How to plan a fragrance stability observation calendar",
+    "cluster": "Quality and stability",
+    "intro": "A stability calendar connects elapsed time, verified sample identity and documented storage conditions. It does not itself demonstrate shelf life.",
+    "sections": [
+      [
+        "Define the specimen",
+        "List actual formulation and lot, packaging, closure and fill state. The technical owner selects approved storage conditions, observation intervals and controls using the intended product and relevant requirements. Do not set universal conditions or extrapolate a shelf-life date from a short trial."
+      ],
+      [
+        "Schedule observations",
+        "Prepare a calendar with baseline and subsequent dates. Record actual time, deviations, appearance and any other approved measurements. Keep opened samples distinct from unopened controls where the protocol requires that distinction."
+      ],
+      [
+        "Close the review",
+        "Record missed intervals and unexpected findings. Ask the responsible reviewer to determine whether additional chemical, microbiological, safety or packaging work is needed; visual stability alone does not substantiate cosmetic safety. Retain the complete record before issuing a product claim."
+      ]
+    ],
+    "sources": [
+      [
+        "FDA — cosmetic shelf life and factors affecting it",
+        "https://www.fda.gov/cosmetics/cosmetics-labeling/shelf-life-and-expiration-dating-cosmetics"
+      ],
+      [
+        "NIST — design of experiments overview",
+        "https://www.itl.nist.gov/div898/handbook/pmd/section3/pmd31.htm"
+      ]
+    ],
+    "related": "/learn/fragrance-storage-and-sample-traceability/",
+    "related_label": "Related practical guide"
+  },
+  "how-to-compare-formulation-trial-records-after-a-material-change": {
+    "title": "How to compare formulation trial records after a material change",
+    "cluster": "Research methods",
+    "intro": "A new fragrance, base or supplier lot can change the evidence scope even if the commercial name stays the same. Review the comparison as a new decision rather than copying an old result.",
+    "sections": [
+      [
+        "Create the change record",
+        "Identify the prior approved reference and the proposed replacement, their lot and document revisions. Name every change and separate unknown composition from confirmed supplier information. Keep the old and proposed records linked without modifying historical test observations."
+      ],
+      [
+        "Choose the comparison",
+        "Ask the technical reviewer which responses may be affected and which tests or supporting documents must be updated. If several materials change together, the comparison applies to the combined system; it cannot isolate a single cause without an appropriate design."
+      ],
+      [
+        "Approve or hold",
+        "Record the observed evidence, limitations and responsible decision. Do not copy an old label, safety conclusion or compatibility approval automatically. Keep the revised product on hold until all relevant approvals and evidence are available."
+      ]
+    ],
+    "sources": [
+      [
+        "NIST — design of experiments overview",
+        "https://www.itl.nist.gov/div898/handbook/pmd/section3/pmd31.htm"
+      ],
+      [
+        "IFRA — conformity certificate scope",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards/certification-of-ifra-standards"
+      ]
+    ],
+    "related": "/learn/how-to-manage-fragrance-oil-lot-changes/",
+    "related_label": "Related practical guide"
+  },
+  "how-to-document-excluded-observations-in-fragrance-research": {
+    "title": "How to document excluded observations in fragrance research",
+    "cluster": "Research methods",
+    "intro": "A missing or unusual observation is information about the study process. A reproducible report tells readers where the record is incomplete rather than presenting a selectively tidy result.",
+    "sections": [
+      [
+        "Establish exclusion rules",
+        "Before collection, define which conditions make a record non-comparable, such as a documented sample mix-up or equipment interruption. Specify who may authorize an exclusion and how it will be recorded. Do not decide exclusions simply because a result is unfavorable."
+      ],
+      [
+        "Retain original data",
+        "Preserve the recorded value, unit, sample identifier and time. Mark the observed deviation separately and keep a traceable correction when an entry error is confirmed. Report missing values as missing rather than inventing a replacement."
+      ],
+      [
+        "Report the impact",
+        "Give planned, observed and included sample counts. Describe how exclusions affect the interpretation and compare summaries with and without questionable observations when appropriate. State what additional evidence is necessary and keep publication subject to independent review."
+      ]
+    ],
+    "sources": [
+      [
+        "NIST — design of experiments overview",
+        "https://www.itl.nist.gov/div898/handbook/pmd/section3/pmd31.htm"
+      ],
+      [
+        "ISO 6658 — sensory analysis methodology (public abstract)",
+        "https://www.iso.org/standard/65519.html"
+      ]
+    ],
+    "related": "/learn/how-to-write-a-fragrance-research-results-summary/",
+    "related_label": "Related practical guide"
+  },
+  "candle-curing-interval-observation-study-protocol": {
+    "title": "Candle curing interval observation study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Compare how the same approved candle assembly is described at preselected post-production ages.",
+    "sections": [
+      [
+        "Question and comparison scope",
+        "Assign coded specimens made from the same documented batch to the planned observation ages. Hold wax, vessel, wick, fragrance lot and approved storage conditions constant; record any age or environment deviations."
+      ],
+      [
+        "Observation plan",
+        "Record actual elapsed age, unlit appearance and coded cold-scent observations under the agreed assessment procedure. Keep any qualified burn-test report separate; do not introduce unsupervised burning."
+      ],
+      [
+        "Analysis and limitations",
+        "Compare descriptor and appearance changes across the observed ages; show individual records and incomplete observations. Do not claim an optimal curing time for a different wax, lot or vessel."
+      ],
+      [
+        "Publication gate",
+        "Before any testing, obtain the responsible technical owner's approval of materials, applicable requirements, method, risk controls, criteria and record access. Preserve raw records, dates, exclusions and reviewer decisions. Publication requires independently reviewed real observations and permissions. This proposal is not a validated method, completed experiment, certification or product approval."
+      ]
+    ],
+    "sources": [
+      [
+        "NIST — design of experiments overview",
+        "https://www.itl.nist.gov/div898/handbook/pmd/section3/pmd31.htm"
+      ],
+      [
+        "ISO 6658 — sensory analysis methodology (public abstract)",
+        "https://www.iso.org/standard/65519.html"
+      ],
+      [
+        "National Candle Association — candle safety standards overview",
+        "https://candles.org/understanding-safety-standards/"
+      ]
+    ],
+    "related": "/learn/how-to-define-a-fragrance-trial-acceptance-criterion/",
+    "related_label": "Related practical method",
+    "worksheet": {
+      "title": "Proposed study worksheet",
+      "intro": "Record actual observations only after method approval. Leave unmeasured and missing fields blank; do not enter assumed values.",
+      "headers": [
+        "Stage",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Scope",
+          "Specimen age, assembly ID and storage conditions",
+          "Defined before observations"
+        ],
+        [
+          "Observation",
+          "Age-specific appearance and coded scent observations",
+          "Record actual evidence and deviations"
+        ],
+        [
+          "Decision",
+          "Observed findings, limitations and responsible reviewer",
+          "Pending independent review"
+        ]
+      ],
+      "fields": [
+        "Candle system, observed age and report scope",
+        "Raw observation references, actual dates, units and deviations",
+        "Reviewer decision, excluded records and unresolved questions"
+      ],
+      "links": [
+        [
+          "Reviewed studies",
+          "/research/studies/"
+        ]
+      ]
+    }
+  },
+  "soy-wax-surface-texture-observation-study-protocol": {
+    "title": "Soy wax surface texture observation study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Compare recorded surface appearance across documented soy wax grades in one defined candle configuration.",
+    "sections": [
+      [
+        "Question and comparison scope",
+        "Have the technical owner select appropriate wax grades and approve the preparation and storage plan. Keep the other assembly components comparable and record lot, cooling history and any deviations."
+      ],
+      [
+        "Observation plan",
+        "At the approved time points, photograph the unlit surfaces consistently. Record visible texture, area affected and reference image IDs without diagnosing a cause from the photograph alone."
+      ],
+      [
+        "Analysis and limitations",
+        "Summarize observed texture categories per grade and time. Report uncontrolled differences and do not equate a smooth surface with burn safety."
+      ],
+      [
+        "Publication gate",
+        "Before any testing, obtain the responsible technical owner's approval of materials, applicable requirements, method, risk controls, criteria and record access. Preserve raw records, dates, exclusions and reviewer decisions. Publication requires independently reviewed real observations and permissions. This proposal is not a validated method, completed experiment, certification or product approval."
+      ]
+    ],
+    "sources": [
+      [
+        "NIST — design of experiments overview",
+        "https://www.itl.nist.gov/div898/handbook/pmd/section3/pmd31.htm"
+      ],
+      [
+        "National Candle Association — candle safety standards overview",
+        "https://candles.org/understanding-safety-standards/"
+      ]
+    ],
+    "related": "/learn/how-to-record-visual-changes-in-wax-and-fragrance-trials/",
+    "related_label": "Related practical method",
+    "worksheet": {
+      "title": "Proposed study worksheet",
+      "intro": "Record actual observations only after method approval. Leave unmeasured and missing fields blank; do not enter assumed values.",
+      "headers": [
+        "Stage",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Scope",
+          "Wax grade, lot, assembly and cooling record",
+          "Defined before observations"
+        ],
+        [
+          "Observation",
+          "Reference photos and observed texture",
+          "Record actual evidence and deviations"
+        ],
+        [
+          "Decision",
+          "Observed findings, limitations and responsible reviewer",
+          "Pending independent review"
+        ]
+      ],
+      "fields": [
+        "Photo setup and deviation log",
+        "Raw observation references, actual dates, units and deviations",
+        "Reviewer decision, excluded records and unresolved questions"
+      ],
+      "links": [
+        [
+          "Reviewed studies",
+          "/research/studies/"
+        ]
+      ]
+    }
+  },
+  "candle-cold-scent-descriptor-study-protocol": {
+    "title": "Candle cold scent descriptor study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Examine the recognizability of a fragrance brief on coded unlit candle specimens.",
+    "sections": [
+      [
+        "Question and comparison scope",
+        "Select a documented wax system and coded specimens with an agreed target descriptor list. Define the assessor procedure and presentation order in advance and keep the sample age and environment comparable."
+      ],
+      [
+        "Observation plan",
+        "Record independent descriptor ratings and any unrecognized target separately from liking or intensity. Preserve the assessor count and incomplete responses; do not test by exposing people to unassessed materials."
+      ],
+      [
+        "Analysis and limitations",
+        "Tabulate recognized and unresolved descriptors by sample and observation window. A favorable cold response does not predict hot scent or finished candle safety."
+      ],
+      [
+        "Publication gate",
+        "Before any testing, obtain the responsible technical owner's approval of materials, applicable requirements, method, risk controls, criteria and record access. Preserve raw records, dates, exclusions and reviewer decisions. Publication requires independently reviewed real observations and permissions. This proposal is not a validated method, completed experiment, certification or product approval."
+      ]
+    ],
+    "sources": [
+      [
+        "ISO 6658 — sensory analysis methodology (public abstract)",
+        "https://www.iso.org/standard/65519.html"
+      ],
+      [
+        "ISO 13299 — sensory profile guidance (public abstract)",
+        "https://www.iso.org/standard/58042.html"
+      ],
+      [
+        "National Candle Association — candle safety standards overview",
+        "https://candles.org/understanding-safety-standards/"
+      ]
+    ],
+    "related": "/learn/how-to-prepare-a-coded-fragrance-sensory-comparison/",
+    "related_label": "Related practical method",
+    "worksheet": {
+      "title": "Proposed study worksheet",
+      "intro": "Record actual observations only after method approval. Leave unmeasured and missing fields blank; do not enter assumed values.",
+      "headers": [
+        "Stage",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Scope",
+          "Fragrance brief, assembly, code and assessor plan",
+          "Defined before observations"
+        ],
+        [
+          "Observation",
+          "Coded descriptor responses and missing ratings",
+          "Record actual evidence and deviations"
+        ],
+        [
+          "Decision",
+          "Observed findings, limitations and responsible reviewer",
+          "Pending independent review"
+        ]
+      ],
+      "fields": [
+        "Target vocabulary and assessor count",
+        "Raw observation references, actual dates, units and deviations",
+        "Reviewer decision, excluded records and unresolved questions"
+      ],
+      "links": [
+        [
+          "Reviewed studies",
+          "/research/studies/"
+        ]
+      ]
+    }
+  },
+  "candle-hot-scent-report-comparison-study-protocol": {
+    "title": "Candle hot scent report comparison study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Compare supervised hot-scent observations from qualified tests of two documented candle systems.",
+    "sections": [
+      [
+        "Question and comparison scope",
+        "Before work, the qualified testing owner must define applicable standards, facility controls, stop criteria and the actual assemblies. Include only tests conducted under the approved fire-safety procedure; record report scope and observation windows."
+      ],
+      [
+        "Observation plan",
+        "Extract time-specific scent observations and independent safety findings from actual controlled report records. Retain stopped or incomplete tests as distinct records; never continue a trial to obtain a preference score."
+      ],
+      [
+        "Analysis and limitations",
+        "Compare matching observation windows and identify any missing safety evidence. Do not generalize hot-scent findings across different wick, vessel, wax or fragrance configurations."
+      ],
+      [
+        "Publication gate",
+        "Before any testing, obtain the responsible technical owner's approval of materials, applicable requirements, method, risk controls, criteria and record access. Preserve raw records, dates, exclusions and reviewer decisions. Publication requires independently reviewed real observations and permissions. This proposal is not a validated method, completed experiment, certification or product approval."
+      ]
+    ],
+    "sources": [
+      [
+        "National Candle Association — candle safety standards overview",
+        "https://candles.org/understanding-safety-standards/"
+      ],
+      [
+        "ISO 6658 — sensory analysis methodology (public abstract)",
+        "https://www.iso.org/standard/65519.html"
+      ]
+    ],
+    "related": "/learn/how-to-review-a-candle-burn-report-for-an-exact-system/",
+    "related_label": "Related practical method",
+    "worksheet": {
+      "title": "Proposed study worksheet",
+      "intro": "Record actual observations only after method approval. Leave unmeasured and missing fields blank; do not enter assumed values.",
+      "headers": [
+        "Stage",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Scope",
+          "Assembly, qualified report method and stop criteria",
+          "Defined before observations"
+        ],
+        [
+          "Observation",
+          "Actual scent windows and safety report references",
+          "Record actual evidence and deviations"
+        ],
+        [
+          "Decision",
+          "Observed findings, limitations and responsible reviewer",
+          "Pending independent review"
+        ]
+      ],
+      "fields": [
+        "Test completion status and operator approval",
+        "Raw observation references, actual dates, units and deviations",
+        "Reviewer decision, excluded records and unresolved questions"
+      ],
+      "links": [
+        [
+          "Reviewed studies",
+          "/research/studies/"
+        ]
+      ]
+    }
+  },
+  "candle-wick-lot-consistency-study-protocol": {
+    "title": "Candle wick lot consistency study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Evaluate agreement between wick lot records and observed results for an unchanged approved candle assembly.",
+    "sections": [
+      [
+        "Question and comparison scope",
+        "Identify exact wick series, size, supplier and lots. Establish the approved comparison plan with a qualified test owner, keeping the vessel, wax and fragrance records fixed. Record any undocumented substitution as a deviation."
+      ],
+      [
+        "Observation plan",
+        "Record material identity, measured attributes permitted by the approved method, and actual qualified burn-report identifiers. Stop decisions and safety observations remain independent of scent or appearance scores."
+      ],
+      [
+        "Analysis and limitations",
+        "Compare recorded lot differences and scope of any burn observations. Do not substitute a different wick lot or series into production solely because a dimensional reading agrees."
+      ],
+      [
+        "Publication gate",
+        "Before any testing, obtain the responsible technical owner's approval of materials, applicable requirements, method, risk controls, criteria and record access. Preserve raw records, dates, exclusions and reviewer decisions. Publication requires independently reviewed real observations and permissions. This proposal is not a validated method, completed experiment, certification or product approval."
+      ]
+    ],
+    "sources": [
+      [
+        "NIST — design of experiments overview",
+        "https://www.itl.nist.gov/div898/handbook/pmd/section3/pmd31.htm"
+      ],
+      [
+        "National Candle Association — candle safety standards overview",
+        "https://candles.org/understanding-safety-standards/"
+      ]
+    ],
+    "related": "/learn/how-to-compare-formulation-trial-records-after-a-material-change/",
+    "related_label": "Related practical method",
+    "worksheet": {
+      "title": "Proposed study worksheet",
+      "intro": "Record actual observations only after method approval. Leave unmeasured and missing fields blank; do not enter assumed values.",
+      "headers": [
+        "Stage",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Scope",
+          "Wick supplier, series, size and lot",
+          "Defined before observations"
+        ],
+        [
+          "Observation",
+          "Measured attributes and qualified report IDs",
+          "Record actual evidence and deviations"
+        ],
+        [
+          "Decision",
+          "Observed findings, limitations and responsible reviewer",
+          "Pending independent review"
+        ]
+      ],
+      "fields": [
+        "Assembly ID and change-control reference",
+        "Raw observation references, actual dates, units and deviations",
+        "Reviewer decision, excluded records and unresolved questions"
+      ],
+      "links": [
+        [
+          "Reviewed studies",
+          "/research/studies/"
+        ]
+      ]
+    }
+  },
+  "wax-melt-surface-residue-observation-study-protocol": {
+    "title": "Wax melt surface residue observation study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Examine documented visible residue on a defined wax melt system after approved use observations.",
+    "sections": [
+      [
+        "Question and comparison scope",
+        "Select the exact wax melt, fragrance lot, holder or approved appliance and controls. Let the responsible test owner define safe use and observation conditions; retain comparable starting appearances."
+      ],
+      [
+        "Observation plan",
+        "Record photographs and observed remaining material or deposits after the approved evaluation and safe handling interval. Document changes to the holder or specimen and keep unobserved fields blank."
+      ],
+      [
+        "Analysis and limitations",
+        "Describe residue categories and frequency within the observed configuration. Do not infer toxicity, safe appliance compatibility or consumer cleaning instructions from residue appearance."
+      ],
+      [
+        "Publication gate",
+        "Before any testing, obtain the responsible technical owner's approval of materials, applicable requirements, method, risk controls, criteria and record access. Preserve raw records, dates, exclusions and reviewer decisions. Publication requires independently reviewed real observations and permissions. This proposal is not a validated method, completed experiment, certification or product approval."
+      ]
+    ],
+    "sources": [
+      [
+        "NIST — design of experiments overview",
+        "https://www.itl.nist.gov/div898/handbook/pmd/section3/pmd31.htm"
+      ],
+      [
+        "National Candle Association — candle safety standards overview",
+        "https://candles.org/understanding-safety-standards/"
+      ],
+      [
+        "IFRA — conformity certificate scope",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards/certification-of-ifra-standards"
+      ]
+    ],
+    "related": "/learn/how-to-record-visual-changes-in-wax-and-fragrance-trials/",
+    "related_label": "Related practical method",
+    "worksheet": {
+      "title": "Proposed study worksheet",
+      "intro": "Record actual observations only after method approval. Leave unmeasured and missing fields blank; do not enter assumed values.",
+      "headers": [
+        "Stage",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Scope",
+          "Wax melt and approved appliance references",
+          "Defined before observations"
+        ],
+        [
+          "Observation",
+          "Baseline and observed residue images",
+          "Record actual evidence and deviations"
+        ],
+        [
+          "Decision",
+          "Observed findings, limitations and responsible reviewer",
+          "Pending independent review"
+        ]
+      ],
+      "fields": [
+        "Evaluation scope and missing observations",
+        "Raw observation references, actual dates, units and deviations",
+        "Reviewer decision, excluded records and unresolved questions"
+      ],
+      "links": [
+        [
+          "Reviewed studies",
+          "/research/studies/"
+        ]
+      ]
+    }
+  },
+  "reed-diffuser-reed-geometry-comparison-study-protocol": {
+    "title": "Reed diffuser reed geometry comparison study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Compare measured mass change and coded scent records for defined reed configurations.",
+    "sections": [
+      [
+        "Question and comparison scope",
+        "Record the actual reeds, dimensions, count, bottle geometry and liquid batch. Have the technical owner select compatible configurations and approved environmental conditions. Plan matched controls and record the exposure area."
+      ],
+      [
+        "Observation plan",
+        "Use the approved mass measurement and sensory observation plan; record elapsed time, actual mass and reed condition. Note spills, disturbances or sample handling as deviations rather than interpreting them as evaporation."
+      ],
+      [
+        "Analysis and limitations",
+        "Compare measured changes only over matching time windows and with comparable specimen configurations. Report uncertainty and avoid extrapolating a universal diffuser lifetime."
+      ],
+      [
+        "Publication gate",
+        "Before any testing, obtain the responsible technical owner's approval of materials, applicable requirements, method, risk controls, criteria and record access. Preserve raw records, dates, exclusions and reviewer decisions. Publication requires independently reviewed real observations and permissions. This proposal is not a validated method, completed experiment, certification or product approval."
+      ]
+    ],
+    "sources": [
+      [
+        "NIST — design of experiments overview",
+        "https://www.itl.nist.gov/div898/handbook/pmd/section3/pmd31.htm"
+      ],
+      [
+        "ISO 6658 — sensory analysis methodology (public abstract)",
+        "https://www.iso.org/standard/65519.html"
+      ],
+      [
+        "IFRA — conformity certificate scope",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards/certification-of-ifra-standards"
+      ]
+    ],
+    "related": "/learn/reed-diffuser-evaporation-study-protocol/",
+    "related_label": "Related practical method",
+    "worksheet": {
+      "title": "Proposed study worksheet",
+      "intro": "Record actual observations only after method approval. Leave unmeasured and missing fields blank; do not enter assumed values.",
+      "headers": [
+        "Stage",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Scope",
+          "Reed dimensions, count, bottle and batch",
+          "Defined before observations"
+        ],
+        [
+          "Observation",
+          "Elapsed time, mass and reed observations",
+          "Record actual evidence and deviations"
+        ],
+        [
+          "Decision",
+          "Observed findings, limitations and responsible reviewer",
+          "Pending independent review"
+        ]
+      ],
+      "fields": [
+        "Environment and deviation notes",
+        "Raw observation references, actual dates, units and deviations",
+        "Reviewer decision, excluded records and unresolved questions"
+      ],
+      "links": [
+        [
+          "Reviewed studies",
+          "/research/studies/"
+        ]
+      ]
+    }
+  },
+  "reed-diffuser-starting-fill-comparison-study-protocol": {
+    "title": "Reed diffuser starting fill comparison study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Investigate whether documented initial fill states correspond to different observed mass-loss patterns.",
+    "sections": [
+      [
+        "Question and comparison scope",
+        "Specify a single approved diffuser formulation, reed system and vessel. Select comparable initial pack conditions with the responsible reviewer and record actual starting masses and headspace records without assuming a nominal volume."
+      ],
+      [
+        "Observation plan",
+        "Capture actual elapsed time and measured masses under matching approved conditions, including any reed changes or disturbances. Keep any visible separation or leakage event distinct from normal mass loss."
+      ],
+      [
+        "Analysis and limitations",
+        "Compare trajectories and starting-state differences, identifying incomplete observations and non-comparable packs. Do not infer safe maximum fills or recommend a commercial pack capacity from this descriptive study."
+      ],
+      [
+        "Publication gate",
+        "Before any testing, obtain the responsible technical owner's approval of materials, applicable requirements, method, risk controls, criteria and record access. Preserve raw records, dates, exclusions and reviewer decisions. Publication requires independently reviewed real observations and permissions. This proposal is not a validated method, completed experiment, certification or product approval."
+      ]
+    ],
+    "sources": [
+      [
+        "NIST — design of experiments overview",
+        "https://www.itl.nist.gov/div898/handbook/pmd/section3/pmd31.htm"
+      ],
+      [
+        "IFRA — conformity certificate scope",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards/certification-of-ifra-standards"
+      ]
+    ],
+    "related": "/learn/how-to-track-diffuser-mass-loss/",
+    "related_label": "Related practical method",
+    "worksheet": {
+      "title": "Proposed study worksheet",
+      "intro": "Record actual observations only after method approval. Leave unmeasured and missing fields blank; do not enter assumed values.",
+      "headers": [
+        "Stage",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Scope",
+          "Bottle, reed, formulation and initial fill record",
+          "Defined before observations"
+        ],
+        [
+          "Observation",
+          "Recorded masses, timings and disturbances",
+          "Record actual evidence and deviations"
+        ],
+        [
+          "Decision",
+          "Observed findings, limitations and responsible reviewer",
+          "Pending independent review"
+        ]
+      ],
+      "fields": [
+        "Starting condition and comparison limits",
+        "Raw observation references, actual dates, units and deviations",
+        "Reviewer decision, excluded records and unresolved questions"
+      ],
+      "links": [
+        [
+          "Reviewed studies",
+          "/research/studies/"
+        ]
+      ]
+    }
+  },
+  "diffuser-closure-integrity-observation-study-protocol": {
+    "title": "Diffuser closure integrity observation study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Evaluate external package observations for documented diffuser bottle and closure combinations.",
+    "sections": [
+      [
+        "Question and comparison scope",
+        "Record the actual bottle, closure insert, seal and filled formulation. Have a qualified packaging reviewer select appropriate conditions and a safe test procedure. Include approved reference units and lot identifiers."
+      ],
+      [
+        "Observation plan",
+        "Record initial and subsequent mass measurements, exterior appearance and seal observations as permitted by the test procedure. Record any leakage or damaged specimen without reopening or attempting repair outside approved handling."
+      ],
+      [
+        "Analysis and limitations",
+        "Summarize observed discrepancies by closure combination and time, separating measurement variation from visible leakage. This does not establish transport certification or carrier acceptance."
+      ],
+      [
+        "Publication gate",
+        "Before any testing, obtain the responsible technical owner's approval of materials, applicable requirements, method, risk controls, criteria and record access. Preserve raw records, dates, exclusions and reviewer decisions. Publication requires independently reviewed real observations and permissions. This proposal is not a validated method, completed experiment, certification or product approval."
+      ]
+    ],
+    "sources": [
+      [
+        "NIST — design of experiments overview",
+        "https://www.itl.nist.gov/div898/handbook/pmd/section3/pmd31.htm"
+      ],
+      [
+        "IFRA — conformity certificate scope",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards/certification-of-ifra-standards"
+      ]
+    ],
+    "related": "/learn/how-to-qualify-perfume-packaging-compatibility/",
+    "related_label": "Related practical method",
+    "worksheet": {
+      "title": "Proposed study worksheet",
+      "intro": "Record actual observations only after method approval. Leave unmeasured and missing fields blank; do not enter assumed values.",
+      "headers": [
+        "Stage",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Scope",
+          "Bottle, closure and formulation references",
+          "Defined before observations"
+        ],
+        [
+          "Observation",
+          "Exterior observations and measured mass records",
+          "Record actual evidence and deviations"
+        ],
+        [
+          "Decision",
+          "Observed findings, limitations and responsible reviewer",
+          "Pending independent review"
+        ]
+      ],
+      "fields": [
+        "Qualified packaging procedure and hold decision",
+        "Raw observation references, actual dates, units and deviations",
+        "Reviewer decision, excluded records and unresolved questions"
+      ],
+      "links": [
+        [
+          "Reviewed studies",
+          "/research/studies/"
+        ]
+      ]
+    }
+  },
+  "room-spray-pump-repeatability-study-protocol": {
+    "title": "Room spray pump repeatability study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Compare recorded dispensing mass repeatability across approved room spray pump lots.",
+    "sections": [
+      [
+        "Question and comparison scope",
+        "Identify the complete pack, pump and formulation and have the technical reviewer approve the test method and safe handling environment. Keep the dispensing protocol and measurement instrument consistent across lots."
+      ],
+      [
+        "Observation plan",
+        "Record mass changes and corresponding valid event counts under the approved plan. Record malfunction, missing observations and deviations separately; calculate mass per recorded event only where counts and units align."
+      ],
+      [
+        "Analysis and limitations",
+        "Summarize variation within and between lots using individual measurements and counts. Do not interpret dispensed mass as safe inhalation exposure or a universal performance claim."
+      ],
+      [
+        "Publication gate",
+        "Before any testing, obtain the responsible technical owner's approval of materials, applicable requirements, method, risk controls, criteria and record access. Preserve raw records, dates, exclusions and reviewer decisions. Publication requires independently reviewed real observations and permissions. This proposal is not a validated method, completed experiment, certification or product approval."
+      ]
+    ],
+    "sources": [
+      [
+        "NIST — design of experiments overview",
+        "https://www.itl.nist.gov/div898/handbook/pmd/section3/pmd31.htm"
+      ],
+      [
+        "IFRA — conformity certificate scope",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards/certification-of-ifra-standards"
+      ]
+    ],
+    "related": "/learn/how-to-compare-spray-pump-output-records/",
+    "related_label": "Related practical method",
+    "worksheet": {
+      "title": "Proposed study worksheet",
+      "intro": "Record actual observations only after method approval. Leave unmeasured and missing fields blank; do not enter assumed values.",
+      "headers": [
+        "Stage",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Scope",
+          "Pump lot, bottle, formulation and method",
+          "Defined before observations"
+        ],
+        [
+          "Observation",
+          "Measured mass change and valid event count",
+          "Record actual evidence and deviations"
+        ],
+        [
+          "Decision",
+          "Observed findings, limitations and responsible reviewer",
+          "Pending independent review"
+        ]
+      ],
+      "fields": [
+        "Instrument resolution and malfunction log",
+        "Raw observation references, actual dates, units and deviations",
+        "Reviewer decision, excluded records and unresolved questions"
+      ],
+      "links": [
+        [
+          "Reviewed studies",
+          "/research/studies/"
+        ]
+      ]
+    }
+  },
+  "room-spray-appearance-stability-observation-study-protocol": {
+    "title": "Room spray appearance stability observation study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Record visual changes over time in the actual room spray formulation and packaging.",
+    "sections": [
+      [
+        "Question and comparison scope",
+        "Have the qualified technical owner define approved formulation, conditions and observation calendar. Keep formulation lot, bottle and closure identities exact, including reference specimens as defined by the plan."
+      ],
+      [
+        "Observation plan",
+        "Record actual time, color, haze, deposits and visible separation under consistent viewing conditions. Preserve images and deviations, without diagnosing the chemical or microbiological cause from appearance."
+      ],
+      [
+        "Analysis and limitations",
+        "Summarize the time-specific observations and unresolved issues. This is not preservation validation, a safety assessment, proof of clarity for all conditions or a shelf-life determination."
+      ],
+      [
+        "Publication gate",
+        "Before any testing, obtain the responsible technical owner's approval of materials, applicable requirements, method, risk controls, criteria and record access. Preserve raw records, dates, exclusions and reviewer decisions. Publication requires independently reviewed real observations and permissions. This proposal is not a validated method, completed experiment, certification or product approval."
+      ]
+    ],
+    "sources": [
+      [
+        "NIST — design of experiments overview",
+        "https://www.itl.nist.gov/div898/handbook/pmd/section3/pmd31.htm"
+      ],
+      [
+        "IFRA — conformity certificate scope",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards/certification-of-ifra-standards"
+      ]
+    ],
+    "related": "/learn/how-to-plan-a-fragrance-stability-observation-calendar/",
+    "related_label": "Related practical method",
+    "worksheet": {
+      "title": "Proposed study worksheet",
+      "intro": "Record actual observations only after method approval. Leave unmeasured and missing fields blank; do not enter assumed values.",
+      "headers": [
+        "Stage",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Scope",
+          "Formulation, pack and approved storage plan",
+          "Defined before observations"
+        ],
+        [
+          "Observation",
+          "Coded visual observations and image IDs",
+          "Record actual evidence and deviations"
+        ],
+        [
+          "Decision",
+          "Observed findings, limitations and responsible reviewer",
+          "Pending independent review"
+        ]
+      ],
+      "fields": [
+        "Elapsed time and unresolved changes",
+        "Raw observation references, actual dates, units and deviations",
+        "Reviewer decision, excluded records and unresolved questions"
+      ],
+      "links": [
+        [
+          "Reviewed studies",
+          "/research/studies/"
+        ]
+      ]
+    }
+  },
+  "fine-fragrance-carrier-comparison-study-protocol": {
+    "title": "Fine fragrance carrier comparison study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Compare documented sensory and appearance observations from actual approved carrier systems.",
+    "sections": [
+      [
+        "Question and comparison scope",
+        "Select carrier candidates and fragrance lots only with the qualified formulation reviewer. Record complete formula IDs and approved concentration basis, packaging and observation conditions; do not treat unlike compositions as equivalent."
+      ],
+      [
+        "Observation plan",
+        "Record coded appearance and descriptor observations at the approved intervals. Keep formulation codes and sensory presentation order separate, and note deviations and excluded specimens without altering raw observations."
+      ],
+      [
+        "Analysis and limitations",
+        "Compare response profiles for the tested systems only. Do not determine skin safety, recommended concentration or legal conformity from a clarity or preference comparison."
+      ],
+      [
+        "Publication gate",
+        "Before any testing, obtain the responsible technical owner's approval of materials, applicable requirements, method, risk controls, criteria and record access. Preserve raw records, dates, exclusions and reviewer decisions. Publication requires independently reviewed real observations and permissions. This proposal is not a validated method, completed experiment, certification or product approval."
+      ]
+    ],
+    "sources": [
+      [
+        "NIST — design of experiments overview",
+        "https://www.itl.nist.gov/div898/handbook/pmd/section3/pmd31.htm"
+      ],
+      [
+        "ISO 6658 — sensory analysis methodology (public abstract)",
+        "https://www.iso.org/standard/65519.html"
+      ],
+      [
+        "IFRA — conformity certificate scope",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards/certification-of-ifra-standards"
+      ]
+    ],
+    "related": "/learn/how-to-prepare-a-coded-fragrance-sensory-comparison/",
+    "related_label": "Related practical method",
+    "worksheet": {
+      "title": "Proposed study worksheet",
+      "intro": "Record actual observations only after method approval. Leave unmeasured and missing fields blank; do not enter assumed values.",
+      "headers": [
+        "Stage",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Scope",
+          "Carrier and formula IDs, lots and approved scope",
+          "Defined before observations"
+        ],
+        [
+          "Observation",
+          "Visual and coded sensory records",
+          "Record actual evidence and deviations"
+        ],
+        [
+          "Decision",
+          "Observed findings, limitations and responsible reviewer",
+          "Pending independent review"
+        ]
+      ],
+      "fields": [
+        "Presentation order and limitations",
+        "Raw observation references, actual dates, units and deviations",
+        "Reviewer decision, excluded records and unresolved questions"
+      ],
+      "links": [
+        [
+          "Reviewed studies",
+          "/research/studies/"
+        ]
+      ]
+    }
+  },
+  "fine-fragrance-timed-profile-study-protocol": {
+    "title": "Fine fragrance timed profile study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Examine how coded scent descriptors change across preselected observation windows.",
+    "sections": [
+      [
+        "Question and comparison scope",
+        "Define an approved presentation medium and exact formulation identities with a qualified evaluator. Specify timing, descriptor vocabulary and presentation order. Do not extrapolate from a blotter evaluation to skin exposure or clinical safety."
+      ],
+      [
+        "Observation plan",
+        "Record descriptor presence or ratings and missing time points under the approved handling and sensory plan. Keep assessor-specific records rather than pooling them before review."
+      ],
+      [
+        "Analysis and limitations",
+        "Summarize the profiles by time and the number of observations contributing to each summary. Distinguish persistence of a descriptor from a guaranteed duration or preference."
+      ],
+      [
+        "Publication gate",
+        "Before any testing, obtain the responsible technical owner's approval of materials, applicable requirements, method, risk controls, criteria and record access. Preserve raw records, dates, exclusions and reviewer decisions. Publication requires independently reviewed real observations and permissions. This proposal is not a validated method, completed experiment, certification or product approval."
+      ]
+    ],
+    "sources": [
+      [
+        "ISO 6658 — sensory analysis methodology (public abstract)",
+        "https://www.iso.org/standard/65519.html"
+      ],
+      [
+        "ISO 13299 — sensory profile guidance (public abstract)",
+        "https://www.iso.org/standard/58042.html"
+      ],
+      [
+        "IFRA — conformity certificate scope",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards/certification-of-ifra-standards"
+      ]
+    ],
+    "related": "/learn/how-to-prepare-a-coded-fragrance-sensory-comparison/",
+    "related_label": "Related practical method",
+    "worksheet": {
+      "title": "Proposed study worksheet",
+      "intro": "Record actual observations only after method approval. Leave unmeasured and missing fields blank; do not enter assumed values.",
+      "headers": [
+        "Stage",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Scope",
+          "Formula, coded medium and time windows",
+          "Defined before observations"
+        ],
+        [
+          "Observation",
+          "Time-specific coded descriptors and missing records",
+          "Record actual evidence and deviations"
+        ],
+        [
+          "Decision",
+          "Observed findings, limitations and responsible reviewer",
+          "Pending independent review"
+        ]
+      ],
+      "fields": [
+        "Assessor count and handling approval",
+        "Raw observation references, actual dates, units and deviations",
+        "Reviewer decision, excluded records and unresolved questions"
+      ],
+      "links": [
+        [
+          "Reviewed studies",
+          "/research/studies/"
+        ]
+      ]
+    }
+  },
+  "perfume-atomizer-dispensing-mass-study-protocol": {
+    "title": "Perfume atomizer dispensing mass study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Compare measured dispensing mass across recorded perfume atomizer models in one approved test scope.",
+    "sections": [
+      [
+        "Question and comparison scope",
+        "Record the bottle, atomizer, formulation, fill and closure references. A qualified owner must approve the equipment, method and controls suitable for the material. Do not assume atomizers with similar appearance are interchangeable."
+      ],
+      [
+        "Observation plan",
+        "Capture individual valid mass changes and event counts according to the approved measurement plan. Note priming or malfunction observations only as defined by that plan and keep unsuccessful records visible."
+      ],
+      [
+        "Analysis and limitations",
+        "Compare measured response and variation by model, reference lot and test condition. Do not infer clinical dose, safe exposure, transport eligibility or consumer usage instructions."
+      ],
+      [
+        "Publication gate",
+        "Before any testing, obtain the responsible technical owner's approval of materials, applicable requirements, method, risk controls, criteria and record access. Preserve raw records, dates, exclusions and reviewer decisions. Publication requires independently reviewed real observations and permissions. This proposal is not a validated method, completed experiment, certification or product approval."
+      ]
+    ],
+    "sources": [
+      [
+        "NIST — design of experiments overview",
+        "https://www.itl.nist.gov/div898/handbook/pmd/section3/pmd31.htm"
+      ],
+      [
+        "IFRA — conformity certificate scope",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards/certification-of-ifra-standards"
+      ]
+    ],
+    "related": "/learn/how-to-compare-spray-pump-output-records/",
+    "related_label": "Related practical method",
+    "worksheet": {
+      "title": "Proposed study worksheet",
+      "intro": "Record actual observations only after method approval. Leave unmeasured and missing fields blank; do not enter assumed values.",
+      "headers": [
+        "Stage",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Scope",
+          "Atomizer model, lot and approved packs",
+          "Defined before observations"
+        ],
+        [
+          "Observation",
+          "Mass readings, recorded events and exceptions",
+          "Record actual evidence and deviations"
+        ],
+        [
+          "Decision",
+          "Observed findings, limitations and responsible reviewer",
+          "Pending independent review"
+        ]
+      ],
+      "fields": [
+        "Measurement method and reviewer decision",
+        "Raw observation references, actual dates, units and deviations",
+        "Reviewer decision, excluded records and unresolved questions"
+      ],
+      "links": [
+        [
+          "Reviewed studies",
+          "/research/studies/"
+        ]
+      ]
+    }
+  },
+  "fine-fragrance-color-change-observation-study-protocol": {
+    "title": "Fine fragrance color change observation study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Describe observed color change in documented perfume specimens during an approved stability assessment.",
+    "sections": [
+      [
+        "Question and comparison scope",
+        "Establish the exact formula and packaging reference and have the technical reviewer select the storage conditions and time points. Clearly identify unopened references and any previously handled specimens."
+      ],
+      [
+        "Observation plan",
+        "Record visual reference images and actual conditions at each scheduled observation. Include any validated instrumental readings only if an appropriate instrument and method were used; do not invent numeric color values."
+      ],
+      [
+        "Analysis and limitations",
+        "Report changes and unresolved observations by actual time and packaging. Color alone cannot establish product composition, oxidation cause, safety or an expiry date."
+      ],
+      [
+        "Publication gate",
+        "Before any testing, obtain the responsible technical owner's approval of materials, applicable requirements, method, risk controls, criteria and record access. Preserve raw records, dates, exclusions and reviewer decisions. Publication requires independently reviewed real observations and permissions. This proposal is not a validated method, completed experiment, certification or product approval."
+      ]
+    ],
+    "sources": [
+      [
+        "FDA — cosmetic shelf life and factors affecting it",
+        "https://www.fda.gov/cosmetics/cosmetics-labeling/shelf-life-and-expiration-dating-cosmetics"
+      ],
+      [
+        "NIST — design of experiments overview",
+        "https://www.itl.nist.gov/div898/handbook/pmd/section3/pmd31.htm"
+      ]
+    ],
+    "related": "/learn/how-to-plan-a-fragrance-stability-observation-calendar/",
+    "related_label": "Related practical method",
+    "worksheet": {
+      "title": "Proposed study worksheet",
+      "intro": "Record actual observations only after method approval. Leave unmeasured and missing fields blank; do not enter assumed values.",
+      "headers": [
+        "Stage",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Scope",
+          "Formula, packaging and approved condition IDs",
+          "Defined before observations"
+        ],
+        [
+          "Observation",
+          "Reference images and actual observations",
+          "Record actual evidence and deviations"
+        ],
+        [
+          "Decision",
+          "Observed findings, limitations and responsible reviewer",
+          "Pending independent review"
+        ]
+      ],
+      "fields": [
+        "Instrument record if used and time point",
+        "Raw observation references, actual dates, units and deviations",
+        "Reviewer decision, excluded records and unresolved questions"
+      ],
+      "links": [
+        [
+          "Reviewed studies",
+          "/research/studies/"
+        ]
+      ]
+    }
+  },
+  "fragrance-blotter-descriptor-agreement-study-protocol": {
+    "title": "Fragrance blotter descriptor agreement study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Assess agreement of coded sensory descriptors across independent evaluators within one approved procedure.",
+    "sections": [
+      [
+        "Question and comparison scope",
+        "The qualified coordinator defines suitable material handling, blotter presentation, observation windows and vocabulary. Use neutral sample codes and a documented presentation order. Keep evaluators' responses independent until recording is complete."
+      ],
+      [
+        "Observation plan",
+        "Record each chosen descriptor, uncertainty and missing response separately. Preserve the code mapping with the coordinator and note any differences in evaluation time or sample preparation."
+      ],
+      [
+        "Analysis and limitations",
+        "Summarize agreement and disagreements with the actual number of valid responses. This comparison is descriptive; it does not identify ingredients, allergens or a natural origin."
+      ],
+      [
+        "Publication gate",
+        "Before any testing, obtain the responsible technical owner's approval of materials, applicable requirements, method, risk controls, criteria and record access. Preserve raw records, dates, exclusions and reviewer decisions. Publication requires independently reviewed real observations and permissions. This proposal is not a validated method, completed experiment, certification or product approval."
+      ]
+    ],
+    "sources": [
+      [
+        "ISO 6658 — sensory analysis methodology (public abstract)",
+        "https://www.iso.org/standard/65519.html"
+      ],
+      [
+        "ISO 13299 — sensory profile guidance (public abstract)",
+        "https://www.iso.org/standard/58042.html"
+      ]
+    ],
+    "related": "/learn/how-to-prepare-a-coded-fragrance-sensory-comparison/",
+    "related_label": "Related practical method",
+    "worksheet": {
+      "title": "Proposed study worksheet",
+      "intro": "Record actual observations only after method approval. Leave unmeasured and missing fields blank; do not enter assumed values.",
+      "headers": [
+        "Stage",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Scope",
+          "Coded materials, assessor procedure and vocabulary",
+          "Defined before observations"
+        ],
+        [
+          "Observation",
+          "Individual descriptor selections and uncertainties",
+          "Record actual evidence and deviations"
+        ],
+        [
+          "Decision",
+          "Observed findings, limitations and responsible reviewer",
+          "Pending independent review"
+        ]
+      ],
+      "fields": [
+        "Presentation order and evaluator count",
+        "Raw observation references, actual dates, units and deviations",
+        "Reviewer decision, excluded records and unresolved questions"
+      ],
+      "links": [
+        [
+          "Reviewed studies",
+          "/research/studies/"
+        ]
+      ]
+    }
+  },
+  "soap-fragrance-discoloration-observation-study-protocol": {
+    "title": "Soap fragrance discoloration observation study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Document appearance changes for supplied fragrance references in the actual soap system.",
+    "sections": [
+      [
+        "Question and comparison scope",
+        "The qualified product owner must approve the soap formulations and processing conditions. Identify the base, fragrance grade and lot, reference specimens and comparable observation intervals; record every formulation change."
+      ],
+      [
+        "Observation plan",
+        "Record baseline appearance and subsequent images, with actual age and environmental records. Distinguish surface discoloration, uneven color and observed separation. Do not infer vanillin content or another chemical identity from appearance."
+      ],
+      [
+        "Analysis and limitations",
+        "Compare observed changes by actual specimen and age; describe limitations and incomplete records. Do not use this study as a cosmetic safety or general soap compatibility certification."
+      ],
+      [
+        "Publication gate",
+        "Before any testing, obtain the responsible technical owner's approval of materials, applicable requirements, method, risk controls, criteria and record access. Preserve raw records, dates, exclusions and reviewer decisions. Publication requires independently reviewed real observations and permissions. This proposal is not a validated method, completed experiment, certification or product approval."
+      ]
+    ],
+    "sources": [
+      [
+        "NIST — design of experiments overview",
+        "https://www.itl.nist.gov/div898/handbook/pmd/section3/pmd31.htm"
+      ],
+      [
+        "FDA — cosmetic shelf life and factors affecting it",
+        "https://www.fda.gov/cosmetics/cosmetics-labeling/shelf-life-and-expiration-dating-cosmetics"
+      ],
+      [
+        "IFRA — conformity certificate scope",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards/certification-of-ifra-standards"
+      ]
+    ],
+    "related": "/learn/soap-fragrance-compatibility/",
+    "related_label": "Related practical method",
+    "worksheet": {
+      "title": "Proposed study worksheet",
+      "intro": "Record actual observations only after method approval. Leave unmeasured and missing fields blank; do not enter assumed values.",
+      "headers": [
+        "Stage",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Scope",
+          "Soap formulation, fragrance and reference IDs",
+          "Defined before observations"
+        ],
+        [
+          "Observation",
+          "Baseline and subsequent appearance records",
+          "Record actual evidence and deviations"
+        ],
+        [
+          "Decision",
+          "Observed findings, limitations and responsible reviewer",
+          "Pending independent review"
+        ]
+      ],
+      "fields": [
+        "Handling and observation conditions",
+        "Raw observation references, actual dates, units and deviations",
+        "Reviewer decision, excluded records and unresolved questions"
+      ],
+      "links": [
+        [
+          "Reviewed studies",
+          "/research/studies/"
+        ]
+      ]
+    }
+  },
+  "soap-fragrance-descriptor-retention-study-protocol": {
+    "title": "Soap fragrance descriptor retention study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Compare documented scent character in coded soap specimens at matched observation ages.",
+    "sections": [
+      [
+        "Question and comparison scope",
+        "Select a defined finished soap formulation and approved sensory procedure with the technical reviewer. Establish sample identification, observation windows and target descriptors; retain comparable reference specimens."
+      ],
+      [
+        "Observation plan",
+        "Record coded descriptors and uncertainty under the approved conditions, separating description, preference and intensity. Note missed time points and changes in specimen handling."
+      ],
+      [
+        "Analysis and limitations",
+        "Summarize the observed characterization at matching ages and include evaluator counts. Do not claim fragrance retention across other formulas, usage events or any product safety outcome."
+      ],
+      [
+        "Publication gate",
+        "Before any testing, obtain the responsible technical owner's approval of materials, applicable requirements, method, risk controls, criteria and record access. Preserve raw records, dates, exclusions and reviewer decisions. Publication requires independently reviewed real observations and permissions. This proposal is not a validated method, completed experiment, certification or product approval."
+      ]
+    ],
+    "sources": [
+      [
+        "ISO 6658 — sensory analysis methodology (public abstract)",
+        "https://www.iso.org/standard/65519.html"
+      ],
+      [
+        "ISO 13299 — sensory profile guidance (public abstract)",
+        "https://www.iso.org/standard/58042.html"
+      ],
+      [
+        "FDA — cosmetic shelf life and factors affecting it",
+        "https://www.fda.gov/cosmetics/cosmetics-labeling/shelf-life-and-expiration-dating-cosmetics"
+      ]
+    ],
+    "related": "/learn/how-to-prepare-a-coded-fragrance-sensory-comparison/",
+    "related_label": "Related practical method",
+    "worksheet": {
+      "title": "Proposed study worksheet",
+      "intro": "Record actual observations only after method approval. Leave unmeasured and missing fields blank; do not enter assumed values.",
+      "headers": [
+        "Stage",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Scope",
+          "Soap formula, lot and coded evaluation plan",
+          "Defined before observations"
+        ],
+        [
+          "Observation",
+          "Descriptor ratings at actual time points",
+          "Record actual evidence and deviations"
+        ],
+        [
+          "Decision",
+          "Observed findings, limitations and responsible reviewer",
+          "Pending independent review"
+        ]
+      ],
+      "fields": [
+        "Assessor count and specimen differences",
+        "Raw observation references, actual dates, units and deviations",
+        "Reviewer decision, excluded records and unresolved questions"
+      ],
+      "links": [
+        [
+          "Reviewed studies",
+          "/research/studies/"
+        ]
+      ]
+    }
+  },
+  "cosmetic-base-packaging-appearance-study-protocol": {
+    "title": "Cosmetic base packaging appearance study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Compare documented appearance changes in actual approved cosmetic base and packaging combinations.",
+    "sections": [
+      [
+        "Question and comparison scope",
+        "Identify exact formulation, packaging and closure references, including lots. Qualified personnel define the relevant stability and safety plan with appropriate controls; this worksheet only covers the specified appearance observations."
+      ],
+      [
+        "Observation plan",
+        "Record baseline and subsequent pack observations, visible changes to the product, closure or container and actual elapsed dates. Refer suspected contamination, leakage or other concerning finding to the responsible reviewer without further handling."
+      ],
+      [
+        "Analysis and limitations",
+        "Report observed changes and incomplete evidence by exact system. Do not infer preservation, microbial safety, packaging migration compliance or product shelf life from visual observations."
+      ],
+      [
+        "Publication gate",
+        "Before any testing, obtain the responsible technical owner's approval of materials, applicable requirements, method, risk controls, criteria and record access. Preserve raw records, dates, exclusions and reviewer decisions. Publication requires independently reviewed real observations and permissions. This proposal is not a validated method, completed experiment, certification or product approval."
+      ]
+    ],
+    "sources": [
+      [
+        "FDA — cosmetic shelf life and factors affecting it",
+        "https://www.fda.gov/cosmetics/cosmetics-labeling/shelf-life-and-expiration-dating-cosmetics"
+      ],
+      [
+        "NIST — design of experiments overview",
+        "https://www.itl.nist.gov/div898/handbook/pmd/section3/pmd31.htm"
+      ],
+      [
+        "IFRA — conformity certificate scope",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards/certification-of-ifra-standards"
+      ]
+    ],
+    "related": "/learn/how-to-plan-a-fragrance-stability-observation-calendar/",
+    "related_label": "Related practical method",
+    "worksheet": {
+      "title": "Proposed study worksheet",
+      "intro": "Record actual observations only after method approval. Leave unmeasured and missing fields blank; do not enter assumed values.",
+      "headers": [
+        "Stage",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Scope",
+          "Cosmetic base and packaging lot references",
+          "Defined before observations"
+        ],
+        [
+          "Observation",
+          "Time-specific pack and product appearance",
+          "Record actual evidence and deviations"
+        ],
+        [
+          "Decision",
+          "Observed findings, limitations and responsible reviewer",
+          "Pending independent review"
+        ]
+      ],
+      "fields": [
+        "Qualified review and unresolved findings",
+        "Raw observation references, actual dates, units and deviations",
+        "Reviewer decision, excluded records and unresolved questions"
+      ],
+      "links": [
+        [
+          "Reviewed studies",
+          "/research/studies/"
+        ]
+      ]
+    }
+  },
+  "fragrance-sensory-presentation-order-study-protocol": {
+    "title": "Fragrance sensory presentation order study protocol",
+    "cluster": "Research protocols (proposed)",
+    "intro": "Proposed study protocol — no experiments or results are claimed. Examine whether the recorded presentation sequence is associated with descriptor ratings in a narrowly defined approved sensory study.",
+    "sections": [
+      [
+        "Question and comparison scope",
+        "A qualified coordinator selects suitable samples and safe handling conditions. Define the same agreed descriptors and response scale for all participants, and record a randomized or balanced presentation assignment approved in the study plan."
+      ],
+      [
+        "Observation plan",
+        "Record coded sample identifiers, sequence positions, observation windows and individual responses. Keep missing values and documented deviations separate and preserve the assignment record for analysis."
+      ],
+      [
+        "Analysis and limitations",
+        "Compare responses across recorded positions and show the number of observations per position. Any possible order effect requires appropriate analysis and does not establish ingredient composition or universal scent preferences."
+      ],
+      [
+        "Publication gate",
+        "Before any testing, obtain the responsible technical owner's approval of materials, applicable requirements, method, risk controls, criteria and record access. Preserve raw records, dates, exclusions and reviewer decisions. Publication requires independently reviewed real observations and permissions. This proposal is not a validated method, completed experiment, certification or product approval."
+      ]
+    ],
+    "sources": [
+      [
+        "NIST — design of experiments overview",
+        "https://www.itl.nist.gov/div898/handbook/pmd/section3/pmd31.htm"
+      ],
+      [
+        "ISO 6658 — sensory analysis methodology (public abstract)",
+        "https://www.iso.org/standard/65519.html"
+      ],
+      [
+        "ISO 13299 — sensory profile guidance (public abstract)",
+        "https://www.iso.org/standard/58042.html"
+      ]
+    ],
+    "related": "/learn/how-to-document-excluded-observations-in-fragrance-research/",
+    "related_label": "Related practical method",
+    "worksheet": {
+      "title": "Proposed study worksheet",
+      "intro": "Record actual observations only after method approval. Leave unmeasured and missing fields blank; do not enter assumed values.",
+      "headers": [
+        "Stage",
+        "Record",
+        "Review"
+      ],
+      "rows": [
+        [
+          "Scope",
+          "Coded samples, presentation assignment and assessor plan",
+          "Defined before observations"
+        ],
+        [
+          "Observation",
+          "Individual raw ratings and order positions",
+          "Record actual evidence and deviations"
+        ],
+        [
+          "Decision",
+          "Observed findings, limitations and responsible reviewer",
+          "Pending independent review"
+        ]
+      ],
+      "fields": [
+        "Missing data, order allocation and interpretation",
+        "Raw observation references, actual dates, units and deviations",
+        "Reviewer decision, excluded records and unresolved questions"
+      ],
+      "links": [
+        [
+          "Reviewed studies",
+          "/research/studies/"
+        ]
+      ]
+    }
   }
 }

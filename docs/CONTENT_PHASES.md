@@ -34,3 +34,7 @@ Source-linked qualitative buyer intent, application-specific sourcing briefs and
 ## Project buyer questions
 
 103 new sourcing FAQ answers are integrated with the 100 original project records. The central FAQ library now contains 500 draft entries. Each source and the FAQ hub separately require valid editorial approvals in public mode; changing the project's answer withdraws an old digest approval. The project checklist API and its public HTML display the same answers. No laboratory, stock or legal conclusions are implied.
+
+## Application science and methods (09D / 10F)
+
+Twenty original proposed study designs and eight practical method guides extend the learning library to 140 entries. Forty protocols and 46 worksheets are now present. The 500 central FAQ entries are unchanged. The public NIST DOE overview, ISO sensory-analysis abstracts, NCA candle standards overview, IFRA conformity guidance and FDA shelf-life information were consulted as conceptual references, not reproduced as test standards or used as product-specific approvals. New content requires qualified method, safety and editorial review. The study designs record actual specimens, methods, units, observations, deviations and independent reviewer decisions; no exposure limits, formula recipes, safety verdicts, trial results or commercial shelf-life claims are prefilled.

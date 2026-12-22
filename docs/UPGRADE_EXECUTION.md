@@ -233,6 +233,13 @@ readiness output private.
 - [x] Validate unique answer anchors, original source paths, API/MCP parity, exact-digest review and 500 total draft FAQ answers.
 - [ ] Independent factual and specialist review remain required. The numeric draft target is not a claim of approved answer coverage or ranking.
 
+## Phase 09D / 10F — Application science and observation methods
+
+- [x] Add 20 original, reference-linked proposed studies across candle, wax melt, diffuser, spray, fine fragrance, sensory and cosmetic applications. The 40-protocol planning target is now met; no actual experiments or results are asserted.
+- [x] Add eight practical methods for designing comparisons, coded sensory assessment, visual observations, pump records, burn-report review, stability scheduling, change control and exclusions.
+- [x] Add 20 study-specific worksheets, extend source counts and review-gate regression coverage. Total: 140 learning entries, 40 proposed protocols, 46 worksheets, 500 buyer FAQ entries unchanged.
+- [ ] Verify full CI for this revision; obtain qualified method and native editorial review. Actual experiments, measurements and independently reviewed results remain outstanding.
+
 ## Remaining phases and acceptance dependencies
 
 | Phase | Existing foundation | Next implementation batch | Acceptance / dependency |
@@ -246,8 +253,8 @@ readiness output private.
 | 06 | Quote checkout, exact single and multi-SKU offers | General cart, destination rates, refunds, invoices | Provider tests and explicit live approval |
 | 07 | Quotes, procurement, accounts | Further trade tiers, warehouse and supplier workflows | Operational reconciliation |
 | 08 | Document finder and batch records | Review real renewal records and applicability | Genuine current supplier documents |
-| 09 | 20 draft protocols, research publication | Study worksheets, observations and reviewed reports | Real lab work; target 40 projects |
-| 10 | 112 guides, 500 FAQ entries | Original reviewed learning and project content | Target 300 guides; 500 answers and 100 project checklists drafted, review pending |
+| 09 | 40 draft protocols with worksheets, research publication | Qualified method review, actual observations and reviewed reports | 40 actual studies still require real lab work |
+| 10 | 140 guides, 500 FAQ entries | Original reviewed learning and project content | Target 300 guides; 500 answers and 100 project checklists drafted, review pending |
 | 11 | 25 arithmetic tools and selectors | Verified calculations, product-linked tools and workspace | 25 arithmetic tools implemented; production and privacy acceptance pending |
 | 12 | Canonicals, sitemaps, discovery API/MCP | External crawl, feeds, accessibility and monitoring | Approved public content, verified offers |
 | 13 | 69 market guides, locale workflow | Substantive market research and native review | Target 196 countries; 19 starter languages implemented, native review pending |
