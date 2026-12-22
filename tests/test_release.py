@@ -132,7 +132,9 @@ class Pilot(unittest.TestCase):
             for path in ('/learn/','/market-guides/'):
                 self.assertNotIn(release.absolute(path),paths)
                 self.assertIn(b'noindex',client.get(path).data)
-            self.assertIn(release.absolute('/projects/candles/'),paths)
+            self.assertNotIn(release.absolute('/projects/candles/'),paths)
+            self.assertNotIn(release.absolute('/projects/'),paths)
+            self.assertEqual(client.get('/projects/candles/').status_code,404)
             self.assertIn(key.upper().encode(),client.get('/compare/?p='+key).data)
             self.assertNotIn(release.absolute('/samples/'),paths)
             with psycopg.connect() as c:c.execute("UPDATE products SET description='' WHERE id=%s",(pid,))

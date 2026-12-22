@@ -1,0 +1,2330 @@
+{
+  "candles": {
+    "title": "Candles and wax melts",
+    "group": "Candles",
+    "brief": "Specify the wax, vessel diameter and target fill. For a candle, ask for a burn record covering the exact wick, wax, vessel and oil combination.",
+    "collections": [
+      "Candle and wax melt oils",
+      "Container wax",
+      "Wax melt wax",
+      "Glass candle jars",
+      "Cotton wicks",
+      "Candle starter kits"
+    ],
+    "tool": "wick-selector",
+    "tool_label": "Wax and wick records",
+    "sections": [
+      [
+        "Describe your request",
+        "Wax and vessel references, wick candidates and fragrance lot."
+      ],
+      [
+        "Evidence and trial record",
+        "Compare specific material records and obtain qualified finished-candle evidence."
+      ]
+    ]
+  },
+  "diffusers": {
+    "title": "Reed diffusers",
+    "group": "Diffusers",
+    "brief": "Match the neck opening to the reed bundle. Ask for evaporation and clarity observations for the proposed base, oil and reeds over your intended test period.",
+    "collections": [
+      "Reed diffuser oils",
+      "Diffuser bases",
+      "Reed sticks",
+      "Diffuser bottles",
+      "Diffuser collars and stoppers",
+      "Reed diffuser kits"
+    ],
+    "tool": "yield",
+    "tool_label": "Estimate the material required for a batch",
+    "sections": [
+      [
+        "Describe your request",
+        "Oil, base, reeds, bottle and observation schedule."
+      ],
+      [
+        "Evidence and trial record",
+        "Request actual compatibility and evaporation records for the proposed combination."
+      ]
+    ]
+  },
+  "perfumery": {
+    "title": "Fine fragrance",
+    "group": "Fine fragrance",
+    "brief": "Describe the scent profile, carrier and finished format. Request sample options, a current document for the intended use and the pack sizes available for a repeat purchase.",
+    "collections": [
+      "Fine fragrance oils",
+      "Perfumery ingredients",
+      "Blending accords",
+      "Perfume bases",
+      "Perfume bottles",
+      "Perfume making kits"
+    ],
+    "tool": "ifra-check",
+    "tool_label": "Compare documented limits",
+    "sections": [
+      [
+        "Describe your request",
+        "Concentrate code, carrier grade, finished format, intended market."
+      ],
+      [
+        "Evidence and trial record",
+        "Request current application documents and qualified formulation review."
+      ]
+    ]
+  },
+  "soap": {
+    "title": "Soap and body care",
+    "group": "Soap and body",
+    "brief": "Tell the supplier which base you use and whether the product rinses off. Request evidence for that application and observations about colour and scent after processing.",
+    "collections": [
+      "Soap and body oils",
+      "Melt and pour soap bases",
+      "Soap molds",
+      "Soap colorants",
+      "Cosmetic bases",
+      "Soap making kits"
+    ],
+    "tool": "scale",
+    "tool_label": "Scale a trial batch",
+    "sections": [
+      [
+        "Describe your request",
+        "Base type and grade, oil code, pack and use conditions."
+      ],
+      [
+        "Evidence and trial record",
+        "Compare exact material compatibility; qualified review determines finished-product evidence."
+      ]
+    ]
+  },
+  "sprays": {
+    "title": "Room and linen sprays",
+    "group": "Sprays",
+    "brief": "State whether the spray is for room air, fabric or both. Specify the carrier, spray pump and fabrics, and ask for relevant stability, residue and packaging test records.",
+    "collections": [
+      "Room and linen spray oils",
+      "Room spray bases",
+      "Spray bottles",
+      "Packaging and labels"
+    ],
+    "tool": "spray",
+    "tool_label": "Plan a spray batch by mass",
+    "sections": [
+      [
+        "Describe your request",
+        "Carrier, oil reference, pump, intended application and textile type."
+      ],
+      [
+        "Evidence and trial record",
+        "Confirm compatibility and relevant qualified testing before release."
+      ]
+    ]
+  },
+  "laundry": {
+    "title": "Laundry and home care",
+    "group": "Laundry and home care",
+    "brief": "Identify powder, liquid or another format. Describe the base, wash conditions and scent target after drying. Request matching wash and retention test results.",
+    "collections": [
+      "Laundry and home care oils",
+      "Discovery sets",
+      "Digital scales",
+      "Packaging and labels"
+    ],
+    "tool": "batch",
+    "tool_label": "Estimate the trial batch mass",
+    "sections": [
+      [
+        "Describe your request",
+        "Base identity, fragrance lot, wash conditions and textile type."
+      ],
+      [
+        "Evidence and trial record",
+        "Review actual performance observations; avoid extrapolation to unrelated bases."
+      ]
+    ]
+  },
+  "soy-container-candle": {
+    "title": "Soy container candle",
+    "group": "Candles",
+    "brief": "Compare candidate wax grades in the exact jar geometry; do not choose a wick from diameter alone.",
+    "collections": [
+      "Soy wax",
+      "Candle and wax melt oils",
+      "Glass candle jars",
+      "Cotton wicks"
+    ],
+    "tool": "wick-selector",
+    "tool_label": "Compare wick candidates",
+    "sections": [
+      [
+        "Describe your request",
+        "Supplier wax grade, vessel interior diameter, candidate wick code and fragrance reference."
+      ],
+      [
+        "Evidence and trial record",
+        "Record controlled burn observations for each candidate and request the matching supplier documentation."
+      ]
+    ]
+  },
+  "coconut-container-candle": {
+    "title": "Coconut wax container candle",
+    "group": "Candles",
+    "brief": "Identify the exact coconut wax blend, not just its marketing name, and the intended container.",
+    "collections": [
+      "Coconut wax",
+      "Candle and wax melt oils",
+      "Glass candle jars",
+      "Cotton wicks"
+    ],
+    "tool": "wick-selector",
+    "tool_label": "Compare wick candidates",
+    "sections": [
+      [
+        "Describe your request",
+        "Wax product code, supplier handling instructions, actual fill mass and glass specification."
+      ],
+      [
+        "Evidence and trial record",
+        "Record surface and adhesion observations and arrange a qualified burn evaluation."
+      ]
+    ]
+  },
+  "paraffin-jar-candle": {
+    "title": "Paraffin jar candle",
+    "group": "Candles",
+    "brief": "Compare paraffin grades intended for jars using a consistent fragrance and vessel.",
+    "collections": [
+      "Paraffin wax",
+      "Candle and wax melt oils",
+      "Glass candle jars",
+      "Cotton wicks"
+    ],
+    "tool": "wick-selector",
+    "tool_label": "Compare wick candidates",
+    "sections": [
+      [
+        "Describe your request",
+        "Wax grade, oil reference, vessel dimensions and candidate wick specifications."
+      ],
+      [
+        "Evidence and trial record",
+        "Compare batch appearance and independently documented burn suitability."
+      ]
+    ]
+  },
+  "beeswax-container-candle": {
+    "title": "Beeswax container candle",
+    "group": "Candles",
+    "brief": "Evaluate the natural wax's own scent alongside the chosen fragrance and vessel.",
+    "collections": [
+      "Beeswax",
+      "Candle and wax melt oils",
+      "Glass candle jars",
+      "Cotton wicks"
+    ],
+    "tool": "wick-selector",
+    "tool_label": "Compare wick candidates",
+    "sections": [
+      [
+        "Describe your request",
+        "Exact beeswax grade, lot, container specification and wick candidate."
+      ],
+      [
+        "Evidence and trial record",
+        "Keep fragrance evaluation separate from burn qualification and retain supplier lot records."
+      ]
+    ]
+  },
+  "ceramic-vessel-candle": {
+    "title": "Ceramic vessel candle",
+    "group": "Candles",
+    "brief": "Specify the exact ceramic vessel and confirm that the supplier provides relevant candle-use evidence.",
+    "collections": [
+      "Ceramic jars",
+      "Container wax",
+      "Candle and wax melt oils",
+      "Cotton wicks"
+    ],
+    "tool": "wick-selector",
+    "tool_label": "Compare wick candidates",
+    "sections": [
+      [
+        "Describe your request",
+        "Internal diameter, vessel batch, glaze specification and candle-use documents."
+      ],
+      [
+        "Evidence and trial record",
+        "Inspect each received vessel and verify the specific finished configuration before sale."
+      ]
+    ]
+  },
+  "tin-candle": {
+    "title": "Travel tin candle",
+    "group": "Candles",
+    "brief": "Evaluate tin closure, seams and the actual wax/wick configuration intended for the tin.",
+    "collections": [
+      "Candle tins",
+      "Container wax",
+      "Candle and wax melt oils",
+      "Wick centering tools",
+      "Cotton wicks"
+    ],
+    "tool": "wick-selector",
+    "tool_label": "Compare wick candidates",
+    "sections": [
+      [
+        "Describe your request",
+        "Tin dimensions, finish, lid fit, wax grade and wick-centering tool."
+      ],
+      [
+        "Evidence and trial record",
+        "Record container condition and obtain an appropriate finished-candle evaluation."
+      ]
+    ]
+  },
+  "wide-vessel-candle": {
+    "title": "Wide vessel candle",
+    "group": "Candles",
+    "brief": "A wider vessel may need a different wick system; compare only defined candidate configurations.",
+    "collections": [
+      "Candle and wax melt oils",
+      "Container wax",
+      "Glass candle jars",
+      "Cotton wicks"
+    ],
+    "tool": "wick-selector",
+    "tool_label": "Compare wick candidates",
+    "sections": [
+      [
+        "Describe your request",
+        "Interior diameter, shape, material, fill depth, wick plan and wax lot."
+      ],
+      [
+        "Evidence and trial record",
+        "Keep a separate verification record for every changed configuration."
+      ]
+    ]
+  },
+  "small-votive-candle": {
+    "title": "Small votive candle",
+    "group": "Candles",
+    "brief": "Specify the intended holder and whether the wax format is designed for a freestanding votive.",
+    "collections": [
+      "Pillar wax",
+      "Cotton wicks",
+      "Candle and wax melt oils",
+      "Digital scales"
+    ],
+    "tool": "wick-selector",
+    "tool_label": "Compare wick candidates",
+    "sections": [
+      [
+        "Describe your request",
+        "Wax type, mold or holder dimensions, wick code and net fill."
+      ],
+      [
+        "Evidence and trial record",
+        "Evaluate release from mold and document the required holder and burn interpretation."
+      ]
+    ]
+  },
+  "pillar-candle": {
+    "title": "Pillar candle",
+    "group": "Candles",
+    "brief": "Source wax intended for self-supporting shapes and specify the diameter and mold.",
+    "collections": [
+      "Pillar wax",
+      "Candle and wax melt oils",
+      "Cotton wicks",
+      "Thermometers"
+    ],
+    "tool": "wick-selector",
+    "tool_label": "Compare wick candidates",
+    "sections": [
+      [
+        "Describe your request",
+        "Pillar wax grade, mold dimensions, wick identity and target shape."
+      ],
+      [
+        "Evidence and trial record",
+        "Check dimensional stability and arrange the qualified burn test for the final geometry."
+      ]
+    ]
+  },
+  "colored-container-candle": {
+    "title": "Colored container candle",
+    "group": "Candles",
+    "brief": "Keep fragrance, dye and wax identifiers distinct; a color change may require requalification.",
+    "collections": [
+      "Candle dyes",
+      "Container wax",
+      "Candle and wax melt oils",
+      "Glass candle jars",
+      "Cotton wicks"
+    ],
+    "tool": "wick-selector",
+    "tool_label": "Compare wick candidates",
+    "sections": [
+      [
+        "Describe your request",
+        "Dye reference, wax grade, fragrance reference and candidate wick."
+      ],
+      [
+        "Evidence and trial record",
+        "Compare appearance, dye migration and documented finished-candle performance."
+      ]
+    ]
+  },
+  "seasonal-candle-assortment": {
+    "title": "Seasonal candle assortment",
+    "group": "Candles",
+    "brief": "Plan a limited seasonal assortment sharing a pack where suitable, without assuming shared safety results.",
+    "collections": [
+      "Candle and wax melt oils",
+      "Container wax",
+      "Glass candle jars",
+      "Cotton wicks"
+    ],
+    "tool": "wick-selector",
+    "tool_label": "Compare wick candidates",
+    "sections": [
+      [
+        "Describe your request",
+        "Each scent SKU, batch size, vessel code, label version and evidence set."
+      ],
+      [
+        "Evidence and trial record",
+        "Create a per-scent qualification register and reserve a retained sample from each lot."
+      ]
+    ]
+  },
+  "candle-refill-feasibility": {
+    "title": "Candle refill feasibility",
+    "group": "Candles",
+    "brief": "Treat a refill as a new configuration; verify the intended vessel is suitable for reuse and the insert exactly fits.",
+    "collections": [
+      "Candle and wax melt oils",
+      "Container wax",
+      "Glass candle jars",
+      "Cotton wicks"
+    ],
+    "tool": "wick-selector",
+    "tool_label": "Compare wick candidates",
+    "sections": [
+      [
+        "Describe your request",
+        "Vessel reuse instructions, refill geometry, material grade and wick arrangement."
+      ],
+      [
+        "Evidence and trial record",
+        "Record inspection criteria and obtain appropriate evidence before offering refills."
+      ]
+    ]
+  },
+  "clamshell-wax-melt": {
+    "title": "Clamshell wax melt",
+    "group": "Wax melts",
+    "brief": "Compare wax release and packaging contact compatibility for the exact clamshell material.",
+    "collections": [
+      "Wax melt wax",
+      "Wax melt molds",
+      "Candle and wax melt oils",
+      "Packaging and labels"
+    ],
+    "tool": "fill-yield",
+    "tool_label": "Estimate saleable fill yield",
+    "sections": [
+      [
+        "Describe your request",
+        "Mold cavity dimensions, wax code, fragrance grade and clamshell resin."
+      ],
+      [
+        "Evidence and trial record",
+        "Record release, deformation and packaging compatibility under intended conditions."
+      ]
+    ]
+  },
+  "snap-bar-wax-melt": {
+    "title": "Snap bar wax melt",
+    "group": "Wax melts",
+    "brief": "Design for clean portion separation and label the net content accurately.",
+    "collections": [
+      "Wax melt wax",
+      "Wax melt molds",
+      "Candle and wax melt oils",
+      "Packaging and labels"
+    ],
+    "tool": "fill-yield",
+    "tool_label": "Estimate saleable fill yield",
+    "sections": [
+      [
+        "Describe your request",
+        "Mold cavity, target mass, wax grade and intended break points."
+      ],
+      [
+        "Evidence and trial record",
+        "Inspect break consistency and check packaging withstands routine handling."
+      ]
+    ]
+  },
+  "individual-wax-melt-cubes": {
+    "title": "Individually packed wax melt cubes",
+    "group": "Wax melts",
+    "brief": "Determine repeatable cube mass before selecting individual wraps or a carton.",
+    "collections": [
+      "Wax melt wax",
+      "Wax melt molds",
+      "Candle and wax melt oils",
+      "Packaging and labels"
+    ],
+    "tool": "fill-yield",
+    "tool_label": "Estimate saleable fill yield",
+    "sections": [
+      [
+        "Describe your request",
+        "Cavity volume, wax lot, measured cube mass and wrapper dimensions."
+      ],
+      [
+        "Evidence and trial record",
+        "Record yield, damaged pieces and wrapping fit; confirm label requirements."
+      ]
+    ]
+  },
+  "botanical-look-wax-melt": {
+    "title": "Botanical-look wax melt",
+    "group": "Wax melts",
+    "brief": "Evaluate appearance without assuming added botanicals are suitable for a heated product.",
+    "collections": [
+      "Wax melt wax",
+      "Wax melt molds",
+      "Candle and wax melt oils",
+      "Packaging and labels"
+    ],
+    "tool": "fill-yield",
+    "tool_label": "Estimate saleable fill yield",
+    "sections": [
+      [
+        "Describe your request",
+        "Exact decorative component, supplier application evidence, intended warmer and wax."
+      ],
+      [
+        "Evidence and trial record",
+        "Prefer a verified configuration; reject unqualified decoration and record appearance stability."
+      ]
+    ]
+  },
+  "colored-wax-melt-sampler": {
+    "title": "Colored wax melt sampler",
+    "group": "Wax melts",
+    "brief": "Use a clear color-to-scent mapping so pieces and lot codes remain distinguishable.",
+    "collections": [
+      "Candle dyes",
+      "Wax melt wax",
+      "Wax melt molds",
+      "Candle and wax melt oils",
+      "Packaging and labels"
+    ],
+    "tool": "fill-yield",
+    "tool_label": "Estimate saleable fill yield",
+    "sections": [
+      [
+        "Describe your request",
+        "Scent codes, colorant references, mold map and sampler compartments."
+      ],
+      [
+        "Evidence and trial record",
+        "Inspect staining, scent transfer and traceability across stored samples."
+      ]
+    ]
+  },
+  "wax-melt-gift-tray": {
+    "title": "Wax melt gift tray",
+    "group": "Wax melts",
+    "brief": "Plan the tray around the measured finished pieces and prevent scent cross-transfer.",
+    "collections": [
+      "Wax melt wax",
+      "Wax melt molds",
+      "Candle and wax melt oils",
+      "Packaging and labels"
+    ],
+    "tool": "fill-yield",
+    "tool_label": "Estimate saleable fill yield",
+    "sections": [
+      [
+        "Describe your request",
+        "Piece dimensions, quantity per tray, divider material and outer box code."
+      ],
+      [
+        "Evidence and trial record",
+        "Check fit, transit handling and retained samples from each scent."
+      ]
+    ]
+  },
+  "wax-melt-replenishment": {
+    "title": "Wax melt replenishment run",
+    "group": "Wax melts",
+    "brief": "Match prior pack, wax and scent references before repeating a successful batch.",
+    "collections": [
+      "Wax melt wax",
+      "Wax melt molds",
+      "Candle and wax melt oils",
+      "Packaging and labels"
+    ],
+    "tool": "fill-yield",
+    "tool_label": "Estimate saleable fill yield",
+    "sections": [
+      [
+        "Describe your request",
+        "Previous purchase codes, current supplier revision, batch record and remaining inventory."
+      ],
+      [
+        "Evidence and trial record",
+        "Compare current material identity and record any change requiring a repeat trial."
+      ]
+    ]
+  },
+  "wax-melt-fragrance-screen": {
+    "title": "Wax melt fragrance screen",
+    "group": "Wax melts",
+    "brief": "Compare candidate oils in the same documented wax and warmer set-up, without treating one observation as universal.",
+    "collections": [
+      "Wax melt wax",
+      "Wax melt molds",
+      "Candle and wax melt oils",
+      "Packaging and labels"
+    ],
+    "tool": "fill-yield",
+    "tool_label": "Estimate saleable fill yield",
+    "sections": [
+      [
+        "Describe your request",
+        "Candidate IDs, lot references, wax grade and consistent assessment conditions."
+      ],
+      [
+        "Evidence and trial record",
+        "Record times, assessor notes and observed appearance; avoid unsupported performance claims."
+      ]
+    ]
+  },
+  "reed-diffuser-starter": {
+    "title": "Reed diffuser starter trial",
+    "group": "Diffusers",
+    "brief": "Choose a documented base and reed option for one oil and bottle combination.",
+    "collections": [
+      "Reed diffuser oils",
+      "Diffuser bases",
+      "Reed sticks",
+      "Diffuser bottles",
+      "Diffuser collars and stoppers"
+    ],
+    "tool": "evaporation",
+    "tool_label": "Calculate observed evaporation",
+    "sections": [
+      [
+        "Describe your request",
+        "Base revision, fragrance code, reed material and bottle neck diameter."
+      ],
+      [
+        "Evidence and trial record",
+        "Capture initial clarity, reference mass and observations over the planned period."
+      ]
+    ]
+  },
+  "rattan-reed-diffuser": {
+    "title": "Rattan reed diffuser",
+    "group": "Diffusers",
+    "brief": "Compare rattan reed candidates with the selected base rather than assuming nominal size predicts performance.",
+    "collections": [
+      "Reed diffuser oils",
+      "Diffuser bases",
+      "Reed sticks",
+      "Diffuser bottles",
+      "Diffuser collars and stoppers"
+    ],
+    "tool": "evaporation",
+    "tool_label": "Calculate observed evaporation",
+    "sections": [
+      [
+        "Describe your request",
+        "Reed diameter and length, material source, base code, bottle neck and oil lot."
+      ],
+      [
+        "Evidence and trial record",
+        "Record wetting and observed mass change for each identified reed type."
+      ]
+    ]
+  },
+  "fiber-reed-diffuser": {
+    "title": "Fiber reed diffuser",
+    "group": "Diffusers",
+    "brief": "Ask for fiber composition and performance records with the actual base.",
+    "collections": [
+      "Reed diffuser oils",
+      "Diffuser bases",
+      "Reed sticks",
+      "Diffuser bottles",
+      "Diffuser collars and stoppers"
+    ],
+    "tool": "evaporation",
+    "tool_label": "Calculate observed evaporation",
+    "sections": [
+      [
+        "Describe your request",
+        "Reed size and color, base grade, oil reference and container closure."
+      ],
+      [
+        "Evidence and trial record",
+        "Track color transfer, clarity and observed consumption; inspect retained samples."
+      ]
+    ]
+  },
+  "narrow-neck-diffuser": {
+    "title": "Narrow-neck diffuser",
+    "group": "Diffusers",
+    "brief": "Measure neck access and fit before specifying a reed bundle or collar.",
+    "collections": [
+      "Reed diffuser oils",
+      "Diffuser bases",
+      "Reed sticks",
+      "Diffuser bottles",
+      "Diffuser collars and stoppers"
+    ],
+    "tool": "evaporation",
+    "tool_label": "Calculate observed evaporation",
+    "sections": [
+      [
+        "Describe your request",
+        "Neck internal diameter, collar opening, reed diameter and requested count."
+      ],
+      [
+        "Evidence and trial record",
+        "Check fit without damaging closure and record observed stability."
+      ]
+    ]
+  },
+  "wide-neck-diffuser": {
+    "title": "Wide-neck diffuser",
+    "group": "Diffusers",
+    "brief": "Review evaporation and closure design with the complete bottle system.",
+    "collections": [
+      "Reed diffuser oils",
+      "Diffuser bases",
+      "Reed sticks",
+      "Diffuser bottles",
+      "Diffuser collars and stoppers"
+    ],
+    "tool": "evaporation",
+    "tool_label": "Calculate observed evaporation",
+    "sections": [
+      [
+        "Describe your request",
+        "Neck dimensions, reed bundle, diffuser base and transit stopper."
+      ],
+      [
+        "Evidence and trial record",
+        "Record measured mass over time under stated test conditions."
+      ]
+    ]
+  },
+  "small-space-diffuser": {
+    "title": "Small-space diffuser trial",
+    "group": "Diffusers",
+    "brief": "Specify a small-space sensory evaluation while avoiding a promise of area coverage.",
+    "collections": [
+      "Reed diffuser oils",
+      "Diffuser bases",
+      "Reed sticks",
+      "Diffuser bottles",
+      "Diffuser collars and stoppers"
+    ],
+    "tool": "evaporation",
+    "tool_label": "Calculate observed evaporation",
+    "sections": [
+      [
+        "Describe your request",
+        "Container capacity, room conditions, scent code and assessor plan."
+      ],
+      [
+        "Evidence and trial record",
+        "Compare observed scent impressions and consumption without extrapolating to larger spaces."
+      ]
+    ]
+  },
+  "hospitality-diffuser": {
+    "title": "Hospitality diffuser sourcing",
+    "group": "Diffusers",
+    "brief": "Determine placement, replenishment schedule and facility-approved materials before quoting multiple units.",
+    "collections": [
+      "Reed diffuser oils",
+      "Diffuser bases",
+      "Reed sticks",
+      "Diffuser bottles",
+      "Diffuser collars and stoppers"
+    ],
+    "tool": "evaporation",
+    "tool_label": "Calculate observed evaporation",
+    "sections": [
+      [
+        "Describe your request",
+        "Site requirements, approved placement, vessel style and repeat quantities."
+      ],
+      [
+        "Evidence and trial record",
+        "Confirm procurement acceptance criteria and collect exact-component compatibility records."
+      ]
+    ]
+  },
+  "diffuser-refill-pack": {
+    "title": "Diffuser refill pack",
+    "group": "Diffusers",
+    "brief": "Design refills for a specific previously qualified diffuser system, not a universal base.",
+    "collections": [
+      "Reed diffuser oils",
+      "Diffuser bases",
+      "Reed sticks",
+      "Diffuser bottles",
+      "Diffuser collars and stoppers"
+    ],
+    "tool": "evaporation",
+    "tool_label": "Calculate observed evaporation",
+    "sections": [
+      [
+        "Describe your request",
+        "Existing diffuser codes, closure compatibility, refill bottle and label."
+      ],
+      [
+        "Evidence and trial record",
+        "Inspect refill container fit, leakage evidence and the intended disposal instructions."
+      ]
+    ]
+  },
+  "diffuser-color-stability": {
+    "title": "Diffuser color stability comparison",
+    "group": "Diffusers",
+    "brief": "Compare identical batches in identified test conditions so color change can be attributed cautiously.",
+    "collections": [
+      "Reed diffuser oils",
+      "Diffuser bases",
+      "Reed sticks",
+      "Diffuser bottles",
+      "Diffuser collars and stoppers"
+    ],
+    "tool": "evaporation",
+    "tool_label": "Calculate observed evaporation",
+    "sections": [
+      [
+        "Describe your request",
+        "Oil and base lots, glass type, lighting exposure and observation schedule."
+      ],
+      [
+        "Evidence and trial record",
+        "Record color and clarity against a retained reference without inventing shelf life."
+      ]
+    ]
+  },
+  "diffuser-cap-and-stopper": {
+    "title": "Diffuser cap and stopper compatibility",
+    "group": "Diffusers",
+    "brief": "Match delivery stopper, collar and bottle thread finish as separate components.",
+    "collections": [
+      "Diffuser bottles",
+      "Diffuser collars and stoppers",
+      "Packaging and labels"
+    ],
+    "tool": "evaporation",
+    "tool_label": "Calculate observed evaporation",
+    "sections": [
+      [
+        "Describe your request",
+        "Bottle neck drawing, stopper material, closure supplier reference and target pack."
+      ],
+      [
+        "Evidence and trial record",
+        "Inspect fit and request leakage/transport evidence for the exact assembly."
+      ]
+    ]
+  },
+  "diffuser-sample-assortment": {
+    "title": "Diffuser fragrance sample assortment",
+    "group": "Diffusers",
+    "brief": "Choose distinctly identified candidate oils for one stable base system.",
+    "collections": [
+      "Reed diffuser oils",
+      "Diffuser bases",
+      "Reed sticks",
+      "Diffuser bottles",
+      "Diffuser collars and stoppers"
+    ],
+    "tool": "evaporation",
+    "tool_label": "Calculate observed evaporation",
+    "sections": [
+      [
+        "Describe your request",
+        "Sample IDs, base revision, requested evaluation pack and reed model."
+      ],
+      [
+        "Evidence and trial record",
+        "Keep sensory observations and stability observations separate for each candidate."
+      ]
+    ]
+  },
+  "diffuser-reorder": {
+    "title": "Diffuser repeat order checklist",
+    "group": "Diffusers",
+    "brief": "Check whether the previous reed and base grades are still available before reordering.",
+    "collections": [
+      "Reed diffuser oils",
+      "Diffuser bases",
+      "Reed sticks",
+      "Diffuser bottles",
+      "Diffuser collars and stoppers"
+    ],
+    "tool": "evaporation",
+    "tool_label": "Calculate observed evaporation",
+    "sections": [
+      [
+        "Describe your request",
+        "Previous supplier SKUs, purchase quantities, batch notes and current documents."
+      ],
+      [
+        "Evidence and trial record",
+        "Compare current component revisions and note any renewed tests required."
+      ]
+    ]
+  },
+  "room-mist-trial": {
+    "title": "Room mist trial",
+    "group": "Sprays",
+    "brief": "Specify room-air use, a documented spray base and the intended delivery system.",
+    "collections": [
+      "Room and linen spray oils",
+      "Room spray bases",
+      "Spray bottles",
+      "Packaging and labels"
+    ],
+    "tool": "spray",
+    "tool_label": "Plan spray batch by mass",
+    "sections": [
+      [
+        "Describe your request",
+        "Base and oil references, pump type, target fill and intended application."
+      ],
+      [
+        "Evidence and trial record",
+        "Request relevant safety and compatibility evidence and record clarity and pump behavior."
+      ]
+    ]
+  },
+  "linen-mist-trial": {
+    "title": "Linen mist trial",
+    "group": "Sprays",
+    "brief": "Identify intended fabric types and distinguish fabric use from an air-only product.",
+    "collections": [
+      "Room and linen spray oils",
+      "Room spray bases",
+      "Spray bottles",
+      "Packaging and labels"
+    ],
+    "tool": "spray",
+    "tool_label": "Plan spray batch by mass",
+    "sections": [
+      [
+        "Describe your request",
+        "Fabric types, base grade, oil code, pump specification and use conditions."
+      ],
+      [
+        "Evidence and trial record",
+        "Request residue and fabric compatibility observations for the exact formulation."
+      ]
+    ]
+  },
+  "water-based-room-spray": {
+    "title": "Water-based room spray screening",
+    "group": "Sprays",
+    "brief": "A water-containing system needs a validated formulation and appropriate microbial evaluation.",
+    "collections": [
+      "Room and linen spray oils",
+      "Room spray bases",
+      "Spray bottles",
+      "Packaging and labels"
+    ],
+    "tool": "spray",
+    "tool_label": "Plan spray batch by mass",
+    "sections": [
+      [
+        "Describe your request",
+        "Base instructions, oil identity, water specification and proposed pack."
+      ],
+      [
+        "Evidence and trial record",
+        "Have a qualified formulator define stability, preservation and microbial test requirements."
+      ]
+    ]
+  },
+  "alcohol-based-room-spray": {
+    "title": "Alcohol-based room spray sourcing",
+    "group": "Sprays",
+    "brief": "Review the exact solvent system and carrier acceptance before procuring a flammable formulation.",
+    "collections": [
+      "Room and linen spray oils",
+      "Room spray bases",
+      "Spray bottles",
+      "Packaging and labels"
+    ],
+    "tool": "spray",
+    "tool_label": "Plan spray batch by mass",
+    "sections": [
+      [
+        "Describe your request",
+        "Base composition documentation, product references, pack material and intended destination."
+      ],
+      [
+        "Evidence and trial record",
+        "Request SDS, application documentation and transport classification; do not infer suitability."
+      ]
+    ]
+  },
+  "travel-room-spray": {
+    "title": "Travel room spray pack",
+    "group": "Sprays",
+    "brief": "Choose a specific small-format pump and cap that suit the documented base.",
+    "collections": [
+      "Room and linen spray oils",
+      "Room spray bases",
+      "Spray bottles",
+      "Packaging and labels"
+    ],
+    "tool": "spray",
+    "tool_label": "Plan spray batch by mass",
+    "sections": [
+      [
+        "Describe your request",
+        "Bottle capacity, neck diameter, closure reference, base and label area."
+      ],
+      [
+        "Evidence and trial record",
+        "Check leakage, pump operation and carrier acceptance with the exact packed item."
+      ]
+    ]
+  },
+  "fine-mist-pump-selection": {
+    "title": "Fine mist pump selection",
+    "group": "Sprays",
+    "brief": "Compare pump output patterns with the intended base viscosity and bottle neck.",
+    "collections": [
+      "Room and linen spray oils",
+      "Room spray bases",
+      "Spray bottles",
+      "Packaging and labels"
+    ],
+    "tool": "spray",
+    "tool_label": "Plan spray batch by mass",
+    "sections": [
+      [
+        "Describe your request",
+        "Pump codes, neck finish, dip-tube length and supplier base information."
+      ],
+      [
+        "Evidence and trial record",
+        "Record repeatable actuation observations and check closure compatibility."
+      ]
+    ]
+  },
+  "trigger-spray-pack": {
+    "title": "Trigger spray packaging",
+    "group": "Sprays",
+    "brief": "Use a trigger matched to the bottle and actual liquid rather than a universal fit assumption.",
+    "collections": [
+      "Room and linen spray oils",
+      "Room spray bases",
+      "Spray bottles",
+      "Packaging and labels"
+    ],
+    "tool": "spray",
+    "tool_label": "Plan spray batch by mass",
+    "sections": [
+      [
+        "Describe your request",
+        "Thread drawing, trigger code, gasket material and intended application."
+      ],
+      [
+        "Evidence and trial record",
+        "Inspect repeat actuation and request material compatibility documentation."
+      ]
+    ]
+  },
+  "spray-label-durability": {
+    "title": "Spray label durability review",
+    "group": "Sprays",
+    "brief": "Consider liquid contact and normal handling before choosing label material.",
+    "collections": [
+      "Room and linen spray oils",
+      "Room spray bases",
+      "Spray bottles",
+      "Packaging and labels"
+    ],
+    "tool": "spray",
+    "tool_label": "Plan spray batch by mass",
+    "sections": [
+      [
+        "Describe your request",
+        "Bottle substrate, label stock, adhesive, ink and likely exposure conditions."
+      ],
+      [
+        "Evidence and trial record",
+        "Record legibility and adhesion after the planned qualified compatibility checks."
+      ]
+    ]
+  },
+  "room-spray-scent-assortment": {
+    "title": "Room spray fragrance assortment",
+    "group": "Sprays",
+    "brief": "Compare several oil candidates in one identified base while keeping individual test records.",
+    "collections": [
+      "Room and linen spray oils",
+      "Room spray bases",
+      "Spray bottles",
+      "Packaging and labels"
+    ],
+    "tool": "spray",
+    "tool_label": "Plan spray batch by mass",
+    "sections": [
+      [
+        "Describe your request",
+        "Candidate codes, base lot, pack reference and assessor plan."
+      ],
+      [
+        "Evidence and trial record",
+        "Document observed scent differences and any clarity or residue changes separately."
+      ]
+    ]
+  },
+  "spray-refill-pack": {
+    "title": "Room spray refill pack",
+    "group": "Sprays",
+    "brief": "Plan a refill only for a defined previously qualified bottle and pump system.",
+    "collections": [
+      "Room and linen spray oils",
+      "Room spray bases",
+      "Spray bottles",
+      "Packaging and labels"
+    ],
+    "tool": "spray",
+    "tool_label": "Plan spray batch by mass",
+    "sections": [
+      [
+        "Describe your request",
+        "Refill container, original pump code, base identity and closure instructions."
+      ],
+      [
+        "Evidence and trial record",
+        "Confirm refill handling, packaging compatibility and label requirements."
+      ]
+    ]
+  },
+  "alcohol-perfume-trial": {
+    "title": "Alcohol perfume evaluation",
+    "group": "Fine fragrance",
+    "brief": "Identify the exact concentrate and carrier and request application-specific usage evidence.",
+    "collections": [
+      "Fine fragrance oils",
+      "Perfumery ingredients",
+      "Perfume bases",
+      "Perfume bottles",
+      "Blending accords"
+    ],
+    "tool": "dilution",
+    "tool_label": "Calculate concentration by mass",
+    "sections": [
+      [
+        "Describe your request",
+        "Concentrate SKU, alcohol base grade, intended format and supplier documents."
+      ],
+      [
+        "Evidence and trial record",
+        "Qualified review must precede formulation and finished-product testing."
+      ]
+    ]
+  },
+  "oil-roll-on-evaluation": {
+    "title": "Oil roll-on perfume evaluation",
+    "group": "Fine fragrance",
+    "brief": "Specify the concentrate, intended carrier and roller material; do not infer skin suitability.",
+    "collections": [
+      "Fine fragrance oils",
+      "Perfume bases",
+      "Perfume bottles",
+      "Cosmetic packaging"
+    ],
+    "tool": "dilution",
+    "tool_label": "Calculate concentration by mass",
+    "sections": [
+      [
+        "Describe your request",
+        "Oil reference, carrier identity, roller closure, target pack and application."
+      ],
+      [
+        "Evidence and trial record",
+        "Request current conformity and compatibility evidence for the intended use."
+      ]
+    ]
+  },
+  "solid-perfume-feasibility": {
+    "title": "Solid perfume feasibility",
+    "group": "Fine fragrance",
+    "brief": "Identify the proposed base and container and seek a qualified formulation review.",
+    "collections": [
+      "Fine fragrance oils",
+      "Cosmetic bases",
+      "Cosmetic packaging",
+      "Packaging and labels"
+    ],
+    "tool": "dilution",
+    "tool_label": "Calculate concentration by mass",
+    "sections": [
+      [
+        "Describe your request",
+        "Carrier and structuring base identifiers, oil code, tin or jar specification."
+      ],
+      [
+        "Evidence and trial record",
+        "Record compatibility and stability requirements before assigning a commercial formula."
+      ]
+    ]
+  },
+  "perfume-discovery-set": {
+    "title": "Finished perfume discovery set",
+    "group": "Fine fragrance",
+    "brief": "Choose the exact fragrance candidates and individual packaging specifications before quoting a set.",
+    "collections": [
+      "Fine fragrance oils",
+      "Perfumery ingredients",
+      "Perfume bases",
+      "Perfume bottles",
+      "Blending accords"
+    ],
+    "tool": "dilution",
+    "tool_label": "Calculate concentration by mass",
+    "sections": [
+      [
+        "Describe your request",
+        "Candidate identifiers, finished format, pack code, set count and outer box."
+      ],
+      [
+        "Evidence and trial record",
+        "Confirm actual availability, packaging fit and current documentation for each item."
+      ]
+    ]
+  },
+  "blotter-scent-screen": {
+    "title": "Blotter scent screening",
+    "group": "Fine fragrance",
+    "brief": "Use identified blotters and separate assessment notes so sensory descriptions are not mistaken for ingredients.",
+    "collections": [
+      "Fine fragrance oils",
+      "Perfumery ingredients",
+      "Perfume bases",
+      "Perfume bottles",
+      "Blending accords"
+    ],
+    "tool": "dilution",
+    "tool_label": "Calculate concentration by mass",
+    "sections": [
+      [
+        "Describe your request",
+        "Candidate codes, blotter type, observation times and assessment form."
+      ],
+      [
+        "Evidence and trial record",
+        "Record opening and drydown observations against coded samples."
+      ]
+    ]
+  },
+  "floral-accord-comparison": {
+    "title": "Floral accord comparison",
+    "group": "Fine fragrance",
+    "brief": "Compare documented floral accords as candidates rather than assuming particular natural ingredients.",
+    "collections": [
+      "Floral",
+      "Blending accords",
+      "Fine fragrance oils",
+      "Discovery sets"
+    ],
+    "tool": "dilution",
+    "tool_label": "Calculate concentration by mass",
+    "sections": [
+      [
+        "Describe your request",
+        "Accord identity, supplier information, sample lots and sensory goal."
+      ],
+      [
+        "Evidence and trial record",
+        "Separate perceived notes from composition and safety document review."
+      ]
+    ]
+  },
+  "woody-accord-comparison": {
+    "title": "Woody accord comparison",
+    "group": "Fine fragrance",
+    "brief": "Shortlist contrasting woody profiles using coded candidate samples.",
+    "collections": [
+      "Woody",
+      "Blending accords",
+      "Fine fragrance oils",
+      "Discovery sets"
+    ],
+    "tool": "dilution",
+    "tool_label": "Calculate concentration by mass",
+    "sections": [
+      [
+        "Describe your request",
+        "Reference profiles, supplier grades, sample IDs and observation intervals."
+      ],
+      [
+        "Evidence and trial record",
+        "Document perceptions and obtain exact-product records before blend selection."
+      ]
+    ]
+  },
+  "amber-accord-comparison": {
+    "title": "Amber accord comparison",
+    "group": "Fine fragrance",
+    "brief": "Assess warm resinous profiles without treating note names as proof of raw materials.",
+    "collections": [
+      "Amber and resin",
+      "Blending accords",
+      "Fine fragrance oils",
+      "Discovery sets"
+    ],
+    "tool": "dilution",
+    "tool_label": "Calculate concentration by mass",
+    "sections": [
+      [
+        "Describe your request",
+        "Candidate codes, sample quantities and desired sensory descriptors."
+      ],
+      [
+        "Evidence and trial record",
+        "Record sensory differences and request the material identity and current documentation."
+      ]
+    ]
+  },
+  "citrus-profile-comparison": {
+    "title": "Citrus profile comparison",
+    "group": "Fine fragrance",
+    "brief": "Compare scent profile development and review the applicable product-specific restrictions.",
+    "collections": [
+      "Citrus",
+      "Fine fragrance oils",
+      "Discovery sets"
+    ],
+    "tool": "dilution",
+    "tool_label": "Calculate concentration by mass",
+    "sections": [
+      [
+        "Describe your request",
+        "Candidate grades, intended application, supplier documents and evaluation plan."
+      ],
+      [
+        "Evidence and trial record",
+        "Record sensory results and refer any application limitations to a qualified reviewer."
+      ]
+    ]
+  },
+  "gourmand-profile-comparison": {
+    "title": "Gourmand profile comparison",
+    "group": "Fine fragrance",
+    "brief": "Select candidate sweet profiles for the intended finished format, checking exact identity.",
+    "collections": [
+      "Gourmand",
+      "Fine fragrance oils",
+      "Discovery sets"
+    ],
+    "tool": "dilution",
+    "tool_label": "Calculate concentration by mass",
+    "sections": [
+      [
+        "Describe your request",
+        "Oil codes, target scent brief, pack options and intended base."
+      ],
+      [
+        "Evidence and trial record",
+        "Record sensory assessment and any observed appearance changes."
+      ]
+    ]
+  },
+  "perfume-bottle-pump-fit": {
+    "title": "Perfume bottle and pump fit",
+    "group": "Fine fragrance",
+    "brief": "Match bottle neck finish, pump and cap dimensional drawings before ordering.",
+    "collections": [
+      "Perfume bottles",
+      "Packaging and labels"
+    ],
+    "tool": "dilution",
+    "tool_label": "Calculate concentration by mass",
+    "sections": [
+      [
+        "Describe your request",
+        "Bottle code, pump drawing, collar dimensions and cap specification."
+      ],
+      [
+        "Evidence and trial record",
+        "Request assembly compatibility evidence and inspect the received components."
+      ]
+    ]
+  },
+  "perfume-sample-atomizer": {
+    "title": "Perfume sample atomizer sourcing",
+    "group": "Fine fragrance",
+    "brief": "Define an atomizer compatible with the actual material and expected trial volume.",
+    "collections": [
+      "Perfume bottles",
+      "Packaging and labels",
+      "Discovery sets"
+    ],
+    "tool": "dilution",
+    "tool_label": "Calculate concentration by mass",
+    "sections": [
+      [
+        "Describe your request",
+        "Atomizer dimensions, closure type, material and requested evaluation quantity."
+      ],
+      [
+        "Evidence and trial record",
+        "Check leakage, actuation and compatibility with qualified evidence."
+      ]
+    ]
+  },
+  "perfume-repeat-batch": {
+    "title": "Perfume repeat batch review",
+    "group": "Fine fragrance",
+    "brief": "Reconcile the current concentrate and carrier lot codes to the previous approved records.",
+    "collections": [
+      "Fine fragrance oils",
+      "Perfumery ingredients",
+      "Perfume bases",
+      "Perfume bottles",
+      "Blending accords"
+    ],
+    "tool": "dilution",
+    "tool_label": "Calculate concentration by mass",
+    "sections": [
+      [
+        "Describe your request",
+        "Previous formula revision, raw-material codes, supplier revisions and batch record."
+      ],
+      [
+        "Evidence and trial record",
+        "Record deviations and require appropriate approval before repeat production."
+      ]
+    ]
+  },
+  "perfume-label-review": {
+    "title": "Perfume label review",
+    "group": "Fine fragrance",
+    "brief": "Collect the exact finished-format and jurisdiction inputs rather than copying unrelated labels.",
+    "collections": [
+      "Fine fragrance oils",
+      "Perfumery ingredients",
+      "Perfume bases",
+      "Perfume bottles",
+      "Blending accords"
+    ],
+    "tool": "dilution",
+    "tool_label": "Calculate concentration by mass",
+    "sections": [
+      [
+        "Describe your request",
+        "Pack dimensions, product identity, business details and applicable market."
+      ],
+      [
+        "Evidence and trial record",
+        "Have the label reviewed against current product and destination requirements."
+      ]
+    ]
+  },
+  "clear-melt-pour-soap": {
+    "title": "Clear melt-and-pour soap trial",
+    "group": "Soap and body",
+    "brief": "Evaluate fragrance compatibility in a specified clear base, not another soap grade.",
+    "collections": [
+      "Soap and body oils",
+      "Melt and pour soap bases",
+      "Soap molds",
+      "Cosmetic bases",
+      "Cosmetic packaging"
+    ],
+    "tool": "scale",
+    "tool_label": "Scale a trial batch",
+    "sections": [
+      [
+        "Describe your request",
+        "Base lot, fragrance identity, mold and target appearance."
+      ],
+      [
+        "Evidence and trial record",
+        "Record clarity, separation and discoloration and request appropriate application evidence."
+      ]
+    ]
+  },
+  "opaque-melt-pour-soap": {
+    "title": "Opaque melt-and-pour soap trial",
+    "group": "Soap and body",
+    "brief": "Compare candidate fragrance behavior in the particular opaque base.",
+    "collections": [
+      "Soap and body oils",
+      "Melt and pour soap bases",
+      "Soap molds",
+      "Cosmetic bases",
+      "Cosmetic packaging"
+    ],
+    "tool": "scale",
+    "tool_label": "Scale a trial batch",
+    "sections": [
+      [
+        "Describe your request",
+        "Base grade, oil code, mold geometry and assessment schedule."
+      ],
+      [
+        "Evidence and trial record",
+        "Record visible changes and scent observations using the same conditions."
+      ]
+    ]
+  },
+  "cold-process-soap-screen": {
+    "title": "Cold-process soap fragrance screen",
+    "group": "Soap and body",
+    "brief": "Seek a qualified formulation review and compare documented compatibility with the exact soap system.",
+    "collections": [
+      "Soap and body oils",
+      "Melt and pour soap bases",
+      "Soap molds",
+      "Cosmetic bases",
+      "Cosmetic packaging"
+    ],
+    "tool": "scale",
+    "tool_label": "Scale a trial batch",
+    "sections": [
+      [
+        "Describe your request",
+        "Intended base formula reference, fragrance code and supplier test records."
+      ],
+      [
+        "Evidence and trial record",
+        "Record any observed acceleration, discoloration or separation in appropriately supervised trials."
+      ]
+    ]
+  },
+  "soap-bar-mold-fit": {
+    "title": "Soap bar mold selection",
+    "group": "Soap and body",
+    "brief": "Choose a mold around the intended net bar size and specified base.",
+    "collections": [
+      "Soap and body oils",
+      "Melt and pour soap bases",
+      "Soap molds",
+      "Cosmetic bases",
+      "Cosmetic packaging"
+    ],
+    "tool": "scale",
+    "tool_label": "Scale a trial batch",
+    "sections": [
+      [
+        "Describe your request",
+        "Mold drawing, material, target bar dimensions and measured yield."
+      ],
+      [
+        "Evidence and trial record",
+        "Check release and repeatability; do not infer finished mass from cavity volume."
+      ]
+    ]
+  },
+  "soap-colorant-compatibility": {
+    "title": "Soap colorant compatibility",
+    "group": "Soap and body",
+    "brief": "Identify the colorant and base separately and check their intended use.",
+    "collections": [
+      "Soap colorants",
+      "Melt and pour soap bases",
+      "Soap and body oils",
+      "Soap molds"
+    ],
+    "tool": "scale",
+    "tool_label": "Scale a trial batch",
+    "sections": [
+      [
+        "Describe your request",
+        "Colorant grade, base identity, fragrance code and applicable documentation."
+      ],
+      [
+        "Evidence and trial record",
+        "Record color migration and appearance changes under defined conditions."
+      ]
+    ]
+  },
+  "soap-gift-assortment": {
+    "title": "Soap gift assortment",
+    "group": "Soap and body",
+    "brief": "Plan the number and dimensions of finished bars and divider materials.",
+    "collections": [
+      "Soap and body oils",
+      "Melt and pour soap bases",
+      "Soap molds",
+      "Cosmetic bases",
+      "Cosmetic packaging"
+    ],
+    "tool": "scale",
+    "tool_label": "Scale a trial batch",
+    "sections": [
+      [
+        "Describe your request",
+        "Bar dimensions, wrappers, carton code and scent identifiers."
+      ],
+      [
+        "Evidence and trial record",
+        "Inspect fit and traceability, and set aside retained samples."
+      ]
+    ]
+  },
+  "hand-wash-fragrance-screen": {
+    "title": "Hand wash fragrance screen",
+    "group": "Soap and body",
+    "brief": "Identify the exact rinse-off base and assess oil compatibility with qualified oversight.",
+    "collections": [
+      "Soap and body oils",
+      "Melt and pour soap bases",
+      "Soap molds",
+      "Cosmetic bases",
+      "Cosmetic packaging"
+    ],
+    "tool": "scale",
+    "tool_label": "Scale a trial batch",
+    "sections": [
+      [
+        "Describe your request",
+        "Base code, oil code, pump packaging and intended application."
+      ],
+      [
+        "Evidence and trial record",
+        "Request relevant safety records; arrange suitable stability and microbial review where applicable."
+      ]
+    ]
+  },
+  "body-wash-fragrance-screen": {
+    "title": "Body wash fragrance screen",
+    "group": "Soap and body",
+    "brief": "Distinguish the intended rinse-off cosmetic from other fragranced products.",
+    "collections": [
+      "Soap and body oils",
+      "Melt and pour soap bases",
+      "Soap molds",
+      "Cosmetic bases",
+      "Cosmetic packaging"
+    ],
+    "tool": "scale",
+    "tool_label": "Scale a trial batch",
+    "sections": [
+      [
+        "Describe your request",
+        "Base grade, oil reference, bottle and closure, intended use."
+      ],
+      [
+        "Evidence and trial record",
+        "Have a qualified reviewer define the needed compatibility and finished-product tests."
+      ]
+    ]
+  },
+  "body-lotion-fragrance-screen": {
+    "title": "Body lotion fragrance screen",
+    "group": "Soap and body",
+    "brief": "Leave-on products require application-specific evidence and qualified formulation assessment.",
+    "collections": [
+      "Soap and body oils",
+      "Melt and pour soap bases",
+      "Soap molds",
+      "Cosmetic bases",
+      "Cosmetic packaging"
+    ],
+    "tool": "scale",
+    "tool_label": "Scale a trial batch",
+    "sections": [
+      [
+        "Describe your request",
+        "Lotion base identity, oil code, pack and intended application."
+      ],
+      [
+        "Evidence and trial record",
+        "Request the current applicable conformity document and qualified stability evaluation."
+      ]
+    ]
+  },
+  "body-butter-pack": {
+    "title": "Body butter packaging",
+    "group": "Soap and body",
+    "brief": "Select packaging compatible with the exact cosmetic base and dispensing method.",
+    "collections": [
+      "Cosmetic bases",
+      "Cosmetic packaging",
+      "Packaging and labels"
+    ],
+    "tool": "scale",
+    "tool_label": "Scale a trial batch",
+    "sections": [
+      [
+        "Describe your request",
+        "Base specification, jar material, lid and liner references."
+      ],
+      [
+        "Evidence and trial record",
+        "Review material compatibility, fill behavior and label area with the supplier."
+      ]
+    ]
+  },
+  "cosmetic-pump-compatibility": {
+    "title": "Cosmetic pump compatibility",
+    "group": "Soap and body",
+    "brief": "Match pump output and gasket materials to the specific base rather than a product name.",
+    "collections": [
+      "Cosmetic bases",
+      "Cosmetic packaging",
+      "Packaging and labels"
+    ],
+    "tool": "scale",
+    "tool_label": "Scale a trial batch",
+    "sections": [
+      [
+        "Describe your request",
+        "Base viscosity information, pump code, bottle neck and intended net fill."
+      ],
+      [
+        "Evidence and trial record",
+        "Observe appropriate dispensing performance and request the verified compatibility record."
+      ]
+    ]
+  },
+  "soap-reorder": {
+    "title": "Soap material replenishment",
+    "group": "Soap and body",
+    "brief": "Reorder only matching grades after checking documentation and changes in supplier references.",
+    "collections": [
+      "Soap and body oils",
+      "Melt and pour soap bases",
+      "Soap molds",
+      "Cosmetic bases",
+      "Cosmetic packaging"
+    ],
+    "tool": "scale",
+    "tool_label": "Scale a trial batch",
+    "sections": [
+      [
+        "Describe your request",
+        "Prior pack codes, current base and oil lots, minimums and lead time."
+      ],
+      [
+        "Evidence and trial record",
+        "Compare exact items, quarantine mismatches and review renewed qualification needs."
+      ]
+    ]
+  },
+  "powder-detergent-scent-screen": {
+    "title": "Powder detergent scent screening",
+    "group": "Laundry and home care",
+    "brief": "Specify the powder composition class and request evidence for the actual detergent application.",
+    "collections": [
+      "Laundry and home care oils",
+      "Discovery sets",
+      "Digital scales",
+      "Packaging and labels"
+    ],
+    "tool": "batch",
+    "tool_label": "Calculate batch mass",
+    "sections": [
+      [
+        "Describe your request",
+        "Base reference, oil identity, target scent profile and intended wash conditions."
+      ],
+      [
+        "Evidence and trial record",
+        "Compare sensory retention observations and arrange qualified compatibility checks."
+      ]
+    ]
+  },
+  "liquid-detergent-scent-screen": {
+    "title": "Liquid detergent scent screening",
+    "group": "Laundry and home care",
+    "brief": "A liquid detergent requires evidence for its exact surfactant and carrier system.",
+    "collections": [
+      "Laundry and home care oils",
+      "Discovery sets",
+      "Digital scales",
+      "Packaging and labels"
+    ],
+    "tool": "batch",
+    "tool_label": "Calculate batch mass",
+    "sections": [
+      [
+        "Describe your request",
+        "Base identity, fragrance reference, bottle and use conditions."
+      ],
+      [
+        "Evidence and trial record",
+        "Record clarity, separation and any viscosity changes under a qualified plan."
+      ]
+    ]
+  },
+  "fabric-conditioner-scent-screen": {
+    "title": "Fabric conditioner scent screening",
+    "group": "Laundry and home care",
+    "brief": "Identify the actual conditioner base and target textile format before selecting candidates.",
+    "collections": [
+      "Laundry and home care oils",
+      "Discovery sets",
+      "Digital scales",
+      "Packaging and labels"
+    ],
+    "tool": "batch",
+    "tool_label": "Calculate batch mass",
+    "sections": [
+      [
+        "Describe your request",
+        "Base grade, oil code, textile types and evaluation plan."
+      ],
+      [
+        "Evidence and trial record",
+        "Arrange suitable stability and fabric performance evaluation; request product-specific records."
+      ]
+    ]
+  },
+  "laundry-powder-pack": {
+    "title": "Laundry powder packaging",
+    "group": "Laundry and home care",
+    "brief": "Specify moisture exposure, intended pack weight and closure before choosing packaging.",
+    "collections": [
+      "Laundry and home care oils",
+      "Discovery sets",
+      "Digital scales",
+      "Packaging and labels"
+    ],
+    "tool": "batch",
+    "tool_label": "Calculate batch mass",
+    "sections": [
+      [
+        "Describe your request",
+        "Measured fill mass, pouch or container material, closure and label area."
+      ],
+      [
+        "Evidence and trial record",
+        "Check packaging performance under intended storage, not generic moisture claims."
+      ]
+    ]
+  },
+  "laundry-liquid-bottle": {
+    "title": "Laundry liquid bottle selection",
+    "group": "Laundry and home care",
+    "brief": "Match bottle and closure materials to the exact liquid and dispensing method.",
+    "collections": [
+      "Laundry and home care oils",
+      "Packaging and labels",
+      "Cosmetic packaging"
+    ],
+    "tool": "batch",
+    "tool_label": "Calculate batch mass",
+    "sections": [
+      [
+        "Describe your request",
+        "Base specifications, bottle code, cap geometry and target fill."
+      ],
+      [
+        "Evidence and trial record",
+        "Request compatibility and leakage evidence for the specific assembly."
+      ]
+    ]
+  },
+  "home-cleaner-fragrance-screen": {
+    "title": "Home cleaner fragrance screen",
+    "group": "Laundry and home care",
+    "brief": "Distinguish the actual cleaner type and surface use from air or skin applications.",
+    "collections": [
+      "Laundry and home care oils",
+      "Discovery sets",
+      "Digital scales",
+      "Packaging and labels"
+    ],
+    "tool": "batch",
+    "tool_label": "Calculate batch mass",
+    "sections": [
+      [
+        "Describe your request",
+        "Cleaner base, intended surface, fragrance candidate and supplier documentation."
+      ],
+      [
+        "Evidence and trial record",
+        "Arrange qualified compatibility and application review; make no efficacy claim."
+      ]
+    ]
+  },
+  "laundry-scent-retention-trial": {
+    "title": "Laundry scent retention comparison",
+    "group": "Laundry and home care",
+    "brief": "Compare candidate materials with a consistent stated textile and wash assessment plan.",
+    "collections": [
+      "Laundry and home care oils",
+      "Discovery sets",
+      "Digital scales",
+      "Packaging and labels"
+    ],
+    "tool": "batch",
+    "tool_label": "Calculate batch mass",
+    "sections": [
+      [
+        "Describe your request",
+        "Candidate IDs, fabric, wash/drying conditions and observation times."
+      ],
+      [
+        "Evidence and trial record",
+        "Capture observations without extrapolating to other machines, bases or fabrics."
+      ]
+    ]
+  },
+  "home-care-repeat-order": {
+    "title": "Home care repeat-order review",
+    "group": "Laundry and home care",
+    "brief": "Check that the current grade, pack and documents match the validated prior purchase.",
+    "collections": [
+      "Laundry and home care oils",
+      "Discovery sets",
+      "Digital scales",
+      "Packaging and labels"
+    ],
+    "tool": "batch",
+    "tool_label": "Calculate batch mass",
+    "sections": [
+      [
+        "Describe your request",
+        "Previous SKU, current supplier code, expected pack mass and revised documents."
+      ],
+      [
+        "Evidence and trial record",
+        "Record mismatch and escalation before accepting substitutions."
+      ]
+    ]
+  },
+  "glass-jar-delivery-check": {
+    "title": "Glass jar delivery inspection",
+    "group": "Packaging and procurement",
+    "brief": "Create a receiving plan for the exact jar grade and carton quantity.",
+    "collections": [
+      "Glass candle jars",
+      "Ceramic jars",
+      "Candle tins",
+      "Packaging and labels"
+    ],
+    "tool": "carton-planner",
+    "tool_label": "Plan carton capacity",
+    "sections": [
+      [
+        "Describe your request",
+        "Purchase order, carton count, jar dimensions, batch and visible-defect criteria."
+      ],
+      [
+        "Evidence and trial record",
+        "Record received counts and damage separately; quarantine affected items for supplier review."
+      ]
+    ]
+  },
+  "closure-assortment-fit": {
+    "title": "Closure assortment fit check",
+    "group": "Packaging and procurement",
+    "brief": "Treat each closure, gasket and neck finish as an identifiable item.",
+    "collections": [
+      "Lids",
+      "Diffuser collars and stoppers",
+      "Perfume bottles",
+      "Spray bottles",
+      "Packaging and labels"
+    ],
+    "tool": "carton-planner",
+    "tool_label": "Plan carton capacity",
+    "sections": [
+      [
+        "Describe your request",
+        "Drawings, item codes, pack quantity and intended bottle material."
+      ],
+      [
+        "Evidence and trial record",
+        "Document physical fit and request appropriate compatibility evidence."
+      ]
+    ]
+  },
+  "carton-dimensions-planning": {
+    "title": "Carton dimensions planning",
+    "group": "Packaging and procurement",
+    "brief": "Plan cartons from measured packed dimensions, not unverified nominal capacity.",
+    "collections": [
+      "Packaging and labels",
+      "Digital scales",
+      "Discovery sets",
+      "Home fragrance accessories"
+    ],
+    "tool": "carton-planner",
+    "tool_label": "Plan carton capacity",
+    "sections": [
+      [
+        "Describe your request",
+        "Inner and outer carton dimensions, item dimensions, dividers and gross mass."
+      ],
+      [
+        "Evidence and trial record",
+        "Calculate candidate counts and confirm the actual shipment configuration."
+      ]
+    ]
+  },
+  "pack-label-revision": {
+    "title": "Packaging label revision",
+    "group": "Packaging and procurement",
+    "brief": "Maintain a distinct artwork version for each pack and destination.",
+    "collections": [
+      "Packaging and labels",
+      "Digital scales",
+      "Discovery sets",
+      "Home fragrance accessories"
+    ],
+    "tool": "carton-planner",
+    "tool_label": "Plan carton capacity",
+    "sections": [
+      [
+        "Describe your request",
+        "Product identity, quantity statement, artwork code, language and market requirements."
+      ],
+      [
+        "Evidence and trial record",
+        "Review proofs, compare printed revisions and obtain qualified approval."
+      ]
+    ]
+  },
+  "pack-tare-verification": {
+    "title": "Packaging tare verification",
+    "group": "Packaging and procurement",
+    "brief": "Determine repeatable tare mass for the exact container configuration.",
+    "collections": [
+      "Digital scales",
+      "Packaging and labels",
+      "Glass candle jars",
+      "Perfume bottles"
+    ],
+    "tool": "carton-planner",
+    "tool_label": "Plan carton capacity",
+    "sections": [
+      [
+        "Describe your request",
+        "Container and closure codes, scale identification, sample count and tare readings."
+      ],
+      [
+        "Evidence and trial record",
+        "Keep actual measured values and record instrument checks."
+      ]
+    ]
+  },
+  "supplier-quotation-comparison": {
+    "title": "Supplier quotation comparison",
+    "group": "Packaging and procurement",
+    "brief": "Compare identical materials and pack scope rather than headline price alone.",
+    "collections": [
+      "Packaging and labels",
+      "Digital scales",
+      "Discovery sets",
+      "Home fragrance accessories"
+    ],
+    "tool": "carton-planner",
+    "tool_label": "Plan carton capacity",
+    "sections": [
+      [
+        "Describe your request",
+        "Material code, grade, net pack, currency, quote expiry and freight terms."
+      ],
+      [
+        "Evidence and trial record",
+        "Record discrepancies and confirm written acceptance rather than assuming equivalence."
+      ]
+    ]
+  },
+  "multi-sku-purchase-plan": {
+    "title": "Multi-SKU purchase plan",
+    "group": "Packaging and procurement",
+    "brief": "Consolidate exact requested items while keeping each SKU quantity and grade separate.",
+    "collections": [
+      "Packaging and labels",
+      "Digital scales",
+      "Discovery sets",
+      "Home fragrance accessories"
+    ],
+    "tool": "carton-planner",
+    "tool_label": "Plan carton capacity",
+    "sections": [
+      [
+        "Describe your request",
+        "List of product and pack codes, quantities, minimums and destination."
+      ],
+      [
+        "Evidence and trial record",
+        "Request a combined written quote with separately confirmed freight and any restrictions."
+      ]
+    ]
+  },
+  "moq-adjustment-plan": {
+    "title": "Minimum-order adjustment plan",
+    "group": "Packaging and procurement",
+    "brief": "Identify which requested materials cannot meet supplier pack minimums without substitution.",
+    "collections": [
+      "Packaging and labels",
+      "Digital scales",
+      "Discovery sets",
+      "Home fragrance accessories"
+    ],
+    "tool": "carton-planner",
+    "tool_label": "Plan carton capacity",
+    "sections": [
+      [
+        "Describe your request",
+        "Required amount, offered pack options, minimums, currency and planned use."
+      ],
+      [
+        "Evidence and trial record",
+        "Compare options and obtain approval before changing requested pack or grade."
+      ]
+    ]
+  },
+  "retained-sample-storage": {
+    "title": "Retained sample storage plan",
+    "group": "Packaging and procurement",
+    "brief": "Assign identifiable locations for retained samples and record associated supplier lots.",
+    "collections": [
+      "Packaging and labels",
+      "Digital scales",
+      "Discovery sets",
+      "Home fragrance accessories"
+    ],
+    "tool": "carton-planner",
+    "tool_label": "Plan carton capacity",
+    "sections": [
+      [
+        "Describe your request",
+        "Sample IDs, batch linkage, container type, storage instructions and location."
+      ],
+      [
+        "Evidence and trial record",
+        "Maintain a record of retention period and authorized disposal."
+      ]
+    ]
+  },
+  "incoming-lot-traceability": {
+    "title": "Incoming lot traceability",
+    "group": "Packaging and procurement",
+    "brief": "Reconcile supplier lots to internal receiving records before allocation.",
+    "collections": [
+      "Packaging and labels",
+      "Digital scales",
+      "Discovery sets",
+      "Home fragrance accessories"
+    ],
+    "tool": "carton-planner",
+    "tool_label": "Plan carton capacity",
+    "sections": [
+      [
+        "Describe your request",
+        "Supplier lot, product and pack codes, quantity, receipt and evidence references."
+      ],
+      [
+        "Evidence and trial record",
+        "Hold ambiguous records for review and preserve the original supplier identifiers."
+      ]
+    ]
+  },
+  "supplier-change-review": {
+    "title": "Supplier change review",
+    "group": "Packaging and procurement",
+    "brief": "Treat a proposed grade or manufacturer substitution as a documented change rather than equivalent stock.",
+    "collections": [
+      "Packaging and labels",
+      "Digital scales",
+      "Discovery sets",
+      "Home fragrance accessories"
+    ],
+    "tool": "carton-planner",
+    "tool_label": "Plan carton capacity",
+    "sections": [
+      [
+        "Describe your request",
+        "Original and proposed exact references, document revisions and change reason."
+      ],
+      [
+        "Evidence and trial record",
+        "Review applicability and requalification requirements before accepting a change."
+      ]
+    ]
+  },
+  "international-pack-quote": {
+    "title": "International pack quotation checklist",
+    "group": "Packaging and procurement",
+    "brief": "Prepare exact pack and destination information before requesting a freight quote.",
+    "collections": [
+      "Packaging and labels",
+      "Digital scales",
+      "Discovery sets",
+      "Home fragrance accessories"
+    ],
+    "tool": "carton-planner",
+    "tool_label": "Plan carton capacity",
+    "sections": [
+      [
+        "Describe your request",
+        "Product code, net mass, carton measurements, destination and transport documents."
+      ],
+      [
+        "Evidence and trial record",
+        "Ask carrier and importer to verify eligibility; no assumed duty, delivery or clearance promise."
+      ]
+    ]
+  },
+  "fragrance-family-sampler": {
+    "title": "Fragrance family sampler",
+    "group": "Sampling and research",
+    "brief": "Choose distinct candidate families and exact sample references without assuming availability.",
+    "collections": [
+      "Floral",
+      "Woody",
+      "Amber and resin",
+      "Citrus",
+      "Discovery sets",
+      "Fragrance discovery kits"
+    ],
+    "tool": "sample-kit-planner",
+    "tool_label": "Plan the sample kit",
+    "sections": [
+      [
+        "Describe your request",
+        "Candidate codes, desired purpose, requested sample pack and destination."
+      ],
+      [
+        "Evidence and trial record",
+        "Request a written sample offer and prepare a coded sensory review sheet."
+      ]
+    ]
+  },
+  "supplier-grade-sample-comparison": {
+    "title": "Supplier grade sample comparison",
+    "group": "Sampling and research",
+    "brief": "Compare distinct confirmed grades using a consistent applicable trial plan.",
+    "collections": [
+      "Discovery sets",
+      "Fragrance discovery kits",
+      "Digital scales",
+      "Packaging and labels"
+    ],
+    "tool": "sample-kit-planner",
+    "tool_label": "Plan the sample kit",
+    "sections": [
+      [
+        "Describe your request",
+        "Supplier-specific codes, grade descriptions, lot and batch assessment plan."
+      ],
+      [
+        "Evidence and trial record",
+        "Record only observed outcomes and request evidence; do not infer grade equivalence."
+      ]
+    ]
+  },
+  "controlled-sensory-panel": {
+    "title": "Controlled sensory panel planning",
+    "group": "Sampling and research",
+    "brief": "Use coded samples, a fixed assessment form and a documented evaluation sequence.",
+    "collections": [
+      "Discovery sets",
+      "Fragrance discovery kits"
+    ],
+    "tool": "sample-kit-planner",
+    "tool_label": "Plan the sample kit",
+    "sections": [
+      [
+        "Describe your request",
+        "Sample identity register, assessor instructions, intervals and planned comparison."
+      ],
+      [
+        "Evidence and trial record",
+        "Keep subjective impressions separate from product claims and respect participant consent."
+      ]
+    ]
+  },
+  "sample-kit-carton-planning": {
+    "title": "Sample kit carton planning",
+    "group": "Sampling and research",
+    "brief": "Measure actual sample packs and decide compartment layout before requesting a box.",
+    "collections": [
+      "Discovery sets",
+      "Fragrance discovery kits",
+      "Digital scales",
+      "Packaging and labels"
+    ],
+    "tool": "sample-kit-planner",
+    "tool_label": "Plan the sample kit",
+    "sections": [
+      [
+        "Describe your request",
+        "Sample pack dimensions, count, dividers, carton and measured mass."
+      ],
+      [
+        "Evidence and trial record",
+        "Inspect fit and code mapping; request carrier acceptance where relevant."
+      ]
+    ]
+  },
+  "sample-to-bulk-qualification": {
+    "title": "Sample-to-bulk qualification",
+    "group": "Sampling and research",
+    "brief": "Confirm the proposed bulk purchase matches the trial sample identity and grade.",
+    "collections": [
+      "Discovery sets",
+      "Fragrance discovery kits",
+      "Digital scales",
+      "Packaging and labels"
+    ],
+    "tool": "sample-kit-planner",
+    "tool_label": "Plan the sample kit",
+    "sections": [
+      [
+        "Describe your request",
+        "Sample SKU and lot, proposed bulk pack, supplier revision and assessment report."
+      ],
+      [
+        "Evidence and trial record",
+        "Require a compatibility review for any identity or specification change."
+      ]
+    ]
+  },
+  "reference-sample-library": {
+    "title": "Reference sample library planning",
+    "group": "Sampling and research",
+    "brief": "Build a small controlled library with documented provenance and storage instructions.",
+    "collections": [
+      "Discovery sets",
+      "Fragrance discovery kits",
+      "Digital scales",
+      "Packaging and labels"
+    ],
+    "tool": "sample-kit-planner",
+    "tool_label": "Plan the sample kit",
+    "sections": [
+      [
+        "Describe your request",
+        "Reference ID, supplier SKU, batch, date, container and storage limits."
+      ],
+      [
+        "Evidence and trial record",
+        "Retain records of access, evaluation and disposition; do not claim stability without evidence."
+      ]
+    ]
+  }
+}

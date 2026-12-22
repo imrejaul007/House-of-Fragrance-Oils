@@ -190,6 +190,13 @@ readiness output private.
 - [x] Add a bounded isolated concurrent-read regression: 12 requests to six endpoints, capped at three workers; validate status, noindex, response sizes, readiness and FAQ limits.
 - [ ] Full production load, accessibility, TLS and security acceptance remains required. The bounded regression is not a capacity benchmark.
 
+## Phase 10D / 12E — Project sourcing directory and review controls
+
+- [x] Expand the six original application landing pages into 100 distinct project sourcing checklists covering nine application/workflow groups.
+- [x] Grouped directory with accessible query/group filters, project-specific enquiry routing, material collection links, evidence questions and appropriate planning tools.
+- [x] Share the same reviewed catalogue across HTML, read-only REST, MCP, approval register, launch report and sitemap. Unreviewed records cannot be indexed or retrieved publicly. Keep six featured home cards stable.
+- [ ] Independent specialist review, real product evidence, actual completed research, and production acceptance remain required. These are project sourcing checklists, not validated finished-product recipes.
+
 ## Remaining phases and acceptance dependencies
 
 | Phase | Existing foundation | Next implementation batch | Acceptance / dependency |
@@ -204,7 +211,7 @@ readiness output private.
 | 07 | Quotes, procurement, accounts | Further trade tiers, warehouse and supplier workflows | Operational reconciliation |
 | 08 | Document finder and batch records | Review real renewal records and applicability | Genuine current supplier documents |
 | 09 | 20 draft protocols, research publication | Study worksheets, observations and reviewed reports | Real lab work; target 40 projects |
-| 10 | 112 guides, 349 FAQ entries | Original reviewed learning and project content | Target 300 guides, 100 projects, 500 answers |
+| 10 | 112 guides, 349 FAQ entries | Original reviewed learning and project content | Target 300 guides and 500 answers; 100 project checklists drafted, review pending |
 | 11 | 25 arithmetic tools and selectors | Verified calculations, product-linked tools and workspace | 25 arithmetic tools implemented; production and privacy acceptance pending |
 | 12 | Canonicals, sitemaps, discovery API/MCP | External crawl, feeds, accessibility and monitoring | Approved public content, verified offers |
 | 13 | 53 market guides, locale workflow | Substantive market research and native review | Target 196 countries, proposed 19 languages |

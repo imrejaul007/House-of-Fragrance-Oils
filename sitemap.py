@@ -32,13 +32,11 @@ def pieces(counts):
             yield '/sitemaps/'+name+'-'+str(part+1)+'.xml'
 
 def fixed(c):
-    from projects import PROJECTS
     paths=['/','/international/','/tools/','/tools/ifra-check/','/tools/wick-selector/',
-           '/languages/','/services/','/contact/','/projects/','/returns/','/terms/','/privacy/','/accessibility/']
-    paths.extend('/projects/'+key+'/' for key in PROJECTS)
+           '/languages/','/services/','/contact/','/returns/','/terms/','/privacy/','/accessibility/']
     reviewed=[p for p in release.COPY if release.review(p)]
     paths.extend(reviewed)
-    for hub in ('/learn/','/market-guides/'):
+    for hub in ('/learn/','/market-guides/','/projects/'):
         if any(p.startswith(hub) for p in reviewed):paths.append(hub)
     if any(p.startswith(('/learn/','/market-guides/')) for p in reviewed):paths.append('/research/')
     from catalog import CURRENT

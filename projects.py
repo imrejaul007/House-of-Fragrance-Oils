@@ -1,63 +1,91 @@
-"""Project checklists use the same collection names as the catalogue."""
-from flask import abort, request
+"""Reviewed project sourcing checklists; no unverified recipe or stock claim."""
+from flask import abort, request, g
 from taxonomy import GROUPS, slug
+from content_library import PROJECT_CONTENT
 import release
 
-PROJECTS={
-    'candles':('Candles and wax melts',
-        'Specify the wax, vessel diameter and target fill. For a candle, ask for a burn record covering the exact wick, wax, vessel and oil combination.',
-        ['Candle and wax melt oils','Container wax','Wax melt wax','Glass candle jars','Cotton wicks','Candle starter kits'],
-        'wick-selector','Wax and wick records'),
-    'diffusers':('Reed diffusers',
-        'Match the neck opening to the reed bundle. Ask for evaporation and clarity observations for the proposed base, oil and reeds over your intended test period.',
-        ['Reed diffuser oils','Diffuser bases','Reed sticks','Diffuser bottles','Diffuser collars and stoppers','Reed diffuser kits'],
-        'yield','Estimate the material required for a batch'),
-    'perfumery':('Fine fragrance',
-        'Describe the scent profile, carrier and finished format. Request sample options, a current document for the intended use and the pack sizes available for a repeat purchase.',
-        ['Fine fragrance oils','Perfumery ingredients','Blending accords','Perfume bases','Perfume bottles','Perfume making kits'],
-        'ifra-check','Compare documented limits'),
-    'soap':('Soap and body care',
-        'Tell the supplier which base you use and whether the product rinses off. Request evidence for that application and observations about colour and scent after processing.',
-        ['Soap and body oils','Melt and pour soap bases','Soap molds','Soap colorants','Cosmetic bases','Soap making kits'],
-        'scale','Scale a trial batch'),
-    'sprays':('Room and linen sprays',
-        'State whether the spray is for room air, fabric or both. Specify the carrier, spray pump and fabrics, and ask for relevant stability, residue and packaging test records.',
-        ['Room and linen spray oils','Room spray bases','Spray bottles','Packaging and labels'],
-        'spray','Plan a spray batch by mass'),
-    'laundry':('Laundry and home care',
-        'Identify powder, liquid or another format. Describe the base, wash conditions and scent target after drying. Request matching wash and retention test results.',
-        ['Laundry and home care oils','Discovery sets','Digital scales','Packaging and labels'],
-        'batch','Estimate the trial batch mass'),
-}
-
+# Preserve tuple interface for legacy template/enquiry consumers.
+PROJECTS={key:(v['title'],v['brief'],v['collections'],v['tool'],v['tool_label'])
+          for key,v in PROJECT_CONTENT.items()}
+FEATURED={key:PROJECTS[key] for key in ('candles','diffusers','perfumery','soap','sprays','laundry')}
 COLLECTION_URLS={item:'/collections/'+slug(group)+'/'+slug(item)+'/'
                  for group,items in GROUPS.items() for item in items}
+GROUP_NAMES=tuple(dict.fromkeys(v['group'] for v in PROJECT_CONTENT.values()))
+
+def available(key):
+    return key in PROJECT_CONTENT and release.available('/projects/'+key+'/')
 
 def checklist(key):
+    if not available(key):
+        raise ValueError('Unknown or unavailable project')
     title,brief,items,tool,label=PROJECTS[key]
+    record=PROJECT_CONTENT[key]
+    path='/projects/'+key+'/'
+    reviewed=release.review(path)
     tool_path='/tools/'+tool+'/'
-    return dict(key=key,title=title,brief=brief,url=release.absolute('/projects/'+key+'/'),
+    return dict(key=key,title=title,group=record['group'],brief=brief,
+        sections=record['sections'],url=release.absolute(path),
+        status='reviewed' if reviewed else 'editorial_draft',
+        reviewed_on=reviewed['date'] if reviewed else None,
         collections=[dict(name=item,url=release.absolute(COLLECTION_URLS[item])) for item in items],
         tool=dict(name=label,url=release.absolute(tool_path)) if release.available(tool_path) else None,
         enquiry=release.absolute('/contact/?project='+key),availability='confirm by enquiry')
 
+def search(query='',group=''):
+    if not isinstance(query,str) or len(query)>120 or not isinstance(group,str) or len(group)>80:
+        raise ValueError('Invalid project filters')
+    if group and group not in GROUP_NAMES:
+        raise ValueError('Unknown project group')
+    terms=query.casefold().split()
+    items=[]
+    for key,record in PROJECT_CONTENT.items():
+        if not available(key) or (group and record['group']!=group):
+            continue
+        content=' '.join([key,record['title'],record['group'],record['brief'],
+                         *record['collections'],*(text for _,text in record['sections'])]).casefold()
+        if all(term in content for term in terms):
+            items.append(checklist(key))
+    return items
+
+def filters():
+    if any(len(request.args.getlist(key))>1 for key in ('q','group')):
+        abort(400)
+    q=request.args.get('q','')
+    group=request.args.get('group','')
+    if len(q)>120 or (group and group not in GROUP_NAMES):
+        abort(400)
+    return q.strip(),group
+
 def register(app,page):
     @app.get('/api/discovery/v1/projects')
     def discovery_projects():
-        return dict(items=[checklist(k) for k in PROJECTS])
+        q,group=filters()
+        return dict(items=search(q,group))
 
     @app.get('/projects/')
     @app.get('/projects/<key>/')
     def projects(key=None):
         if key is None:
-            return page('Shop by project',body='Choose a project to find materials, tools and questions to include in a sourcing request.',
-                        links=[(data[0],'/projects/'+k+'/') for k,data in PROJECTS.items()])
-        if key not in PROJECTS:abort(404)
+            q,group=filters()
+            items=search(q,group)
+            visible_groups=tuple(dict.fromkeys(v['group'] for v in search()))
+            grouped={name:[item for item in items if item['group']==name] for name in visible_groups}
+            g.eligible=bool(items)
+            return page('Shop by project',
+                        summary='Find materials, tooling and evidence questions for the exact sourcing project.',
+                        project_directory=True,project_query=q,project_group=group,
+                        project_groups=visible_groups,grouped_projects=grouped,
+                        project_count=len(items),
+                        links=[(item['title'],'/projects/'+item['key']+'/') for item in items])
+        if not available(key):abort(404)
         title,brief,items,tool,label=PROJECTS[key]
         links=[(item,COLLECTION_URLS[item]) for item in items]
-        links.extend([(label,'/tools/'+tool+'/'),('Compare tested applications','/finder/'),
+        if release.available('/tools/'+tool+'/'):links.append((label,'/tools/'+tool+'/'))
+        links.extend([('Compare tested applications','/finder/'),
                       ('Explore buying guides','/learn/'),('All projects','/projects/')])
-        return page(title+' supplies',body=brief,project=key,links=links)
+        return page(title+' supplies',body=brief,project=key,links=links,
+                    guide_content={'sections':PROJECT_CONTENT[key]['sections'],
+                        'related':'/contact/?project='+key,'related_label':'Request a written sourcing quotation'})
 
     @app.get('/returns/')
     @app.get('/terms/')

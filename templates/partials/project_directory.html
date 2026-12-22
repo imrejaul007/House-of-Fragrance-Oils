@@ -1,0 +1,24 @@
+<section class="editorial" aria-label="Project filters">
+  <p>Choose an application or search a material, pack or evidence requirement. These are sourcing checklists, not tested recipes or stock commitments.</p>
+  <form method="get" action="/projects/">
+    <label for="project-q">Search projects</label>
+    <input id="project-q" name="q" type="search" maxlength="120" value="{{project_query}}">
+    <label for="project-group">Application or workflow</label>
+    <select id="project-group" name="group">
+      <option value="">All project groups</option>
+      {% for name in project_groups %}<option value="{{name}}" {% if name==project_group %}selected{% endif %}>{{name}}</option>{% endfor %}
+    </select>
+    <button class="button" type="submit">Find projects</button>
+    {% if project_query or project_group %}<a href="/projects/">Clear filters</a>{% endif %}
+  </form>
+  <p role="status">{{project_count}} {{'checklist' if project_count==1 else 'checklists'}} found</p>
+</section>
+{% for name,items in grouped_projects.items() if items %}
+<h2>{{name}}</h2>
+<div class="grid">
+  {% for item in items %}
+  <a class="card collection-link" href="{{item.url}}"><strong>{{item.title}}</strong><p>{{item.brief}}</p><span>View checklist →</span></a>
+  {% endfor %}
+</div>
+{% endfor %}
+{% if not project_count %}<p>No checklists match. <a href="/contact/">Request sourcing guidance</a> for your project.</p>{% endif %}

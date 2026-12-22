@@ -4,7 +4,7 @@ No checkout, personal data, or unverified inventory claims.
 import answers, catalog, release
 from flask import request, jsonify, Response
 from global_discovery import countries, approved_markets
-from projects import PROJECTS,checklist
+from projects import checklist,search as project_search
 from content_library import MARKET_GUIDES, GUIDE_CONTENT
 from taxonomy import GROUPS, slug
 
@@ -25,8 +25,8 @@ TOOLS.append({'name':'lookup_product','description':'Return approved packs and c
     'inputSchema':{'type':'object','properties':{'sku':{'type':'string','minLength':1,'maxLength':100}},
         'required':['sku'],'additionalProperties':False}})
 
-TOOLS.append({'name':'project_checklist','description':'List project sourcing checklists or retrieve one by project key. Materials are categories, with availability by enquiry.',
-    'inputSchema':{'type':'object','properties':{'key':{'type':'string','enum':list(PROJECTS)}},'additionalProperties':False}})
+TOOLS.append({'name':'project_checklist','description':'Search reviewed project sourcing checklists or retrieve one by exact key. Materials are categories; availability by enquiry. Check editorial status.',
+    'inputSchema':{'type':'object','properties':{'key':{'type':'string','minLength':1,'maxLength':80},'query':TEXT,'group':{'type':'string','maxLength':80}},'additionalProperties':False}})
 
 TOOLS.append({'name':'search_faq','description':'Find individual buyer answers and their original pages. Check the review status before citing.',
     'inputSchema':{'type':'object','properties':{'query':TEXT,'topic':{'type':'string','maxLength':80},**PAGE},
@@ -83,7 +83,10 @@ def register_mcp(app,db):
             if not c:return err(-32602,'Unknown country code')
             data=dict(c,market=approved_markets(db,code).get(code),enquiry_url=release.absolute('/contact/?country='+code),shipping_confirmed=False,url=release.absolute('/international/'+code+'/'),editorial_guide=release.absolute('/market-guides/'+code+'/') if code in MARKET_GUIDES and release.available('/market-guides/'+code+'/') else None)
         elif name=='project_checklist':
-            data=checklist(args['key']) if 'key' in args else dict(items=[checklist(k) for k in PROJECTS])
+            if 'key' in args and set(args)!={'key'}:return err(-32602,'Use a key or filters')
+            try:
+                data=checklist(args['key']) if 'key' in args else dict(items=project_search(args.get('query',''),args.get('group','')))
+            except ValueError:return err(-32602,'Unknown project or invalid filters')
         elif name=='search_faq':
             from resource_center import question_page
             data=question_page(args['query'].strip(),args.get('topic','').strip(),*answers.bounds(args))

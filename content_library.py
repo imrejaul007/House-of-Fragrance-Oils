@@ -19,3 +19,5 @@ PLANNING_TOOLS=read('planning_tools.json')
 GLOSSARY=read('glossary.json')
 
 LOCALIZED_BUYING=read('localized_buying.json')
+
+PROJECT_CONTENT=read('projects.json')

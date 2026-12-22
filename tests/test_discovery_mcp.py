@@ -10,7 +10,7 @@ class MCPTests(unittest.TestCase):
                          {'list_departments','country_enquiry','project_checklist','lookup_product',
                           'search_catalog','search_guides','search_faq','search_documents','search_studies'})
         projects=c.get('/api/discovery/v1/projects').json['items']
-        self.assertEqual(len(projects),6)
+        self.assertEqual(len(projects),100)
         for item in projects:
             result=rpc('tools/call',{'name':'project_checklist','arguments':{'key':item['key']}})
             self.assertEqual(json.loads(result.json['result']['content'][0]['text']),item)
