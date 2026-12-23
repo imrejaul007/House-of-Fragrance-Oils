@@ -247,6 +247,13 @@ readiness output private.
 - [x] Extend source count, distinctness, reference integrity and exact-digest publication regression coverage. Total: 156 learning entries, 40 proposed protocols, 500 FAQ answers, and 46 worksheets.
 - [ ] Independently review technical and editorial content; verify operational workflows using actual approved supplier and inventory records. No commercial acceptance or public approval inferred.
 
+## Phases 10H / 13F — Initial full academy and destination coverage
+
+- [x] Add 144 distinct practical learning guides (300 total) and 127 destination buying guides (196 total) with application-specific checklists and review instructions.
+- [x] Define exact 196-destination coverage (193 UN members plus two observer states and Taiwan as a commercial destination); preserve the broader ISO enquiry directory.
+- [x] Add 381 country questions for 881 buyer FAQ entries; update draft-count tests and exercise content and exact-digest publication boundaries.
+- [ ] Verify current local regulatory, native-language, trade, payment, freight and editorial evidence before publication. Common research portals and candidate wording are not local professional advice or measured search volumes. Actual stock, reviews, laboratory studies, and complete translations remain independent requirements.
+
 ## Remaining phases and acceptance dependencies
 
 | Phase | Existing foundation | Next implementation batch | Acceptance / dependency |
@@ -261,10 +268,10 @@ readiness output private.
 | 07 | Quotes, procurement, accounts | Further trade tiers, warehouse and supplier workflows | Operational reconciliation |
 | 08 | Document finder and batch records | Review real renewal records and applicability | Genuine current supplier documents |
 | 09 | 40 draft protocols with worksheets, research publication | Qualified method review, actual observations and reviewed reports | 40 actual studies still require real lab work |
-| 10 | 156 guides, 500 FAQ entries | Original reviewed learning and project content | Target 300 guides; 500 answers and 100 project checklists drafted, review pending |
+| 10 | 300 guides, 881 FAQ entries | Independent specialist review and evidence-backed refresh | 300-guide draft target and 500-answer target exceeded; 100 project checklists drafted, review pending |
 | 11 | 25 arithmetic tools and selectors | Verified calculations, product-linked tools and workspace | 25 arithmetic tools implemented; production and privacy acceptance pending |
 | 12 | Canonicals, sitemaps, discovery API/MCP | External crawl, feeds, accessibility and monitoring | Approved public content, verified offers |
-| 13 | 69 market guides, locale workflow | Substantive market research and native review | Target 196 countries; 19 starter languages implemented, native review pending |
+| 13 | 196 destination buying guides, locale workflow | Local authority, native/editorial and importer review | 196-guide draft target reached; actual coverage, freight and complete translation remain unverified |
 | 14 | Disposable CI and browser smoke tests | Security, concurrency, load, accessibility, recovery | No critical defects; operational evidence |
 | 15 | Staging release procedure | Authorized public deployment, monitoring and growth | DNS/TLS, approvals, live acceptance |
 
