@@ -30,7 +30,7 @@ Any subset of the following files can be included. Omit optional headers or leav
 - New pack and secondary collection assignments require a draft. Packs start inactive. Use whole counts and integer minor currency units with a three-letter currency code; if pricing is unconfirmed, leave BOTH price_minor and currency blank. Never substitute zero for an unknown price. The optional weight_g is a recorded weight in grams, positive with at most three decimal places. Do not infer weight from volume. SKU matching is case-sensitive. Keep quick-order separators out of SKUs.
 - Optional top, middle and base note fields are descriptive scent impressions, not ingredient or allergen disclosure.
 - Specification rows must point to the exact product, document kind and revision already in the database or supplied in this batch. A claim is staged with no approval even when its source has been verified. Duplicate labels and conflicting revisions reject the batch. Older sheets may omit new optional columns; omitted columns never overwrite existing data.
-- Translation rows accept the 13 catalog language codes. Each new translation starts as a draft. An identical repeat leaves the current approval intact. Conflicting text, unsupported languages or duplicate product and language pairs reject the entire batch. Open the staff product review and select Review product translations to compare the draft with the source.
+- Translation rows accept the 19 catalog language codes. Each new translation starts as a draft. An identical repeat leaves the current approval intact. Conflicting text, unsupported languages or duplicate product and language pairs reject the entire batch. Open the staff product review and select Review product translations to compare the draft with the source.
 - Asset filenames are relative to the import directory. Absolute paths, parent traversal and links outside it are rejected. Optional SHA-256 values refer to the original file. Keep the inputs mounted read-only while processing.
 - Use still images up to 15 MiB and 25 million pixels. The importer corrects orientation, flattens transparent areas on white, writes a JPEG without source metadata and generates four display sizes. Supply a descriptive caption. A lower sort order appears earlier.
 - PDF files up to 8 MiB are accepted for SDS, IFRA, COA, ALLERGEN, SPEC, ORIGIN and TEST records. Use YYYY-MM-DD for dates. File checks cannot authenticate the issuer, content or applicability. All new documents start unverified.
@@ -76,3 +76,46 @@ Keep these operational registers private. The launch readiness JSON includes the
 Staff can open **Revision history and replacement review** for a verified record. The page shows referenced approved claims, tests and batch records and only current, verified candidate revisions with the same product, document kind and exact issuer. A reason, explicit scope confirmation and both observed row versions are required. SDS, IFRA, ALLERGEN, SPEC and ORIGIN records are eligible; COAs and TEST records require individual review due to their lot/experiment scope. An expired original can be replaced if previously verified. No automatic assumption based on revision number or dates is made.
 
 The operation records the original approval and reviewer (when known) in the append-only supersession history and withdraws the old public approval in one transaction. The original file and its links remain private; linked claims are suppressed until independently reviewed against an appropriate current source. No links or approvals transfer to the new revision. Superseded records cannot be reverified; if a decision was wrong, create and independently review a correct revision rather than deleting history. Migrate and refresh runtime privileges before using this workflow. The document finder and read-only API/MCP support exact issuer and revision filters; no unpublished or superseded record is exposed.
+
+## Private source-list reconciliation (migration 032)
+
+A stock or supplier price list is **not** an approved House catalogue. Import only
+exact source identity, never source costs, confidential commercial terms, invented
+House SKUs, pack prices, availability, claims, or supplier marks into public pages.
+Keep originals and the sanitized CSV outside Git and outside public asset directories.
+
+The maintenance-only source intake accepts exactly these columns:
+`source_row,source_code,source_label`. Each source row and code must be unique.
+Use a new stable reference when the source revision changes. Labels are stored as
+private source labels, not as customer-facing names. Preview is read-only; apply is
+atomic and replays of identical content are idempotent. A changed file with the
+same reference is rejected. Neither operation creates a product, pack or document.
+
+```bash
+docker compose run --rm -v /secure/import:/import:ro maintenance python manage.py source-intake oil-list-revision-001 /import/source.csv
+docker compose run --rm -v /secure/import:/import:ro maintenance python manage.py source-intake oil-list-revision-001 /import/source.csv --apply
+```
+
+An operator must verify the exact source code and approved House identity against
+private evidence. Create appropriate drafts with the normal catalogue-batch flow.
+Record a reviewed explicit link; this is a reconciliation decision, not
+publication or certification. No name-based or fuzzy match is performed. One
+candidate and one product per snapshot can be linked; repeats must be identical.
+Corrections require a new reviewed snapshot rather than silent remapping.
+
+```bash
+docker compose run --rm maintenance python manage.py source-link oil-list-revision-001 EXACT-SOURCE-CODE house-product-slug internal-review-reference
+umask 077
+docker compose run --rm -T maintenance python manage.py source-report oil-list-revision-001 > /secure/import/source-review.csv
+```
+
+The private export lists unmapped candidates and, for linked products, recorded
+stock, pack price, approved-photo and missing rendition checks and current SDS,
+IFRA, allergen, SPEC and COA records. A missing record is an evidence request;
+document applicability, batch scope, authenticity and approval must still be
+reviewed by a qualified person. The report is not a compliance certificate or a
+release approval. Keep the report private. The web runtime has no source-table
+privileges. Existing staff publication review now additionally flags approved
+photos whose four responsive display sizes are incomplete; run the existing
+`render-images` maintenance command and recheck. Real photos must be rights-cleared
+and linked to the actual product. Do not use AI-generated pack images as evidence.

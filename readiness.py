@@ -22,6 +22,10 @@ WITH audit AS (
             CASE WHEN NOT EXISTS(SELECT 1 FROM product_images i WHERE i.product_id=p.id
                     AND i.approved_at IS NOT NULL AND nullif(btrim(i.alt_text),'') IS NOT NULL)
                 THEN 'Approved photo and alt text' END,
+            CASE WHEN EXISTS(SELECT 1 FROM product_images i WHERE i.product_id=p.id
+                    AND i.approved_at IS NOT NULL
+                    AND (SELECT count(*) FROM image_sizes s WHERE s.image_id=i.id AND s.width IN (96,320,640,1200))<4)
+                THEN 'Missing photo display sizes' END,
             CASE WHEN NOT EXISTS(SELECT 1 FROM documents d WHERE d.product_id=p.id
                     AND d.verified_at IS NOT NULL AND d.content IS NOT NULL
                     AND (d.issued_on IS NULL OR d.issued_on<=current_date)
