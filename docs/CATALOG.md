@@ -119,3 +119,48 @@ privileges. Existing staff publication review now additionally flags approved
 photos whose four responsive display sizes are incomplete; run the existing
 `render-images` maintenance command and recheck. Real photos must be rights-cleared
 and linked to the actual product. Do not use AI-generated pack images as evidence.
+
+### Reconcile the whole selected catalogue without name-based matching
+
+For a large intake use distinct, immutable references for the actual private source
+files. The example below assumes 700 oil candidates and 51 other candidates;
+the files and commercial evidence must be supplied by an authorized operator.
+Always use the exact source snapshots rather than reconstructing labels from memory.
+
+```bash
+# Run from the verified dedicated checkout using its maintenance service.
+docker compose run --rm -T -v /secure/import:/import:ro maintenance python manage.py source-intake oils-r1 /import/oils.csv
+docker compose run --rm -T -v /secure/import:/import:ro maintenance python manage.py source-intake specialty-r1 /import/specialty.csv
+# Inspect both preview counts before explicitly applying each snapshot.
+docker compose run --rm -T -v /secure/import:/import:ro maintenance python manage.py source-intake oils-r1 /import/oils.csv --apply
+docker compose run --rm -T -v /secure/import:/import:ro maintenance python manage.py source-intake specialty-r1 /import/specialty.csv --apply
+docker compose run --rm -T maintenance python manage.py source-summary oils-r1 specialty-r1 --expect-candidates 751
+umask 077
+docker compose run --rm -T maintenance python manage.py source-link-template oils-r1 specialty-r1 > /secure/import/review-links.csv
+```
+
+The private template contains exact source reference/code pairs for unmapped
+candidates. Review an actual product identity against the original source and
+the approved sellable range, then fill in its exact existing House product slug
+and a traceable private review reference. Remove unreviewed rows from the import
+copy; blank entries are rejected rather than linked by inference. Preserve the
+full review template separately. Do not include costs or credentials.
+
+```bash
+docker compose run --rm -T -v /secure/import:/import:ro maintenance python manage.py source-link-batch /import/reviewed-links.csv
+docker compose run --rm -T -v /secure/import:/import:ro maintenance python manage.py source-link-batch /import/reviewed-links.csv --apply
+docker compose run --rm -T maintenance python manage.py source-summary oils-r1 specialty-r1 --expect-candidates 751
+```
+
+Preview is read-only. Apply repeats validation in one transaction and rolls back
+all links if any record conflicts, is invalid or lacks an existing non-archived
+product. Replays of identical mappings are unchanged. Candidate and product pairs
+must be unique within each snapshot. This does not create, approve or activate
+products or assets. The summary verifies stored identities against their snapshot
+digest and count before reporting mapping states and evidence gaps. Totals count
+entries in the explicitly selected snapshots, not unique physical inventory
+across revisions. Unmapped entries are not claimed to have technical evidence.
+A linked record without recorded gaps is still not an approval, safety or
+compliance guarantee. Review product-specific originals, permitted photography,
+batch-specific documentation and the actual commercial details in the normal
+catalogue workflow.

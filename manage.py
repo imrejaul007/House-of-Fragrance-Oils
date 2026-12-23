@@ -122,6 +122,12 @@ if __name__ == "__main__":
     for name in ('reference','source_code','product_slug','review_reference'):source.add_argument(name)
     source=sub.add_parser('source-report',help='Export private candidate evidence gaps as CSV')
     source.add_argument('reference')
+    source=sub.add_parser('source-link-batch',help='Preview or atomically record reviewed source-to-product links')
+    source.add_argument('filename');source.add_argument('--apply',action='store_true')
+    source=sub.add_parser('source-summary',help='Count private candidate evidence gaps for selected snapshots')
+    source.add_argument('references',nargs='+');source.add_argument('--expect-candidates',type=int)
+    source=sub.add_parser('source-link-template',help='Export blank review rows for unmapped candidates')
+    source.add_argument('references',nargs='+')
     sub.add_parser('migrate')
     sub.add_parser('grant-runtime')
     sub.add_parser('render-images')
@@ -136,7 +142,7 @@ if __name__ == "__main__":
     a=p.parse_args()
     if a.command=='catalog-batch': catalog_batch.main(a.directory,a.apply)
     elif a.command=='catalog-templates': catalog_batch.templates(a.directory)
-    elif a.command in ('source-intake','source-link','source-report'):
+    elif a.command in ('source-intake','source-link','source-report','source-link-batch','source-summary','source-link-template'):
         import source_intake
         source_intake.main(a)
     elif a.command=='migrate': migrate()
