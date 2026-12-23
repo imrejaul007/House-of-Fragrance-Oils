@@ -83,15 +83,22 @@ def intake(connection, reference, path, apply=False):
             "publications": 0}
 
 
-def link(connection, reference, code, product_slug, review_reference):
+def checked_link(reference, code, product_slug, review_reference):
     checked_reference(reference)
     if not CODE.fullmatch(code) or not 1 <= len(review_reference) <= 200 or review_reference != review_reference.strip() or any(ord(ch) < 32 or ord(ch) == 127 for ch in review_reference):
         raise ValueError("Exact source code and private review reference are required")
-    connection.execute("SELECT pg_advisory_xact_lock(812764322)")
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", product_slug) or len(product_slug) > 120:
+        raise ValueError("Invalid exact House product slug")
+
+
+def link(connection, reference, code, product_slug, review_reference, apply=True, *, locked=False):
+    checked_link(reference, code, product_slug, review_reference)
+    if apply and not locked:
+        connection.execute("SELECT pg_advisory_xact_lock(812764322)")
     candidate = connection.execute("SELECT 1 FROM source_candidates WHERE reference=%s AND source_code=%s", (reference, code)).fetchone()
     if not candidate:
         raise ValueError("Unknown source candidate")
-    product = connection.execute("SELECT id FROM products WHERE slug=%s AND state IN ('draft','approved') FOR SHARE", (product_slug,)).fetchone()
+    product = connection.execute("SELECT id FROM products WHERE slug=%s AND state IN ('draft','approved')" + (" FOR SHARE" if apply else ""), (product_slug,)).fetchone()
     if not product:
         raise ValueError("Unknown or archived catalogue product")
     existing = connection.execute(
@@ -104,10 +111,11 @@ def link(connection, reference, code, product_slug, review_reference):
         return False
     if connection.execute("SELECT 1 FROM source_candidate_links WHERE reference=%s AND product_id=%s", (reference, product[0])).fetchone():
         raise ValueError("Product already linked in this source snapshot")
-    connection.execute(
-        "INSERT INTO source_candidate_links(reference,source_code,product_id,review_reference) VALUES(%s,%s,%s,%s)",
-        (reference, code, product[0], review_reference),
-    )
+    if apply:
+        connection.execute(
+            "INSERT INTO source_candidate_links(reference,source_code,product_id,review_reference) VALUES(%s,%s,%s,%s)",
+            (reference, code, product[0], review_reference),
+        )
     return True
 
 
@@ -151,6 +159,120 @@ def report(connection, reference, output):
         writer.writerow(safe_cell(value) for value in row)
 
 
+
+LINK_FIELDS = ("reference", "source_code", "product_slug", "review_reference")
+
+
+def parse_links(path):
+    """Reviewed mappings only; no automatic matching or confidential pricing fields."""
+    with Path(path).open("rb") as handle:
+        raw = handle.read(MAX_BYTES + 1)
+    if len(raw) > MAX_BYTES:
+        raise ValueError("Link CSV exceeds 2 MiB")
+    reader = csv.reader(io.StringIO(raw.decode("utf-8-sig"), newline=""), strict=True)
+    if next(reader, None) != list(LINK_FIELDS):
+        raise ValueError("Link CSV must have exactly reference,source_code,product_slug,review_reference")
+    rows, seen_codes, seen_products = [], set(), set()
+    for n, record in enumerate(reader, 2):
+        if len(record) != 4 or len(rows) >= MAX_ROWS:
+            raise ValueError(f"Invalid link CSV shape or size at record {n}")
+        reference, code, slug, review_reference = record
+        try:
+            checked_link(*record)
+        except ValueError as exc:
+            raise ValueError(f"Link record {n}: {exc}") from None
+        if (reference, code) in seen_codes or (reference, slug) in seen_products:
+            raise ValueError(f"Duplicate source or product identity in snapshot at record {n}")
+        seen_codes.add((reference, code))
+        seen_products.add((reference, slug))
+        rows.append(tuple(record))
+    if not rows:
+        raise ValueError("Empty reviewed link CSV")
+    return rows
+
+
+def link_batch(connection, path, apply=False):
+    """Validate all links, then persist atomically only by explicit request."""
+    rows = parse_links(path)
+    new = 0
+    # A savepoint keeps callers from accidentally committing part of a batch
+    # even if they catch a validation error in an outer transaction.
+    with connection.transaction():
+        if apply:
+            connection.execute("SELECT pg_advisory_xact_lock(812764322)")
+        for n, row in enumerate(rows, 2):
+            try:
+                new += bool(link(connection, *row, apply=apply, locked=apply))
+            except ValueError as exc:
+                raise ValueError(f"Link record {n}: {exc}") from None
+    return {"rows": len(rows), "new_links": new, "unchanged_links": len(rows)-new,
+            "applied": apply, "publications": 0}
+
+
+def checked_references(references):
+    if not 1 <= len(references) <= 100 or len(set(references)) != len(references):
+        raise ValueError("Select 1 to 100 distinct source references")
+    return [checked_reference(ref) for ref in references]
+
+
+def source_summary(connection, references, expected=None):
+    """Count outstanding evidence by selected snapshot, without exposing labels."""
+    snapshots = []
+    for reference in checked_references(references):
+        stored = connection.execute(
+            "SELECT sha256,row_count FROM source_intakes WHERE reference=%s", (reference,)
+        ).fetchone()
+        if not stored:
+            raise ValueError("Unknown source reference")
+        rows = list(connection.execute(REPORT_SQL, (reference,)))
+        digest = hashlib.sha256(json.dumps([r[:3] for r in rows], ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()
+        if stored != (digest, len(rows)):
+            raise ValueError("Stored source candidate content differs from the snapshot")
+        states = {state: 0 for state in ("unmapped", "draft", "approved", "archived")}
+        gaps = {}
+        no_recorded_gaps = 0
+        for row in rows:
+            states[row[4]] += 1
+            if row[4] == "unmapped":
+                continue
+            if not row[5]:
+                no_recorded_gaps += 1
+                continue
+            for gap in row[5].split(" | "):
+                gaps[gap] = gaps.get(gap, 0) + 1
+        snapshots.append({
+            "reference": reference, "candidates": len(rows),
+            "mapped": len(rows)-states["unmapped"], "states": states,
+            "linked_without_recorded_gaps": no_recorded_gaps,
+            "linked_evidence_gaps": gaps,
+        })
+    total = sum(s["candidates"] for s in snapshots)
+    if expected is not None and total != expected:
+        raise ValueError("Selected source candidate count differs from the expected count")
+    return {"snapshot_entries": total, "mapped": sum(s["mapped"] for s in snapshots),
+            "unmapped": sum(s["states"]["unmapped"] for s in snapshots),
+            "snapshots": snapshots, "publications": 0,
+            "note": "Snapshot entries are not unique physical products or publication approvals."}
+
+
+def link_template(connection, references, output):
+    """Export unmapped source codes with blank House identity and review reference."""
+    references = checked_references(references)
+    # Validate every reference before producing any CSV.
+    for reference in references:
+        if not connection.execute("SELECT 1 FROM source_intakes WHERE reference=%s", (reference,)).fetchone():
+            raise ValueError("Unknown source reference")
+    writer = csv.writer(output, quoting=csv.QUOTE_ALL)
+    writer.writerow(LINK_FIELDS)
+    for reference in references:
+        for (code,) in connection.execute("""
+            SELECT sc.source_code FROM source_candidates sc
+            LEFT JOIN source_candidate_links l ON l.reference=sc.reference AND l.source_code=sc.source_code
+            WHERE sc.reference=%s AND l.source_code IS NULL ORDER BY sc.source_row
+        """, (reference,)):
+            writer.writerow((reference, code, "", ""))
+
+
 def main(args):
     import psycopg
     import sys
@@ -162,6 +284,17 @@ def main(args):
                 result = intake(connection, args.reference, args.filename, args.apply)
             elif args.command == "source-link":
                 result = {"linked": link(connection, args.reference, args.source_code, args.product_slug, args.review_reference), "publications": 0}
+            elif args.command == "source-link-batch":
+                if not args.apply:
+                    connection.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+                result = link_batch(connection, args.filename, args.apply)
+            elif args.command == "source-summary":
+                connection.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+                result = source_summary(connection, args.references, args.expect_candidates)
+            elif args.command == "source-link-template":
+                connection.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+                link_template(connection, args.references, sys.stdout)
+                result = None
             else:
                 connection.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
                 report(connection, args.reference, sys.stdout)
