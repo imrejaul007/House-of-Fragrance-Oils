@@ -16,6 +16,9 @@ class RuntimePermissions(unittest.TestCase):
             self.assertTrue(c.execute("SELECT has_table_privilege(current_user,'document_supersessions','INSERT')").fetchone()[0])
             self.assertFalse(c.execute("SELECT has_table_privilege(current_user,'document_supersessions','UPDATE')").fetchone()[0])
             self.assertFalse(c.execute("SELECT has_table_privilege(current_user,'document_supersessions','DELETE')").fetchone()[0])
+            for table in ('source_intakes','source_candidates','source_candidate_links'):
+                for action in ('SELECT','INSERT','UPDATE','DELETE'):
+                    self.assertFalse(c.execute("SELECT has_table_privilege(current_user,%s,%s)",(table,action)).fetchone()[0])
             self.assertFalse(c.execute("SELECT has_schema_privilege(current_user,'public','CREATE')").fetchone()[0])
             self.assertTrue(c.execute("SELECT has_table_privilege(current_user,'product_collections','DELETE')").fetchone()[0])
             self.assertTrue(c.execute("SELECT has_table_privilege(current_user,'formulas','DELETE')").fetchone()[0])

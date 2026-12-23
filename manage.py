@@ -115,6 +115,13 @@ if __name__ == "__main__":
     batch.add_argument('directory')
     batch.add_argument('--apply',action='store_true',help='Save the whole batch after validation')
     sub.add_parser('catalog-templates',help='Write missing CSV templates').add_argument('directory')
+    source=sub.add_parser('source-intake',help='Preview or import a private source candidate snapshot')
+    source.add_argument('reference');source.add_argument('filename')
+    source.add_argument('--apply',action='store_true')
+    source=sub.add_parser('source-link',help='Record an explicit reviewed source-to-product link')
+    for name in ('reference','source_code','product_slug','review_reference'):source.add_argument(name)
+    source=sub.add_parser('source-report',help='Export private candidate evidence gaps as CSV')
+    source.add_argument('reference')
     sub.add_parser('migrate')
     sub.add_parser('grant-runtime')
     sub.add_parser('render-images')
@@ -129,6 +136,9 @@ if __name__ == "__main__":
     a=p.parse_args()
     if a.command=='catalog-batch': catalog_batch.main(a.directory,a.apply)
     elif a.command=='catalog-templates': catalog_batch.templates(a.directory)
+    elif a.command in ('source-intake','source-link','source-report'):
+        import source_intake
+        source_intake.main(a)
     elif a.command=='migrate': migrate()
     elif a.command=='render-images': images.backfill()
     elif a.command=='grant-runtime':
