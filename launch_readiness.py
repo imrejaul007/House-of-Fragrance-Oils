@@ -42,12 +42,7 @@ def snapshot(c):
         # Source intake is deliberately separate from sale products. Report it
         # explicitly so an empty private master package cannot be mistaken for
         # a reconciled catalogue.
-        intake_counts=c.execute("""SELECT
-            (SELECT count(*) FROM source_intakes) AS source_intakes,
-            (SELECT coalesce(sum(row_count),0) FROM source_intakes) AS source_rows,
-            (SELECT count(*) FROM source_candidates) AS source_candidates,
-            (SELECT count(*) FROM source_candidate_links) AS reviewed_source_links
-        """).fetchone()
+        intake_counts=c.execute("SELECT source_intakes,source_rows,source_candidates,reviewed_source_links FROM public.source_intake_counts").fetchone()
         counts.update(dict(intake_counts))
         from readiness import catalogue_stats
         review_totals,issue_summary=catalogue_stats(c)

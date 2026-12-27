@@ -1,6 +1,6 @@
-import hashlib,io,tempfile,unittest,zipfile
+import csv,hashlib,io,tempfile,unittest,zipfile
 from pathlib import Path
-from master_package import unpack, EXTRA_NAMES
+from master_package import unpack, EXTRA_NAMES, legacy_review_summary, LEGACY_FIELDS
 
 def example(csv_data=b"source_row,source_code,source_label\n1,id-1,Draft\n",extra=None):
     out=io.BytesIO()
@@ -29,3 +29,35 @@ class MasterPackageTests(unittest.TestCase):
         with self.assertRaises(ValueError): self.check(example(b"source_row,source_code,source_label\n2,id-2,Draft\n"))
     def test_reject_extra_fields(self):
         with self.assertRaises(ValueError): self.check(example(b"source_row,source_code,source_label,price\n1,id-1,Draft,1\n"))
+
+class LegacyReviewTests(unittest.TestCase):
+    def archive(self, rows, fields=LEGACY_FIELDS):
+        data=io.StringIO(newline="")
+        writer=csv.DictWriter(data,fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(rows)
+        out=io.BytesIO()
+        with zipfile.ZipFile(out,"w") as z:
+            z.writestr("legacy-751-reconciliation.csv",data.getvalue())
+        return out.getvalue()
+
+    def summary(self, raw, count=1):
+        return legacy_review_summary(raw,expected_sha=hashlib.sha256(raw).hexdigest(),expected_count=count)
+
+    def test_aggregate_no_private_identity(self):
+        raw=self.archive([dict(legacy_snapshot="private-snapshot",legacy_source_row="1",legacy_source_code="private-code",
+            legacy_source_label="private-label",review_status="NAME_ONLY_REVIEW")])
+        result=self.summary(raw)
+        self.assertEqual(result["review_status_counts"]["NAME_ONLY_REVIEW"],1)
+        self.assertEqual(result["missing_evidence_counts"]["photo_evidence_reference"],1)
+        self.assertEqual(result["publications"],0)
+        self.assertNotIn("private-code",str(result))
+        self.assertNotIn("private-label",str(result))
+        with self.assertRaises(ValueError): self.summary(raw,count=2)
+        with self.assertRaises(ValueError): legacy_review_summary(raw,expected_sha="0"*64,expected_count=1)
+
+    def test_reject_duplicate_and_unknown_state(self):
+        row=dict(legacy_snapshot="s",legacy_source_row="1",legacy_source_code="a",review_status="NO_EXACT_MATCH")
+        with self.assertRaises(ValueError): self.summary(self.archive([row,row]),count=2)
+        with self.assertRaises(ValueError): self.summary(self.archive([dict(row,review_status="APPROVED")]))
+
