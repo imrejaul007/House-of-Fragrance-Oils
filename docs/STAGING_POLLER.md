@@ -29,3 +29,27 @@ The timer checks every five minutes (plus jitter). Disable it with `systemctl di
 A marker at the Git metadata path printed by `git rev-parse --git-path house-staging-poller.blocked` records the previous and candidate revisions before any tracked checkout change. If checkout, migration, health verification or execution fails or is interrupted, the marker persists and subsequent polls refuse to run. Inspect the actual app revision, schema history and backup evidence, and stop the timer before attempting manual recovery. Never reset source or restore the backup blindly over subsequent database changes. After authorized resolution and a successful exact-revision read-only deployment check, an operator may remove the marker and re-enable polling. No automatic database restore or forced rollback is performed.
 
 The script and tests do not create or enable a service on the VPS. Production activation requires separate DNS/TLS/reverse proxy, genuine seller, stock/document and provider approvals and suitable production release automation.
+
+## Checked one-time installation
+
+On the authorized existing VPS, after the dedicated private app is healthy,
+run the installer as root with the **existing checkout owner's account**. Never
+create a new privileged account or grant Docker access just for this command.
+The installer needs a regular mode-600 .env owned by that account.
+
+```sh
+bash scripts/install-staging-poller.sh --check EXISTING_ACCOUNT
+HOUSE_INSTALL_STAGING_POLLER=1 bash scripts/install-staging-poller.sh --apply EXISTING_ACCOUNT
+```
+
+Check mode renders and verifies temporary systemd units, refuses conflicting or
+symlinked installed units, checks noninteractive Git access and verifies the
+running private staging revision under the existing account. It does not install
+units or change services. Apply requires explicit opt-in, writes only absent
+matching units, reloads systemd, executes the existing guarded poll once, and
+only then enables and verifies the timer. Stop on any failure and inspect the
+service journal. The poller retains its existing locks, staging-only checks,
+backup/restore and no-blind-rollback behavior. The script cannot activate
+public mode, enable payment, change the proxy, or modify unrelated services.
+The systemd timer, service and the running revision must be observed on the
+actual VPS before reporting permanent deployment as active.

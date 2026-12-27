@@ -53,8 +53,12 @@ def parse(path):
 def intake(connection, reference, path, apply=False):
     checked_reference(reference)
     rows, digest = parse(path)
+    return intake_rows(connection, reference, rows, digest, apply)
+
+
+def intake_rows(connection, reference, rows, digest, apply=False, *, locked=False):
     # Serialize source writes across maintenance workers. No catalogue mutations.
-    if apply:
+    if apply and not locked:
         connection.execute("SELECT pg_advisory_xact_lock(812764322)")
     previous = connection.execute(
         "SELECT sha256,row_count FROM source_intakes WHERE reference=%s", (reference,)
@@ -81,6 +85,38 @@ def intake(connection, reference, path, apply=False):
     return {"reference": reference, "candidates": len(rows), "sha256": digest,
             "already_imported": bool(previous), "applied": apply,
             "publications": 0}
+
+
+def intake_set(connection, sources, expected, apply=False):
+    """Validate and apply all selected snapshots in one transaction.
+
+    A failed or interrupted set never leaves part of a newly imported master.
+    Existing snapshots are immutable and replayed only if their digests match.
+    """
+    checked_references([entry[0] for entry in sources])
+    if not 1 <= expected <= 100_000:
+        raise ValueError("Expected total must be between 1 and 100000")
+    prepared = []
+    total = 0
+    for n, (reference, filename, raw_count) in enumerate(sources, 1):
+        if not re.fullmatch(r"[1-9][0-9]{0,4}", str(raw_count)) or int(raw_count) > MAX_ROWS:
+            raise ValueError(f"Invalid expected row count for snapshot {n}")
+        rows, digest = parse(filename)
+        if len(rows) != int(raw_count):
+            raise ValueError(f"Unexpected source candidate count for snapshot {n}")
+        total += len(rows)
+        if total > expected:
+            raise ValueError("Selected source count exceeds the expected total")
+        prepared.append((reference, rows, digest))
+    if total != expected:
+        raise ValueError("Selected source count differs from the expected total")
+    with connection.transaction():
+        if apply:
+            connection.execute("SELECT pg_advisory_xact_lock(812764322)")
+        results = [intake_rows(connection, reference, rows, digest, apply, locked=apply)
+                   for reference, rows, digest in prepared]
+    return {"snapshot_entries": total, "snapshots": results,
+            "applied": apply, "publications": 0}
 
 
 def checked_link(reference, code, product_slug, review_reference):
@@ -282,6 +318,10 @@ def main(args):
                 if not args.apply:
                     connection.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
                 result = intake(connection, args.reference, args.filename, args.apply)
+            elif args.command == "source-intake-set":
+                if not args.apply:
+                    connection.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+                result = intake_set(connection, args.source, args.expect_candidates, args.apply)
             elif args.command == "source-link":
                 result = {"linked": link(connection, args.reference, args.source_code, args.product_slug, args.review_reference), "publications": 0}
             elif args.command == "source-link-batch":

@@ -7,7 +7,7 @@ import uuid
 from pathlib import Path
 
 from source_intake import (parse, intake, link, report, safe_cell, parse_links,
-                           link_batch, source_summary, link_template)
+                           link_batch, source_summary, link_template, intake_set)
 
 
 class SourceParsing(unittest.TestCase):
@@ -178,3 +178,45 @@ class SourceDatabase(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,"differs from the snapshot"):
                     source_summary(c,refs,751)
                 c.execute("UPDATE source_candidates SET source_label='Fixture source 1' WHERE reference=%s AND source_row=1",(refs[0],))
+
+
+    def test_full_master_set_preview_atomic_apply_and_replay(self):
+        import csv
+        import psycopg
+        counts = (1879,2405,1616,1603,2728,3855)
+        prefix = "master-" + uuid.uuid4().hex
+        with tempfile.TemporaryDirectory() as root:
+            sources = []
+            for i, count in enumerate(counts):
+                path = Path(root) / f"section-{i}.csv"
+                with path.open("w", newline="") as handle:
+                    w = csv.writer(handle)
+                    w.writerow(("source_row","source_code","source_label"))
+                    w.writerows((n, f"X{i}-{n}", f"Fixture candidate {i}-{n}") for n in range(1,count+1))
+                sources.append((prefix+f"-{i}",path,count))
+            refs = [entry[0] for entry in sources]
+            with psycopg.connect() as c:
+                c.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+                result = intake_set(c,sources,14086)
+                self.assertEqual((result["snapshot_entries"],result["applied"],result["publications"]),(14086,False,0))
+                self.assertEqual(c.execute("SELECT count(*) FROM source_intakes WHERE reference=ANY(%s)",(refs,)).fetchone()[0],0)
+            with psycopg.connect() as c:
+                with self.assertRaisesRegex(ValueError,"expected total"):
+                    intake_set(c,sources,14087,True)
+                self.assertEqual(c.execute("SELECT count(*) FROM source_intakes WHERE reference=ANY(%s)",(refs,)).fetchone()[0],0)
+                # A later conflicting snapshot must roll back a newly inserted first section.
+                prior = Path(root) / "prior.csv"
+                prior.write_text("source_row,source_code,source_label\n1,OTHER,Earlier snapshot\n")
+                intake(c,refs[-1],prior,True)
+                with self.assertRaisesRegex(ValueError,"different content"):
+                    intake_set(c,sources,14086,True)
+                self.assertEqual(c.execute("SELECT count(*) FROM source_intakes WHERE reference=ANY(%s)",(refs,)).fetchone()[0],1)
+                # Use a fresh reference, preserving the earlier snapshot.
+                sources[-1]=(refs[-1]+"-revised",sources[-1][1],sources[-1][2])
+                refs[-1]=sources[-1][0]
+                result=intake_set(c,sources,14086,True)
+                self.assertEqual(result["snapshot_entries"],14086)
+                self.assertFalse(any(s["already_imported"] for s in result["snapshots"]))
+                self.assertTrue(all(s["already_imported"] for s in intake_set(c,sources,14086,True)["snapshots"]))
+                summary=source_summary(c,refs,14086)
+                self.assertEqual((summary["mapped"],summary["unmapped"]),(0,14086))
