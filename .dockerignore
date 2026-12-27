@@ -11,3 +11,7 @@ site
 ui-screenshots/
 
 legacy-static/
+
+# Never include private import material or workspace scratch files.
+.private/
+**/.private/

@@ -73,6 +73,12 @@ if any(str(app["environment"].get(flag,"0"))!="0" for flag in
   # Refuse the build and the eventual service stop if estimated headroom is inadequate.
   python3 deployment_capacity.py || fail 'Insufficient or unobservable host capacity; existing app left running.'
   "${compose[@]}" build app maintenance
+  # Check both built images as their default non-root user before stopping app.
+  # No database access, port publishing, migration or writes are performed here.
+  for service in maintenance app; do
+    "${compose[@]}" run --rm --no-deps -T "$service" python scripts/check-image-source.py ||
+      fail 'New image source preflight failed; existing app left running.'
+  done
   python3 deployment_capacity.py || fail 'Insufficient or unobservable host capacity after build; existing app left running.'
   "${compose[@]}" stop app
 elif [[ -n "$(docker ps -aq --filter "label=com.docker.compose.project=$project")" ]]; then
