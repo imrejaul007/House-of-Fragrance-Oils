@@ -138,6 +138,8 @@ if __name__ == "__main__":
     translation.add_argument('--product-state',choices=('approved','draft'),default='approved')
     translation.add_argument('--after-id',type=int,default=0)
     translation.add_argument('--limit',type=int,default=1000)
+    translation_import=sub.add_parser('translation-import',help='Preview or import private translation drafts from UTF-8 CSV on stdin')
+    translation_import.add_argument('--apply',action='store_true',help='Commit all validated drafts; never approve any')
     sub.add_parser('migrate')
     sub.add_parser('grant-runtime')
     sub.add_parser('render-images')
@@ -158,6 +160,9 @@ if __name__ == "__main__":
     elif a.command in ('translation-coverage','translation-worklist'):
         import translation_coverage
         translation_coverage.main(a)
+    elif a.command=='translation-import':
+        import translation_batch
+        translation_batch.main(a.apply)
     elif a.command=='migrate': migrate()
     elif a.command=='render-images': images.backfill()
     elif a.command=='grant-runtime':
