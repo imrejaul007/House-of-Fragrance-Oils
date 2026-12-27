@@ -77,6 +77,16 @@ jobs:
         run: |
           python3 deployment_checks.py --expected-revision "$(git rev-parse HEAD)"
           if python3 deployment_checks.py --expected-revision 0000000000000000000000000000000000000000; then exit 1; fi
+      - name: Verify staff readiness under restricted runtime role
+        run: |
+          docker compose exec -T app python launch_readiness.py > /tmp/readiness.json
+          python3 -c 'import json; d=json.load(open("/tmp/readiness.json")); assert d["counts"]["source_candidates"] == 0; assert "private_master_intake" in d["code_gate_failures"]'
+          docker compose exec -T app python - <<'PY'
+          from database import db
+          with db() as c:
+              for table in ("source_intakes", "source_candidates", "source_candidate_links"):
+                  assert not c.execute("SELECT has_table_privilege(current_user,%s,'SELECT') AS allowed", (table,)).fetchone()["allowed"]
+          PY
       - name: Verify rejected upgrades preserve the running app
         run: |
           current="$(docker compose ps -q app)"
