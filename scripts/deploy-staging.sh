@@ -39,7 +39,12 @@ import json,sys
 flags=[v for v in json.load(sys.stdin) if v.startswith("PUBLIC_SITE=")]
 if flags!=["PUBLIC_SITE=0"]:
     raise SystemExit("Existing app is public or has unknown release mode")
-' || fail 'Refusing staging upgrade of an unverified app.'
+' || {
+      [[ "${HOUSE_ADOPT_LEGACY_PRIVATE:-0}" == 1 ]] ||
+        fail 'Refusing staging upgrade of an unverified app.'
+      python3 legacy_staging_guard.py "$id" "$root" ||
+        fail 'Legacy private staging adoption refused.'
+    }
   fi
 done < <(docker ps -aq --filter "label=com.docker.compose.project=$project")
 # Keep this command staging-only even if run from a shell with exported variables.

@@ -53,3 +53,7 @@ backup/restore and no-blind-rollback behavior. The script cannot activate
 public mode, enable payment, change the proxy, or modify unrelated services.
 The systemd timer, service and the running revision must be observed on the
 actual VPS before reporting permanent deployment as active.
+
+## One-time legacy adoption (only revision c698cf9)
+
+The initial live private image predated the PUBLIC_SITE flag and image revision label. The standard deploy refuses it. For that exact known legacy build only, a manual, explicit `HOUSE_ADOPT_LEGACY_PRIVATE=1 bash scripts/deploy-staging.sh` verifies the running container's complete tracked application source against the historical Git tree, requires no mounts, correct project ownership, loopback-only port, no live payment settings, successful health, noindex and robots denial. Any mismatch refuses deployment before the app is stopped. The normal backup/restore, migration and release verification still run. Do not set this opt-in in a timer; it is only for a one-time transition, and it cannot adopt a public app. After successful deployment, install the regular staging timer.
