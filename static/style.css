@@ -27,3 +27,8 @@ label{font-size:14px;font-weight:600}textarea{resize:vertical}
 .pagination{margin:24px 0}
 @media(max-width:760px){.store-header{grid-template-columns:1fr;gap:16px;padding:20px}.store-header nav{justify-content:flex-start;gap:8px 16px}.store-header nav a{padding:5px 0}.grid{gap:12px}.card{padding:18px}.filter-panel{padding:16px}.filter-actions{align-items:flex-start}.filter-actions button{width:100%}main{padding:18px}.hero{padding:28px 22px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+main .hero{background:linear-gradient(105deg,#233f32 70%,#345541);border-inline-start:6px solid #d1bb78;border-radius:0;padding:clamp(24px,5vw,74px)}
+main .hero h1{font:400 clamp(38px,5.6vw,88px)/1.04 Georgia,serif;max-width:18ch;letter-spacing:-.04em}
+main .card{border-radius:0;border-top:3px solid #345541;padding:clamp(16px,2vw,30px)}main .card h2{font-size:clamp(23px,2vw,32px);line-height:1.18}
+@media(max-width:640px){main{padding:16px}main .hero .button{display:flex;align-items:center;margin:9px 0}main .grid{grid-template-columns:1fr}main input,main select{max-width:100%;font-size:16px}}
