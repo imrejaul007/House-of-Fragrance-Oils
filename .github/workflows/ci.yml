@@ -60,6 +60,11 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Reproduce private poller checkout permissions
+        run: |
+          chmod 600 manage.py translation_batch.py
+          chmod 700 db templates scripts
+          chmod 600 db/*.sql templates/*.html scripts/check-image-source.py
       - name: Provision isolated Compose database
         run: bash scripts/provision-database.sh
       - name: Verify safe rerun and backup

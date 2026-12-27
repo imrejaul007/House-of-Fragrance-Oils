@@ -57,3 +57,13 @@ actual VPS before reporting permanent deployment as active.
 ## One-time legacy adoption (only revision c698cf9)
 
 The initial live private image predated the PUBLIC_SITE flag and image revision label. The standard deploy refuses it. For that exact known legacy build only, a manual, explicit `HOUSE_ADOPT_LEGACY_PRIVATE=1 bash scripts/deploy-staging.sh` verifies the running container's complete tracked application source against the historical Git tree, requires no mounts, correct project ownership, loopback-only port, no live payment settings, successful health, noindex and robots denial. Any mismatch refuses deployment before the app is stopped. The normal backup/restore, migration and release verification still run. Do not set this opt-in in a timer; it is only for a one-time transition, and it cannot adopt a public app. After successful deployment, install the regular staging timer.
+
+## Restrictive checkout permissions
+
+The poller keeps its private host umask. Git can create tracked source files and
+folders with modes 0600 and 0700. Normalize read and traversal permissions only
+inside the built root-owned image, never on host credentials or private data.
+The runtime remains non-root. Before stopping an existing app, the deploy script
+checks both new images as their default runtime user, without database access
+or published ports. A failed source check leaves the old app running. Disposable
+CI explicitly reproduces the restrictive file and directory modes.
