@@ -133,6 +133,10 @@ if __name__ == "__main__":
     source=sub.add_parser('source-link-template',help='Export blank review rows for unmapped candidates')
     source.add_argument('references',nargs='+')
     sub.add_parser('translation-coverage',help='Count approved, draft and missing translations in all supported locales')
+    sub.add_parser('product-readiness',help='Read-only product, image, document and locale readiness report')
+    manifest=sub.add_parser('evidence-manifest-validate',help='Validate a private approved-product evidence manifest')
+    manifest.add_argument('path',nargs='?',default='-')
+    sub.add_parser('evidence-manifest-template',help='Write a blank approved-product evidence manifest')
     translation=sub.add_parser('translation-worklist',help='Export a private read-only translator worklist')
     translation.add_argument('locale')
     translation.add_argument('--product-state',choices=('approved','draft'),default='approved')
@@ -163,6 +167,11 @@ if __name__ == "__main__":
     elif a.command=='translation-import':
         import translation_batch
         translation_batch.main(a.apply)
+    elif a.command in ('product-readiness','evidence-manifest-validate','evidence-manifest-template'):
+        import product_readiness
+        if a.command == 'product-readiness': product_readiness.main(['readiness'])
+        elif a.command == 'evidence-manifest-template': product_readiness.main(['template'])
+        else: product_readiness.main(['manifest-validate', a.path])
     elif a.command=='migrate': migrate()
     elif a.command=='render-images': images.backfill()
     elif a.command=='grant-runtime':
