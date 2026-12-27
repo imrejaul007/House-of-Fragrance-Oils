@@ -39,6 +39,16 @@ def snapshot(c):
             (SELECT count(*) FROM bundle_offer_claims a JOIN orders o ON o.id=a.order_id WHERE o.status='confirmed' AND o.quote_expires_at<=now()) AS expired_unpaid_bundle_orders
         """).fetchone()
         counts=dict(counts)
+        # Source intake is deliberately separate from sale products. Report it
+        # explicitly so an empty private master package cannot be mistaken for
+        # a reconciled catalogue.
+        intake_counts=c.execute("""SELECT
+            (SELECT count(*) FROM source_intakes) AS source_intakes,
+            (SELECT coalesce(sum(row_count),0) FROM source_intakes) AS source_rows,
+            (SELECT count(*) FROM source_candidates) AS source_candidates,
+            (SELECT count(*) FROM source_candidate_links) AS reviewed_source_links
+        """).fetchone()
+        counts.update(dict(intake_counts))
         from readiness import catalogue_stats
         review_totals,issue_summary=catalogue_stats(c)
         counts['approved_products_with_review_flags']=review_totals['published_flags']
@@ -58,6 +68,8 @@ def snapshot(c):
     if not release.origin():gates.append("https_origin_configuration")
     review_gates=classify_catalogue_issues(issue_summary)
     if schema['ready']:
+        if not counts["source_candidates"]:
+            gates.append("private_master_intake")
         if not counts["eligible_products"] or not counts["recorded_stock_packs"]:gates.append("approved_catalogue_and_stock")
         if not counts["priced_packs"]:gates.append("approved_pack_pricing")
         if counts["approved_products_with_photo"]<counts["approved_products"]:gates.append("approved_product_photography")
@@ -93,3 +105,4 @@ if __name__=="__main__":
         report=snapshot(c)
     print(json.dumps(report,indent=2))
     raise SystemExit(1 if args.require_code_gates and report["code_gate_failures"] else 0)
+

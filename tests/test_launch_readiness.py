@@ -13,6 +13,9 @@ class LaunchReadiness(unittest.TestCase):
             result=snapshot(c)
         self.assertEqual(result["schema"]["actual"],result["schema"]["expected"])
         self.assertIn("seller_and_required_policy_review",result["code_gate_failures"])
+        self.assertIn("private_master_intake",result["code_gate_failures"])
+        self.assertEqual(result["counts"]["source_intakes"],0)
+        self.assertEqual(result["counts"]["source_candidates"],0)
         self.assertEqual(result["content"]["learning"]["total"],300)
         self.assertEqual(result["content"]["markets"]["total"],196)
         self.assertEqual(result["content"]["projects"]["total"],100)
@@ -21,3 +24,4 @@ class LaunchReadiness(unittest.TestCase):
         self.assertNotIn("STRIPE_LIVE_KEY",str(result))
         response=app.test_client().get("/staff/readiness/launch.json",base_url="https://localhost")
         self.assertEqual(response.status_code,302)
+
