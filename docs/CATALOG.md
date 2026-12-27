@@ -164,3 +164,65 @@ A linked record without recorded gaps is still not an approval, safety or
 compliance guarantee. Review product-specific originals, permitted photography,
 batch-specific documentation and the actual commercial details in the normal
 catalogue workflow.
+
+### Multi-supplier master: atomic import and translation review
+
+Use the separately prepared private, price-free intake CSVs (one per supplier
+section). The exact section counts are 1,879, 2,405, 1,616, 1,603, 2,728 and
+3,855, totaling 14,086 source entries in the reviewed December master. These
+counts are source rows, not approved House products, physical stock quantities
+or sellable packs. Source row identities are opaque and do not replace supplier
+codes. Preserve the original source document and private crosswalk separately.
+Some source rows have no supplier code or stated unit; an unnamed row requires
+review. Neither name-only matches nor code-only matches authorize linking.
+
+From the verified maintenance checkout, mount the private import directory
+read-only. Preview the complete set before applying:
+
+```bash
+docker compose run --rm -T -v /secure/import:/import:ro maintenance python manage.py source-intake-set \
+  --source master-20261208-s01 /import/master-s01-intake.csv 1879 \
+  --source master-20261208-s02 /import/master-s02-intake.csv 2405 \
+  --source master-20261208-s03 /import/master-s03-intake.csv 1616 \
+  --source master-20261208-s04 /import/master-s04-intake.csv 1603 \
+  --source master-20261208-s05 /import/master-s05-intake.csv 2728 \
+  --source master-20261208-s06 /import/master-s06-intake.csv 3855 \
+  --expect-candidates 14086
+```
+
+Append `--apply` only after reviewing the counts and digests. The command
+validates every snapshot before starting database writes and then uses a single
+transaction. Any conflicting stored snapshot or bad input rejects the whole
+set; exact repeats do not create duplicate entries. The single-snapshot command
+remains available. Use source-summary with the six references and
+`--expect-candidates 14086` after importing. Do not include older or superseded
+snapshots in that total. No intake or link operation creates public product
+claims, pricing, photos, stock or certificates.
+
+Prioritize the actual approved House catalogue subset; review grades,
+pack-specific currency and price, stock, source evidence, sale rights, image
+rights and current technical documents before approving the catalogue records.
+
+### Translation coverage and reviewer worklists
+
+Run the read-only commands on the verified dedicated database:
+
+```bash
+docker compose run --rm -T maintenance python manage.py translation-coverage
+umask 077
+docker compose run --rm -T maintenance python manage.py translation-worklist fr --limit 1000 > /secure/import/fr-review.csv
+```
+
+The JSON counts missing, draft and reviewed translations for each of the 19
+supported locale codes, separately for draft and approved House products. It
+does not treat private supplier rows as products. Worklists default to approved
+products; use `--product-state draft` for private catalogue review. Paginate
+using the last product_id as `--after-id`. Each row gives source text and a
+source-content fingerprint, existing unapproved text if any, and a blank review
+reference. These CSVs are private review aids, not direct import templates.
+Check the source fingerprint is still current before transferring translation
+drafts to the existing catalogue batch translation sheet and undertaking native
+language review. Do not translate brand or grade identities by inference.
+Product translations must still be approved in staff review; this report never
+writes translations. Complete site UI, country and technical localization
+require separate content review.

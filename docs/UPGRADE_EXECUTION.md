@@ -286,3 +286,20 @@ Before each batch: reconcile main and current open PRs; make narrowly scoped
 changes; run relevant tests on isolated infrastructure; review CI results;
 merge only the validated revision; record remaining blockers separately.
 Never increase a paid CI budget without authorization.
+
+## December master reconciliation and operational launch batch
+
+- [x] Add whole-master atomic intake, count/digest verification and read-only
+  19-locale product translation coverage and reviewer worklists.
+- [x] Provide an opt-in, staging-only systemd installer with live-check
+  prerequisites, no privileged-account creation and no conflicting unit overwrite.
+- [ ] Run the protected six-snapshot 14,086-row import on the actual dedicated
+  DB (source data remains outside Git). Review old candidate crosswalk and
+  resolve unmapped identities. Do not treat names as proof of product equivalence.
+- [ ] Review actual sale SKUs, pack grades, pricing, source units, photos,
+  certificates, stock and technical claims; source rows are not product records.
+- [ ] Complete native language product and editorial review and all remaining
+  public UI localization after actual product approval.
+- [ ] Install and observe the staging timer on the actual host, then complete
+  DNS/TLS, paid-provider, seller, editorial, laboratory and production release
+  acceptance separately. CI on a disposable environment is not live verification.

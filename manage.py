@@ -118,6 +118,10 @@ if __name__ == "__main__":
     source=sub.add_parser('source-intake',help='Preview or import a private source candidate snapshot')
     source.add_argument('reference');source.add_argument('filename')
     source.add_argument('--apply',action='store_true')
+    source=sub.add_parser('source-intake-set',help='Preview or atomically import several private source snapshots')
+    source.add_argument('--source',nargs=3,action='append',required=True,metavar=('REFERENCE','CSV','EXPECTED_ROWS'))
+    source.add_argument('--expect-candidates',type=int,required=True)
+    source.add_argument('--apply',action='store_true')
     source=sub.add_parser('source-link',help='Record an explicit reviewed source-to-product link')
     for name in ('reference','source_code','product_slug','review_reference'):source.add_argument(name)
     source=sub.add_parser('source-report',help='Export private candidate evidence gaps as CSV')
@@ -128,6 +132,12 @@ if __name__ == "__main__":
     source.add_argument('references',nargs='+');source.add_argument('--expect-candidates',type=int)
     source=sub.add_parser('source-link-template',help='Export blank review rows for unmapped candidates')
     source.add_argument('references',nargs='+')
+    sub.add_parser('translation-coverage',help='Count approved, draft and missing translations in all supported locales')
+    translation=sub.add_parser('translation-worklist',help='Export a private read-only translator worklist')
+    translation.add_argument('locale')
+    translation.add_argument('--product-state',choices=('approved','draft'),default='approved')
+    translation.add_argument('--after-id',type=int,default=0)
+    translation.add_argument('--limit',type=int,default=1000)
     sub.add_parser('migrate')
     sub.add_parser('grant-runtime')
     sub.add_parser('render-images')
@@ -142,9 +152,12 @@ if __name__ == "__main__":
     a=p.parse_args()
     if a.command=='catalog-batch': catalog_batch.main(a.directory,a.apply)
     elif a.command=='catalog-templates': catalog_batch.templates(a.directory)
-    elif a.command in ('source-intake','source-link','source-report','source-link-batch','source-summary','source-link-template'):
+    elif a.command in ('source-intake','source-intake-set','source-link','source-report','source-link-batch','source-summary','source-link-template'):
         import source_intake
         source_intake.main(a)
+    elif a.command in ('translation-coverage','translation-worklist'):
+        import translation_coverage
+        translation_coverage.main(a)
     elif a.command=='migrate': migrate()
     elif a.command=='render-images': images.backfill()
     elif a.command=='grant-runtime':
