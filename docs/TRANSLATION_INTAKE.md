@@ -1,5 +1,7 @@
 # Product translation intake and review
 
+Unlike the general catalogue batch for initial product setup, this intake
+requires the current source fingerprint on every returned draft.
 The 19-language product workflow is separate from the translated buying guides,
 site UI, private supplier snapshot and technical document language. Source records
 are not House products. No translation is inferred from a source name.
@@ -42,12 +44,12 @@ are not House products. No translation is inferred from a source name.
    drafts must be resolved using the staff review screen, never overwritten here.
    Only counts and record numbers are written to command output.
 4. Staff checks each imported draft against the current source in the existing
-   product translation review screen before approving. A migration withdraws
-   prior approvals once because their source snapshots cannot be proven, retaining
-   all translation text. An actual change to a product's English name or
-   description subsequently withdraws all of its reviewed translations in the
-   same database transaction. Re-review and approval are required. Unchanged
-   writes, price edits and unrelated fields do not withdraw these approvals.
+   product translation review screen before approving. The existing migration 024
+   withdraws reviewed translations on an actual change to the English name or
+   description, in the same database transaction, without erasing the text.
+   Re-review and approval are required. Unchanged writes, price edits and
+   unrelated fields do not withdraw existing approvals. This workflow adds no
+   migration or blanket withdrawal.
 5. Inspect `python manage.py translation-coverage`. Approved translations only
    are eligible for localized product routes/catalogue/alternate links; counts
    do not certify linguistic accuracy or publication readiness.

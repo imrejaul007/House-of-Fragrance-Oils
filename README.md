@@ -16,4 +16,4 @@ See [Phase 1 readiness and the 24-oil sourcing pilot](docs/PILOT.md) for the pri
 
 For an already verified private staging instance, see the optional [host-side staging poller](docs/STAGING_POLLER.md). It requires a one-time authorized host setup and is disabled by default.
 
-The [private translation intake](docs/TRANSLATION_INTAKE.md) supports validated bulk draft returns and source-change review invalidation.
+The [private translation intake](docs/TRANSLATION_INTAKE.md) supports validated, exact-source bulk draft returns, using the existing source-change review safeguard.
