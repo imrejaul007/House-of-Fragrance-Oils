@@ -226,3 +226,16 @@ language review. Do not translate brand or grade identities by inference.
 Product translations must still be approved in staff review; this report never
 writes translations. Complete site UI, country and technical localization
 require separate content review.
+
+## Exact December 2026 private ZIP handoff
+
+The reviewed private package (14,086 rows) remains outside Git. The optional package command verifies its whole-archive checksum and size, extracts only the six bounded source intake CSVs in a private temporary directory and rejects any count, sequence or member mismatch. Other private archive members are never imported.
+
+An authorized operator may securely copy the exact saved package to the dedicated private host directory, for example `/root/hfo-import/HFO-private-master-reconciliation-2026-12-27.zip`, and keep it mode 600. Use the following on the verified staging checkout:
+
+```sh
+bash scripts/import-master-package.sh --check /root/hfo-import/HFO-private-master-reconciliation-2026-12-27.zip
+HOUSE_IMPORT_MASTER=1 bash scripts/import-master-package.sh --apply /root/hfo-import/HFO-private-master-reconciliation-2026-12-27.zip
+````
+
+The wrapper requires a clean exact-revision private staging deployment, an external non-symlink private file, and holds the shared deployment and database-operation locks. It streams the archive to the maintenance container, never committing it or exposing it through the web server. Apply rechecks the input; the six snapshots and count verification occur in one transaction. This does not create sale products or approve matches, pricing, inventory, photographs, translations or certificates. A later approved master package needs a deliberately reviewed new manifest, not a changed checksum bypass.
