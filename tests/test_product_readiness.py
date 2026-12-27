@@ -1,7 +1,7 @@
 import csv
 import io
 
-import pytest
+import unittest
 
 from product_readiness import MANIFEST_FIELDS, validate_manifest
 
@@ -26,21 +26,23 @@ def manifest(**overrides):
     return io.StringIO(out.getvalue())
 
 
-def test_valid_manifest_is_strict_and_non_approving():
-    rows = validate_manifest(manifest())
-    assert len(rows) == 1
-    assert rows[0]["product_slug"] == "amber-01"
+class ProductReadiness(unittest.TestCase):
+    def test_valid_manifest_is_strict_and_non_approving(self):
+        rows = validate_manifest(manifest())
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["product_slug"], "amber-01")
 
 
-@pytest.mark.parametrize("field,value", [("photo_sha256", "bad"), ("photo_path", "../outside.webp"), ("sds_reference", "")])
-def test_manifest_rejects_unreviewable_asset_rows(field, value):
-    with pytest.raises(ValueError):
-        validate_manifest(manifest(**{field: value}))
+    def test_manifest_rejects_unreviewable_asset_rows(self):
+        for field, value in (("photo_sha256", "bad"), ("photo_path", "../outside.webp"), ("sds_reference", "")):
+            with self.subTest(field=field):
+                with self.assertRaises(ValueError):
+                    validate_manifest(manifest(**{field: value}))
 
 
-def test_manifest_rejects_duplicate_products():
-    first = manifest().getvalue().splitlines()
-    second = manifest().getvalue().splitlines()[1]
-    stream = io.StringIO("\n".join([first[0], first[1], second]) + "\n")
-    with pytest.raises(ValueError, match="duplicate"):
-        validate_manifest(stream)
+    def test_manifest_rejects_duplicate_products(self):
+        first = manifest().getvalue().splitlines()
+        second = manifest().getvalue().splitlines()[1]
+        stream = io.StringIO("\n".join([first[0], first[1], second]) + "\n")
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            validate_manifest(stream)
