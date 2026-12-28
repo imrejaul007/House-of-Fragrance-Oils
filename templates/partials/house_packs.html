@@ -1,0 +1,14 @@
+{% if product.dept == 'fragrance-oils' and product.collection != 'discovery-sets' %}
+{% set supported = variants | selectattr('pack_label','house_size') | list %}
+{% if supported %}
+<section class="house-range" lang="en" dir="ltr">
+<h2>Packaging by size</h2>
+<p>Illustrations of the listed packs. Select an image to enlarge it.</p>
+<div class="house-tiles">
+{% for v in supported %}
+<figure><a href="/pack-art/{{v.id}}.svg"><img src="/pack-art/{{v.id}}.svg" width="900" height="900" alt="{{product.name}} · {{v.pack_label}} · packaging illustration" loading="lazy"></a>
+<figcaption><bdi>{{v.pack_label}}</bdi> · <bdi>{{v.sku}}</bdi></figcaption></figure>
+{% endfor %}
+</div></section>
+{% endif %}
+{% endif %}

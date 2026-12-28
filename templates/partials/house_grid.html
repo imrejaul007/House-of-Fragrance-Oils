@@ -1,0 +1,12 @@
+{% if designs %}
+<section class="house-range">
+<h2>{{range_title}}</h2>
+<p>Design previews only. Confirm contents, sizes and availability with the sourcing team.</p>
+<div class="house-tiles">
+{% for design in designs %}
+{% set caption = design.replace('-', ' ').title() %}
+<figure><a href="/static/house/{{design}}.webp"><img src="/static/house/{{design}}.webp" alt="{{caption}} packaging concept" width="900" height="900" loading="lazy"></a>
+<figcaption>{{caption}}{% if design=='discovery-set' %} · 10 × 12 ml{% elif design=='professional-set' %} · 10 × 25 ml{% endif %}</figcaption></figure>
+{% endfor %}
+</div></section>
+{% endif %}

@@ -1,0 +1,9 @@
+.house-range{margin-block:2rem;min-width:0;color:#244b3f}
+.house-range h2{font:400 clamp(1.6rem,3vw,2.3rem)/1.2 Georgia,serif;margin-bottom:.5rem}
+.house-range p{max-width:66ch;color:#495c53;line-height:1.55}
+.house-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1.2rem}
+.house-tiles figure{margin:0;max-width:27rem;width:100%;background:#f8f5ed;border:1px solid #d4ddd5}
+.house-tiles a{display:block}
+.house-tiles img{display:block;height:auto;width:100%;aspect-ratio:1;object-fit:contain}
+.house-tiles figcaption{font-weight:600;padding:1rem;overflow-wrap:anywhere}
+.house-tiles a:focus-visible{outline:3px solid #795322}

@@ -10,6 +10,7 @@ import commerce
 from money import EXPONENTS, minor_bound
 import publishing
 import catalog as materials
+import house_media
 import release
 import answers
 import resource_center
@@ -46,6 +47,8 @@ app.config.update(SECRET_KEY=os.environ["SECRET_KEY"], MAX_CONTENT_LENGTH=32768,
 
 app.register_blueprint(bp)
 release.configure(app)
+app.jinja_env.tests['house_size'] = house_media.pack_key
+app.jinja_env.globals['collection_art'] = house_media.collection_art
 app.before_request(measurement.landing)
 app.jinja_env.filters["price"]=commerce.price
 # Published pack reference prices are opt-in, and never represent an instant purchase offer.
@@ -341,6 +344,33 @@ def category(department,collection=None):
     return browse(label,department,collection,department_name=name,department_key=department,
                   collection_name=label,trail=trail,
                   editorial=collection_copy(name,label) if show_copy and not release.offset_arg() else None)
+
+@app.get('/packaging/')
+def packaging():
+    return page('Packaging and maker kits', packaging_guide=True,
+                kit_designs=house_media.ALL_KITS, material_designs=list(house_media.SUPPLIES.values()),
+                shipping_designs=house_media.PACKAGING,
+                summary='Explore House packaging concepts for fragrance oils, maker supplies and discovery kits.')
+
+
+@app.get('/pack-art/<int:variant_id>.svg')
+def pack_art(variant_id):
+    if variant_id > 2**63-1:
+        abort(404)
+    with db() as c:
+        row = c.execute("""SELECT p.name, v.pack_label FROM variants v
+            JOIN products p ON p.id=v.product_id
+            JOIN collections co ON co.id=p.collection_id
+            JOIN departments d ON d.id=co.department_id
+            WHERE v.id=%s AND v.active AND d.slug='fragrance-oils'
+            AND co.slug!='discovery-sets' AND """ + release.product_condition(), (variant_id,)).fetchone()
+    key = house_media.pack_key(row['pack_label']) if row else None
+    art = house_media.illustration(row['name'], key) if key else None
+    if not art:
+        abort(404)
+    return app.response_class(art, mimetype='image/svg+xml',
+                              headers={'Cache-Control':'private, no-store', 'X-Robots-Tag':'noindex'})
+
 
 @app.get('/products/<product>/')
 def detail(product):

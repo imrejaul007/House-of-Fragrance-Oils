@@ -76,6 +76,9 @@
  {% for href,name in [('/learn/fragrance-sample-evaluation-scorecard/','Compare samples on a scorecard'),('/learn/blending-fragrance-oils/','Record a fragrance blend'),('/tools/batch/','Calculate a batch'),('/tools/','Browse maker tools'),('/learn/','Visit the learning studio')] if approved_link(href) %}
  <a href="{{href}}">{{name}} <span>→</span></a>{% endfor %}</div>
 </section>
+{% with designs=['discovery-set','candle-making-kit','reed-diffuser-kit','mailer'],range_title='Inside the House collection' %}
+{% include 'partials/house_grid.html' %}{% endwith %}
+<a class="text-link" href="/packaging/">Explore packaging and kits →</a>
 <section class="shop-section destinations">
  <div class="section-heading"><h2>Buying by destination</h2><a class="text-link" href="/languages/">Languages →</a></div>
  <p>Check the paperwork and shipping questions for your market. Delivery depends on the material and destination.</p>

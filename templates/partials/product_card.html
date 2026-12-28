@@ -2,6 +2,7 @@
 <article class="shop-product-card">
   <a class="product-card-media" href="/products/{{p.slug}}/" aria-label="View {{p.name}}">
     {% if p.cover %}<img src="/media/{{p.cover.id}}/320.jpg" srcset="/media/{{p.cover.id}}/320.jpg 320w, /media/{{p.cover.id}}/640.jpg 640w" sizes="(max-width: 760px) 46vw, 320px" alt="{{p.cover.alt or p.name}}" loading="lazy" width="320" height="320">
+    {% elif p.dept == 'fragrance-oils' and p.pack_collection and p.pack_collection != 'discovery-sets' and p.pack_id and p.pack is house_size %}<img src="/pack-art/{{p.pack_id}}.svg" alt="{{p.name}} · {{p.pack}} packaging illustration" width="320" height="320" loading="lazy"><span class="art-label">Packaging illustration</span>
     {% else %}<img src="/static/atelier/{{material_art(p.fragrance_family,p.dept)}}.webp" alt="" width="306" height="306" loading="lazy"><span class="art-label">Category illustration</span>{% endif %}
     {% if p.kinds %}<span class="product-evidence-tag" title="Current reviewed document types">{{p.kinds|join(" · ")}}</span>{% endif %}
   </a>

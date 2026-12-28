@@ -137,6 +137,7 @@ def card_facts(c,products,pack='',available=False,price_currency='',min_price=No
     if price_currency and sort in ('price_asc','price_desc'):
         order='v.price_minor '+('ASC' if sort=='price_asc' else 'DESC')+',v.weight_g NULLS LAST,v.id'
     rows=c.execute("""SELECT p.slug,p.notes_top,p.notes_middle,p.notes_base,
+        (SELECT slug FROM collections WHERE id=p.collection_id) AS pack_collection,
         ARRAY(SELECT DISTINCT x.kind FROM documents x WHERE x.product_id=p.id AND """+CURRENT+""" ORDER BY 1) kinds,
         chosen.id AS pack_id,chosen.sku AS pack_sku,chosen.pack_label AS pack,
         chosen.price_minor AS pack_price_minor,chosen.currency AS pack_currency,
@@ -151,7 +152,7 @@ def card_facts(c,products,pack='',available=False,price_currency='',min_price=No
     for row in rows:
         notes=[n.strip() for key in ('notes_top','notes_middle','notes_base')
                for n in (row[key] or '').split(',') if n.strip()]
-        by_slug[row['slug']].update(notes=list(dict.fromkeys(notes))[:2],kinds=row['kinds'],pack=row['pack'],
+        by_slug[row['slug']].update(pack_collection=row['pack_collection'],notes=list(dict.fromkeys(notes))[:2],kinds=row['kinds'],pack=row['pack'],
                                     pack_price_minor=row['pack_price_minor'],pack_currency=row['pack_currency'],
                                     pack_id=row['pack_id'],pack_sku=row['pack_sku'],
                                     pack_has_stock=row['pack_has_stock'],pack_count=row['pack_count'])

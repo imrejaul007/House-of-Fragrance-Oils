@@ -51,7 +51,7 @@ def localized_shop(locale):
 def localized_product(locale,slug):
     if locale not in LOCALES:abort(404)
     with db() as c:
-        p=c.execute("""SELECT p.id,p.slug,t.name,t.description FROM product_translations t JOIN products p ON p.id=t.product_id
+        p=c.execute("""SELECT p.id,p.slug,t.name,t.description,d.slug AS dept,co.slug AS collection FROM product_translations t JOIN products p ON p.id=t.product_id JOIN collections co ON co.id=p.collection_id JOIN departments d ON d.id=co.department_id
         WHERE t.locale=%s AND p.slug=%s AND t.approved_at IS NOT NULL AND """+release.product_condition(),(locale,slug)).fetchone()
         if not p:abort(404)
         alternates=alternate_products(c,p['id'],slug)
