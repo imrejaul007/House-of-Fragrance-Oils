@@ -4,7 +4,12 @@
   <input type="hidden" name="lang" value="{{locale}}">
   <input type="hidden" name="csrf" value="{{csrf}}">
   <input type="hidden" name="variant_id" value="{{v.id}}">
-  <bdi>{{v.pack_label}} · {{v.sku}}</bdi>
+  <div><bdi>{{v.pack_label}} · {{v.sku}}</bdi>
+  {% if show_reference_prices() and v.price_minor is defined and v.price_minor is not none and v.currency %}
+  <strong class="reference-price"><bdi>{{v.price_minor|price(v.currency)}}</bdi></strong>{% endif %}
+  {% if v.available_qty>0 %}
+  {% set stock={'ar':'المخزون المسجل بالعبوات','fr':'Stock en unités','de':'Bestand in Packungen','es':'Existencias en paquetes','pt':'Estoque em embalagens','it':'Confezioni a magazzino','pl':'Stan opakowań','ru':'Упаковок на складе','ja':'在庫数（パック）','zh':'库存（包）','ha':'Adadin fakitin da ke ajiye','sw':'Idadi ya vifurushi vilivyopo','hi':'स्टॉक में पैक','tr':'Stoktaki paket sayısı','nl':'Voorraad in verpakkingen','ko':'재고 수량(팩)','th':'จำนวนแพ็กในสต็อก','vi':'Số gói trong kho','id':'Stok dalam kemasan'} %}
+  <small>{{stock.get(locale,'Recorded packs')}} · <bdi>{{v.available_qty}}</bdi></small>{% endif %}</div>
   <label>{{labels[1]}}<input name="quantity" type="number" min="1" max="10000" value="1" required></label>
   <button>{{labels[2]}}</button>
   <a class="pack-question" href="{{url_for('contact',product=product.slug,sku=v.sku,lang=locale)}}">{{ui[4]}}</a>
