@@ -44,10 +44,34 @@ def prepare(archive, directory):
     return sources
 
 
+def resolve_snapshots(db, sources):
+    """Reuse exact earlier imports even when maintenance used a different reference."""
+    resolved = []
+    for reference, path, count in sources:
+        rows, digest = parse(path)
+        matches = db.execute(
+            "SELECT reference,sha256,row_count FROM source_intakes "
+            "WHERE reference=%s OR sha256=%s", (reference, digest)
+        ).fetchall()
+        if len(matches) > 1:
+            raise ValueError("Multiple matching source snapshots require review")
+        if matches:
+            reference, stored, size = matches[0]
+            if stored != digest or size != count or len(rows) != count:
+                raise ValueError("Different content found under the same source reference")
+        # intake_set verifies every stored row before accepting a replay.
+        resolved.append((reference, path, count))
+    return resolved
+
+
 def import_snapshot(db, sources, apply=False):
     with db.transaction():
         if not apply:
             db.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+        else:
+            # Hold the same transaction lock as source_intake during lookup and write.
+            db.execute("SELECT pg_advisory_xact_lock(812764322)")
+        sources = resolve_snapshots(db, sources)
         result = intake_set(db, sources, sum(COUNTS), apply)
         if apply:
             return source_summary(db, [s[0] for s in sources], sum(COUNTS))
