@@ -187,3 +187,47 @@ document.querySelectorAll('.pack-previews').forEach(nav => {
     caption.textContent = 'Packaging illustration · ' + choice.textContent
   })
 })
+
+// Keep the bottle preview and the matching order row in sync without adding a pack.
+document.querySelectorAll('.pack-previews').forEach(nav => {
+  const detail = nav.closest('.product-detail-layout')
+  const rows = Array.from(detail.querySelectorAll('.variant-row[data-pack]'))
+  const jump = detail.querySelector('.pack-focus')
+  if (!jump) return
+  const select = choice => {
+    if (!choice) return
+    const selected = rows.find(row => row.dataset.pack === choice.dataset.pack)
+    if (!selected) return
+    rows.forEach(row => row.classList.toggle('previewed', row === selected))
+    selected.id = 'order-pack-' + selected.dataset.pack
+    jump.href = '#' + selected.id
+    jump.textContent = 'Go to ' + choice.textContent + ' pack ↓'
+  }
+  select(nav.querySelector('[aria-current]'))
+  nav.addEventListener('click', () => select(nav.querySelector('[aria-current]')))
+})
+
+// Artwork links still open the original asset if dialogs are unavailable.
+if (typeof HTMLDialogElement !== 'undefined') {
+  const dialog = document.createElement('dialog')
+  dialog.className = 'art-view'
+  dialog.setAttribute('aria-label', 'Packaging preview')
+  const close = document.createElement('button')
+  close.type = 'button'
+  close.textContent = '×'
+  close.setAttribute('aria-label', document.documentElement.lang === 'ar' ? 'إغلاق' : 'Close')
+  const image = document.createElement('img')
+  dialog.append(close, image)
+  close.onclick = () => dialog.close()
+  dialog.onclick = event => { if (event.target === dialog) dialog.close() }
+  document.addEventListener('click', event => {
+    const link = event.target.closest('.house-tiles figure > a')
+    if (!link || event.ctrlKey || event.shiftKey || event.metaKey || event.altKey || event.button !== 0) return
+    event.preventDefault()
+    image.alt = link.querySelector('img').alt
+    dialog.setAttribute('aria-label', image.alt)
+    image.src = link.href
+    if (!dialog.isConnected) document.body.append(dialog)
+    dialog.showModal()
+  })
+}

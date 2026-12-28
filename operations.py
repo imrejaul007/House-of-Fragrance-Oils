@@ -239,6 +239,8 @@ def basket_rows(c, lang='en', lock=False):
     if not b:return []
     query="""SELECT v.id,v.sku,v.pack_label,v.price_minor,v.currency,v.available_qty,
         p.id AS product_id,coalesce(t.name,p.name) AS name,p.slug,t.locale,
+        EXISTS (SELECT 1 FROM collections co JOIN departments d ON d.id=co.department_id
+          WHERE co.id=p.collection_id AND co.slug!='discovery-sets' AND d.slug='fragrance-oils') AS oil_art,
         (SELECT id FROM product_images WHERE product_id=p.id AND approved_at IS NOT NULL
          AND trim(alt_text)<>'' ORDER BY sort_order,id LIMIT 1) AS image_id
       FROM variants v JOIN products p ON p.id=v.product_id

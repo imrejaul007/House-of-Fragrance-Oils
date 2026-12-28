@@ -1,6 +1,6 @@
 <h2>{{labels[0]}}</h2>
 {% for v in variants %}
-<form action="/basket/add/" method="post">
+<form class="translated-pack" action="/basket/add/" method="post">
   <input type="hidden" name="lang" value="{{locale}}">
   <input type="hidden" name="csrf" value="{{csrf}}">
   <input type="hidden" name="variant_id" value="{{v.id}}">

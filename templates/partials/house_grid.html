@@ -3,10 +3,12 @@
 <h2>{{range_title}}</h2>
 <p>Design previews only. Confirm contents, sizes and availability with the sourcing team.</p>
 <div class="house-tiles">
+{% set destinations={'discovery-set':'kits/fragrance-discovery-kits','professional-set':'kits/fragrance-discovery-kits','candle-making-kit':'kits/candle-starter-kits','soap-making-kit':'kits/soap-making-kits','perfume-making-kit':'kits/perfume-making-kits','reed-diffuser-kit':'kits/reed-diffuser-kits','soy-wax':'wax/soy-wax','candle-jar':'containers/glass-candle-jars','diffuser-base':'home-fragrance/diffuser-bases','cotton-wicks':'wicks-and-tools/cotton-wicks','soap-base':'body-and-bath/melt-and-pour-soap-bases'} %}
 {% for design in designs %}
 {% set caption = design.replace('-', ' ').title() %}
 <figure><a href="/static/house/{{design}}.webp"><img src="/static/house/{{design}}.webp" alt="{{caption}} packaging concept" width="900" height="900" loading="lazy"></a>
-<figcaption>{{caption}}{% if design=='discovery-set' %} · 10 × 12 ml{% elif design=='professional-set' %} · 10 × 25 ml{% endif %}</figcaption></figure>
+<figcaption>{{caption}}{% if design=='discovery-set' %} · 10 × 12 ml{% elif design=='professional-set' %} · 10 × 25 ml{% endif %}{% set target='/collections/' ~ destinations.get(design,'containers/packaging-and-labels') ~ '/' %}
+{% if request.path!=target %}<a class="range-link" href="{{target}}">View collection →</a>{% else %}<a class="range-link" href="{{url_for('contact',collection=target)}}">Request details →</a>{% endif %}</figcaption></figure>
 {% endfor %}
 </div></section>
 {% endif %}

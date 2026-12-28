@@ -17,9 +17,9 @@
  <h2>Bottle and bulk sizes</h2>
  <p>Compare the packaging designs. Ask our team which sizes are available for your oil.</p>
  <div class="house-tiles pack-line">
- {% for size in ['12 ml','25 ml','50 ml','100 ml','250 ml','500 ml','1 L','5 L','10 L','25 kg'] %}
+ {% for size in ['12 ml','25 ml','50 ml','100 ml','250 ml','500 ml','1 L','5 L','10 L','25 kg','1 kg'] %}
  {% set src='/static/house/%02d-'|format(loop.index) ~ size|lower|replace(' ','') ~ '.webp' %}
- <figure><a href="{{src}}"><img loading="lazy" width="900" height="900" src="{{src}}" alt="View {{size}} packaging concept"></a><figcaption>{{size}}</figcaption></figure>
+ <figure><a href="{{src}}"><img loading="lazy" width="900" height="900" src="{{src}}" alt="View {{size}} packaging concept"></a><figcaption>{{size}}<a class="range-link" href="/contact/">Ask about {{size}}</a></figcaption></figure>
  {% endfor %}
  </div>
 </section>

@@ -42,7 +42,13 @@ def localized_shop(locale):
     q=request.args.get('q','').strip()[:120]
     offset=release.offset_arg()
     with db() as c:
-        rows=c.execute("""SELECT p.slug,t.name,t.description FROM product_translations t JOIN products p ON p.id=t.product_id
+        rows=c.execute("""SELECT p.slug,t.name,t.description,d.slug AS dept,co.slug AS collection,
+          (SELECT id FROM product_images WHERE product_id=p.id AND approved_at IS NOT NULL
+            AND trim(alt_text)<>'' ORDER BY sort_order,id LIMIT 1) AS cover_id,
+          pack.id AS pack_id,pack.pack_label FROM product_translations t JOIN products p ON p.id=t.product_id
+        JOIN collections co ON co.id=p.collection_id JOIN departments d ON d.id=co.department_id
+        LEFT JOIN LATERAL (SELECT id,pack_label FROM variants WHERE product_id=p.id AND active
+          ORDER BY weight_g NULLS LAST,id LIMIT 1) pack ON true
         WHERE t.locale=%s AND t.approved_at IS NOT NULL AND """+release.product_condition()+""" AND (t.name ILIKE %s OR t.description ILIKE %s) ORDER BY t.name,p.id LIMIT 101 OFFSET %s""",(locale,'%'+q+'%','%'+q+'%',offset)).fetchall()
         alternatives=catalog_alternates(c,locale) if not q and not offset else []
     g.eligible=bool(rows)

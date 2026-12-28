@@ -17,7 +17,8 @@
 <h2>{{name}}</h2>
 <div class="grid">
   {% for item in items %}
-  <a class="card collection-link" href="{{item.url}}"><strong>{{item.title}}</strong><p>{{item.brief}}</p><span>View checklist →</span></a>
+  {% set covers={'/projects/candles/':'candle-making-kit','/projects/perfumery/':'perfume-making-kit','/projects/diffusers/':'reed-diffuser-kit','/projects/soap/':'soap-making-kit'} %}
+  <a class="card collection-link" href="{{item.url}}">{% if item.url in covers %}<img class="project-cover" width="260" height="260" loading="lazy" alt="" src="/static/house/{{covers[item.url]}}.webp">{% endif %}<strong>{{item.title}}</strong><p>{{item.brief}}</p><span>View checklist →</span></a>
   {% endfor %}
 </div>
 {% endfor %}

@@ -1,12 +1,14 @@
 {% if product.dept == 'fragrance-oils' and product.collection != 'discovery-sets' %}
 {% set supported = variants | selectattr('pack_label','house_size') | list %}
 {% if supported %}
-<section class="house-range" lang="en" dir="ltr">
+{% set captions={'ar':'صور توضيحية للعبوات حسب الحجم','fr':'Illustrations par format','de':'Abbildungen nach Packungsgröße','es':'Ilustraciones por tamaño','it':'Illustrazioni per formato','pt':'Ilustrações por tamanho','pl':'Ilustracje według rozmiaru','ru':'Иллюстрации упаковок по объёму и весу','ja':'サイズ別の容器イメージ','zh':'各规格包装示意图','ha':'Hotunan marufi bisa girma','sw':'Michoro ya vifungashio kwa ukubwa','hi':'आकार के अनुसार पैकेजिंग के चित्र','tr':'Boyuta göre ambalaj görselleri','nl':'Verpakkingsillustraties per formaat','ko':'용량별 포장 예시','th':'ภาพตัวอย่างบรรจุภัณฑ์ตามขนาด','vi':'Minh họa bao bì theo kích cỡ','id':'Ilustrasi kemasan berdasarkan ukuran'} %}
+<section class="house-range">
+{% if locale in captions %}<h2>{{captions[locale]}}</h2>{% else %}
 <h2>Packaging by size</h2>
-<p>Illustrations of the listed packs. Select an image to enlarge it.</p>
+<p>Illustrations of the listed packs. Select an image to enlarge it.</p>{% endif %}
 <div class="house-tiles">
 {% for v in supported %}
-<figure><a href="/pack-art/{{v.id}}.svg"><img src="/pack-art/{{v.id}}.svg" width="900" height="900" alt="{{product.name}} · {{v.pack_label}} · packaging illustration" loading="lazy"></a>
+<figure><a href="/pack-art/{{v.id}}.svg"><img src="/pack-art/{{v.id}}.svg" width="900" height="900" alt="{{product.name}} · {{v.pack_label}} · {{captions.get(locale,"packaging illustration")}}" loading="lazy"></a>
 <figcaption><bdi>{{v.pack_label}}</bdi> · <bdi>{{v.sku}}</bdi></figcaption></figure>
 {% endfor %}
 </div></section>
