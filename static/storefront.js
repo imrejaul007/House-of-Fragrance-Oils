@@ -169,3 +169,21 @@ document.querySelectorAll('.header-search').forEach(wrapper => {
   });
   form.addEventListener('submit', close);
 });
+
+/* Retain direct links to pack artwork without JavaScript. */
+document.querySelectorAll('.pack-previews').forEach(nav => {
+  const gallery = nav.closest('.product-gallery')
+  const image = gallery.querySelector('.gallery-primary img')
+  const caption = gallery.querySelector('.art-label')
+  caption.setAttribute('aria-live', 'polite')
+  nav.addEventListener('click', event => {
+    const choice = event.target.closest('a[data-caption]')
+    if (!choice || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return
+    event.preventDefault()
+    nav.querySelector('[aria-current]')?.removeAttribute('aria-current')
+    choice.setAttribute('aria-current', 'true')
+    image.src = choice.href
+    image.alt = choice.dataset.caption
+    caption.textContent = 'Packaging illustration · ' + choice.textContent
+  })
+})

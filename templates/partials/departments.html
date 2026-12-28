@@ -1,0 +1,7 @@
+{% set photos={'fragrance-oils':'04-100ml','wax':'soy-wax','containers':'candle-jar','wicks-and-tools':'cotton-wicks','home-fragrance':'reed-diffuser-kit','body-and-bath':'soap-base','kits':'discovery-set'} %}
+<section class="shop-section">
+ <div class="section-heading"><h2>Shop by category</h2><a href="{{'/finder/' if request.path=='/shop/' else '/shop/'}}" class="text-link">{{"Find a fragrance →" if request.path=="/shop/" else "Full catalog →"}}</a></div>
+ <div class="material-index">{% for g,children in store_groups.items() %}
+ <a class="department-tile" href="/collections/{{store_slug(g)}}/"><img src="/static/house/{{photos[store_slug(g)]}}.webp" alt="" width="306" height="306" loading="lazy"><span>{{g}}</span><small>{{children|length}} collections</small></a>
+ {% endfor %}</div>
+</section>

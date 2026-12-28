@@ -1,28 +1,21 @@
 {% from 'partials/product_card.html' import product_card %}
 <section class="store-hero">
-  <div class="store-hero-copy">
-    <p class="overline">House of Fragrance Oils</p>
-    <h1>Fragrance oils &amp;<br>maker supplies.</h1>
-    <p>Find oils, waxes, containers and tools for your next batch. Compare documented applications, packs and sourcing options.</p>
-    <div class="hero-actions">
-      <a class="store-btn" href="/shop/">Shop the catalog →</a>
-      <a class="text-link" href="/wholesale/">Wholesale quotes</a>
-    </div>
-    <a class="hero-text-link" href="/samples/">Request samples →</a>
-    {% if public_site() and seller.response %}<small>{{seller.response}}</small>{% endif %}
+ <div class="store-hero-copy">
+  <p class="overline">House of Fragrance Oils</p>
+  <h1>Fragrance oils &amp;<br><em>maker supplies</em></h1>
+  <p>Find your scent, then choose the wax, vessels and tools for your next batch.</p>
+  <div class="hero-actions">
+   <a class="store-btn" href="/collections/fragrance-oils/">Shop fragrance oils &nbsp;→</a>
+   <a class="text-link" href="/packaging/#kits">Explore kits</a>
   </div>
-  <div class="hero-visual">
-    <img src="/static/atelier/citrus-studio-1440.webp" srcset="/static/atelier/citrus-studio-720.webp 720w, /static/atelier/citrus-studio-1440.webp 1440w" sizes="(max-width:760px) 100vw, 54vw" width="1440" height="960" alt="Glass perfume bottles, orange peel and blossom on a sunlit workbench" fetchpriority="high">
-    <a href="/collections/fragrance-oils/citrus/">Explore citrus &nbsp; →</a>
-  </div>
+  {% if public_site() and seller.response %}<small>{{seller.response}}</small>{% endif %}
+ </div>
+ <div class="hero-visual">
+  <img src="/static/atelier/citrus-studio-house-1440.webp" srcset="/static/atelier/citrus-studio-house-720.webp 720w, /static/atelier/citrus-studio-house-1440.webp 1440w" sizes="(max-width:760px) 100vw, 54vw" width="1440" height="960" alt="House 100 ml bottle concept with blood orange, wax and a lit candle" fetchpriority="high">
+  <a href="/collections/fragrance-oils/citrus/">Explore citrus &nbsp; →</a>
+ </div>
 </section>
-
-<section class="shop-section">
- <div class="section-heading"><h2>Shop by department</h2><a href="/shop/" class="text-link">Full catalog →</a></div>
- <div class="material-index">{% for g,children in store_groups.items() %}
- <a class="department-tile" href="/collections/{{store_slug(g)}}/"><img src="/static/atelier/{{store_slug(g)}}.webp" alt="" width="306" height="306" loading="lazy"><span>{{g}}</span><small>{{children|length}} collections</small></a>
- {% endfor %}</div>
-</section>
+{% include 'partials/departments.html' %}
 {% if featured %}<section class="shop-section">
  <div class="section-heading"><h2>Recently added materials</h2><a href="/shop/?sort=new" class="text-link">View more →</a></div>
  <div class="store-product-grid">{% for p in featured %}{{product_card(p,card_csrf)}}{% endfor %}</div>
