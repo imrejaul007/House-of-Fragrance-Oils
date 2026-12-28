@@ -1,0 +1,385 @@
+{
+  "portal": "House of Fragrance Oils",
+  "date": "2026-12-28",
+  "shiftIST": 19,
+  "baseMain": "154eeb9678e7866e63f3311306b0ad6a32405452",
+  "baseTree": "09cd50571e66722c9f82ec67b4cf3373ec60c909",
+  "native": {
+    "guideBlob": "90649d7a79f81c51def51d255a0c353f75fa7dd3",
+    "guides": 300,
+    "sourceOrderPositions": [
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "releaseRegistry": "content/release.json reviews empty and seller evidence incomplete",
+    "publishing": "approved_at plus actual qualified reviewer and digest review required; no release attempted",
+    "host": "README staging noindex + verified HTTPS/seller required; no actual public domain/host verified",
+    "ci": "push main + pull_request; no PR",
+    "vercel": "both connected project search and exact repoUrl zero"
+  },
+  "daily": [
+    {
+      "slug": "candle-glass-container-annealing-evidence-2026",
+      "title": "Why a candle jar needs evidence beyond its appearance",
+      "sources": [
+        "https://store.astm.org/f2179-26.html",
+        "https://www.candlescience.com/bubble-tumbler-jars/"
+      ],
+      "summary": "A new edition of a container specification is a prompt to verify glass evidence, not a guarantee of a finished candle.",
+      "body": "A candle vessel is both packaging and part of the operating product. The buyer may like its shape, colour or finish, but these features tell little about the manufacturing evidence behind the glass. ASTM F2179-26 is a current specification for annealed glass containers intended for candles. The published abstract identifies thermal shock, annealing and scratch testing among the subjects covered, while distinguishing those containers from glass accessories used with free-standing candles. Its scope does not establish the safety of any particular HOF vessel.\n\nStart with identity. Request the manufacturer’s exact container code, size, finish, revision and lot identification. Ask whether a supporting report refers to that specific container rather than another visually similar model, and which edition and requirements were evaluated. Record the issuer and report date, not simply a supplier’s phrase such as “heat resistant.” If the report covers an undecorated jar, ask whether later treatment changes the report's applicability.\n\nKeep the container evidence separate from finished-candle assessment. Wax grade, fragrance, wick, fill and vessel combination may affect the behaviour of the completed article; a report on glass alone does not evaluate that assembly. Have a competent reviewer determine the relevant product testing, market requirements and warnings before release. Do not imitate laboratory thermal-shock methods at home, or reuse decorative glass by assuming that thickness indicates suitability.\n\nCandleScience’s Bubble Tumbler page illustrates the usefulness of describing an actual container family and stating the seller's testing claim. It does not provide independent proof of the test result in this review. The purchasing goal is a documented match between container identity, applicable evidence and the final assembly, not a badge or universal claim.",
+      "qa": "Does a thermal-shock-tested jar mean any candle made in it is approved? No. Container evidence addresses a limited scope; the actual assembled candle requires its own competent assessment.",
+      "arDraft": {
+        "title": "لماذا يحتاج وعاء الشمعة إلى دليل يتجاوز مظهره؟",
+        "summary": "تغطي المواصفة الخاصة بالوعاء نطاقاً محدوداً، ولا تثبت سلامة الشمعة كاملة. يجب التحقق من هوية الوعاء والتقرير وتقييم التركيبة النهائية بواسطة مختص.",
+        "qa": "هل يثبت اختبار الصدمة الحرارية سلامة أي شمعة؟ لا، يجب تقييم الشمعة المركبة فعلياً.",
+        "status": "working Arabic abstract and QA only; full native-language draft pending"
+      },
+      "status": "unapproved review draft",
+      "date": "2026-12-28"
+    },
+    {
+      "slug": "candle-accessories-independent-safety-scope",
+      "title": "Candle accessory evidence is separate from candle evidence",
+      "sources": [
+        "https://store.astm.org/standards/f2601"
+      ],
+      "summary": "A holder, ring or accessory has a different evidence question from the candle placed within it.",
+      "body": "A gift set can pair a candle with a decorative holder, ring or warmer. A buyer may assume the accessory is just packaging or display furniture. That can be a costly mistake when the accessory is expected to function with a flame. ASTM F2601 describes fire-safety requirements for candle accessories and discusses stability and flammability attributes under controlled conditions. Its public scope explicitly does not replace ongoing supervision or encompass every factor needed in real-world fire risk assessment.\n\nThe correct first step is to distinguish the proposed role of each component: container holding the wax, separate holder, decorative item or another accessory. Capture the manufacturer's item identifier, materials, dimensions, intended compatible candle format, instructions and evidence reference. A decorative object marketed without a supported purpose should not be converted into a functional accessory by the reseller.\n\nIf a set contains multiple independently sourced components, ask a qualified reviewer to determine the relevant assembly and accessory evaluation. A generic candle report may not cover the accessory; likewise, an accessory specification alone cannot establish a particular finished candle's performance or authorization. Do not improvise flame tests, make unsupported assurances, or encourage consumers to use an accessory outside its documented purpose.\n\nA procurement worksheet can keep each item on its own row, linked to the final gift-set identifier and relevant assessment. Where evidence is absent, keep the item as a candidate rather than labeling it safe or compliant. For HOF this means photographs can illustrate aesthetics, but cannot substitute for product documentation. A clear launch decision records restrictions, any unresolved issue, the responsible reviewer and what must change before review can be repeated.",
+      "qa": "Could one candle fire-safety document cover every decorative holder sold with it? Not automatically; verify the accessory scope and actual product combination.",
+      "arDraft": {
+        "title": "أدلة سلامة ملحقات الشموع منفصلة عن أدلة الشمعة",
+        "summary": "يجب تحديد وظيفة كل ملحق وهوية المادة والمنتج المقصود والتقييم الملائم. لا يغني تقرير الشمعة عن تقييم الملحق أو المجموعة.",
+        "qa": "هل يغطي تقرير الشمعة جميع الحوامل الزخرفية؟ ليس بالضرورة، تحقق من النطاق والتركيبة الفعلية.",
+        "status": "working Arabic abstract and QA only; full native-language draft pending"
+      },
+      "status": "unapproved review draft",
+      "date": "2026-12-28"
+    },
+    {
+      "slug": "petroleum-wax-melting-congealing-endpoints",
+      "title": "Melting and congealing point are not interchangeable wax specifications",
+      "sources": [
+        "https://store.astm.org/d0087-25.html",
+        "https://store.astm.org/standards/d938"
+      ],
+      "summary": "Compare method, wax identity and endpoint before comparing thermal values.",
+      "body": "Two wax suppliers may offer one number each in degrees Celsius. It is tempting to rank them as though each number measures the same phenomenon. In reality the test definition matters. ASTM D87-25 addresses a cooling-curve endpoint for petroleum wax. ASTM D938-25 addresses resistance to movement as petroleum wax or petrolatum cools. The public method descriptions indicate that these are not universal interchangeable thermal values. A blend of different composition may respond quite differently and the scope must be checked.\n\nBefore requesting an alternative wax, copy the existing grade identifier and technical specification precisely. Ask the supplier whether the quoted value is a measured lot result, a typical reference or a specification range. Record the cited method and edition and the applicable wax family. Do not infer a value from a trade name such as soy blend, nor transplant petroleum-wax methods to a different material without technical confirmation.\n\nA useful hypothetical comparison is supplier A listing 56°C under one method and B listing 56°C under another. The numerical match alone does not establish equivalent grades. If the manufacturing process depends on thermal behaviour, commission a method-appropriate comparison of the actual candidates and retain the original report. A process setting or a recommended fragrance percentage is a separate question requiring formulation and manufacturing assessment.\n\nAn evidence-led buying guide should display the measured property next to the method, not flatten all supplier descriptions into one “melting point” column. Where the method is unknown, record it as unresolved. This article neither recommends a heating procedure nor specifies a safe processing temperature for any wax, fragrance or candle.",
+      "qa": "Can I substitute a wax just because its congealing number equals the quoted melting point? No; match the test method, grade and intended performance before approving substitution.",
+      "arDraft": {
+        "title": "نقطة انصهار شمع البترول ونقطة تجمده ليستا قياساً واحداً",
+        "summary": "تختلف نقطة القياس وطريقة الاختبار؛ يجب مقارنة الدرجة المحددة والطريقة والإصدار والمواصفة قبل الاستبدال.",
+        "qa": "هل يكفي تطابق الرقم لاستبدال الشمع؟ لا، يجب مطابقة الطريقة والدرجة والأداء المقصود.",
+        "status": "working Arabic abstract and QA only; full native-language draft pending"
+      },
+      "status": "unapproved review draft",
+      "date": "2026-12-28"
+    },
+    {
+      "slug": "textile-colour-transfer-organic-solvent-rubbing-scope",
+      "title": "What the December 2026 textile method confirmation means for spray evidence",
+      "sources": [
+        "https://www.iso.org/standard/65211.html",
+        "https://www.iso.org/standard/65207.html"
+      ],
+      "summary": "ISO's 20 December confirmation maintains an existing method, not a new linen-spray approval.",
+      "body": "A fabric-spray buyer may see a “non-staining” statement and assume the liquid leaves no visible residue across every textile. That statement combines different questions. The textile itself can lose or transfer colour; the applied formulation may also deposit material. ISO's catalogue confirms ISO 105-D02:2016 on 20 December 2026, so the existing edition remains current. Its stated scope concerns textile colour behaviour during localised solvent-assisted rubbing. ISO 105-X12:2016 concerns colour transfer by rubbing, with separate wet and dry evaluations. Neither is a universal linen-spray test or a newly issued 2026 method.\n\nFor a proposed textile fragrance, start with a use brief that identifies the actual formulation revision, substrate types, relevant textile finishes and intended exposure. Record the distinction between colour change and deposited residue. A dark dyed fabric, light fabric and untreated control can produce distinct observations; a reviewer should determine the applicable test programme, rather than designate a method only because its title sounds related.\n\nAsk for source evidence that identifies both textile and formulation. A photograph may document an observation at one time, but cannot establish colour fastness across all fabrics. A lab report for one localised cleaning endpoint does not substantiate every labelled application. Any proposed compatibility wording should be restricted to the tested material and conditions with uncertainty retained.\n\nFor HOF, the most useful catalogue field is a traceable compatibility scope, not a universal checkmark. Record unsupported substrates separately and leave claims blocked until competent assessment. No solvent handling, stain-removal instruction, textile-safety guarantee or product performance is asserted here.",
+      "qa": "Does the December confirmation create a new test for all sprays? No. It retains the existing textile method; the actual spray and intended substrate need separately appropriate evaluation.",
+      "arDraft": {
+        "title": "ما معنى تأكيد طريقة اختبار ثبات لون المنسوجات في ديسمبر 2026؟",
+        "summary": "تأكيد الإصدار القائم لا يعني إصدار طريقة جديدة أو اعتماد بخاخ. ثبات اللون وانتقاله والرواسب أسئلة مختلفة تتطلب تقييماً مناسباً.",
+        "qa": "هل أثبت التأكيد صلاحية البخاخ لكل الأقمشة؟ لا، يلزم تقييم التركيبة والقماش المقصود.",
+        "status": "working Arabic abstract and QA only; full native-language draft pending"
+      },
+      "status": "unapproved review draft",
+      "date": "2026-12-28"
+    },
+    {
+      "slug": "cosmetic-preservation-reference-versus-committee-draft",
+      "title": "Cosmetic preservation evidence: a committee draft is not a new finished-product result",
+      "sources": [
+        "https://www.iso.org/standard/75058.html",
+        "https://www.iso.org/standard/83708.html",
+        "https://www.iso.org/standard/91164.html"
+      ],
+      "summary": "Keep the published preservation assessment reference and the developing replacement distinct.",
+      "body": "A cosmetic maker choosing fragrance for a lotion or water-containing base may encounter a supplier certificate and assume it resolves preservation. Fragrance identity and preservation of the final formula are different evidence questions. ISO’s published ISO 11930:2019, with its 2022 amendment, addresses evaluation of overall antimicrobial protection of a cosmetic product. ISO/CD 11930 is a developing third edition: the catalogue records the close of its committee comment period on 3 September 2026. A committee draft is not a final new edition and does not supersede the published reference merely because it is newer.\n\nThe public scope distinguishes preservation efficacy testing from a microbiological risk assessment under the relevant framework. A fragrance oil’s own documentation, supplier storage recommendation or sensory appearance is not evidence that a completed lotion has adequate preservation. The relevant product formula and packaging, use context and qualified review determine the appropriate assessment. No maker should rely on scent, colour or absence of visible changes alone.\n\nA development record can state the formula revision, product type, exact packaging, contemplated use, qualified assessor, reference edition and report scope. If a fragrance, base, preservative system or other relevant component changes, flag the change for competent reassessment before claiming that earlier evidence still applies. Keep the ingredient data separately linked to this record.\n\nFor a purchasing team the decision signal is the status of the finished formula’s evaluation, not the presence of a fragrance SDS or a developing standard. Do not represent an unreviewed committee draft as a new mandatory requirement. This is document literacy only, not a preservation protocol, a dosage recommendation or an assertion about HOF or any specific cosmetic.",
+      "qa": "Can an oil’s supplier certificate substitute for the cosmetic preservation assessment? No. The actual finished product and relevant risk framework require their own competent evaluation.",
+      "arDraft": {
+        "title": "دليل حفظ مستحضرات التجميل: مسودة اللجنة ليست نتيجة اختبار",
+        "summary": "يجب الفصل بين الإصدار المنشور ومسودة التطوير، وبين مستندات العطر وتقييم الحماية الميكروبية للمنتج النهائي.",
+        "qa": "هل تحل شهادة الزيت محل تقييم الحفظ؟ لا، يجب تقييم المستحضر النهائي بواسطة مختص.",
+        "status": "working Arabic abstract and QA only; full native-language draft pending"
+      },
+      "status": "unapproved review draft",
+      "date": "2026-12-28"
+    }
+  ],
+  "old": [
+    {
+      "position": 21,
+      "slug": "diffuser-lifetime-measurement",
+      "exactSource": {
+        "title": "Diffuser lifetime measurement",
+        "cluster": "Home fragrance",
+        "intro": "A useful diffuser lifetime claim requires a stated observation method and representative conditions.",
+        "sections": [
+          [
+            "Record the baseline",
+            "Weigh the assembled system and record bottle, liquid mass, reeds, environmental conditions and date. Keep the reed arrangement consistent unless the test explicitly examines a change."
+          ],
+          [
+            "Measure change",
+            "At planned intervals record mass, appearance and sensory observations. Mass loss indicates total loss of material, not a direct measurement of fragrance strength. Establish the endpoint before evaluation."
+          ],
+          [
+            "Report limitations",
+            "A controlled trial may not predict performance in every home. State the conditions, sample count and uncertainty rather than generalizing from a single result."
+          ],
+          [
+            "Data table example",
+            "Keep columns for date, elapsed days, total system mass, visible changes, scent observation and environmental notes. Record any spill or reed replacement because either can invalidate a simple comparison."
+          ],
+          [
+            "Scope of the reference",
+            "Use the sensory reference for vocabulary and panel planning. The suggested evaluation is a working method for comparing samples. It does not establish a product lifetime or a guaranteed performance score."
+          ]
+        ],
+        "sources": [
+          [
+            "ISO 13299 · General guidance for developing sensory profiles",
+            "https://www.iso.org/standard/58042.html"
+          ]
+        ],
+        "related": "/learn/reed-diffuser-formulation/"
+      },
+      "disposition": "reviewed unchanged",
+      "proposal": null,
+      "source": [
+        "https://www.iso.org/standard/58042.html"
+      ]
+    },
+    {
+      "position": 22,
+      "slug": "fabric-spray-stain-and-residue-evaluation",
+      "exactSource": {
+        "title": "Fabric spray stain and residue evaluation",
+        "cluster": "Home fragrance",
+        "intro": "A linen-spray compatibility claim should identify the textiles and conditions tested.",
+        "sections": [
+          [
+            "Choose representative fabrics",
+            "Select light and dark fabrics and relevant fiber blends, with a clean untreated control. Record fabric identity and any finish that could affect results."
+          ],
+          [
+            "Evaluate the complete product",
+            "Apply under a documented procedure consistent with the intended directions. Observe appearance after drying and appropriate aging or cleaning, comparing untreated and treated specimens."
+          ],
+          [
+            "Limit the claim",
+            "A successful test on cotton does not establish compatibility with silk or every synthetic fiber. Review exposure and product safety independently; avoid universal no-stain claims."
+          ],
+          [
+            "Example observation record",
+            "Record the fabric swatch code, initial appearance, sample identity, observation date and visible change after drying. Photograph the control and test sample side by side under consistent lighting."
+          ],
+          [
+            "Scope of the reference",
+            "The cited textile standard describes wash and dry procedures. A scent or stain score is a separate observation. Document the substrate and controls used in your trial."
+          ]
+        ],
+        "sources": [
+          [
+            "ISO 6330 · Reference washing and drying procedures for textile tests",
+            "https://www.iso.org/standard/75934.html"
+          ]
+        ],
+        "related": "/learn/room-and-linen-spray-formulation/"
+      },
+      "disposition": "substantive proposal; not applied",
+      "proposal": "After source review, distinguish colour transfer from deposited formula residue. ISO 105-D02:2016 (confirmed 20 Dec 2026) addresses solvent-assisted rubbing in spot-cleaning; ISO 105-X12:2016 is a rubbing fastness endpoint. Neither proves a linen-spray non-staining claim. Have a reviewer select applicable methods and retain exact fabric/formulation scope.",
+      "source": [
+        "https://www.iso.org/standard/75934.html",
+        "https://www.iso.org/standard/65211.html",
+        "https://www.iso.org/standard/65207.html"
+      ]
+    },
+    {
+      "position": 23,
+      "slug": "laundry-fragrance-retention",
+      "exactSource": {
+        "title": "Laundry fragrance retention",
+        "cluster": "Home care",
+        "intro": "Laundry scent retention should be evaluated in the actual detergent and wash routine rather than with neat oil.",
+        "sections": [
+          [
+            "Prepare controls",
+            "Use a representative detergent base, fragrance identity, packaging and storage history. Include an unscented control and record the chosen textile and wash conditions."
+          ],
+          [
+            "Track observations",
+            "Record odor after washing, after drying and after a defined storage interval. Compare detergent stability, appearance and scent change. Use repeated coded evaluations where possible."
+          ],
+          [
+            "Do not overstate retention",
+            "Wash conditions, dose, textiles, drying and storage all affect the result. Do not claim encapsulation, long-lasting scent or universal performance without supporting data."
+          ],
+          [
+            "Example comparison sheet",
+            "For each trial record the detergent version, textile type, machine programme, drying method and observation interval. A difference between two formulations is only interpretable when the relevant conditions are comparable."
+          ],
+          [
+            "Scope of the reference",
+            "The cited textile standard describes wash and dry procedures. A scent or stain score is a separate observation. Document the substrate and controls used in your trial."
+          ]
+        ],
+        "sources": [
+          [
+            "ISO 6330 · Reference washing and drying procedures for textile tests",
+            "https://www.iso.org/standard/75934.html"
+          ]
+        ],
+        "related": "/collections/fragrance-oils/laundry-and-home-care-oils/"
+      },
+      "disposition": "substantive proposal; not applied",
+      "proposal": "For wash-condition comparability, record the actual detergent/reference detergent, machine type, drying procedure and cycle count; ISO 6330:2021 covers domestic wash/dry procedure, not perfume retention. ISO 105-C06:2010 confirmed in 2026 is a colour-fastness endpoint rather than a fragrance rating. Do not label retained scent as a textile colour-fastness result.",
+      "source": [
+        "https://www.iso.org/standard/75934.html",
+        "https://www.iso.org/standard/51276.html"
+      ]
+    },
+    {
+      "position": 24,
+      "slug": "perfume-concentration-and-dilution-mathematics",
+      "exactSource": {
+        "title": "Perfume concentration and dilution mathematics",
+        "cluster": "Perfumery",
+        "intro": "Dilution mathematics describes mass balance, not safe exposure or compatibility.",
+        "sections": [
+          [
+            "Calculate from the initial amount",
+            "For 100 g of a hypothetical mixture at 20% aromatic material, the mixture contains 20 g of that material. A target of 10% would give a final mass of 200 g, so 100 g of fragrance-free diluent would be added in this simplified calculation."
+          ],
+          [
+            "Check assumptions",
+            "The arithmetic assumes mass conservation and a diluent containing none of the component being measured. It does not establish miscibility, preservation, flammability or an appropriate use rate."
+          ],
+          [
+            "Qualify the formula",
+            "Confirm the carrier, actual composition and final intended use. Record every ingredient and assess the finished product before application to skin or commercial release."
+          ]
+        ],
+        "sources": [
+          [
+            "IFRA — Using the standards",
+            "https://ifrafragrance.org/using-the-standards"
+          ]
+        ],
+        "related": "/tools/dilution/"
+      },
+      "disposition": "reviewed unchanged",
+      "proposal": null,
+      "source": [
+        "https://ifrafragrance.org/using-the-standards"
+      ]
+    },
+    {
+      "position": 25,
+      "slug": "reading-a-fragrance-certificate-of-analysis",
+      "exactSource": {
+        "title": "Reading a fragrance certificate of analysis",
+        "cluster": "Safety and evidence",
+        "intro": "A COA should identify a specific material and lot with relevant results or conformity statements.",
+        "sections": [
+          [
+            "Match the lot",
+            "Compare product identifier, batch number, issuer and date with the actual container and receiving record. A certificate for a different grade or lot does not establish the identity of the delivered material."
+          ],
+          [
+            "Read the fields",
+            "Check whether values include units, test methods and specification ranges where relevant. Distinguish a measured result from a nominal target or a broad pass statement. Ask the supplier to explain missing or conflicting values."
+          ],
+          [
+            "Archive the original",
+            "Link the original document and receiving inspection to the batch. If a product is resampled or reformulated, preserve the old record and add a new version rather than overwriting it."
+          ],
+          [
+            "Scope of the reference",
+            "The reference is a document-format example from a different industry. Ask for the actual fragrance specification and the report for your lot."
+          ]
+        ],
+        "sources": [
+          [
+            "WHO model certificate · Example from pharmaceutical testing, for document structure only",
+            "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/quality-control/who-model-certificate-of-analysis.pdf"
+          ]
+        ],
+        "related": "/quality/"
+      },
+      "disposition": "reviewed unchanged",
+      "proposal": null,
+      "source": [
+        "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/quality-control/who-model-certificate-of-analysis.pdf"
+      ]
+    }
+  ],
+  "weekly": {
+    "pillar": {
+      "slug": "maker-component-evidence-change-control-pillar",
+      "title": "Maker component evidence and change control: from quote to release",
+      "body": "The maker's specification connects a product claim to a real component or assembled formulation. A supplier quote may define a jar, wick, wax, oil, label or spray pump. It is not, by itself, a statement about how the finished item behaves. Set up an evidence record for each component before selecting a commercial offer.\n\nStart with a unique brief identifier and whether it relates to a candle, textile spray, cosmetic or another finished product. Capture destination, intended use and exact proposed component identity. Distinguish claimed properties from measured results, retain the original source link or restricted document reference, and annotate the method's edition and applicability. A container-specific report, a wax-property report, an accessory assessment, a textile endpoint and a preservation evaluation answer different questions. The decision is not a numerical aggregate of unrelated results.\n\nNext connect each component to the intended assembly or formula version. If a buyer substitutes vessel size, wax grade, fragrance, packaging or base, record the old and new identities. The reviewer decides which evidence is unaffected and which needs re-evaluation. An unresolved substitution should retain its original report rather than inherit unverified approval. The public product page can explain only the reviewed and applicable scope.\n\nSeparate document acceptance from commercial readiness. A missing report is not a failed test, but it may block a claim. A reviewed report does not establish stock, dispatch, payment eligibility or market-wide compliance. Assign explicit owners for the document question and the actual purchasing decision. Record whether a supplier declaration was reviewed or whether an independent lab report was seen; do not make the two equivalent.\n\nBefore releasing a finished product, document the current formula/assembly, destination, reviewer and relevant product-specific assessment. Use a controlled version record rather than copy-pasting conclusions to other catalogue entries. In this guide, all evidence examples are hypothetical. No product, test, chemical composition, compliance decision or quote from HOF is asserted. The blank worksheet accompanies the workflow and can be completed privately using appropriate authorized references. Ask qualified reviewers to resolve technical, safety and regulatory questions before publication.",
+      "sources": [
+        "https://store.astm.org/f2179-26.html",
+        "https://www.candlescience.com/bubble-tumbler-jars/",
+        "https://store.astm.org/standards/f2601",
+        "https://store.astm.org/d0087-25.html",
+        "https://store.astm.org/standards/d938",
+        "https://www.iso.org/standard/65211.html",
+        "https://www.iso.org/standard/65207.html",
+        "https://www.iso.org/standard/75058.html",
+        "https://www.iso.org/standard/83708.html",
+        "https://www.iso.org/standard/91164.html"
+      ],
+      "status": "weekly review-only separate from five daily articles",
+      "arTitle": "دليل توثيق مكونات منتجات العطور وإدارة التغييرات",
+      "arSummary": "اربط كل دليل بهوية المكون والتركيبة النهائية والإصدار والمراجعة المختصة؛ لا تورث الموافقة عند تغيير المكونات."
+    },
+    "resource": {
+      "title": "Blank component change-control evidence register",
+      "CSV": "brief_id,assignment,component_id,component_role,manufacturer_reference,material_grade,lot_identifier,old_version,new_version,report_issuer,document_reference,report_date,method,edition,report_scope,intended_use,destination,finished_formula_version,changed_field,impact_review,qualified_reviewer,decision,review_date,unresolved_note\n",
+      "status": "header only; no actual stock or claims"
+    },
+    "comparator": {
+      "source": "https://www.candlescience.com/bubble-tumbler-jars/",
+      "method": "direct first-party collection page read in web search 28 Dec",
+      "finding": "Collection describes thermal-shock-tested glass family and variants; no actual report or batch, no independent conformity finding. HOF opportunity is real evidence scope and version alongside container ID, not copying comparator language.",
+      "visibility": "No rank, citation, conversion or indexing checked."
+    }
+  },
+  "monthly": {
+    "status": "Dec26 fulfilled; no second report",
+    "coverage": "Five related maker evidence gaps covered in draft; unchanged native release gate. No native audit change."
+  },
+  "release": {
+    "reviewOnly": true,
+    "mainChange": false,
+    "officialReview": false,
+    "publicRoutes": false,
+    "commerce": false
+  },
+  "checks": {
+    "daily": 5,
+    "QA": 5,
+    "oldReviewed": 5,
+    "pendingProposals": 2,
+    "oldUnchanged": 3,
+    "applied": 0,
+    "newLive": 0,
+    "pillar": 1,
+    "blankCSVColumns": 24,
+    "uniqueSlugs": true,
+    "nativeSlugCollisions": []
+  }
+}
