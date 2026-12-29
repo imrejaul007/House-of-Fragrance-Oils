@@ -446,6 +446,11 @@ def market_guides(code=None):
     if not g:abort(404)
     return page(g['title'],guide_content=g,body=g['intro'],destination=code.lower(),links=[(name,('/contact/?country='+code.lower() if href=='/contact/' else href)) for name,href in g.get('buying_links', [])])
 
+@app.get('/start-a-fragrance-oil-business/')
+def oil_launch():
+    return page('Start a Fragrance Oil Business from US$5,000', oil_launch=True,
+                summary='Start a fragrance oil business with House of Fragrance Oils from US$5,000. Supply candle and home fragrance makers. Ask about distribution.')
+
 enquiries.register(app,page,db)
 
 @app.get('/api/storefront/suggestions')

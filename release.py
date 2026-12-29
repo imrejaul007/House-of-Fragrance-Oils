@@ -108,7 +108,7 @@ def canonical():
         'shop','category','ops.knowledge','ops.localized_shop','detail','quick_order','ops.ifra_check','ops.wick_selector','ops.study_hub') else 0
     return absolute(page_url(n))
 
-INDEX={'research_center','faq_center','home','projects','support_policy','shop','category','detail','learn','tools','glossary','info','service_hub',
+INDEX={'oil_launch','research_center','faq_center','home','projects','support_policy','shop','category','detail','learn','tools','glossary','info','service_hub',
        'market_guides','contact','international','ops.languages','ops.localized_shop',
        'ops.localized_product','ops.buying_guide','ops.knowledge','ops.markets',
        'ops.ifra_check','ops.wick_selector','ops.study_hub','ops.study_detail','document_center'}

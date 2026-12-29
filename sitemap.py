@@ -32,7 +32,7 @@ def pieces(counts):
             yield '/sitemaps/'+name+'-'+str(part+1)+'.xml'
 
 def fixed(c):
-    paths=['/','/international/','/tools/','/tools/ifra-check/','/tools/wick-selector/',
+    paths=['/','/start-a-fragrance-oil-business/','/international/','/tools/','/tools/ifra-check/','/tools/wick-selector/',
            '/languages/','/services/','/contact/','/returns/','/terms/','/privacy/','/accessibility/']
     reviewed=[p for p in release.COPY if release.review(p)]
     paths.extend(reviewed)

@@ -47,6 +47,9 @@ def register(app,page,db):
                             documents='Current SDS, IFRA statement for the intended use and allergen disclosure')
             elif purpose=='wholesale':
                 data['request']='Please quote wholesale quantities and confirm pack codes, volume breaks, minimums, lead time and freight to my destination.'
+            elif purpose in ('launch','distribution'):
+                data['request']=('I would like to discuss distribution in my market.' if purpose=='distribution'
+                                 else 'Please help me plan my fragrance oil business from US$5,000.')
             elif purpose=='tests':
                 data['request']='Please confirm whether a reviewed test is available for my application and base. Include the method, result and relevant report.'
             if not release.live() and fields.get('trial'):
