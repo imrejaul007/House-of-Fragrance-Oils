@@ -1,0 +1,438 @@
+{
+  "portal": "House of Fragrance Oils",
+  "date": "2026-12-29",
+  "shiftIST": 19,
+  "baseMain": "ae10456a2056f08aa3c42012936e643671bf5be0",
+  "baseTree": "080cdb9b3dfccf4c1456327b7c3c99ca2633ecb1",
+  "release": {
+    "guideBlob": "90649d7a79f81c51def51d255a0c353f75fa7dd3",
+    "guideCount": 300,
+    "immutable": true,
+    "status": "Review-only. Native release reviews registry empty; seller and verified origin unresolved; default staging/noindex. Qualified technical/legal review and approved digest, exact locale review required before any native edits."
+  },
+  "articles": [
+    {
+      "slug": "rockrose-labdanum-essential-oil-specification-2026",
+      "title": "What ISO 21099:2026 tells buyers of rockrose labdanum essential oil",
+      "cluster": "Safety and evidence",
+      "sources": [
+        "https://www.iso.org/standard/88099.html",
+        "https://www.iso.org/files/live/sites/isoorg/files/news/magazine/ISOupdate/EN/2026/iso_update_202606_en.pdf"
+      ],
+      "checked": "2026-12-29",
+      "author": "Editorial team draft; no professional approval claimed",
+      "meta": "The May 2026 rockrose labdanum essential oil standard has a defined botanical and material scope.",
+      "body": "A perfumer looking for a resinous amber character might encounter three labels: rockrose essential oil, labdanum resin or a labdanum-inspired compounded fragrance. Similar sensory descriptions do not make these materials identical. In May 2026 ISO published ISO 21099:2026 for the essential oil of rockrose, Cistus ladanifer L. The public catalogue describes selected characteristics that assist quality assessment; the June 2026 ISO update independently lists the publication. It does not establish that a supplier's concentrate or resin falls within the standard's scope.\n\nBegin with the material actually offered. Ask the seller to identify the botanical name where relevant, the material form and process, the product code and lot, and the specification version. A compounded fragrance with a labdanum note may be suitable for a creative brief while not being rockrose essential oil. Do not reject it on the basis of a standard that does not cover the offered material, or represent it as botanical oil.\n\nRequest the report and its issuer rather than accepting the phrase “ISO quality.” If a report claims conformity, have a qualified reviewer check that its tested sample matches the purchased lot and that the defined requirements and edition apply. A botanical identity or a sensory resemblance alone cannot verify conformity. For another manufacturer’s blend, request a separate mixture identity document and application-specific evidence.\n\nThe useful procurement outcome is a comparison of identified offers rather than a ranking by marketing names. Keep one row per material with its scope, record revision, evidence gaps and intended end product. This overview uses the public ISO catalogue and publication update, not the purchased normative text; no actual product conformity, composition or safety assessment has been undertaken.",
+      "faq": [
+        {
+          "q": "Does ISO 21099 apply to every fragrance labelled labdanum?",
+          "answer": "No. The standard addresses the stated botanical essential oil. Confirm material identity and applicability before interpreting a lot report."
+        }
+      ],
+      "related": "/learn/reading-a-fragrance-certificate-of-analysis/",
+      "arabicDraft": {
+        "title": "معيار زيت اللادن العطري لعام ٢٠٢٦",
+        "q": "هل ينطبق المعيار على كل عطر يحمل اسم اللادن؟",
+        "answer": "لا، يجب تحديد المادة النباتية والزيت العطري والدفعة ونطاق المعيار.",
+        "status": "Unreviewed working Arabic title and Q&A only; not full translation"
+      },
+      "status": "held"
+    },
+    {
+      "slug": "netherlands-candle-imports-2024-2025-procurement",
+      "title": "What the Netherlands candle import contraction means for a maker’s purchasing plan",
+      "cluster": "Buying and procurement",
+      "sources": [
+        "https://wits.worldbank.org/trade/comtrade/en/country/NLD/year/2024/tradeflow/Imports/partner/ALL/product/340600",
+        "https://wits.worldbank.org/trade/comtrade/en/country/NLD/year/2025/tradeflow/Imports/partner/ALL/product/340600"
+      ],
+      "checked": "2026-12-29",
+      "author": "Editorial team draft; no professional approval claimed",
+      "meta": "The Netherlands reported lower gross imports of candles and related goods in 2025 than in 2024.",
+      "body": "The Netherlands reported lower gross imports of candles and related goods in 2025 than in 2024. WITS/UN Comtrade country tables retrieved on 29 December 2026 give the following snapshot for HS 340600, in thousands of US dollars and kilograms.\n\nWorld 2024: 256,602.67; 77,477,000. World 2025: 201,548.69; 63,457,200. Poland 2024: 68,356.35; 21,084,800. Poland 2025: 58,220.75; 20,533,700. China 2024: 76,974.46; 31,986,600. China 2025: 52,335.36; 21,397,900. Calculating (2025 / 2024 − 1) × 100 on the unrounded world rows gives a decline of 21.45% by dollar value and 18.10% by mass. Poland's dollar share moved from 26.64% to 28.89%; China's from 30.00% to 25.97%. Both partners had lower absolute values, so increasing share is not the same thing as growing sales.\n\nThese are customs aggregates for the product heading, not a retail survey. The heading includes more than scented candles; it does not measure fragrance oil, wax or wick consumption. Import value divided by mass would mix formats, and customs series can be revised. The Netherlands is also a distribution hub, so destination imports need not equal domestic consumption. Search snippets may show earlier revisions; this calculation records the actual opened table values.\n\nA candle maker should use this as a reason to test conservative replenishment assumptions rather than infer a universal sales drop. Separate confirmed orders, material consumption by product, expected reorder date and supplier lead time. Compare a low-demand scenario with actual order history before accepting a volume discount. The sourcing decision still requires exact oil, wax and vessel specifications, current written quotes and validated application trials.",
+      "faq": [
+        {
+          "q": "Does the fall in Dutch candle imports establish a fall in fragrance-oil demand?",
+          "answer": "No. HS 340600 covers finished candle goods, not fragrance concentrates; it cannot establish buyer demand, stock, sales or consumption."
+        }
+      ],
+      "related": "/learn/how-to-plan-material-purchases-from-production-demand/",
+      "arabicDraft": {
+        "title": "واردات الشموع في هولندا ٢٠٢٤–٢٠٢٥",
+        "q": "هل تثبت الواردات انخفاض الطلب على الزيوت العطرية؟",
+        "answer": "لا، تخص البيانات الشموع والمنتجات المرتبطة بها، ولا تقيس طلب الزيوت أو المخزون.",
+        "status": "Unreviewed working Arabic title and Q&A only; not full translation"
+      },
+      "status": "held"
+    },
+    {
+      "slug": "fragrance-free-safer-choice-maker-brief",
+      "title": "Fragrance-free and unscented are different purchasing briefs under Safer Choice",
+      "cluster": "Home care",
+      "sources": [
+        "https://www.epa.gov/saferchoice/standard",
+        "https://www.epa.gov/saferchoice/safer-choice-criteria-fragrances",
+        "https://www.epa.gov/saferchoice/frequently-asked-questions-safer-choice"
+      ],
+      "checked": "2026-12-29",
+      "author": "Editorial team draft; no professional approval claimed",
+      "meta": "A detergent maker considering a fragrance-free line should not simply ask a perfumer for a mixture with no noticeable smell.",
+      "body": "A detergent maker considering a fragrance-free line should not simply ask a perfumer for a mixture with no noticeable smell. The EPA Safer Choice programme distinguishes its optional fragrance-free designation from a general impression of unscentedness. The programme criteria address fragrance materials, including substances that can mask odours, and ingredients with a fragrance function as well as another function. The designation also depends on satisfying the broader finished-product requirements.\n\nStart by defining the claim and market in the enquiry. If the planned product will seek the optional US label, obtain current criteria and identify the full formula, including the base, any fragrance preparation and multifunctional ingredients. Ask for ingredient information in the format appropriate for the programme's reviewers; do not substitute a fragrance-allergen declaration for the complete record. A material with no noticeable smell may still serve a fragrance or masking purpose. A base described as neutral is not evidence of what is in the formula.\n\nMaintain two different project records: the sensory brief and the programme eligibility brief. In the first, record what the user should perceive. In the second, record applicable ingredient functions, the specific documentation route, and outstanding reviewer questions. A formula can meet the sensory target while the additional designation remains unresolved. The EPA's own public pages stress full product criteria beyond fragrance, including performance and packaging.\n\nThis is a programme-specific purchasing guide, not a claim that every product outside the programme is unsafe or that any HOF oil or base is approved. For consumers and business purchasers the most useful response to an ambiguous claim is a transparent definition and verified certification status, if relevant.",
+      "faq": [
+        {
+          "q": "Can a neutral-smelling base automatically use the EPA fragrance-free label?",
+          "answer": "No. The designation requires eligible ingredients and the broader programme requirements; sensory neutrality is not certification."
+        }
+      ],
+      "related": "/learn/distinguishing-laundry-detergent-and-fabric-spray-fragrance-briefs/",
+      "arabicDraft": {
+        "title": "المنتجات الخالية من العطور ومعايير الاختيار الأكثر أمانا",
+        "q": "هل يكفي عدم وجود رائحة لاستخدام العلامة؟",
+        "answer": "لا، يلزم استيفاء متطلبات المكونات والمنتج والبرنامج.",
+        "status": "Unreviewed working Arabic title and Q&A only; not full translation"
+      },
+      "status": "held"
+    },
+    {
+      "slug": "eu-candle-product-dossier-risk-record",
+      "title": "A candle maker’s EU product dossier is more than component reports",
+      "cluster": "Safety and evidence",
+      "sources": [
+        "https://eur-lex.europa.eu/eli/reg/2023/988/oj/eng/pdf",
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A02023R0988-20260529"
+      ],
+      "checked": "2026-12-29",
+      "author": "Editorial team draft; no professional approval claimed",
+      "meta": "A buyer planning candles for the EU consumer market should distinguish technical documentation for the finished product from the separate files for wax, oil and wick.",
+      "body": "A buyer planning candles for the EU consumer market should distinguish technical documentation for the finished product from the separate files for wax, oil and wick. Article 9 of Regulation (EU) 2023/988 requires manufacturers within its applicable scope to perform a risk analysis and create technical documentation about the product, including characteristics relevant to safety. The regulation also requires retention of the documentation for ten years after placement on the market. The original official text and indexed consolidated May 2026 version were checked; the direct consolidated page presented an access challenge during retrieval, so the current regulatory interpretation needs confirmation before release.\n\nA practical component-to-dossier crosswalk starts with the intended finished product, model and lot scheme. Record exact wax and fragrance grades, vessel and wick identifiers, label revision and approved supplier files. Link each claimed property to the supporting finished-product evidence. For example, a candle vessel report cannot establish the behaviour of a completed candle assembled with a different wick or fill. The assembled product requires consideration of its own risks, foreseeable uses and relevant rules.\n\nNext, record what changed. A new vessel finish, fragrance mixture, wick lot or product geometry may require a documented assessment of whether existing evidence remains representative. The reviewer should record the decision and the evidence relied upon rather than silently reusing a report for another model.\n\nThe general product-safety rules do not replace sector-specific obligations; confirm their applicability alongside classification, labelling and other relevant requirements. No HOF product is certified or assessed in this article. Ask the finished-product manufacturer and qualified reviewer to resolve missing records before commercial release.",
+      "faq": [
+        {
+          "q": "Does collecting the oil SDS and a glass report complete the EU candle technical dossier?",
+          "answer": "No. Applicable finished-product duties require a product-specific risk and evidence assessment; individual component files alone cannot establish it."
+        }
+      ],
+      "related": "/learn/how-to-review-a-candle-burn-report-for-an-exact-system/",
+      "arabicDraft": {
+        "title": "ملف سلامة الشموع في الاتحاد الأوروبي",
+        "q": "هل تكفي تقارير مكونات الشمعة؟",
+        "answer": "لا، يلزم تقييم مخاطر المنتج النهائي وفق المتطلبات المنطبقة.",
+        "status": "Unreviewed working Arabic title and Q&A only; not full translation"
+      },
+      "status": "held"
+    },
+    {
+      "slug": "fragrance-density-expanded-uncertainty-reading",
+      "title": "Comparing reported density with expanded measurement uncertainty",
+      "cluster": "Quality and research",
+      "sources": [
+        "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-6-expanded-uncertainty",
+        "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-7-reporting-uncertainty"
+      ],
+      "checked": "2026-12-29",
+      "author": "Editorial team draft; no professional approval claimed",
+      "meta": "A fragrance purchaser comparing two density reports should check the uncertainty statement before interpreting a small difference.",
+      "body": "A fragrance purchaser comparing two density reports should check the uncertainty statement before interpreting a small difference. NIST technical guidance describes expanded uncertainty as the combined standard uncertainty multiplied by a chosen coverage factor. Reporting the estimate and expanded uncertainty together with that factor helps a reader understand the measurement interval. A coverage probability depends on assumptions; the numerical factor alone does not guarantee a particular probability in every situation.\n\nConsider a fictional example for one exact concentrate measured at a stated temperature using the same method. Report A gives 0.950 ± 0.004 g/mL and report B gives 0.953 ± 0.004 g/mL, each with k = 2. Their displayed intervals are 0.946–0.954 and 0.949–0.957 g/mL. The point estimates differ by 0.003 g/mL. These intervals overlap, but overlap alone does not prove equality or establish a statistical decision. No measurement was performed for this article.\n\nBefore comparing records, request the lot and sample identity, method, temperature, units, uncertainty definition and coverage factor. Distinguish repeatability readings from an uncertainty estimate that may also reflect calibration, conditions and other inputs. If the specification has a contractual acceptance limit, ask the relevant parties to agree on a decision rule accounting for uncertainty, using the qualified laboratory's evidence rather than inventing a threshold from the example.\n\nDensity can help with a material mass-to-volume calculation when its definition and conditions are relevant, but does not predict the scent, safety or grade. Maintain a record of both reported values and the reason for the purchasing decision. This article is desk-based interpretation for makers, not an actual HOF material analysis.",
+      "faq": [
+        {
+          "q": "Do overlapping expanded-uncertainty intervals establish that two oil lots are identical?",
+          "answer": "No. They provide measurement context, not identity or equivalence; check the method, evidence and agreed acceptance rule."
+        }
+      ],
+      "related": "/learn/how-to-record-fragrance-oil-density-measurements/",
+      "arabicDraft": {
+        "title": "عدم اليقين الموسع في قياس كثافة الزيت",
+        "q": "هل يثبت تداخل المجالات تطابق الدفعتين؟",
+        "answer": "لا، يلزم تقييم الهوية والطريقة وقاعدة القبول المتفق عليها.",
+        "status": "Unreviewed working Arabic title and Q&A only; not full translation"
+      },
+      "status": "held"
+    }
+  ],
+  "old": [
+    {
+      "position": 26,
+      "slug": "flashpoint-density-and-viscosity",
+      "existing": {
+        "title": "Flashpoint, density and viscosity",
+        "cluster": "Safety and evidence",
+        "intro": "These are different physical properties and must be interpreted with their methods, units and conditions.",
+        "sections": [
+          [
+            "Understand the measures",
+            "Flashpoint relates to the test conditions at which vapors can ignite. Density relates mass to volume; viscosity describes resistance to flow. They are not interchangeable indicators of scent performance or safe use."
+          ],
+          [
+            "Read the source",
+            "Find relevant entries in the actual SDS or technical specification and note temperature, method and units. A missing value is unknown; do not estimate it from a fragrance name or another supplier's grade."
+          ],
+          [
+            "Use the properties appropriately",
+            "Density can support volume-to-mass conversion, viscosity can inform dispensing and flashpoint may be relevant to hazard assessment. Transport classification and final product safety require additional information."
+          ]
+        ],
+        "sources": [
+          [
+            "OSHA — SDS requirements, Appendix D",
+            "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1200AppD"
+          ]
+        ],
+        "related": "/quality/"
+      },
+      "disposition": "pending",
+      "evidence": [
+        "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1200AppD"
+      ],
+      "proposal": "Current US OSHA Appendix D section 9 identifies kinematic viscosity and density and/or relative density separately. Clarify density vs dimensionless relative density, and dynamic vs kinematic viscosity; convert only with relevant conditions/units/density, not arbitrary equivalence. Existing scope otherwise appropriate."
+    },
+    {
+      "position": 27,
+      "slug": "fragrance-allergens-and-labeling",
+      "existing": {
+        "title": "Fragrance allergens and labeling",
+        "cluster": "Safety and evidence",
+        "intro": "Allergen evaluation starts with actual composition information and the complete finished formulation.",
+        "sections": [
+          [
+            "Collect inputs",
+            "Obtain the supplier's current allergen declaration and identify every ingredient that contributes relevant constituents. Record formula mass fractions and whether data represent exact values or ranges."
+          ],
+          [
+            "Evaluate applicable rules",
+            "The requirements depend on market and product type. A generic fragrance name cannot establish the final declaration. Consult the applicable local requirements and qualified regulatory advice rather than transferring a threshold from one jurisdiction to another."
+          ],
+          [
+            "Maintain change control",
+            "When the supplier revises composition or a rule changes, reassess the finished product and artwork. Do not claim allergen-free without evidence defining the scope and method."
+          ]
+        ],
+        "sources": [
+          [
+            "FDA — Cosmetics labeling guide",
+            "https://www.fda.gov/cosmetics/cosmetics-labeling-regulations/cosmetics-labeling-guide"
+          ],
+          [
+            "UK OPSS — Making cosmetics available in Great Britain",
+            "https://www.gov.uk/guidance/making-cosmetic-products-available-to-consumers-in-great-britain"
+          ],
+          [
+            "Health Canada — Cosmetic notification",
+            "https://www.canada.ca/en/health-canada/services/consumer-product-safety/cosmetics/notification-cosmetics.html"
+          ]
+        ],
+        "related": "/learn/sds-ifra-and-allergen-documents/"
+      },
+      "disposition": "pending",
+      "evidence": [
+        "https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-products-specific-topics/fragrance-allergens-labelling_en",
+        "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX%3A32023R1545"
+      ],
+      "proposal": "Add the Commission's dated cosmetics-only transition distinction: since 31 July 2026 newly placed cosmetics must comply with the updated rules; previously placed eligible products may continue to be made available until 31 July 2028 subject to the applicable entry conditions. Does not transfer to detergents or UK."
+    },
+    {
+      "position": 28,
+      "slug": "how-to-verify-an-ifra-certificate",
+      "existing": {
+        "title": "How to verify an IFRA certificate",
+        "cluster": "Safety and evidence",
+        "intro": "A conformity certificate is only useful when it matches the purchased mixture and intended application.",
+        "sections": [
+          [
+            "Check identifiers",
+            "Confirm product name or code, issuing company, revision and stated standard amendment. The document should be for the exact mixture, not a visually similar or similarly named item."
+          ],
+          [
+            "Identify the intended use",
+            "Determine the finished-product category using current IFRA guidance. Review the stated limit for that intended use, including any multiple-use considerations. Do not interpret the limit as a mandatory recipe concentration."
+          ],
+          [
+            "Escalate uncertainty",
+            "If categories or composition are unclear, contact the supplier or a qualified assessor. The certificate is not an IFRA-issued approval or a substitute for the complete product assessment."
+          ]
+        ],
+        "sources": [
+          [
+            "IFRA — Standards and conformity",
+            "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards"
+          ],
+          [
+            "IFRA — Using the standards",
+            "https://ifrafragrance.org/using-the-standards"
+          ]
+        ],
+        "related": "/quality/",
+        "faq": [
+          [
+            "Can a numerical limit comparison certify a finished product?",
+            "No. It compares a stated percentage to one documented value; the intended category, complete formula and assessment still require review."
+          ],
+          [
+            "What if two current documents give different maximum values?",
+            "Do not choose a value arbitrarily. Confirm identity, applicability, revision and the reason for the discrepancy with the issuer or qualified reviewer."
+          ]
+        ]
+      },
+      "disposition": "pending",
+      "evidence": [
+        "https://ifrafragrance.org/using-the-standards",
+        "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards/certification-of-ifra-standards"
+      ],
+      "proposal": "Clarify the issuer is the fragrance mixture manufacturer, not raw-material suppliers or IFRA, and the certificate applies to mixtures directly incorporated into a finished product. The IFRA standards are a voluntary risk management system (mandatory for IFRA members) alongside applicable law, not a legal safety guarantee."
+    },
+    {
+      "position": 29,
+      "slug": "fragrance-storage-and-sample-traceability",
+      "existing": {
+        "title": "Fragrance storage and sample traceability",
+        "cluster": "Safety and evidence",
+        "intro": "A good sample library preserves material identity and records storage conditions throughout evaluation.",
+        "sections": [
+          [
+            "Label every sample",
+            "Record product code, lot, date received, quantity and supplier. Maintain the original hazard information and avoid transferring into incompatible or unlabeled containers."
+          ],
+          [
+            "Follow actual storage guidance",
+            "Use the material's supplier and SDS instructions, including incompatibilities and storage conditions. Do not assign a universal shelf life or temperature across all fragrance compositions."
+          ],
+          [
+            "Monitor change",
+            "Record visual or odor changes, compare against a retained reference where appropriate and quarantine uncertain material. Keep an inventory rotation system and document the disposition of rejected samples."
+          ],
+          [
+            "Example receiving record",
+            "Assign a sample identifier such as an internal sequence number and map it to the actual supplier lot. Keep the identification independent of scent impressions, so a change in odor cannot obscure the original identity."
+          ]
+        ],
+        "sources": [
+          [
+            "OSHA — Hazard communication",
+            "https://www.osha.gov/hazcom/"
+          ],
+          [
+            "OSHA — SDS requirements, Appendix D",
+            "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1200AppD"
+          ]
+        ],
+        "related": "/learn/flashpoint-density-and-viscosity/"
+      },
+      "disposition": "unchanged",
+      "evidence": [
+        "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1200AppD"
+      ],
+      "proposal": "Existing identity, SDS storage and incompatibility, no universal shelf life already satisfy the recheck; no evidence warrants a change."
+    },
+    {
+      "position": 30,
+      "slug": "fragrance-sample-evaluation-scorecard",
+      "existing": {
+        "title": "Fragrance sample evaluation scorecard",
+        "cluster": "Foundations",
+        "intro": "Start a sample review with a written target, blind codes and a consistent observation schedule. Score how closely an oil fits the brief separately from how strong it seems. Keep the result of the intended application test in a separate field so a favorite smell cannot override a technical concern.",
+        "sections": [
+          [
+            "Write the brief in one sentence",
+            "For example, a buyer wants an identifiable rose impression with a quiet late woody character. Decide what would make a candidate unsuitable for that particular brief. Excessive sweetness might matter more than intensity. Keep this sentence visible to the panel, while hiding product names, prices and supplier packaging. Use a separate confidential key to connect blind codes to the original supplier code, grade and lot."
+          ],
+          [
+            "Set up a repeatable comparison",
+            "Use the supplier’s handling guidance and a consistent evaluation medium appropriate to the material. Use separate coded blotters when appropriate and record the start time. Work with a short list per session. If everything starts smelling alike, pause and resume later with fresh records. An initial strip assessment describes one medium. It cannot predict the result in a candle, diffuser or finished perfume."
+          ],
+          [
+            "Collect independent impressions",
+            "At the beginning, an intermediate point and a later point, write down what you actually notice before choosing a score. Record the elapsed time. Ask each reviewer to describe the dominant character, any off-note and the most noticeable change. Keep identical observation intervals across the comparison. Do not discuss a favorite until independent notes have been saved. Change the presentation order in a repeat session to check whether the first sample has an advantage."
+          ],
+          [
+            "Use anchored scores",
+            "For fit, define 1 as missing the target, 3 as recognizable with a clear mismatch and 5 as closely matching the brief. For intensity, use a separate scale from 1 for faint to 5 for dominant. Provide an unassessed option. A missing observation should stay blank. A numerical average that silently treats missing information as a poor score can penalize the wrong sample."
+          ],
+          [
+            "Read a worked decision",
+            "Suppose code K receives a fit score of 5 and an intensity score of 2. Code M receives a fit score of 3 and an intensity score of 5. The target is a quiet floral, so K merits a closer look. If its grade cannot be matched to supplier records, keep it on hold. A purchasing table should show that open question alongside the sensory scores instead of declaring a winner."
+          ],
+          [
+            "Preserve the route to reorder",
+            "After the blind review, reconnect each code to the supplier record. Select the next step from decline, repeat, request missing evidence or proceed to a reviewed application trial. Retain a reference sample under documented storage conditions. When requesting a production quote, include the original reference, grade, sample date, required pack size and any conditions that must remain unchanged."
+          ]
+        ],
+        "sources": [
+          [
+            "CandleScience · fragrance evaluation on blotters",
+            "https://www.candlescience.com/how-to-evaluate-fragrance-oils/"
+          ],
+          [
+            "IFRA · conformity statements for fragrance mixtures",
+            "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards/certification-of-ifra-standards"
+          ]
+        ],
+        "related": "/collections/fragrance-oils/discovery-sets/",
+        "related_label": "Browse discovery sets",
+        "worksheet": {
+          "title": "Printable comparison scorecard",
+          "intro": "Use one form per coded sample. Rate preference separately from the technical decision.",
+          "headers": [
+            "Stage",
+            "Record",
+            "Decision"
+          ],
+          "rows": [
+            [
+              "Fit",
+              "1 misses, 3 partly fits, 5 closely fits",
+              "Explain the largest mismatch in words."
+            ],
+            [
+              "Intensity",
+              "1 faint, 3 moderate, 5 dominant",
+              "A higher number need not be better."
+            ],
+            [
+              "Evidence",
+              "Matched, incomplete or conflicting",
+              "Name the missing record."
+            ],
+            [
+              "Action",
+              "Repeat, hold, decline or trial",
+              "Assign the decision and a review date."
+            ]
+          ],
+          "fields": [
+            "Blind code, assessor, date and comparison reference",
+            "Opening, intermediate and late observations with actual times",
+            "Fit score, intensity score, evidence gaps and next decision"
+          ],
+          "links": [
+            [
+              "Prepare a sourcing enquiry",
+              "/contact/"
+            ]
+          ]
+        }
+      },
+      "disposition": "unchanged",
+      "evidence": [
+        "https://www.candlescience.com/how-to-evaluate-fragrance-oils/"
+      ],
+      "proposal": "Existing coded medium, separate intensity/fit, missing observations and application limits match comparator and do not need new prose."
+    }
+  ],
+  "comparator": {
+    "url": "https://support.candlescience.com/en_us/can-i-use-your-fragrance-oils-in-my-diffuser-By20L9mJfl",
+    "date": "2026-12-29",
+    "evidence": "Search-indexed support page distinguishes heatless from heating devices for its own oils; direct open yielded no readable lines. Partial comparator, not verified direct render; separate earlier directly indexed blotter guide. No independently measured ranking or analytics.",
+    "recommendation": "HOF should expose product-level supported application and evidence limits on reviewed pages; distinguish exact mixture/format, devices and intended use, avoid transferring another supplier's recommendation."
+  },
+  "weekly": "Already fulfilled this week; not duplicated",
+  "monthly": "Already fulfilled December; not duplicated",
+  "tests": {
+    "nativeUnique": 300,
+    "newDistinct": 5,
+    "newCollisions": 0,
+    "relatedAll": true,
+    "oldOrder": "next five undated source order after Dec28 positions 21–25; not claimed chronological",
+    "publicVisibility": "No verified public host or release; no live count",
+    "ci": "main push and PR only, no PR or main writes",
+    "vercel": "both connected teams exact name and repoURL searches zero",
+    "dedup": "Rechecked Dec24–28 outcomes. Replaced earlier draft ISO 11024 with distinct ISO 21099 material identity guide. Prior date-specific allergen notes for other native guide are not duplicate old route refresh."
+  }
+}
