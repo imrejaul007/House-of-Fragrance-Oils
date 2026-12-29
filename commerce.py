@@ -1,3 +1,4 @@
+from quote_terms import agreed_price
 """Staff-confirmed B2B quotes. No payment processing or unverified dispatch."""
 import measurement
 import release
@@ -37,7 +38,7 @@ def make_quote(eid):
     guard();shipping=number('shipping_minor');tax=number('tax_minor');currency=field('currency',3).upper()
     freight_id=request.form.get('freight_id','').strip()
     fid=None;freight_cutoff=None
-    if not re.fullmatch('[A-Z]{3}',currency) or request.form.get('confirm')!='yes':abort(400)
+    if currency not in EXPONENTS or request.form.get('confirm')!='yes':abort(400)
     with db() as c:
         e=c.execute("SELECT * FROM enquiries WHERE id=%s FOR UPDATE",(eid,)).fetchone()
         if not e:abort(404)
@@ -54,12 +55,15 @@ def make_quote(eid):
         (SELECT t.unit_price_minor FROM wholesale_tiers t WHERE t.variant_id=v.id AND t.retired_at IS NULL AND t.minimum_qty<=i.quantity ORDER BY t.minimum_qty DESC LIMIT 1) AS tier_price
         FROM enquiry_items i JOIN variants v ON v.id=i.variant_id JOIN products p ON p.id=v.product_id WHERE i.enquiry_id=%s
         ORDER BY v.id FOR SHARE OF v,p""",(eid,)).fetchall()
-        if not rows or any(not r['name'].strip() or not r['pack_label'].strip() or not r['active'] or r['state']!='approved' or r['currency']!=currency or r['price_minor'] is None for r in rows):abort(409)
+        if not rows:abort(409)
+        try:
+            prices=[agreed_price(r,currency) for r in rows]
+        except ValueError:
+            abort(409)
         oid=uuid.uuid4()
         if not c.execute("""INSERT INTO orders(id,customer_id,currency,enquiry_id,destination,notes,shipping_minor,tax_minor,quote_expires_at,freight_quote_id)
         VALUES(%s,%s,%s,%s,%s,%s,%s,%s,LEAST(now()+interval '7 days',COALESCE(%s::timestamptz,now()+interval '7 days')),%s) ON CONFLICT(enquiry_id) WHERE status<>'cancelled' DO NOTHING RETURNING id""",(oid,customer['id'],currency,eid,e['country'],field('notes',2000,False),shipping,tax,freight_cutoff,fid)).fetchone():abort(409)
-        for r in rows:
-            price=r['tier_price'] if r['tier_price'] is not None else r['price_minor']
+        for r,price in zip(rows,prices):
             c.execute("INSERT INTO order_items(order_id,variant_id,sku_snapshot,unit_price_minor,quantity,name_snapshot,pack_snapshot) VALUES(%s,%s,%s,%s,%s,%s,%s)",(oid,r['id'],r['sku'],price,r['quantity'],r['name'],r['pack_label']))
         c.execute("UPDATE enquiries SET status='quoted' WHERE id=%s",(eid,));audit(c,'quote','order',oid)
     measurement.record('quote_issued')
@@ -77,7 +81,7 @@ def price(amount,currency):
 def matching_packs(c, oid, lock=False):
     # Use the quotation's agreed prices. Only check product identity and eligibility.
     rows=c.execute("""SELECT i.id,
-            (v.active AND v.sku=i.sku_snapshot AND v.pack_label=i.pack_snapshot
+            (v.active AND v.currency=(SELECT currency FROM orders WHERE id=i.order_id) AND v.sku=i.sku_snapshot AND v.pack_label=i.pack_snapshot
              AND p.name=i.name_snapshot AND """+release.product_condition()+""") AS matches
         FROM order_items i JOIN variants v ON v.id=i.variant_id
         JOIN products p ON p.id=v.product_id WHERE i.order_id=%s
