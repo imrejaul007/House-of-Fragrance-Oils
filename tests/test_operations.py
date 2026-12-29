@@ -104,6 +104,9 @@ class OperationsTest(unittest.TestCase):
         with psycopg.connect() as c:
             version=c.execute("SELECT xmin::text FROM variants WHERE id=%s",(variant,)).fetchone()[0]
         edit={"price_minor":1000,"active":"yes","stock":10,"version":version}
+        self.assertEqual(post(admin,f"/staff/pack/{variant}/",{**edit,"price_minor":0}).status_code,400)
+        self.assertEqual(post(admin,f"/staff/product/{product}/variant/",
+                              {**edit,"sku":key,"pack_label":"100 ml","currency":"ZZZ"}).status_code,400)
         self.assertEqual(post(admin,f"/staff/product/{product}/variant/",{**edit,"sku":key,"pack_label":"other","currency":"EUR"}).status_code,409)
         self.assertEqual(post(admin,f"/staff/pack/{variant}/",{**edit,"stock":12}).status_code,400)
         self.assertEqual(post(admin,f"/staff/pack/{variant}/",edit).status_code,302)
@@ -287,22 +290,30 @@ class OperationsTest(unittest.TestCase):
         self.assertEqual(post(admin,f"/staff/order/{oid}/state/",{"state":"confirmed"}).status_code,409)
         with psycopg.connect() as c:self.assertEqual(c.execute("SELECT available_qty FROM variants WHERE id=%s",(variant,)).fetchone()[0],8)
         with patch.dict(os.environ,{"STRIPE_TEST_KEY":"sk_test_ci_fixture","STRIPE_WEBHOOK_SECRET":"whsec_ci_fixture","PUBLIC_ORIGIN":"https://staging.example.invalid"}),patch("payments.create_session") as provider:
-            provider.return_value={"livemode":False,"id":"cs_test_"+key,"url":"https://checkout.stripe.com/c/pay/cs_test_"+key,"amount_total":1700,"currency":"usd"}
-            self.assertEqual(post(buyer,f"/account/order/{oid}/test-checkout/",{}).status_code,303)
-            self.assertEqual(post(buyer,f"/account/order/{oid}/test-checkout/",{}).status_code,303)
-            self.assertEqual(provider.call_count,1)
-            with psycopg.connect() as c:attempt=c.execute("SELECT attempt_key FROM sandbox_checkouts WHERE order_id=%s",(oid,)).fetchone()[0]
-            obj={"livemode":False,"id":"cs_test_"+key,"amount_total":1700,"currency":"usd","payment_status":"paid","metadata":{"order_id":str(oid),"attempt_key":str(attempt)}}
-            payload=json.dumps({"livemode":False,"id":"evt_"+key,"type":"checkout.session.completed","data":{"object":obj}}).encode()
-            stamp=str(int(time.time()))
-            signature=hmac.new(b'whsec_ci_fixture',stamp.encode()+b'.'+payload,hashlib.sha256).hexdigest()
-            self.assertEqual(guest.post("/webhooks/stripe-test/",data=payload,headers={"Stripe-Signature":"bad"}).status_code,400)
-            for _ in range(2):
-                self.assertEqual(guest.post("/webhooks/stripe-test/",data=payload,headers={"Stripe-Signature":"t="+stamp+",v1="+signature}).status_code,200)
+            self.assertEqual(post(buyer,f"/account/order/{oid}/test-checkout/",{}).status_code,503)
+            provider.assert_not_called()
+            self.assertEqual(guest.post("/webhooks/stripe-test/",data=b'{}').status_code,503)
             with psycopg.connect() as c:
-                self.assertEqual(c.execute("SELECT status FROM sandbox_checkouts WHERE order_id=%s",(oid,)).fetchone()[0],"paid_test")
+                self.assertEqual(c.execute("SELECT count(*) FROM sandbox_checkouts WHERE order_id=%s",(oid,)).fetchone()[0],0)
                 self.assertEqual(c.execute("SELECT status FROM orders WHERE id=%s",(oid,)).fetchone()[0],"confirmed")
-                self.assertEqual(c.execute("SELECT count(*) FROM payment_events WHERE event_id=%s",("evt_"+key,)).fetchone()[0],1)
+            # Isolated replay coverage, with a fake provider and no network calls.
+            with patch("payments.enabled",return_value=True):
+                provider.return_value={"livemode":False,"id":"cs_test_"+key,"url":"https://checkout.stripe.com/c/pay/cs_test_"+key,"amount_total":1700,"currency":"usd"}
+                self.assertEqual(post(buyer,f"/account/order/{oid}/test-checkout/",{}).status_code,303)
+                self.assertEqual(post(buyer,f"/account/order/{oid}/test-checkout/",{}).status_code,303)
+                self.assertEqual(provider.call_count,1)
+                with psycopg.connect() as c:attempt=c.execute("SELECT attempt_key FROM sandbox_checkouts WHERE order_id=%s",(oid,)).fetchone()[0]
+                obj={"livemode":False,"id":"cs_test_"+key,"amount_total":1700,"currency":"usd","payment_status":"paid","metadata":{"order_id":str(oid),"attempt_key":str(attempt)}}
+                payload=json.dumps({"livemode":False,"id":"evt_"+key,"type":"checkout.session.completed","data":{"object":obj}}).encode()
+                stamp=str(int(time.time()))
+                signature=hmac.new(b'whsec_ci_fixture',stamp.encode()+b'.'+payload,hashlib.sha256).hexdigest()
+                self.assertEqual(guest.post("/webhooks/stripe-test/",data=payload,headers={"Stripe-Signature":"bad"}).status_code,400)
+                for _ in range(2):
+                    self.assertEqual(guest.post("/webhooks/stripe-test/",data=payload,headers={"Stripe-Signature":"t="+stamp+",v1="+signature}).status_code,200)
+                with psycopg.connect() as c:
+                    self.assertEqual(c.execute("SELECT status FROM sandbox_checkouts WHERE order_id=%s",(oid,)).fetchone()[0],"paid_test")
+                    self.assertEqual(c.execute("SELECT status FROM orders WHERE id=%s",(oid,)).fetchone()[0],"confirmed")
+                    self.assertEqual(c.execute("SELECT count(*) FROM payment_events WHERE event_id=%s",("evt_"+key,)).fetchone()[0],1)
         self.assertEqual(post(admin,f"/staff/order/{oid}/state/",{"state":"paid","reference":"CI reconciled","confirm":"yes"}).status_code,302)
         invoice_path=f"/staff/order/{oid}/invoice/"
         invoice=dict(reference="INV-"+key,issued_on=date.today().isoformat(),currency="USD",

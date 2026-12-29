@@ -86,6 +86,7 @@ document.querySelectorAll('.header-search').forEach(wrapper => {
   function close() {
     serial += 1;
     clearTimeout(timer);
+    timer = null;
     if (controller) controller.abort();
     controller = null;
     panel.hidden = true;
@@ -157,12 +158,13 @@ document.querySelectorAll('.header-search').forEach(wrapper => {
   wrapper.addEventListener('keydown', event => {
     if (event.key === 'Escape' && (!panel.hidden || controller)) {
       event.preventDefault();
-      close();
+      // Move focus before removing the link so focusout cannot remove it twice.
       input.focus();
+      close();
     }
   });
   wrapper.addEventListener('focusout', event => {
-    if (!wrapper.contains(event.relatedTarget)) close();
+    if ((!panel.hidden || controller || timer) && !wrapper.contains(event.relatedTarget)) close();
   });
   document.addEventListener('pointerdown', event => {
     if (!wrapper.contains(event.target)) close();

@@ -28,7 +28,7 @@ def snapshot(c):
             (SELECT count(*) FROM products p WHERE """+release.product_condition()+""") AS eligible_products,
             (SELECT count(*) FROM variants v JOIN products p ON p.id=v.product_id WHERE v.active AND p.state='approved') AS approved_active_packs,
             (SELECT count(*) FROM variants v JOIN products p ON p.id=v.product_id WHERE v.active AND v.available_qty>0 AND p.state='approved') AS recorded_stock_packs,
-            (SELECT count(*) FROM variants v JOIN products p ON p.id=v.product_id WHERE v.active AND v.price_minor IS NOT NULL AND v.currency IS NOT NULL AND p.state='approved') AS priced_packs,
+            (SELECT count(*) FROM variants v JOIN products p ON p.id=v.product_id WHERE v.active AND v.price_minor>0 AND btrim(v.currency)<>'' AND p.state='approved') AS priced_packs,
             (SELECT count(DISTINCT p.id) FROM product_images i JOIN products p ON p.id=i.product_id WHERE i.approved_at IS NOT NULL AND btrim(i.alt_text)<>'' AND p.state='approved') AS approved_products_with_photo,
             (SELECT count(*) FROM documents x JOIN products p ON p.id=x.product_id WHERE p.state='approved' AND """+catalog.CURRENT+""") AS current_reviewed_documents,
             (SELECT count(*) FROM product_translations t JOIN products p ON p.id=t.product_id WHERE t.approved_at IS NOT NULL AND p.state='approved') AS approved_product_translations,
@@ -44,6 +44,9 @@ def snapshot(c):
         # a reconciled catalogue.
         intake_counts=c.execute("SELECT source_intakes,source_rows,source_candidates,reviewed_source_links FROM public.source_intake_counts").fetchone()
         counts.update(dict(intake_counts))
+        units = c.execute("SELECT * FROM public.source_unit_totals").fetchone()
+        counts.update({"source_"+k:v for k,v in units.items()})
+        counts["source_units_pending"] = units["unit_omitted"] + units["names_only"]
         from readiness import catalogue_stats
         review_totals,issue_summary=catalogue_stats(c)
         counts['approved_products_with_review_flags']=review_totals['published_flags']
@@ -65,6 +68,10 @@ def snapshot(c):
     if schema['ready']:
         if not counts["source_candidates"]:
             gates.append("private_master_intake")
+        if counts["source_candidates"] and not counts["source_classified"]:
+            gates.append("source_unit_reconciliation")
+        if counts["source_candidates"] and not counts["reviewed_source_links"]:
+            gates.append("reviewed_source_links")
         if not counts["eligible_products"] or not counts["recorded_stock_packs"]:gates.append("approved_catalogue_and_stock")
         if not counts["priced_packs"]:gates.append("approved_pack_pricing")
         if counts["approved_products_with_photo"]<counts["approved_products"]:gates.append("approved_product_photography")

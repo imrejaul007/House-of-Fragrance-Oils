@@ -160,6 +160,12 @@ class CatalogueBatch(unittest.TestCase):
         self.write('variants',f'{self.slug},{self.sku},100 ml,1234,,0,91.125')
         self.assertTrue(batch.run(self.root)['errors'])
 
+    def test_reject_zero_and_unknown_currency_without_creating_packs(self):
+        for price, currency in (("0","AED"), ("1200","ZZZ")):
+            self.write("variants",f"{self.slug},{self.sku},100 ml,{price},{currency},7,")
+            self.assertFalse(batch.run(self.root,True)["applied"])
+            self.assertEqual(self.state(),[])
+
     def test_recorded_weight_validation(self):
         for value in ('0','-10','NaN','1e3','1.2345','100000001'):
             self.write('variants',f'{self.slug},{self.sku},100 ml,1234,AED,8,{value}')

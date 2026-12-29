@@ -6,7 +6,7 @@
 # proof that a product must be withdrawn. The oil-specific checks below
 # follow the current staff evidence checklist.
 BLOCKING_ISSUES = frozenset({
-    "Name", "Description", "Origin", "Active pack", "Pack pricing",
+    "Name", "Description", "Origin", "Active pack", "Pack pricing", "Pack identity",
     "Approved photo and alt text", "Check SDS", "Check IFRA",
     "Check ALLERGEN", "Check SPEC",
 })

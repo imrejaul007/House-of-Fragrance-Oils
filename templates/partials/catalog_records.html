@@ -46,7 +46,7 @@
 <form method="post" action="/staff/pack/{{r.id}}/">{{token()}}
 <input type="hidden" name="version" value="{{r.version}}"><input type="hidden" name="q" value="{{q}}">
 {% if not r.currency %}<label>Initial currency (retire any old volume prices first)<input name="currency" pattern="[A-Za-z]{3}" maxlength="3" placeholder="AED" required></label>{% endif %}
-<label>Unit price<input type="number" min="0" name="price_minor" value="{{r.price_minor if r.price_minor is not none else ''}}" required></label>
+<label>Unit price<input type="number" min="1" name="price_minor" value="{{r.price_minor if r.price_minor is not none else ''}}" required></label>
 <label>Available packs<input type="number" min="0" name="stock" value="{{r.available_qty}}" required></label>
 <label>Stock correction reference (required for changes)<input name="reference" maxlength="100"></label>
 <label><input type="checkbox" name="active" value="yes" {% if r.active %}checked{% endif %}> Active</label>
@@ -56,14 +56,14 @@
 <form method="post" action="/staff/variant/tier/">{{token()}}
 <input type="hidden" name="variant_id" value="{{r.id}}"><input type="hidden" name="version" value="{{tier.version}}">
 <input type="hidden" name="minimum_qty" value="{{tier.qty}}">
-<label>Price per pack from {{tier.qty}} packs<input name="price_minor" type="number" min="0" value="{{tier.price}}" required></label>
+<label>Price per pack from {{tier.qty}} packs<input name="price_minor" type="number" min="1" value="{{tier.price}}" required></label>
 {% if r.currency and r.price_minor is not none %}<button>Update price</button>{% endif %}
 <button name="retire" value="yes" formnovalidate>Retire price</button></form>
 {% else %}<p>No volume prices.</p>{% endfor %}
 {% if r.currency and r.price_minor is not none %}
 <form method="post" action="/staff/variant/tier/">{{token()}}<input type="hidden" name="variant_id" value="{{r.id}}">
 <label>Minimum packs<input name="minimum_qty" type="number" min="1" max="10000" required></label>
-<label>Unit price<input name="price_minor" type="number" min="0" required></label><button>Add volume price</button></form>
+<label>Unit price<input name="price_minor" type="number" min="1" required></label><button>Add volume price</button></form>
 {% else %}<p>Complete the base price and currency before adding tiers.</p>{% endif %}
 {% elif section=='documents' %}
 <p>Record {{r.id}} · {{r.kind}} · {{r.issuer}} · {{r.revision}} · {{r.document_status}}</p>

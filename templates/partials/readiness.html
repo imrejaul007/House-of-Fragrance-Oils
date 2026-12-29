@@ -7,6 +7,17 @@
 <p><a href="/staff/readiness/translations/">Review missing and draft translations by language</a></p>
 <p><a href="/staff/readiness/editorial.csv" download>Download the editorial review register</a> · <a href="/staff/readiness/packs.json">Inspect pack prices, stock and application results</a></p>
 <details><summary>How to record an editorial decision</summary><p>Read each page and check its sources. Fill in decision (approve or withdraw), reviewer and date (YYYY-MM-DD) only for the pages you checked. Keep all other columns unchanged. Send the CSV to the release maintainer for preview. Download a fresh register after any release change.</p></details>
+<section aria-labelledby="source-unit-heading">
+<h2 id="source-unit-heading">Source units</h2>
+{% if source_units.classified %}
+<p>{{ source_units.classified }} source records · {{ source_units.unmapped }} without a reviewed House product match · {{ source_units.unnamed }} missing a name</p>
+<p>Pricing basis from the catalogue · {{ source_units.by_kg }} by kilogram · {{ source_units.by_volume }} by volume</p>
+<p>{{ source_units.confirmed }} units confirmed separately. {{ source_units.unit_omitted + source_units.names_only }} still need confirmation.</p>
+<ul><li>{{ source_units.unit_omitted }} omit the unit.</li><li>{{ source_units.names_only }} list names and codes only.</li></ul>
+<p>Check the original grade and price basis before quoting. Verify the actual selling pack and inventory separately.</p>
+{% else %}<p>No source unit review has been imported. Verify the private catalogue package before quoting.</p>{% endif %}
+<a href="/staff/readiness/launch.json">View launch checks</a>
+</section>
 <h2>Product review</h2>
 {% if not stats.products %}<p>No active or draft products are recorded. Import the approved supplier records before making stock claims.</p>{% endif %}
 <p>For fragrance oils, check current SDS, IFRA, allergen and specification records. Review any failed test in its original application. These checks flag records for staff and do not change publication status.</p>

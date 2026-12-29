@@ -12,6 +12,7 @@ from pathlib import Path
 from PIL import Image, ImageOps
 import psycopg
 import pycountry
+from money import EXPONENTS
 import images
 
 FORMATS = {
@@ -174,8 +175,8 @@ class Batch:
             raise ValueError('SKU contains a quick-order separator')
         currency = r['currency'].upper() or None
         price = integer(r['price_minor'],'price_minor') if r['price_minor'] else None
-        if (currency is None)!=(price is None) or currency and not re.fullmatch('[A-Z]{3}',currency):
-            raise ValueError('Price and three-letter currency must both be supplied or both blank')
+        if (currency is None)!=(price is None) or (currency is not None and (currency not in EXPONENTS or price<=0)):
+            raise ValueError('Supply a positive price with supported currency, or leave both blank for enquiry')
         weight=weight_grams(r.get('weight_g',''))
         attrs = (pid,r['pack_label'],price,currency,integer(r['available_qty'],'available_qty'))
         old = self.c.execute("""SELECT product_id,pack_label,price_minor,currency,available_qty,weight_g

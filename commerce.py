@@ -199,8 +199,8 @@ def tier():
             c.execute("UPDATE wholesale_tiers SET retired_at=now() WHERE id=%s",(current['id'],))
             audit(c,'retire','tier',current['id'])
         else:
-            if not pack['currency'] or pack['price_minor'] is None:abort(409)
-            price=number('price_minor')
+            if pack['currency'] not in EXPONENTS or not pack['price_minor']:abort(409)
+            price=number('price_minor',1)
             t=c.execute("""INSERT INTO wholesale_tiers(variant_id,minimum_qty,unit_price_minor)
                 VALUES(%s,%s,%s) ON CONFLICT(variant_id,minimum_qty) DO UPDATE
                 SET unit_price_minor=excluded.unit_price_minor,retired_at=NULL RETURNING id""",

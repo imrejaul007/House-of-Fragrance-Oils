@@ -13,6 +13,8 @@ import tempfile
 import zipfile
 
 from source_intake import MAX_BYTES, parse, intake_set, source_summary
+from master_snapshot import resolve_snapshots
+import source_units
 
 PACKAGE_SHA256 = "b5231856536ebc1540bb2034dffa32ef45cc3289207590e99c87bc4ac11c0497"
 MAX_PACKAGE = 1024 * 1024
@@ -114,7 +116,12 @@ def main():
             with psycopg.connect() as connection:
                 if args.check:
                     connection.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+                else:
+                    connection.execute("SELECT pg_advisory_xact_lock(812764322)")
+                sources=resolve_snapshots(connection,sources)
+                rows=source_units.index_rows(raw,sources)
                 result=intake_set(connection,sources,EXPECTED,args.apply)
+                result["basis"]=source_units.reconcile(connection,rows,args.apply)
                 if args.apply:
                     result["verification"]=source_summary(connection,[s[0] for s in sources],EXPECTED)
             print(json.dumps(result,sort_keys=True))

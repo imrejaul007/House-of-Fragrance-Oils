@@ -13,7 +13,7 @@ with psycopg.connect() as conn:
         RETURNING id""",(pack_fixture,)).fetchone()[0]
     for j in (1,2):
         conn.execute("""INSERT INTO variants(product_id,sku,pack_label,weight_g,active,available_qty)
-            VALUES(%s,%s,%s,%s,true,0)""",(pid,pack_fixture+'-'+str(j),str(100*j)+' g',100*j))
+            VALUES(%s,%s,%s,%s,true,0)""",(pid,pack_fixture+'-'+str(j),str((100,250)[j-1])+' ml',100*j))
 server=subprocess.Popen([sys.executable,'-m','gunicorn','--bind','127.0.0.1:8099','--workers','1','app:app'])
 try:
     for _ in range(60):
@@ -50,8 +50,11 @@ try:
             assert page.locator('input[name=country]').input_value()=='Singapore'
             page.goto(root+'/faq/?topic=Wax')
             assert page.locator('.answer-row').count()==7
+            answer_key=page.locator('.answer-row').first.get_attribute('id')
             page.locator('.answer-row a').first.click()
-            assert page.locator('.answer-row:target').count()==1
+            page.wait_for_url(root+'/faq/#'+answer_key)
+            page.locator('.answer-row:target').wait_for(state='visible')
+            assert page.locator('.answer-row:target').get_attribute('id')==answer_key
             for brand_path in ('/', '/l/ar/buying-guide/', '/basket/'):
                 page.goto(root+brand_path)
                 assert page.locator('link[href="/static/brand/tokens.css"]').count()==1
@@ -66,6 +69,9 @@ try:
             page.keyboard.press('Escape')
             assert not menu.locator('.mega-panel').is_visible()
             assert page.locator('.department-tile').count()==7
+            assert page.locator('.store-hero a[href="/collections/fragrance-oils/"]').is_visible()
+            assert page.get_by_role('link',name='Full catalog →',exact=True).is_visible()
+            assert page.locator('main a[href="/shop/"]').count() >= 1
             assert page.locator('.application-discovery-card').count()==6
             query=page.locator('#global-q')
             query.fill('candle')
@@ -259,6 +265,18 @@ try:
                 page.go_back()
             page.get_by_role('link',name='Request quotation',exact=True).first.click()
             assert page.locator('input[name=product]').input_value()
+            gallery=fresh_page()
+            gallery.goto(root+'/products/'+pack_fixture+'/')
+            choices=gallery.locator('.pack-previews a[data-pack]')
+            assert choices.count()==2
+            choices.nth(1).click()
+            assert choices.nth(1).get_attribute('aria-current')=='true'
+            assert gallery.locator('.gallery-primary img').evaluate('(img)=>img.src')==choices.nth(1).evaluate('(a)=>a.href')
+            gallery.locator('.gallery-primary img').evaluate('(img)=>img.decode()')
+            assert gallery.locator('.variant-row.previewed').get_attribute('data-pack')==choices.nth(1).get_attribute('data-pack')
+            assert not gallery.locator('form[action*="checkout"]').count()
+            assert gallery.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 2')
+            gallery.close()
             # Native multi-pack submission tested with JS disabled in a fresh context.
             planner=browser.new_page(viewport={'width':width,'height':height},java_script_enabled=False)
             planner.goto(root+'/products/'+pack_fixture+'/')

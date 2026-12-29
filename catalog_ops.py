@@ -1,3 +1,4 @@
+from money import EXPONENTS
 from flask import request,abort,redirect,url_for,Response
 from operations import bp,db,guard,field,number,audit,staff_required
 @bp.post('/staff/product/<int:pid>/collection/')
@@ -241,13 +242,13 @@ def catalog_records(pid=None):
 @staff_required
 def pack_edit(vid):
     guard()
-    price,stock=number('price_minor'),number('stock')
+    price,stock=number('price_minor',1),number('stock')
     with db() as c:
         row=c.execute("SELECT product_id,available_qty,currency,xmin::text AS version FROM variants WHERE id=%s FOR UPDATE",(vid,)).fetchone()
         if not row:abort(404)
         if field('version',20)!=row['version']:abort(409)
         currency=row['currency'] or field('currency',3).upper()
-        if not (len(currency)==3 and currency.isascii() and currency.isalpha()):abort(400)
+        if currency not in EXPONENTS:abort(400)
         if not row['currency'] and c.execute("SELECT id FROM wholesale_tiers WHERE variant_id=%s AND retired_at IS NULL",(vid,)).fetchone():
             abort(409)
         if stock!=row['available_qty']:

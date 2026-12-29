@@ -74,6 +74,8 @@ def import_snapshot(db, sources, apply=False):
         sources = resolve_snapshots(db, sources)
         result = intake_set(db, sources, sum(COUNTS), apply)
         if apply:
+            from source_units import backfill_december
+            backfill_december(db)
             return source_summary(db, [s[0] for s in sources], sum(COUNTS))
         return result
 

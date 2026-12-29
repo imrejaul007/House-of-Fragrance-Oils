@@ -52,7 +52,7 @@ def pack_records(c, offset=0, limit=None):
                      WHERE t.product_id=p.id AND t.outcome='passed' ORDER BY t.application) AS passed_applications,
                ARRAY(SELECT DISTINCT t.application FROM {REPORT}
                      WHERE t.product_id=p.id AND t.outcome='failed' ORDER BY t.application) AS failed_applications,
-               (v.price_minor IS NOT NULL AND nullif(trim(v.currency),'') IS NOT NULL) AS priced,
+               (coalesce(v.price_minor,0)>0 AND nullif(trim(v.currency),'') IS NOT NULL) AS priced,
                EXISTS(SELECT 1 FROM product_images i WHERE i.product_id=p.id
                       AND i.approved_at IS NOT NULL AND trim(i.alt_text)<>'') AS has_photo_with_alt,
                ARRAY(SELECT DISTINCT d.kind FROM documents d WHERE d.product_id=p.id

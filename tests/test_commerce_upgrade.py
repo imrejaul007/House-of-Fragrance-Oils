@@ -6,8 +6,11 @@ from content_library import GUIDE_CONTENT
 class CommerceUpgrade(unittest.TestCase):
     def test_home_shop_first(self):
         home=(Path(__file__).resolve().parents[1]/"templates/partials/store_home.html").read_text()
-        self.assertIn('href="/shop/">Shop the catalog',home)
-        self.assertLess(home.index("Shop by department"),home.index("Find your scent family"))
+        navigation=(Path(__file__).resolve().parents[1]/"templates/partials/departments.html").read_text()
+        self.assertIn('href="/collections/fragrance-oils/">Shop fragrance oils',home)
+        self.assertIn("Shop by category",navigation)
+        self.assertIn("'/shop/'",navigation)
+        self.assertLess(home.index("partials/departments.html"),home.index("Find your scent family"))
         self.assertLess(home.index("Recently added materials"),home.index("Project checklists"))
         self.assertIn("{% if featured %}",home)
 

@@ -229,7 +229,7 @@ require separate content review.
 
 ## Exact December 2026 private ZIP handoff
 
-The reviewed private package (14,086 rows) remains outside Git. The optional package command verifies its whole-archive checksum and size, extracts only the six bounded source intake CSVs in a private temporary directory and rejects any count, sequence or member mismatch. Other private archive members are never imported.
+The reviewed private package (14,086 rows) remains outside Git. The optional package command verifies its whole-archive checksum and size, extracts only the six bounded source intake CSVs in a private temporary directory and rejects any count, sequence or member mismatch. The identity index is read in memory to verify IDs and retain only the page, pricing basis and name-presence flag alongside each candidate. Supplier prices and supplier identities stay out of the public catalogue.
 
 An authorized operator may securely copy the exact saved package to the dedicated private host directory, for example `/root/hfo-import/HFO-private-master-reconciliation-2026-12-27.zip`, and keep it mode 600. Use the following on the verified staging checkout:
 
@@ -239,3 +239,43 @@ HOUSE_IMPORT_MASTER=1 bash scripts/import-master-package.sh --apply /root/hfo-im
 ````
 
 The wrapper requires a clean exact-revision private staging deployment, an external non-symlink private file, and holds the shared deployment and database-operation locks. It streams the archive to the maintenance container, never committing it or exposing it through the web server. Apply rechecks the input; the six snapshots and count verification occur in one transaction. This does not create sale products or approve matches, pricing, inventory, photographs, translations or certificates. A later approved master package needs a deliberately reviewed new manifest, not a changed checksum bypass.
+
+### Private unit reconciliation
+
+Migration 034 checks the six existing December snapshots by both their recorded
+digests and their current rows. On an exact match it restores the source page,
+basis category and name-presence flag. A clean installation or incomplete set
+requires the verified private package import above. Run the preview first.
+The package command also checks imports made under earlier reference names and
+does not duplicate the same snapshot. A conflict stops the transaction.
+
+The source basis records the supplier's pricing convention only. A kilogram
+basis does not establish a one-kilogram pack. Volume columns do not establish
+which sizes are stocked. Leave an unconfirmed amount empty and request the
+document for the exact grade. A source with names and codes only still needs a
+unit even if the same name occurs in another section.
+
+Export the open list outside the checkout using the maintenance account. The
+web role can see aggregate counts only. Protect these files as private records.
+
+```sh
+umask 077
+docker compose run --rm --no-deps -T maintenance python source_units.py --export > /root/hfo-import/open-units.csv
+docker compose run --rm --no-deps -T maintenance python source_units.py --check < /root/hfo-import/reviewed-units.csv
+docker compose run --rm --no-deps -T maintenance python source_units.py --apply < /root/hfo-import/reviewed-units.csv
+docker compose run --rm --no-deps -T maintenance python product_readiness.py readiness
+docker compose exec -T app python launch_readiness.py
+```
+
+Keep the candidate ID and PDF page unchanged. Enter the supplier-confirmed
+amount, unit (g, kg, ml or L), private document reference, reviewer and review
+date (YYYY-MM-DD). An empty line of evidence on an identified candidate is
+skipped. Partial evidence, duplicate IDs, unknown records, changed dates and
+conflicting prior decisions are rejected. Preview and apply take the same CSV.
+An exact repeat creates no new records. Unit confirmation cannot set a House
+pack, stock balance, selling price or publication status. Review those separately
+against the warehouse, quotation and pack image records.
+
+Keep both checkout providers off during the quotation-only release. Verify
+the running revision and health check, staff counts and mobile quote journey
+before reporting a deployment. Private staging must remain access restricted.

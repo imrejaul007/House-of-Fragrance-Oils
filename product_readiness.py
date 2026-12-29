@@ -14,7 +14,7 @@ import io
 import json
 import os
 import re
-from collections import Counter
+
 
 try:
     from localization import LOCALES
@@ -32,7 +32,7 @@ MANIFEST_FIELDS = (
     "sds_reference", "ifra_reference", "coa_reference", "spec_reference",
     "source_reference", "reviewer",
 )
-REQUIRED_DOCUMENT_KINDS = ("SDS", "IFRA", "COA", "SPEC")
+REQUIRED_DOCUMENT_KINDS = ("SDS", "IFRA", "ALLERGEN", "COA", "SPEC")
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
 
 
@@ -51,12 +51,14 @@ def validate_manifest(stream) -> list[dict[str, str]]:
     It does not approve anything; the normal staff review endpoints still do
     that after the files have been checked.
     """
-    reader = csv.DictReader(stream)
+    reader = csv.DictReader(stream, strict=True)
     if tuple(reader.fieldnames or ()) != MANIFEST_FIELDS:
         raise ValueError("manifest columns must exactly match: " + ",".join(MANIFEST_FIELDS))
     rows: list[dict[str, str]] = []
     seen: set[str] = set()
     for number, raw in enumerate(reader, 2):
+        if None in raw or any(v is None for v in raw.values()):
+            raise ValueError(f"invalid manifest row width at row {number}")
         row = {key: (raw.get(key) or "").strip() for key in MANIFEST_FIELDS}
         slug = _safe_reference(row["product_slug"], "product_slug")
         if slug in seen:
@@ -70,6 +72,8 @@ def validate_manifest(stream) -> list[dict[str, str]]:
         for field in ("photo_alt", "sds_reference", "ifra_reference", "coa_reference", "spec_reference", "source_reference", "reviewer"):
             _safe_reference(row[field], field)
         rows.append(row)
+    if not rows:
+        raise ValueError("empty evidence manifest")
     return rows
 
 
@@ -78,36 +82,77 @@ def blank_manifest(output) -> None:
 
 
 def readiness(connection) -> dict:
-    """Return aggregate readiness data using only approved/public-safe fields."""
-    products = connection.execute("""
-        SELECT state, count(*) AS total FROM products GROUP BY state ORDER BY state
-    """).fetchall()
-    counts = Counter()
-    for row in products:
-        counts[f"{row['state']}_products"] = int(row["total"])
-    counts.update({
-        "eligible_products": int(connection.execute("SELECT count(*) AS n FROM products WHERE state='approved'").fetchone()["n"]),
-        "approved_active_packs": int(connection.execute("SELECT count(*) AS n FROM variants WHERE active AND available_qty>0 AND price_minor IS NOT NULL").fetchone()["n"]),
-        "approved_product_images": int(connection.execute("SELECT count(*) AS n FROM product_images WHERE approved_at IS NOT NULL").fetchone()["n"]),
-        "verified_documents": int(connection.execute("SELECT count(*) AS n FROM documents WHERE verified_at IS NOT NULL").fetchone()["n"]),
-        "approved_translations": int(connection.execute("SELECT count(*) AS n FROM product_translations WHERE approved_at IS NOT NULL").fetchone()["n"]),
-    })
-    docs = {kind: int(connection.execute("SELECT count(*) AS n FROM documents WHERE kind=%s AND verified_at IS NOT NULL", (kind,)).fetchone()["n"])
-            for kind in REQUIRED_DOCUMENT_KINDS}
-    locale_rows = connection.execute("""
-        SELECT l.locale, count(t.product_id) FILTER (WHERE t.approved_at IS NOT NULL) AS reviewed
-        FROM unnest(%s::text[]) AS l(locale)
-        LEFT JOIN product_translations t ON t.locale=l.locale
-        GROUP BY l.locale ORDER BY l.locale
-    """, (list(LOCALES),)).fetchall()
-    locales = {row["locale"]: int(row["reviewed"]) for row in locale_rows}
+    """Maintenance report. Never pool unrelated product evidence into a pass."""
+    from money import EXPONENTS
+    products = connection.execute("SELECT state,count(*) AS n FROM products GROUP BY state").fetchall()
+    counts = {r["state"]+"_products": r["n"] for r in products}
+    docs = dict.fromkeys(REQUIRED_DOCUMENT_KINDS, 0)
+    locales = dict.fromkeys(LOCALES, 0)
+    for name in ("eligible_products", "approved_active_packs", "approved_product_images",
+                 "verified_documents", "approved_translations", "linked_products",
+                 "complete_products"):
+        counts[name] = 0
+    # Filter before grouping. A draft's stock, another oil's COA, an expired
+    # report or unreviewed translation cannot complete a different product.
+    rows = connection.execute("""
+        WITH packs AS (
+          SELECT product_id,count(*) AS n FROM variants WHERE active
+            AND available_qty>0 AND price_minor>0 AND currency::text=ANY(%s)
+            AND btrim(sku)<>'' AND btrim(pack_label)<>'' GROUP BY product_id
+        ), photos AS (
+          SELECT i.product_id,count(*) AS n FROM product_images i
+          WHERE i.approved_at IS NOT NULL AND btrim(i.alt_text)<>''
+            AND octet_length(i.content)>0 AND encode(sha256(i.content),'hex')=i.sha256
+            AND (SELECT count(*) FROM image_sizes s WHERE s.image_id=i.id AND octet_length(s.content)>0)=4
+          GROUP BY i.product_id
+        ), papers AS (
+          SELECT d.product_id,array_agg(d.kind) AS kinds FROM documents d
+          WHERE d.verified_at IS NOT NULL AND octet_length(d.content)>0
+            AND encode(sha256(d.content),'hex')=d.sha256
+            AND (d.issued_on IS NULL OR d.issued_on<=current_date)
+            AND (d.expires_on IS NULL OR d.expires_on>=current_date)
+            AND (d.kind<>'COA' OR EXISTS (SELECT FROM batches b WHERE b.product_id=d.product_id
+                 AND b.coa_document_id=d.id AND btrim(b.batch_code)<>''))
+          GROUP BY d.product_id
+        ), translations AS (
+          SELECT product_id,array_agg(locale) AS languages FROM product_translations
+          WHERE approved_at IS NOT NULL AND btrim(name)<>'' AND btrim(description)<>''
+            AND nullif(btrim(reviewer),'') IS NOT NULL GROUP BY product_id
+        ), linked AS (
+          SELECT DISTINCT l.product_id FROM source_candidate_links l
+          JOIN source_unit_basis b USING(reference,source_code)
+          LEFT JOIN source_unit_confirmations u USING(reference,source_code)
+          WHERE b.has_name AND (b.basis IN ('kg','volume') OR u.unit IS NOT NULL)
+        )
+        SELECT p.id, btrim(p.name)<>'' AND btrim(p.description)<>'' AS named,
+          packs.n AS packs,photos.n AS photos,papers.kinds,translations.languages,
+          linked.product_id IS NOT NULL AS linked
+        FROM products p LEFT JOIN packs ON p.id=packs.product_id
+        LEFT JOIN photos ON p.id=photos.product_id LEFT JOIN papers ON p.id=papers.product_id
+        LEFT JOIN translations ON p.id=translations.product_id LEFT JOIN linked ON p.id=linked.product_id
+        WHERE p.state='approved'
+    """, (list(EXPONENTS),))
+    for row in rows:
+        kinds = row["kinds"] or []
+        languages = set(row["languages"] or []) & set(locales)
+        counts["approved_active_packs"] += row["packs"] or 0
+        counts["approved_product_images"] += row["photos"] or 0
+        counts["verified_documents"] += len(kinds)
+        counts["approved_translations"] += len(languages)
+        counts["linked_products"] += int(row["linked"])
+        for code in languages:
+            locales[code] += 1
+        for kind in docs:
+            docs[kind] += kinds.count(kind)
+        if row["named"] and row["linked"] and row["packs"] and row["photos"] and set(docs)<=set(kinds):
+            counts["eligible_products"] += 1
+            if len(languages) == len(locales):
+                counts["complete_products"] += 1
     return {
-        "languages": len(LOCALES),
-        "counts": dict(counts),
-        "verified_documents_by_kind": docs,
-        "approved_translations_by_locale": locales,
-        "publishable": bool(counts["eligible_products"] and counts["approved_active_packs"] and counts["approved_product_images"] and all(docs.values())),
-        "note": "Private source rows are excluded from product readiness until an explicit reviewed source link exists.",
+        "languages": len(LOCALES), "counts": counts,
+        "verified_documents_by_kind": docs, "approved_translations_by_locale": locales,
+        "publishable": 0 < counts["complete_products"] == counts.get("approved_products", 0),
+        "note": "Structural review of approved source-linked oils only. Verify actual pack identity, stock and commercial approval separately.",
     }
 
 
@@ -132,7 +177,8 @@ def main(argv=None):
         print(json.dumps({"valid": True, "rows": len(rows)}, sort_keys=True))
         return
     import psycopg
-    with psycopg.connect() as connection:
+    from psycopg.rows import dict_row
+    with psycopg.connect(row_factory=dict_row) as connection:
         connection.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
         print(json.dumps(readiness(connection), ensure_ascii=False, sort_keys=True))
 

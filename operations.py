@@ -1,4 +1,5 @@
 import measurement
+from money import EXPONENTS
 import basket_support
 import release
 import hashlib, hmac, os, re, secrets, uuid
@@ -127,10 +128,11 @@ def product_state(pid):
 @staff_required
 def variant(pid):
     guard();currency=field('currency',3).upper()
-    if not re.fullmatch('[A-Z]{3}',currency): abort(400)
+    sku=field('sku',100)
+    if currency not in EXPONENTS or any(ch in sku for ch in '|\r\n\t'): abort(400)
     with db() as c:
         v=c.execute("""INSERT INTO variants(product_id,sku,pack_label,price_minor,currency,available_qty,active)
-        VALUES(%s,%s,%s,%s,%s,%s,%s) ON CONFLICT(sku) DO NOTHING RETURNING id""",(pid,field('sku',100),field('pack_label',100),number('price_minor'),currency,number('stock'),request.form.get('active')=='yes')).fetchone()
+        VALUES(%s,%s,%s,%s,%s,%s,%s) ON CONFLICT(sku) DO NOTHING RETURNING id""",(pid,sku,field('pack_label',100),number('price_minor',1),currency,number('stock'),request.form.get('active')=='yes')).fetchone()
         if not v: abort(409)
         audit(c,'create','variant',v['id'])
     return redirect(url_for('ops.admin'))

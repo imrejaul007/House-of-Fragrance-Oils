@@ -17,8 +17,11 @@ WITH audit AS (
             CASE WHEN NOT EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active)
                 THEN 'Active pack' END,
             CASE WHEN EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active
-                    AND (v.price_minor IS NULL OR nullif(btrim(v.currency),'') IS NULL))
+                    AND (coalesce(v.price_minor,0)<=0 OR nullif(btrim(v.currency),'') IS NULL))
                 THEN 'Pack pricing' END,
+            CASE WHEN EXISTS(SELECT 1 FROM variants v WHERE v.product_id=p.id AND v.active
+                    AND (btrim(v.sku)='' OR btrim(v.pack_label)=''))
+                THEN 'Pack identity' END,
             CASE WHEN NOT EXISTS(SELECT 1 FROM product_images i WHERE i.product_id=p.id
                     AND i.approved_at IS NOT NULL AND nullif(btrim(i.alt_text),'') IS NOT NULL)
                 THEN 'Approved photo and alt text' END,
@@ -120,9 +123,10 @@ def readiness():
     with db() as c:
         c.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
         stats,issue_summary=catalogue_stats(c,where,params)
+        units=c.execute("SELECT * FROM public.source_unit_totals").fetchone()
         rows=c.execute(CHECKS+" SELECT * FROM audit"+where+
             " AND cardinality(gaps)>0 ORDER BY state,id LIMIT 51 OFFSET %s",params+(offset,)).fetchall()
-    return view('Publication review',readiness=review_status(),stats=stats,issues=rows[:50],
+    return view('Publication review',readiness=review_status(),source_units=units,stats=stats,issues=rows[:50],
         issue_summary=issue_summary,departments=DEPARTMENTS,department=department,catalogue_state=state,
         q=q,**release.paging(rows,offset,50,q=q,department=department,state=state))
 

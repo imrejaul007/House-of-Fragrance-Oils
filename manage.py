@@ -1,4 +1,5 @@
 import images, catalog_batch
+from money import EXPONENTS
 import argparse, csv, getpass, hashlib, re, base64, secrets
 from werkzeug.security import generate_password_hash
 from pathlib import Path
@@ -19,6 +20,9 @@ def migrate():
         for version,migration in zip(expected,files):
             if version not in applied:
                 c.execute(migration.read_text())
+                if version == 34:
+                    from source_units import backfill_december
+                    backfill_december(c)
         if [r[0] for r in c.execute('SELECT version FROM schema_migrations ORDER BY version')]!=expected:
             raise RuntimeError('Migration history verification failed')
         import pycountry
@@ -102,7 +106,7 @@ def import_variants(filename):
             p=c.execute("SELECT id,state FROM products WHERE slug=%s FOR SHARE",(r['product_slug'],)).fetchone()
             if not p or p[1]!='draft':raise ValueError("Import only to draft products")
             qty=int(r['available_qty']);price=int(r['price_minor']);cur=r['currency'].strip().upper()
-            if not (0<=qty<=100000000 and 0<=price<=100000000 and re.fullmatch('[A-Z]{3}',cur) and 0<len(r['sku'])<=100 and 0<len(r['pack_label'])<=100):raise ValueError("Invalid variant")
+            if not (0<=qty<=100000000 and 0<price<=100000000 and cur in EXPONENTS and not any(ch in r['sku'] for ch in '|\r\n\t') and 0<len(r['sku'])<=100 and 0<len(r['pack_label'])<=100):raise ValueError("Invalid variant")
             inserted=c.execute("INSERT INTO variants(product_id,sku,pack_label,price_minor,currency,available_qty,active) VALUES(%s,%s,%s,%s,%s,%s,false) ON CONFLICT(sku) DO NOTHING",(p[0],r['sku'],r['pack_label'],price,cur,qty))
             if not inserted.rowcount:raise ValueError(f'Duplicate SKU at record {count}. Batch rolled back.')
         if not count:raise ValueError('Empty variant file')
