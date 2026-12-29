@@ -20,10 +20,8 @@ CURRENCIES = ("USD","EUR","GBP","AED","CAD","AUD")
 ACTIVE = ("creating","open","received")
 
 def enabled():
-    return (release.live() and bool(release.origin()) and
-            os.getenv("ENABLE_STRIPE_LIVE_CHECKOUT")=="1" and
-            os.getenv("STRIPE_LIVE_KEY","").startswith("sk_live_") and
-            os.getenv("STRIPE_LIVE_WEBHOOK_SECRET","").startswith("whsec_"))
+    # Existing signed receipts remain reconcilable during the payment hold.
+    return False
 
 def eligible(c, oid):
     return c.execute("""SELECT o.id FROM orders o

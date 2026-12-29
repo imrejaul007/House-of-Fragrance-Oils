@@ -7,7 +7,7 @@ from commerce import order_data
 from publishing import origin
 
 def enabled():
-    return os.getenv('STRIPE_TEST_KEY','').startswith('sk_test_') and os.getenv('STRIPE_WEBHOOK_SECRET','').startswith('whsec_') and bool(origin())
+    return False
 
 def create_session(oid,attempt,amount,currency):
     root=origin()
