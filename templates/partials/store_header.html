@@ -2,16 +2,28 @@
 <header class="shop-header">
  <div class="store-wrap shop-header-main">
   <a class="shop-brand" href="/" aria-label="House of Fragrance Oils home">{% include 'partials/wordmark.html' %}</a>
-  <div class="header-search"><form class="global-search" role="search" action="/shop/" method="get"><label class="visually-hidden" for="global-q">Search the catalog</label><input id="global-q" name="q" type="search" maxlength="120" autocomplete="off" aria-controls="search-suggestions" placeholder="Search oils, notes or a pack code"><button aria-label="Search catalog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg></button></form><div id="search-suggestions" class="search-suggestions" hidden><p class="search-suggestion-summary" role="status" aria-live="polite"></p><ul aria-label="Search suggestions"></ul></div></div>
+  <div class="header-search"><form class="global-search" role="search" action="/shop/" method="get"><label class="visually-hidden" for="global-q">Search the catalog</label><input id="global-q" name="q" type="search" maxlength="120" autocomplete="off" aria-controls="search-suggestions" placeholder="Search by scent, material or SKU"><button aria-label="Search catalog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg></button></form><div id="search-suggestions" class="search-suggestions" hidden><p class="search-suggestion-summary" role="status" aria-live="polite"></p><ul aria-label="Search suggestions"></ul></div></div>
   <nav class="shop-actions" aria-label="Customer navigation"><a href="/contact/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 1 16 0v4h-4v-5h4M4 11h4v5H4zM16 16v3h-4"/></svg><span>Help</span></a><a href="/account/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span>Account</span></a><a href="/basket/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l3 12h11l2-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Quote basket{% if session.get('basket') %} ({{session.get('basket')|length}}){% endif %}</span></a></nav>
  </div>
  <div class="shop-nav-border"><div class="store-wrap nav-wrap">
   <details class="mobile-nav" open><summary class="mobile-nav-toggle">☰ &nbsp; Browse the catalog</summary>
    <nav class="shop-nav" aria-label="Main navigation">
-    {% for g,children in store_groups.items() %}<details class="department-menu"><summary>{{g}} <span aria-hidden="true">⌄</span></summary><div class="mega-panel"><div class="mega-heading"><a href="/collections/{{store_slug(g)}}/">{{g}} <span aria-hidden="true">→</span></a><p>Explore materials by type and application.</p></div><div class="mega-links">{% for child in children %}<a href="/collections/{{store_slug(g)}}/{{store_slug(child)}}/">{{child}}</a>{% endfor %}</div><a class="mega-feature" href="/collections/{{store_slug(g)}}/"><img src="/static/atelier/{{store_slug(g)}}.webp" loading="lazy" alt="" width="306" height="306"><strong>Explore all {{g|lower}} →</strong></a></div></details>{% endfor %}
+    {% for g,children in store_groups.items() if store_slug(g)=="fragrance-oils" %}<details class="department-menu"><summary>{{g}} <span aria-hidden="true">⌄</span></summary><div class="mega-panel"><div class="mega-heading"><a href="/collections/{{store_slug(g)}}/">{{g}} <span aria-hidden="true">→</span></a><p>Explore materials by type and application.</p></div><div class="mega-links">{% for child in children %}<a href="/collections/{{store_slug(g)}}/{{store_slug(child)}}/">{{child}}</a>{% endfor %}</div><a class="mega-feature" href="/collections/{{store_slug(g)}}/"><img src="/static/atelier/{{store_slug(g)}}.webp" loading="lazy" alt="" width="306" height="306"><strong>Explore all {{g|lower}} →</strong></a></div></details>{% endfor %}
+    
+    <details class="department-menu"><summary>Maker supplies <span aria-hidden="true">⌄</span></summary>
+     <div class="mega-panel supply-index">
+      {% for g,children in store_groups.items() if store_slug(g)!='fragrance-oils' %}
+      <div><a href="/collections/{{store_slug(g)}}/"><strong>{{g}} →</strong></a>
+      {% for child in children %}<a href="/collections/{{store_slug(g)}}/{{store_slug(child)}}/">{{child}}</a>{% endfor %}</div>
+      {% endfor %}
+     </div>
+    </details>
+    <a class="nav-quick" href="/finder/">Fragrance finder</a>
+    <a class="nav-quick" href="/documents/">Documents</a>
     <details class="department-menu resource-menu"><summary>Learning & tools <span aria-hidden="true">⌄</span></summary><div class="mega-panel"><div class="mega-heading"><a href="/learn/">Maker learning studio →</a><p>Guides, practical calculators and technical evidence.</p></div><div class="mega-links"><a href="/projects/">Shop by project</a><a href="/learn/">Learning guides</a><a href="/tools/">Calculators</a><a href="/tools/ifra-check/">IFRA document checker</a><a href="/tools/wick-selector/">Wax & wick finder</a><a href="/research/">Research centre</a><a href="/documents/">Find technical documents</a>{% if approved_link('/faq/') %}<a href="/faq/">Buyer FAQ</a>{% endif %}<a href="/knowledge/">Published articles</a>{% if approved_link('/glossary/') %}<a href="/glossary/">Glossary</a>{% endif %}{% if approved_link('/quality/') %}<a href="/quality/">Technical documentation</a>{% endif %}<a href="/market-guides/">International buying guides</a></div><a class="mega-feature" href="/tools/"><img src="/static/atelier/wicks-and-tools.webp" loading="lazy" alt="" width="306" height="306"><strong>Find maker tools →</strong></a></div></details>
     <a class="nav-quick" href="/packaging/">Packaging</a><a class="nav-quick" href="/quick-order/">Quick order</a>
    </nav>
   </details>
  </div></div>
 </header>
+

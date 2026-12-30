@@ -1,18 +1,20 @@
 {% from 'partials/product_card.html' import product_card %}
-<section class="store-hero">
- <div class="store-hero-copy">
-  <p class="overline">House of Fragrance Oils</p>
-  <h1>Fragrance oils &amp;<br><em>maker supplies</em></h1>
-  <p>Find your scent, then choose the wax, vessels and tools for your next batch.</p>
-  <div class="hero-actions">
-   <a class="store-btn" href="/collections/fragrance-oils/">Shop fragrance oils &nbsp;→</a>
-   <a class="text-link" href="/packaging/#kits">Explore kits</a>
-  </div>
+<section class="essence">
+ <div>
+  <p class="edition">For perfumers &amp; makers</p>
+  <h1>Fragrance oils<br><em>&amp; maker supplies</em></h1>
+  <p>Explore oils by scent and application. Compare packs, check technical documents and request a written quote.</p>
+  <div class="paths"><a class="store-btn" href="/collections/fragrance-oils/">Explore oils &nbsp; →</a><a class="text-link" href="/finder/">Find a fragrance</a></div>
   {% if public_site() and seller.response %}<small>{{seller.response}}</small>{% endif %}
  </div>
- <div class="hero-visual">
-  <img src="/static/atelier/citrus-studio-house-1440.webp" srcset="/static/atelier/citrus-studio-house-720.webp 720w, /static/atelier/citrus-studio-house-1440.webp 1440w" sizes="(max-width:760px) 100vw, 54vw" width="1440" height="960" alt="House 100 ml bottle concept with blood orange, wax and a lit candle" fetchpriority="high">
-  <a href="/collections/fragrance-oils/citrus/">Explore citrus &nbsp; →</a>
+ <img src="/static/brand/essence.webp" srcset="/static/brand/essence-small.webp 720w, /static/brand/essence.webp 1440w" sizes="(max-width:760px) 94vw, 51vw" width="1440" height="960" alt="Amber oil in a glass bottle beside a rose and cut bergamot" fetchpriority="high">
+</section>
+<section class="shop-section">
+ <div class="section-heading"><h2>Shop by scent family</h2><a class="text-link" href="/collections/fragrance-oils/all-fragrance-oils/">All oils →</a></div>
+ <div class="families" id="families">
+ {% for key,name in scent_families.items() %}
+ <a href="/collections/fragrance-oils/{{key}}/"><img src="/static/atelier/{{key}}.webp" width="306" height="306" alt="" loading="lazy">{{name}}</a>
+ {% endfor %}
  </div>
 </section>
 {% include 'partials/departments.html' %}
@@ -37,14 +39,6 @@
  </div>
 </section>
 <nav class="store-service-strip" aria-label="Sourcing services"><a href="/quick-order/"><strong>Quick order</strong><span>Search by pack code</span></a><a href="/samples/"><strong>Sample requests</strong><span>Evaluate before bulk buying</span></a><a href="/research/"><strong>Research &amp; methods</strong><span>Read technical resources</span></a><a href="/wholesale/"><strong>Wholesale</strong><span>Request a written offer</span></a></nav>
-<section class="shop-section">
- <div class="section-heading"><h2>Find your scent family</h2><a class="text-link" href="/collections/fragrance-oils/all-fragrance-oils/">All oils →</a></div>
- <div class="palette">
- {% for key,name in scent_families.items() %}
- <a href="/collections/fragrance-oils/{{key}}/"><img src="/static/atelier/{{key}}.webp" width="306" height="306" alt="" loading="lazy">{{name}}</a>
- {% endfor %}
- </div>
-</section>
 <section class="project-pair" aria-label="Featured trials">
   <article>
     <p class="overline">01 &nbsp; / &nbsp; CANDLE STUDIO</p>
@@ -62,8 +56,11 @@
   </article>
 </section>
 <section class="trade-panel">
- <div><p class="overline">Wholesale orders</p><h2>How much oil can I sample?</h2>
- <p>{{seller.samples}}</p><p>{{seller.minimums}}</p>
+ <div class="answers"><p class="edition">Sourcing desk</p><h2>Before you order</h2>
+ <details open><summary>How do I request a sample?</summary><p>Send the oil name or pack code, intended use, quantity and delivery destination. Include your city, country and postal code.</p>
+ {% if seller.samples %}<p>{{seller.samples}}</p>{% endif %}<a href="/contact/?purpose=samples">Request samples →</a></details>
+ <details><summary>Where can I find documents?</summary><p>Open Documents on the product page or search the <a href="/documents/">document library</a>. Match the record to the exact material and application before planning a trial.</p></details>
+ <details><summary>Does my quote basket reserve stock?</summary><p>No. It collects pack choices for a written quotation. Adding a pack does not take payment or reserve inventory.</p>{% if seller.minimums %}<p>{{seller.minimums}}</p>{% endif %}</details>
  <a href="/contact/?purpose=wholesale" class="store-btn">Request a quote →</a> <a class="text-link" href="/wholesale/">Wholesale terms</a></div>
  <div class="reading"><img src="/static/atelier/blotters.webp" width="70" height="70" alt="" loading="lazy"><h2>Maker resources</h2>
  {% for href,name in [('/learn/fragrance-sample-evaluation-scorecard/','Compare samples on a scorecard'),('/learn/blending-fragrance-oils/','Record a fragrance blend'),('/tools/batch/','Calculate a batch'),('/tools/','Browse maker tools'),('/learn/','Visit the learning studio')] if approved_link(href) %}
@@ -78,3 +75,4 @@
  <nav aria-label="Buying guides by country">{% for code,market in buying_markets.items() if approved_link('/market-guides/'+code+'/') %}
  <a href="/market-guides/{{code}}/">{{market.name}}</a>{% endfor %}<a href="/international/">All destinations →</a></nav>
 </section>
+
