@@ -287,3 +287,22 @@ before splitting the original list. This checks all 7,074 identities, pages and
 evidence formats without database access. Filled rows still require evidence
 review. For partial returns use --check and --apply as above. Both validate
 the page of every supplied ID, even blank rows, before opening a connection.
+
+### Photo and document review
+
+Generate a fresh private manifest with `python product_readiness.py template`.
+Older templates need an `allergen_reference` column immediately after
+`ifra_reference`. Enter a verified reference for each product. Use forward
+slashes and paths relative to the photo directory.
+
+```sh
+python product_readiness.py manifest-validate /private/evidence.csv --photo-root /private/photos
+```
+
+The optional directory check verifies each file's location, SHA-256 and image
+decoding. Without the directory, the result reports `photos_checked: false`.
+Neither mode signs off artwork, approves a technical claim or publishes a pack.
+For the full master, review unresolved units, unnamed records and unmapped
+candidates in the launch report. The stock check requires at least one active
+pack per approved product with an SKU, pack label, positive quantity, positive
+price and supported currency on that same pack.

@@ -12,7 +12,9 @@ import bundle_offers
 from content_library import GUIDE_CONTENT, MARKET_GUIDES, TOOL_CONTENT, LOCALIZED_BUYING, GLOSSARY, PROJECT_CONTENT
 from taxonomy import GROUPS
 from resource_center import questions
-from release_gates import migration_status, classify_catalogue_issues
+from release_gates import migration_status, classify_catalogue_issues, catalogue_failures
+from master_package import EXPECTED
+from money import EXPONENTS
 
 def snapshot(c):
     expected=sorted(int(p.name.split("_",1)[0]) for p in (Path(__file__).resolve().parent/"db").glob("*.sql"))
@@ -28,16 +30,20 @@ def snapshot(c):
             (SELECT count(*) FROM products p WHERE """+release.product_condition()+""") AS eligible_products,
             (SELECT count(*) FROM variants v JOIN products p ON p.id=v.product_id WHERE v.active AND p.state='approved') AS approved_active_packs,
             (SELECT count(*) FROM variants v JOIN products p ON p.id=v.product_id WHERE v.active AND v.available_qty>0 AND p.state='approved') AS recorded_stock_packs,
-            (SELECT count(*) FROM variants v JOIN products p ON p.id=v.product_id WHERE v.active AND v.price_minor>0 AND btrim(v.currency)<>'' AND p.state='approved') AS priced_packs,
+            (SELECT count(*) FROM variants v JOIN products p ON p.id=v.product_id WHERE v.active AND v.price_minor>0 AND v.currency::text=ANY(%s) AND p.state='approved') AS priced_packs,
+            (SELECT count(DISTINCT v.product_id) FROM variants v JOIN products p ON p.id=v.product_id
+                WHERE p.state='approved' AND v.active AND v.available_qty>0 AND v.price_minor>0
+                AND v.currency::text=ANY(%s) AND btrim(v.sku)<>'' AND btrim(v.pack_label)<>'') AS products_with_ready_pack,
             (SELECT count(DISTINCT p.id) FROM product_images i JOIN products p ON p.id=i.product_id WHERE i.approved_at IS NOT NULL AND btrim(i.alt_text)<>'' AND p.state='approved') AS approved_products_with_photo,
             (SELECT count(*) FROM documents x JOIN products p ON p.id=x.product_id WHERE p.state='approved' AND """+catalog.CURRENT+""") AS current_reviewed_documents,
+            (SELECT count(DISTINCT x.product_id) FROM documents x JOIN products p ON p.id=x.product_id WHERE p.state='approved' AND """+catalog.CURRENT+""") AS products_with_current_documents,
             (SELECT count(*) FROM product_translations t JOIN products p ON p.id=t.product_id WHERE t.approved_at IS NOT NULL AND p.state='approved') AS approved_product_translations,
             (SELECT count(*) FROM research_studies WHERE status='published') AS reviewed_completed_studies,
             (SELECT count(*) FROM direct_offers WHERE retired_at IS NULL AND valid_until>=current_date) AS recorded_current_direct_offers,
             (SELECT count(*) FROM direct_offer_claims a JOIN orders o ON o.id=a.order_id WHERE o.status='confirmed' AND o.quote_expires_at<=now()) AS expired_unpaid_direct_orders,
             (SELECT count(*) FROM bundle_offers WHERE retired_at IS NULL AND valid_until>=current_date) AS recorded_current_bundle_offers,
             (SELECT count(*) FROM bundle_offer_claims a JOIN orders o ON o.id=a.order_id WHERE o.status='confirmed' AND o.quote_expires_at<=now()) AS expired_unpaid_bundle_orders
-        """).fetchone()
+        """, (list(EXPONENTS), list(EXPONENTS))).fetchone()
         counts=dict(counts)
         # Source intake is deliberately separate from sale products. Report it
         # explicitly so an empty private master package cannot be mistaken for
@@ -66,16 +72,7 @@ def snapshot(c):
     if not release.origin():gates.append("https_origin_configuration")
     review_gates=classify_catalogue_issues(issue_summary)
     if schema['ready']:
-        if not counts["source_candidates"]:
-            gates.append("private_master_intake")
-        if counts["source_candidates"] and not counts["source_classified"]:
-            gates.append("source_unit_reconciliation")
-        if counts["source_candidates"] and not counts["reviewed_source_links"]:
-            gates.append("reviewed_source_links")
-        if not counts["eligible_products"] or not counts["recorded_stock_packs"]:gates.append("approved_catalogue_and_stock")
-        if not counts["priced_packs"]:gates.append("approved_pack_pricing")
-        if counts["approved_products_with_photo"]<counts["approved_products"]:gates.append("approved_product_photography")
-        if not counts["current_reviewed_documents"]:gates.append("technical_evidence")
+        gates.extend(catalogue_failures(counts, EXPECTED))
         if review_gates['blocking']:gates.append('approved_catalogue_review')
     return dict(schema=schema,catalogue_checked=schema["ready"],catalogue_gate_details=review_gates,release=dict(public_mode=release.live(),
         https_origin_configured=bool(release.origin()),missing_seller_fields=release.seller_issues(),
@@ -107,4 +104,3 @@ if __name__=="__main__":
         report=snapshot(c)
     print(json.dumps(report,indent=2))
     raise SystemExit(1 if args.require_code_gates and report["code_gate_failures"] else 0)
-

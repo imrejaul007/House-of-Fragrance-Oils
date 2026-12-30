@@ -12,7 +12,7 @@ import csv
 import hashlib
 import io
 import json
-import os
+from pathlib import Path
 import re
 
 
@@ -29,7 +29,7 @@ except ModuleNotFoundError:
 
 MANIFEST_FIELDS = (
     "product_slug", "photo_path", "photo_sha256", "photo_alt",
-    "sds_reference", "ifra_reference", "coa_reference", "spec_reference",
+    "sds_reference", "ifra_reference", "allergen_reference", "coa_reference", "spec_reference",
     "source_reference", "reviewer",
 )
 REQUIRED_DOCUMENT_KINDS = ("SDS", "IFRA", "ALLERGEN", "COA", "SPEC")
@@ -38,7 +38,8 @@ SHA256 = re.compile(r"^[0-9a-f]{64}$")
 
 def _safe_reference(value: str, label: str) -> str:
     value = (value or "").strip()
-    if not value or len(value) > 300 or "\x00" in value:
+    if (not value.isprintable() or len(value) > 300 or
+            value.casefold() in {"", "unknown", "pending", "n/a", "none", "tbd", "-"}):
         raise ValueError(f"{label} is required and must be <= 300 characters")
     return value
 
@@ -65,16 +66,42 @@ def validate_manifest(stream) -> list[dict[str, str]]:
             raise ValueError(f"duplicate product_slug at row {number}: {slug}")
         seen.add(slug)
         photo_path = _safe_reference(row["photo_path"], "photo_path")
-        if photo_path.startswith(("/", "\\")) or ".." in photo_path.replace("\\", "/").split("/"):
+        if (":" in photo_path or "\\" in photo_path or
+                any(part in ("", ".", "..") for part in photo_path.split("/"))):
             raise ValueError(f"photo_path must be a relative approved-asset path at row {number}")
         if not SHA256.fullmatch(row["photo_sha256"]):
             raise ValueError(f"photo_sha256 must be lowercase SHA-256 at row {number}")
-        for field in ("photo_alt", "sds_reference", "ifra_reference", "coa_reference", "spec_reference", "source_reference", "reviewer"):
+        for field in ("photo_alt", "sds_reference", "ifra_reference", "allergen_reference", "coa_reference", "spec_reference", "source_reference", "reviewer"):
             _safe_reference(row[field], field)
         rows.append(row)
     if not rows:
         raise ValueError("empty evidence manifest")
     return rows
+
+
+def verify_photos(rows, directory):
+    """Match each reference to a private file. Never approve or upload it."""
+    from PIL import Image, UnidentifiedImageError
+    root = Path(directory).resolve(strict=True)
+    if not root.is_dir():
+        raise ValueError("Expected a photo directory")
+    for number, row in enumerate(rows, 2):
+        path = root / row["photo_path"]
+        try:
+            resolved = path.resolve(strict=True)
+            if resolved != path or not resolved.is_relative_to(root) or not resolved.is_file():
+                raise ValueError(f"Invalid photo location at row {number}")
+            with resolved.open("rb") as handle:
+                if hashlib.file_digest(handle, "sha256").hexdigest() != row["photo_sha256"]:
+                    raise ValueError(f"Photo digest mismatch at row {number}")
+                handle.seek(0)
+                with Image.open(handle) as image:
+                    image.verify()
+                handle.seek(0)
+                with Image.open(handle) as image:
+                    image.load()
+        except (OSError, RuntimeError, UnidentifiedImageError, Image.DecompressionBombError) as exc:
+            raise ValueError(f"Unreadable photo at row {number}") from exc
 
 
 def blank_manifest(output) -> None:
@@ -103,7 +130,7 @@ def readiness(connection) -> dict:
           SELECT i.product_id,count(*) AS n FROM product_images i
           WHERE i.approved_at IS NOT NULL AND btrim(i.alt_text)<>''
             AND octet_length(i.content)>0 AND encode(sha256(i.content),'hex')=i.sha256
-            AND (SELECT count(*) FROM image_sizes s WHERE s.image_id=i.id AND octet_length(s.content)>0)=4
+            AND (SELECT count(DISTINCT s.width) FROM image_sizes s WHERE s.image_id=i.id AND s.width IN (96,320,640,1200) AND octet_length(s.content)>0)=4
           GROUP BY i.product_id
         ), papers AS (
           SELECT d.product_id,array_agg(d.kind) AS kinds FROM documents d
@@ -162,6 +189,7 @@ def main(argv=None):
     sub.add_parser("template")
     validate = sub.add_parser("manifest-validate")
     validate.add_argument("path", nargs="?", default="-")
+    validate.add_argument("--photo-root", help="Check each local image and its SHA-256")
     sub.add_parser("readiness")
     args = parser.parse_args(argv)
     if args.command == "template":
@@ -174,7 +202,9 @@ def main(argv=None):
         finally:
             if source is not __import__("sys").stdin:
                 source.close()
-        print(json.dumps({"valid": True, "rows": len(rows)}, sort_keys=True))
+        if args.photo_root:
+            verify_photos(rows, args.photo_root)
+        print(json.dumps({"valid": True, "photos_checked": bool(args.photo_root), "rows": len(rows)}, sort_keys=True))
         return
     import psycopg
     from psycopg.rows import dict_row

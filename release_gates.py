@@ -39,3 +39,26 @@ def classify_catalogue_issues(issues):
     for bucket in result.values():
         bucket.sort(key=lambda row: (-row["approved_records"], row["issue"]))
     return result
+
+
+def catalogue_failures(counts, expected):
+    """Full master coverage and same-pack checks for the launch report."""
+    failures = []
+    if counts["source_candidates"] < expected or counts["source_rows"] != counts["source_candidates"]:
+        failures.append("private_master_intake")
+    if counts["source_classified"] != expected or counts["source_units_pending"]:
+        failures.append("source_unit_reconciliation")
+    if counts["source_unmapped"] or counts["reviewed_source_links"] < expected:
+        failures.append("reviewed_source_links")
+    if counts["source_unnamed"]:
+        failures.append("source_identity")
+    approved = counts["approved_products"]
+    if not approved or counts["eligible_products"] != approved or counts["products_with_ready_pack"] != approved:
+        failures.append("approved_catalogue_and_stock")
+    if not counts["priced_packs"] or counts["priced_packs"] != counts["approved_active_packs"]:
+        failures.append("approved_pack_pricing")
+    if counts["approved_products_with_photo"] < approved:
+        failures.append("approved_product_photography")
+    if not approved or counts["products_with_current_documents"] < approved:
+        failures.append("technical_evidence")
+    return failures

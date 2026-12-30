@@ -43,3 +43,27 @@ class CatalogueIssueTests(unittest.TestCase):
         self.assertEqual(classify_catalogue_issues([
             {"issue": "Future review flag", "approved_records": 1}
         ])["blocking"], [])
+
+
+class FullCatalogueTests(unittest.TestCase):
+    def test_coverage_and_pack_failures_are_independent(self):
+        from release_gates import catalogue_failures
+        counts = dict(source_candidates=10, source_rows=10, source_classified=10,
+                      source_units_pending=0, source_unmapped=0, source_unnamed=0,
+                      reviewed_source_links=10, approved_products=2, eligible_products=2,
+                      products_with_ready_pack=2, priced_packs=3, approved_active_packs=3,
+                      approved_products_with_photo=2, products_with_current_documents=2)
+        self.assertEqual(catalogue_failures(counts, 10), [])
+        for field, value, failure in (
+            ("source_candidates", 9, "private_master_intake"),
+            ("source_classified", 1, "source_unit_reconciliation"),
+            ("source_units_pending", 1, "source_unit_reconciliation"),
+            ("source_unmapped", 1, "reviewed_source_links"),
+            ("source_unnamed", 1, "source_identity"),
+            ("products_with_ready_pack", 1, "approved_catalogue_and_stock"),
+            ("priced_packs", 2, "approved_pack_pricing"),
+            ("approved_products_with_photo", 1, "approved_product_photography"),
+            ("products_with_current_documents", 1, "technical_evidence"),
+        ):
+            with self.subTest(field=field):
+                self.assertIn(failure, catalogue_failures({**counts, field: value}, 10))
