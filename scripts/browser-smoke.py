@@ -58,8 +58,8 @@ try:
             for brand_path in ('/', '/l/ar/buying-guide/', '/basket/'):
                 page.goto(root+brand_path)
                 assert page.locator('link[href="/static/brand/tokens.css"]').count()==1
-                assert page.evaluate("getComputedStyle(document.body).getPropertyValue('--hfo-forest').trim()") == '#244b3f', (width,brand_path,'brand tokens missing')
-                assert page.evaluate("getComputedStyle(document.body).getPropertyValue('--brand').trim()") == '#244b3f'
+                assert page.evaluate("getComputedStyle(document.body).getPropertyValue('--hfo-forest').trim()") == '#492033', (width,brand_path,'brand tokens missing')
+                assert page.evaluate("getComputedStyle(document.body).getPropertyValue('--brand').trim()") == '#492033'
             page.goto(root+'/')
             if width<=760:page.locator('.mobile-nav-toggle').click()
             menu=page.locator('.department-menu').first
@@ -69,7 +69,9 @@ try:
             page.keyboard.press('Escape')
             assert not menu.locator('.mega-panel').is_visible()
             assert page.locator('.department-tile').count()==7
-            assert page.locator('.store-hero a[href="/collections/fragrance-oils/"]').is_visible()
+            assert page.locator('#families a').count()==9
+            assert page.locator('.essence a[href="/finder/"]').is_visible()
+            assert page.locator('.essence a[href="/collections/fragrance-oils/"]').is_visible()
             assert page.get_by_role('link',name='Full catalog →',exact=True).is_visible()
             assert page.locator('main a[href="/shop/"]').count() >= 1
             assert page.locator('.application-discovery-card').count()==6
@@ -103,14 +105,14 @@ try:
                 assert not nojs.locator('#search-suggestions').is_visible()
                 nojs.close()
             page.goto(root+'/')
-            assert page.locator('.store-hero img').evaluate('(img)=>img.complete && img.naturalWidth > 0')
+            assert page.locator('.essence img').evaluate('(img)=>img.complete && img.naturalWidth > 0')
             assert page.evaluate('''() => {
                 const logo = document.querySelector('.shop-header .house-name').getBoundingClientRect();
                 const search = document.querySelector('.global-search').getBoundingClientRect();
                 return logo.right <= search.left || logo.bottom <= search.top;
             }'''),(width,'search obscures wordmark')
-            source=page.locator('.store-hero img').evaluate('img => img.currentSrc')
-            assert source.startswith(root+'/static/atelier/citrus-studio-')
+            source=page.locator('.essence img').evaluate('img => img.currentSrc')
+            assert source.startswith(root+'/static/brand/essence')
             response=page.request.get(source)
             assert response.ok and response.headers['content-type'].startswith('image/webp')
             size=len(response.body())
@@ -135,6 +137,8 @@ try:
             scope='/collections/fragrance-oils/floral/'
             page.goto(root+scope)
             panel=page.locator('.filter-panel')
+            assert not panel.locator('input[name=q]').is_visible()
+            panel.locator('summary').click()
             assert panel.get_by_role('group',name='Pack size').count()==1
             assert panel.get_by_role('group',name='Document type').count()==1
             assert not panel.locator('select[name=department]').count()
@@ -151,9 +155,14 @@ try:
             panel.get_by_role('button',name='Apply filters').click()
             assert not page.locator('.active-filters').count()
             page.goto(root+scope)
+            assert not panel.locator('input[name=q]').is_visible()
+            panel.locator('summary').click()
+            assert panel.locator('input[name=q]').is_visible()
             panel.locator('summary').click()
             assert not panel.locator('input[name=q]').is_visible()
             panel.locator('summary').click()
+            if not panel.locator('input[name=q]').is_visible():
+                panel.locator('summary').click()
             panel.locator('input[name=q]').fill('missing-test-scent')
             panel.locator('button').click()
             page.wait_for_url('**/floral/?**')
@@ -162,6 +171,8 @@ try:
             assert page.locator('.active-filters a').count()==1
             page.get_by_role('link',name='Remove Search: missing-test-scent',exact=True).click()
             assert not page.locator('.active-filters').count()
+            if not panel.locator('input[name=q]').is_visible():
+                panel.locator('summary').click()
             panel.locator('input[name=q]').fill('missing-test-scent')
             panel.locator('button').click()
             page.wait_for_url('**/floral/?**')
@@ -199,6 +210,7 @@ try:
                 page.locator('#calculator button').click()
                 assert expected in page.locator('#result').inner_text(),key
             page.goto(root+'/finder/')
+            page.locator('.filter-panel summary').click()
             page.locator('.filter-panel input[name=q]').fill('fixture')
             page.locator('input[name=evidence]').check()
             page.get_by_role('button',name='Apply filters').click()
@@ -331,3 +343,4 @@ finally:
         conn.execute("DELETE FROM variants WHERE product_id=%s",(pid,))
         conn.execute("DELETE FROM product_collections WHERE product_id=%s",(pid,))
         conn.execute("DELETE FROM products WHERE id=%s",(pid,))
+

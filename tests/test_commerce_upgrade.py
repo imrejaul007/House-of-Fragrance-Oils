@@ -7,10 +7,10 @@ class CommerceUpgrade(unittest.TestCase):
     def test_home_shop_first(self):
         home=(Path(__file__).resolve().parents[1]/"templates/partials/store_home.html").read_text()
         navigation=(Path(__file__).resolve().parents[1]/"templates/partials/departments.html").read_text()
-        self.assertIn('href="/collections/fragrance-oils/">Shop fragrance oils',home)
+        self.assertIn('href="/collections/fragrance-oils/">Explore oils',home)
         self.assertIn("Shop by category",navigation)
         self.assertIn("'/shop/'",navigation)
-        self.assertLess(home.index("partials/departments.html"),home.index("Find your scent family"))
+        self.assertLess(home.index("Shop by scent family"),home.index("partials/departments.html"))
         self.assertLess(home.index("Recently added materials"),home.index("Project checklists"))
         self.assertIn("{% if featured %}",home)
 
@@ -22,3 +22,4 @@ class CommerceUpgrade(unittest.TestCase):
             self.assertIn("Publication gate",dict(row["sections"]))
             self.assertTrue(row["sources"])
             self.assertTrue(row["worksheet"]["fields"])
+

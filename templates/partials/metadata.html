@@ -1,6 +1,6 @@
 <meta name="robots" content="{{ 'index,follow' if can_index() else 'noindex,nofollow' }}">
 <link rel="icon" type="image/svg+xml" href="/static/atelier/mark.svg">
-<meta name="theme-color" content="#fdfaf4">
+<meta name="theme-color" content="#492033">
 {% set url = seo_canonical() %}
 {% if can_index() %}<meta name="googlebot" content="max-image-preview:large, max-snippet:-1">{% endif %}
 {% if url %}<link rel="canonical" href="{{url}}">{% endif %}
@@ -19,14 +19,17 @@
 <meta property="og:image:alt" content="{{images[0].alt_text}}">
 <meta name="twitter:card" content="summary_large_image">
 {% elif not product %}
-<meta property="og:image" content="{{absolute('/static/atelier/share.jpg')}}">
+<meta property="og:image" content="{{absolute('/static/brand/essence.jpg' if home else '/static/atelier/share.jpg')}}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="House of Fragrance Oils · perfume bottles and orange blossom">
+<meta property="og:image:alt" content="House of Fragrance Oils · {{'amber oil, rose and bergamot' if home else 'perfume bottles and orange blossom'}}">
 <meta name="twitter:card" content="summary_large_image">
 {% endif %}
 {% endif %}
 {% if structured %}<script type="application/ld+json">{{structured|tojson}}</script>{% endif %}
+{% if can_index() and url and home %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","@id":{{(url~'#families')|tojson}},"name":"Shop by scent family","itemListElement":[{% for key,name in scent_families.items() %}{{{'@type':'ListItem','position':loop.index,'name':name,'url':absolute('/collections/fragrance-oils/'~key~'/')}|tojson}}{% if not loop.last %},{% endif %}{% endfor %}]}</script>
+{% endif %}
 {% if public_site() and request.path=='/' %}
 <script type="application/ld+json">{{{'@context':'https://schema.org','@type':'Organization','@id':url+'#organization','name':seller.name,'email':seller.email,'url':url,'logo':absolute('/static/atelier/mark.svg')}|tojson}}</script>
 {% endif %}

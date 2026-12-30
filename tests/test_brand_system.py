@@ -44,9 +44,9 @@ class BrandSystem(unittest.TestCase):
 
     def test_mark_variants_keep_original_shape(self):
         original = (ROOT / "static/atelier/mark.svg").read_text()
-        for name, color in (("mark-forest", "#244b3f"), ("mark-reverse", "#ffffff")):
+        for name, color in (("mark-forest", "#492033"), ("mark-reverse", "#ffffff")):
             svg = (ROOT / "static/brand" / (name + ".svg")).read_text()
-            self.assertEqual(svg, original.replace("#e84d16", color))
+            self.assertEqual(svg, original.replace("#ba7441", color))
             ET.fromstring(svg)
 
     def test_packaging_proofs_stay_private_and_marked(self):
@@ -69,3 +69,4 @@ class BrandSystem(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

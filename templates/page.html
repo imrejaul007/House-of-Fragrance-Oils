@@ -26,9 +26,6 @@
 {% endif %}
 {% endfor %}
 <a class="store-btn" href="/contact/">Discuss your packaging requirements</a>
-{% elif department_name %}
-{% with designs=collection_art(department_key,slug(collection_name) if collection_name else ''),range_title='Packaging concepts' %}
-{% include 'partials/house_grid.html' %}{% endwith %}
 {% endif %}
 {% if request.path in ['/samples/','/wholesale/'] %}<a class="store-btn" href="/contact/?purpose={{request.path.strip('/')}}">Start a {{'sample' if request.path=='/samples/' else 'wholesale'}} enquiry →</a>{% endif %}{% if body %}<p class="standfirst">{{body}}</p><a href="{{url_for('contact',project=project) if project else url_for('contact',country=destination) if destination else '/contact/'}}">Contact sourcing</a>{% endif %}
 {% if center %}{% include 'partials/resources.html' %}{% endif %}
@@ -60,6 +57,10 @@
 <div class="store-product-grid">{% for p in products %}<div class="compare-card">{{product_card(p,card_csrf)}}<label class="compare-label"><input type="checkbox" name="p" value="{{p.slug}}" form="material-comparison"> Compare {{p.name}}</label></div>{% endfor %}</div>
 <form id="material-comparison" action="/compare/" method="get" class="compare-tray"><span role="status"></span><button>Compare selected materials (up to 4)</button>
 <button hidden type="button" class="clear-compare">Clear selection</button></form></div>{% else %}<section class="empty-catalog"><h3>{{'No approved products match these filters.' if filtered else 'No approved products are listed yet.'}}</h3><p>{% if filtered %}<a href="{{request.path}}">Clear filters</a> or{% endif %} <a href="/projects/">explore a project checklist</a>. You can also request materials directly.</p><a class="store-btn" href="{{url_for('contact',collection=request.path) if collection_name else '/contact/'}}">Request sourcing</a>{% if request.path=='/shop/' and not filtered %}<a href="/packaging/" class="store-btn outline">Explore kits and packaging</a>{% else %}<a href="/shop/" class="store-btn outline">Browse all materials</a>{% endif %}</section>{% endif %}{% endif %}{% if (prev_link or next_link) and not product %}<nav aria-label="Results pages" class="pagination">{% if prev_link %}<a rel="prev" class="button secondary" href="{{prev_link}}">Previous results</a>{% endif %}{% if next_link %}<a rel="next" class="button secondary" href="{{next_link}}">Next results</a>{% endif %}</nav>{% endif %}{% if product %}{% include 'partials/product_detail.html' %}{% endif %}
+{% if department_name %}
+{% with designs=collection_art(department_key,slug(collection_name) if collection_name else ''),range_title='Packaging concepts' %}
+{% include 'partials/house_grid.html' %}{% endwith %}
+{% endif %}
 {% if editorial %}<section class="editorial collection-guide"><h2>What to specify when sourcing</h2><p>{{editorial.buy}}</p>
 {% if editorial.worksheet %}{% with sheet=editorial.worksheet %}{% include 'partials/worksheet.html' %}{% endwith %}
 {% for q,a in editorial.questions %}<details class="trial-faq"><summary>{{q}}</summary><p>{{a}}</p></details>{% endfor %}
@@ -74,3 +75,4 @@
 <h3>Sample terms</h3><p>{{seller.samples}}</p><h3>Order minimums</h3><p>{{seller.minimums}}</p>
 {% if request.path=='/policies/' %}<h3>Commercial terms</h3><p>{{seller.terms}}</p><h3>Returns</h3><p>{{seller.returns}}</p><h3>Privacy</h3><p>{{seller.privacy}}</p>{% endif %}</section>
 {% endif %}</main>{% include 'partials/store_footer.html' %}</body></html>
+
