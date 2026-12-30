@@ -21,6 +21,23 @@ class ConfirmationFile(unittest.TestCase):
             with self.subTest(body=body), self.assertRaises(ValueError):
                 read_return(io.StringIO(header+body))
 
+    def test_original_sheet_and_partial_layout_checks(self):
+        from source_units import review_pages
+        header = ",".join(FIELDS)+"\n"
+        pages = review_pages()
+        self.assertEqual(len(pages), 7074)
+        self.assertEqual(pages["M261208-S06-R003855"], 385)
+        sheet = header + "".join(f"{code},{page},,,,,\n" for code,page in pages.items())
+        self.assertEqual(read_return(io.StringIO(sheet), full_sheet=True), [])
+        with self.assertRaises(ValueError):
+            read_return(io.StringIO(sheet.rsplit("\n", 2)[0]), full_sheet=True)
+        good = "M261208-S03-R000001,118,1,L,ref,Reviewer,2025-12-08\n"
+        self.assertEqual(len(read_return(io.StringIO(header+good), validate_layout=True)), 1)
+        for blank in ("M261208-S03-R000002,119", "M261208-S01-R000001,1",
+                      "M261208-S04-R001604,205"):
+            with self.assertRaises(ValueError):
+                read_return(io.StringIO(header+good+blank+",,,,,\n"), validate_layout=True)
+
     def test_no_payment_route_can_be_enabled_by_old_env(self):
         import live_checkout, payments, direct_offers, bundle_offers
         with patch.dict(os.environ, PUBLIC_SITE='1', PUBLIC_ORIGIN='https://fixture.invalid',

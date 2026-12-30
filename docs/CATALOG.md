@@ -279,3 +279,11 @@ against the warehouse, quotation and pack image records.
 Keep both checkout providers off during the quotation-only release. Verify
 the running revision and health check, staff counts and mobile quote journey
 before reporting a deployment. Private staging must remain access restricted.
+
+### Offline check for the original December unit sheet
+
+Run `python source_units.py --audit-sheet < /private/Unit-Confirmations.csv`
+before splitting the original list. This checks all 7,074 identities, pages and
+evidence formats without database access. Filled rows still require evidence
+review. For partial returns use --check and --apply as above. Both validate
+the page of every supplied ID, even blank rows, before opening a connection.

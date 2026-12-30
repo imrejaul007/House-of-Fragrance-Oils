@@ -1,4 +1,4 @@
-(()=>{const mobile=document.querySelector('.mobile-nav');if(mobile){const mq=matchMedia('(max-width:760px)');const setMode=()=>{mobile.open=!mq.matches};setMode();mq.addEventListener('change',setMode);const menus=[...document.querySelectorAll('.department-menu')];menus.forEach(m=>m.addEventListener('toggle',()=>{if(m.open)menus.filter(x=>x!==m).forEach(x=>x.open=false)}));document.addEventListener('click',e=>{if(!e.target.closest('.department-menu'))menus.forEach(m=>m.open=false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'){const active=menus.find(m=>m.open);if(active){active.open=false;active.querySelector('summary').focus()}}})}const main=document.getElementById('main-product-image');if(main){document.querySelectorAll('.gallery-thumb').forEach(button=>button.addEventListener('click',()=>{main.srcset=button.dataset.srcset;main.src=button.dataset.image;main.alt=button.dataset.alt||''}))}})();
+(()=>{const mobile=document.querySelector('.mobile-nav');if(mobile){const mq=matchMedia('(max-width:760px)');const setMode=()=>{mobile.open=!mq.matches};setMode();mq.addEventListener('change',setMode);const menus=[...document.querySelectorAll('.department-menu')];menus.forEach(m=>m.addEventListener('toggle',()=>{if(m.open)menus.filter(x=>x!==m).forEach(x=>x.open=false)}));document.addEventListener('click',e=>{if(!e.target.closest('.department-menu'))menus.forEach(m=>m.open=false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'){const active=menus.find(m=>m.open);if(active){active.open=false;active.querySelector('summary').focus()}else if(mq.matches && mobile.open && mobile.contains(e.target)){mobile.open=false;mobile.querySelector('summary').focus()}}})}const main=document.getElementById('main-product-image');if(main){document.querySelectorAll('.gallery-thumb').forEach(button=>button.addEventListener('click',()=>{main.srcset=button.dataset.srcset;main.src=button.dataset.image;main.alt=button.dataset.alt||''}))}})();
 document.querySelectorAll('a.pack-question, a.pack-sample').forEach(link => {
   const quantity = link.closest('form').elements.quantity;
   function synchronize() {
@@ -156,6 +156,17 @@ document.querySelectorAll('.header-search').forEach(wrapper => {
     }
   });
   wrapper.addEventListener('keydown', event => {
+    if (!panel.hidden && !event.altKey && !event.ctrlKey && !event.metaKey &&
+        ['ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) {
+      const links = Array.from(list.querySelectorAll('a'));
+      const index = links.indexOf(event.target.closest('a'));
+      if (index >= 0) {
+        event.preventDefault();
+        const next = {ArrowUp: index - 1, ArrowDown: index + 1,
+                      Home: 0, End: links.length - 1}[event.key];
+        (next < 0 ? input : links[Math.min(next, links.length - 1)]).focus();
+      }
+    }
     if (event.key === 'Escape' && (!panel.hidden || controller)) {
       event.preventDefault();
       // Move focus before removing the link so focusout cannot remove it twice.
@@ -177,6 +188,20 @@ document.querySelectorAll('.pack-previews').forEach(nav => {
   const gallery = nav.closest('.product-gallery')
   const image = gallery.querySelector('.gallery-primary img')
   const caption = gallery.querySelector('.art-label')
+  if (!image || !caption) return
+  const choices = Array.from(nav.querySelectorAll('a[data-caption]'))
+  nav.addEventListener('keydown', event => {
+    const index = choices.indexOf(event.target.closest('a'))
+    if (index < 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
+    const forward = getComputedStyle(nav).direction === 'rtl' ? -1 : 1
+    const next = {ArrowLeft: index - forward, ArrowRight: index + forward,
+                  Home: 0, End: choices.length - 1}[event.key]
+    if (!Number.isInteger(next)) return
+    event.preventDefault()
+    const choice = choices[(next + choices.length) % choices.length]
+    choice.focus()
+    choice.click()
+  })
   caption.setAttribute('aria-live', 'polite')
   nav.addEventListener('click', event => {
     const choice = event.target.closest('a[data-caption]')
@@ -193,15 +218,19 @@ document.querySelectorAll('.pack-previews').forEach(nav => {
 // Keep the bottle preview and the matching order row in sync without adding a pack.
 document.querySelectorAll('.pack-previews').forEach(nav => {
   const detail = nav.closest('.product-detail-layout')
+  if (!detail) return
   const rows = Array.from(detail.querySelectorAll('.variant-row[data-pack]'))
   const jump = detail.querySelector('.pack-focus')
   if (!jump) return
   const select = choice => {
-    if (!choice) return
-    const selected = rows.find(row => row.dataset.pack === choice.dataset.pack)
-    if (!selected) return
+    const selected = choice && rows.find(row => row.dataset.pack === choice.dataset.pack)
     rows.forEach(row => row.classList.toggle('previewed', row === selected))
-    selected.id = 'order-pack-' + selected.dataset.pack
+    jump.hidden = !selected
+    if (!selected) {
+      jump.removeAttribute('href')
+      return
+    }
+    if (!selected.id) selected.id = 'order-pack-' + selected.dataset.pack
     jump.href = '#' + selected.id
     jump.textContent = 'Go to ' + choice.textContent + ' pack ↓'
   }

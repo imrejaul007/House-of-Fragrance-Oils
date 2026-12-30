@@ -57,7 +57,22 @@ def reconcile(db, rows, apply=False):
                 names_only=sum(r[3]=="no-price-listed" for r in rows))
 
 
-def read_return(stream):
+def review_pages():
+    """Derive the original unresolved candidate list from the verified section layout."""
+    pages = {}
+    for section, (_, basis, first, last, special) in enumerate(DECEMBER_LAYOUT, 1):
+        if basis not in ("unit-not-stated", "no-price-listed"):
+            continue
+        n = 0
+        for page in range(first, last + 1):
+            for _ in range(special.get(page, 37)):
+                n += 1
+                pages[f"M261208-S{section:02d}-R{n:06d}"] = page
+    return pages
+
+
+def read_return(stream, *, validate_layout=False, full_sheet=False):
+    pages = review_pages() if validate_layout or full_sheet else None
     reader = csv.reader(stream,strict=True)
     if next(reader,None) != list(FIELDS):
         raise ValueError("Use the exact unit confirmation columns")
@@ -69,6 +84,8 @@ def read_return(stream):
         if (not re.fullmatch(r"M261208-S0[1-6]-R[0-9]{6}",code) or code in seen
                 or not re.fullmatch(r"[1-9][0-9]{0,2}",page)):
             raise ValueError(f"Invalid or repeated candidate at line {n}")
+        if pages is not None and pages.get(code) != int(page):
+            raise ValueError(f"Unexpected candidate or changed PDF page at line {n}")
         seen.add(code)
         if not any(row[2:]):
             continue
@@ -81,7 +98,9 @@ def read_return(stream):
                        {"unknown","pending","n/a","none","tbd","-"} for v in (evidence,reviewer))):
             raise ValueError(f"Missing or invalid evidence at line {n}")
         rows.append((code,int(page),Decimal(amount),unit,evidence,reviewer,date.fromisoformat(day)))
-    if not rows:
+    if full_sheet and len(seen) != len(pages):
+        raise ValueError(f"Original sheet missing {len(pages)-len(seen)} candidates")
+    if not rows and not full_sheet:
         raise ValueError("No completed confirmations")
     return rows
 
@@ -117,12 +136,23 @@ def confirm(db, rows, apply=False):
 
 
 def main():
-    import psycopg
     parser=argparse.ArgumentParser(description=__doc__)
     group=parser.add_mutually_exclusive_group(required=True)
-    for opt in ("export","check","apply"):
+    for opt in ("export","check","apply","audit-sheet"):
         group.add_argument("--"+opt,action="store_true")
     args=parser.parse_args()
+    if not args.export:
+        stream = io.TextIOWrapper(sys.stdin.buffer, encoding="utf-8-sig", newline="")
+        try:
+            rows = read_return(stream, validate_layout=True, full_sheet=args.audit_sheet)
+        except (ValueError, csv.Error) as exc:
+            parser.error(str(exc))
+        if args.audit_sheet:
+            total = len(review_pages())
+            print(json.dumps(dict(expected=total, filled=len(rows), blank=total-len(rows),
+                                  database_checked=False, applied=False)))
+            return
+    import psycopg
     with psycopg.connect() as db:
         if not args.apply:
             db.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
@@ -135,7 +165,7 @@ def main():
                 ORDER BY b.source_code"""):
                 writer.writerow([code,page]+[""]*5)
             return
-        result=confirm(db,read_return(io.TextIOWrapper(sys.stdin.buffer,encoding="utf-8-sig",newline="")),args.apply)
+        result=confirm(db,rows,args.apply)
     print(json.dumps(result))
 
 

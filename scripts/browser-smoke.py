@@ -81,6 +81,12 @@ try:
             assert panel.get_by_role('link',name='Search the full catalog',exact=True).is_visible()
             query.press('ArrowDown')
             assert panel.locator('a').first.evaluate('(a)=>document.activeElement===a')
+            page.keyboard.press('End')
+            assert panel.locator('a').last.evaluate('(a)=>document.activeElement===a')
+            page.keyboard.press('Home')
+            page.keyboard.press('ArrowUp')
+            assert query.evaluate('(input)=>document.activeElement===input')
+            query.press('ArrowDown')
             page.keyboard.press('Escape')
             assert not panel.is_visible()
             assert query.evaluate('(input)=>document.activeElement===input')
@@ -269,6 +275,10 @@ try:
             gallery.goto(root+'/products/'+pack_fixture+'/')
             choices=gallery.locator('.pack-previews a[data-pack]')
             assert choices.count()==2
+            choices.first.press('End')
+            assert choices.nth(1).get_attribute('aria-current')=='true'
+            choices.nth(1).press('Home')
+            assert choices.first.get_attribute('aria-current')=='true'
             choices.nth(1).click()
             assert choices.nth(1).get_attribute('aria-current')=='true'
             assert gallery.locator('.gallery-primary img').evaluate('(img)=>img.src')==choices.nth(1).evaluate('(a)=>a.href')
