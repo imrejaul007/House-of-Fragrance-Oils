@@ -1,19 +1,19 @@
 /* HFO design tokens — public shell only. Staff tools retain their own styles.
    Use semantic aliases below in new components; don't redeclare the palette. */
 .hfo-store {
-  --hfo-forest: #244b3f;
-  --hfo-ink: #192e29;
-  --hfo-muted: #495c53;
-  --hfo-brass: #795322;
-  --hfo-paper: #ffffff;
-  --hfo-ivory: #f8f5ed;
-  --hfo-sage: #f0f4ef;
-  --hfo-hero: #e8efe7;
-  --hfo-line: #d4ddd5;
-  --hfo-field-border: #78877d;
-  --hfo-signature: #e84d16; /* Decorative original floral mark, not body text. */
+  --hfo-forest: #492033;
+  --hfo-ink: #34232a;
+  --hfo-muted: #65595c;
+  --hfo-brass: #904022;
+  --hfo-paper: #fffefa;
+  --hfo-ivory: #f6ede1;
+  --hfo-sage: #f8f4ee;
+  --hfo-hero: #f6ede1;
+  --hfo-line: #e2d9d3;
+  --hfo-field-border: #887476;
+  --hfo-signature: #a45330; /* Decorative floral accent, not body text. */
   --hfo-font-body: Arial, Helvetica, sans-serif;
-  --hfo-font-heading: Arial, Helvetica, sans-serif;
+  --hfo-font-heading: Georgia,"Times New Roman",serif;
   --hfo-font-editorial: Georgia, "Times New Roman", serif;
   --hfo-font-label: "Courier New", monospace;
   --hfo-radius-card: 5px;
@@ -34,3 +34,4 @@
 }
 .hfo-store .preview-note { color: var(--hfo-muted); }
 .hfo-store :focus-visible { outline-offset: 3px; }
+

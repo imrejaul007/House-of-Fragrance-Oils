@@ -132,11 +132,8 @@
 
 /* House identity across the public shell, catalogue and account. */
 body.hfo-store {
- --hfo-forest:#492033; --hfo-ink:#34232a; --hfo-brass:#904022;
- --hfo-muted:#65595c; --hfo-line:#e2d9d3; --hfo-paper:#fffefa;
- --hfo-sage:#f8f4ee; --hfo-ivory:#f6ede1; --hfo-signature:#a45330;
- --hfo-font-heading:Georgia,"Times New Roman",serif; --rust:#8b3e23;
- --cream:#f6ede1; --corner:3px; --hfo-field-border:#887476;
+ --rust:#8b3e23;
+ --cream:#f6ede1; --corner:3px;
 }
 body.hfo-store :focus-visible {outline:3px solid #b85824;outline-offset:4px;box-shadow:0 0 0 4px white}
 body.hfo-store :is(.shop-announcement,.shop-footer,.compare-tray){background:var(--brand);color:white}
